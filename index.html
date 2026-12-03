@@ -3,52 +3,59 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>하와이 가족 여행 2026 (12/14–12/27)</title>
-  <link rel="stylesheet" href="style.css?v=4">
+  <title>Aloha 2026 · 하와이 가족 여행 가이드</title>
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
-  <header class="app-header">
-    <div class="header-top">
-      <div>
-        <h1 class="brand-title">하와이 가족 여행 2026</h1>
-        <p class="brand-sub">12/14–12/27 (13박 14일) · Aston Waikiki Sunset 2510호</p>
-      </div>
-      <span class="badge badge-info">모바일 가이드</span>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="topbar-title">Aloha 2026</span>
+      <span class="topbar-sub">12.14–12.27 · Aston Sunset 2510호</span>
     </div>
-    <div class="search-wrap">
-      <span class="search-icon">🔍</span>
-      <input type="search" id="search-input" class="search-input" placeholder="불꽃놀이, 동물원, 주유, 바베큐, 준비물 등 통합 검색..." autocomplete="off">
-      <button type="button" id="search-clear" class="search-clear" aria-label="검색어 지우기">✕</button>
+    <div class="topbar-actions">
+      <button type="button" id="btn-pass" class="icon-pill primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        패스
+      </button>
+      <button type="button" id="btn-search" class="icon-pill" aria-label="통합 검색">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        검색
+      </button>
     </div>
   </header>
 
-  <main id="main-content" class="main-content"></main>
+  <main id="app-shell" class="shell"></main>
 
-  <nav class="bottom-nav" aria-label="하단 메뉴">
-    <button type="button" class="nav-tab active" data-tab="schedule">
-      <span class="nav-tab-icon">📅</span><span>일정표</span>
+  <nav class="bnav" aria-label="메인 메뉴">
+    <button type="button" class="bnav-btn active" data-tab="schedule">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      일정
     </button>
-    <button type="button" class="nav-tab" data-tab="events">
-      <span class="nav-tab-icon">🌺</span><span>여행·행사</span>
+    <button type="button" class="bnav-btn" data-tab="explore">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+      탐험
     </button>
-    <button type="button" class="nav-tab" data-tab="dining">
-      <span class="nav-tab-icon">🍽️</span><span>식당·팁</span>
+    <button type="button" class="bnav-btn" data-tab="dining">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+      맛집
     </button>
-    <button type="button" class="nav-tab" data-tab="driving">
-      <span class="nav-tab-icon">🚗</span><span>렌트·운전</span>
+    <button type="button" class="bnav-btn" data-tab="driving">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+      운전·꿀팁
     </button>
-    <button type="button" class="nav-tab" data-tab="hotel">
-      <span class="nav-tab-icon">🏨</span><span>숙소·준비</span>
+    <button type="button" class="bnav-btn" data-tab="hotel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/></svg>
+      숙소·짐
     </button>
   </nav>
 
-  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div id="modal-body" class="modal-sheet"></div>
+  <div id="sheet-bg" class="sheet-bg" role="dialog" aria-modal="true">
+    <div id="sheet-body" class="sheet"></div>
   </div>
   <div id="toast" class="toast"></div>
 
-  <script src="schedule-data.js?v=4"></script>
-  <script src="tips-data.js?v=4"></script>
-  <script src="app.js?v=4"></script>
+  <script src="schedule-data.js?v=5"></script>
+  <script src="tips-data.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
