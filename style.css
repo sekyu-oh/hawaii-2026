@@ -94,6 +94,9 @@ a { color: var(--ocean); text-decoration: none; }
   border-radius: 12px;
   margin-bottom: 12px;
 }
+.seg-bar.cols-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
 .seg-item {
   border: none;
   background: transparent;
@@ -104,6 +107,10 @@ a { color: var(--ocean); text-decoration: none; }
   color: var(--ink-2);
   cursor: pointer;
   transition: background 0.15s, color 0.15s;
+}
+.seg-bar.cols-4 .seg-item {
+  font-size: 12px;
+  padding: 8px 2px;
 }
 .seg-item.active { background: var(--surface); color: var(--ocean); box-shadow: var(--shadow); }
 
@@ -452,8 +459,8 @@ tr:last-child td { border-bottom: none; }
   backdrop-filter: blur(14px);
   border-top: 1px solid var(--border);
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  grid-template-columns: repeat(6, 1fr);
+  padding: 6px 2px calc(6px + env(safe-area-inset-bottom));
 }
 .bnav-btn {
   border: none;
@@ -464,11 +471,11 @@ tr:last-child td { border-bottom: none; }
   gap: 3px;
   padding: 3px 0;
   color: var(--ink-3);
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 700;
   cursor: pointer;
 }
-.bnav-btn svg { width: 20px; height: 20px; }
+.bnav-btn svg { width: 19px; height: 19px; }
 .bnav-btn.active { color: var(--ocean); }
 
 .sheet-bg {
@@ -579,6 +586,7 @@ tr:last-child td { border-bottom: none; }
   align-items: center;
   color: #fff;
 }
+.lb-count,
 .lb-counter {
   font-size: 13px;
   font-weight: 700;
@@ -620,6 +628,9 @@ tr:last-child td { border-bottom: none; }
   line-height: 1;
   cursor: pointer;
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .lb-cap {
   text-align: center;
@@ -628,4 +639,3 @@ tr:last-child td { border-bottom: none; }
   line-height: 1.45;
   padding: 8px 4px 4px;
 }
-
