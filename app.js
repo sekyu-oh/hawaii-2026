@@ -11,6 +11,9 @@
     hotelSub: 'hotel',
     diningArea: '전체',
     packCat: '전체',
+    diningChipScroll: 0,
+    packChipScroll: 0,
+    dateJumpScroll: 0,
     checks: {}
   };
 
@@ -362,7 +365,14 @@
 
     shell.innerHTML = html;
 
+    const jStrip = document.getElementById('date-jump-strip');
+    if (jStrip) {
+      jStrip.scrollLeft = state.dateJumpScroll;
+      jStrip.addEventListener('scroll', () => { state.dateJumpScroll = jStrip.scrollLeft; });
+    }
+
     shell.querySelectorAll('[data-cmode]').forEach((b) => b.addEventListener('click', () => {
+      if (jStrip) state.dateJumpScroll = jStrip.scrollLeft;
       state.calMode = b.dataset.cmode; render();
     }));
 
@@ -467,7 +477,7 @@
         </div>
         <div id="calc-detail" class="e-sub" style="margin-top:6px;"></div>
       </div>
-      <div class="chip-strip">
+      <div class="chip-strip" id="dining-chips">
         ${areas.map((a) => `<button class="chip-btn ${state.diningArea === a ? 'active' : ''}" data-area="${a}">${a}</button>`).join('')}
       </div>
       ${renderCards(list, 'restaurants')}
@@ -489,7 +499,14 @@
     tipEl.addEventListener('input', calc);
     calc();
 
+    const dStrip = document.getElementById('dining-chips');
+    if (dStrip) {
+      dStrip.scrollLeft = state.diningChipScroll;
+      dStrip.addEventListener('scroll', () => { state.diningChipScroll = dStrip.scrollLeft; });
+    }
+
     shell.querySelectorAll('[data-area]').forEach((b) => b.addEventListener('click', () => {
+      if (dStrip) state.diningChipScroll = dStrip.scrollLeft;
       state.diningArea = b.dataset.area; render();
     }));
     bindCards({ restaurants: list });
@@ -579,7 +596,7 @@
           <div class="prog-track"><div class="prog-fill" style="width:${pct}%;"></div></div>
           <div class="e-sub">만 5세·만 2세(30개월), 2510호 풀키친·6층 바베큐, 12월 날씨 맞춤</div>
         </div>
-        <div class="chip-strip">
+        <div class="chip-strip" id="pack-chips">
           ${cats.map((c) => `<button class="chip-btn ${state.packCat === c ? 'active' : ''}" data-pcat="${c}">${c}</button>`).join('')}
         </div>
         ${list.map((item) => {
@@ -614,8 +631,18 @@
     bindCards({ hotelInfo: T.hotelInfo });
     shell.querySelectorAll('[data-pcopy]').forEach((b) => b.addEventListener('click', () => copyText(T.phrases[Number(b.dataset.pcopy)].en, '영어 문장을 복사했습니다')));
     shell.querySelectorAll('[data-pbig]').forEach((b) => b.addEventListener('click', () => openPhraseBig(T.phrases[Number(b.dataset.pbig)])));
-    shell.querySelectorAll('[data-pcat]').forEach((b) => b.addEventListener('click', () => { state.packCat = b.dataset.pcat; render(); }));
+
+    const pStrip = document.getElementById('pack-chips');
+    if (pStrip) {
+      pStrip.scrollLeft = state.packChipScroll;
+      pStrip.addEventListener('scroll', () => { state.packChipScroll = pStrip.scrollLeft; });
+    }
+    shell.querySelectorAll('[data-pcat]').forEach((b) => b.addEventListener('click', () => {
+      if (pStrip) state.packChipScroll = pStrip.scrollLeft;
+      state.packCat = b.dataset.pcat; render();
+    }));
     shell.querySelectorAll('[data-chk]').forEach((c) => c.addEventListener('change', () => {
+      if (pStrip) state.packChipScroll = pStrip.scrollLeft;
       state.checks[c.dataset.chk] = c.checked;
       try { localStorage.setItem('hawaii2026_checks', JSON.stringify(state.checks)); } catch (e) {}
       render();
