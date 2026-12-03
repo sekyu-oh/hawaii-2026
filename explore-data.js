@@ -1,0 +1,1244 @@
+// 하와이 가족 여행 2026 — 탐험 탭 전용 확장 데이터 & 갤러리 라이트박스 (v22)
+// 기존 tips-data.js의 맛집·운전·안전·숙소·영어카드·준비물 데이터를 그대로 유지하면서
+// 탐험 29곳(학회 10 + 가족 코스 15 + 12월 행사 4)의 공식 상세 정보와 검증된 사진 275장(항목당 8–10장)을 제공합니다.
+(function () {
+  const M = 'https://maps.google.com/?q=';
+  const W = 'https://commons.wikimedia.org/wiki/Special:FilePath/';
+  if (!window.TIPS_DATA) window.TIPS_DATA = {};
+
+  window.TIPS_DATA.momKids = [
+    {
+      title: "쿠히오 비치 방파제 (Kuhio Beach)",
+      badge: "숙소 도보 9분 · 무료",
+      hours: "매일 05:00–24:00 (연중무휴 · 12/25 개방)",
+      fee: "전 연령 무료 (비치체어·파라솔 대여 별도)",
+      img: W + "Kuhio_Beach_Park.jpg?width=800",
+      imgQuery: "Kuhio Beach Park Waikiki Wall Oahu Hawaii",
+      officialUrl: "https://www.honolulu.gov/dpr/dpr-news/kuhio-beach-park-closure-hours-modified-for-consistency-with-nearby-park/",
+      review: "숙소에서 가장 가까운 해변이자 콘크리트 방파제가 파도를 막아주어 만 2세·5세 아이와 파도 걱정 없이 물놀이·모래놀이하기 최고의 스폿입니다.",
+      mapUrl: M + "Kuhio+Beach+Park+Waikiki",
+      bullets: [
+        "콘크리트 방파제(쿠히오 폰드) 안쪽은 수심이 얕고 잔잔해 유아 물놀이 최상",
+        "숙소(Aston Waikiki Sunset)에서 평탄한 보행로로 도보 9–10분(약 0.4마일)",
+        "바로 옆 듀크 카하나모쿠 동상·카파에마후 치유의 돌 포토타임 연계 가능",
+        "매주 토요일 18:30–19:30 쿠히오 비치 훌라 마운드 무료 훌라 공연",
+      ],
+      details: [
+        "운영시간·휴무: 매일 05:00–24:00 개방(자정–05:00 야간 폐쇄), 12월 크리스마스 포함 연중무휴입니다.",
+        "이동·주차: 숙소에서 도보 이동이 가장 편합니다. 차량 이용 시 인근 호놀룰루 동물원 주차장(시간당 $1.50, 최대 4시간) 이용 가능합니다.",
+        "유모차·그늘: 칼라카우아 애비뉴 해변 산책로는 평탄해 방파제 앞까지 유모차 진입이 수월합니다. 백사장 그늘이 적으므로 야자수 잔디 구역이나 휴대용 우산·그늘막을 권장합니다.",
+        "편의시설: 공원 내 무료 공중화장실과 야외 담수 샤워기가 완비되어 있으며, 숙소 4층에서 무료 대여한 비치타월을 챙겨 가면 좋습니다.",
+        "추천 시간대: 오전 07:00–09:30이 햇볕이 부드럽고 인파가 적어 아이들과 놀기 가장 쾌적합니다. 물놀이 후 도보 3분 알로힐라니 오셔나리움(10:30 먹이주기)으로 이어가면 완벽합니다.",
+      ],
+      gallery: [
+        { src: W + "Kuhio_Beach_Park.jpg?width=800", cap: "쿠히오 비치 파크 해변과 산책로 전경" },
+        { src: W + "Kuhio_Beach_Honolulu_(2).jpg?width=800", cap: "맑은 날의 쿠히오 비치 해안가" },
+        { src: "https://www.honolulu.gov/dpr/wp-content/uploads/sites/34/2024/07/144302.jpg", cap: "호놀룰루 공원국 공식 쿠히오 비치 파크 풍경" },
+        { src: "https://thishawaiilife.com/wp-content/uploads/2022/08/Kuhio-beach-Waikiki-1.jpg", cap: "파도가 잔잔한 쿠히오 비치 방파제 안쪽 수영 구역" },
+        { src: "https://seatern.uk/wp-content/uploads/2020/10/Oahu-012-tray1-slide06.jpg", cap: "와이키키 월(방파제)과 쿠히오 비치 해안" },
+        { src: W + "Waikiki_Beach_Honolulu._(13980768719).jpg?width=800", cap: "쿠히오 비치 인근 듀크 카하나모쿠 동상과 와이키키 해변" },
+        { src: "https://d2exd72xrrp1s7.cloudfront.net/www/000/1k6/gb/gbqwfnhrtc0b1454a6wm56spm4bgd5fj6-uhi54634720/0?width=2880&crop=false&q=80", cap: "꽃 레이가 걸린 듀크 카하나모쿠 동상" },
+        { src: W + "Hawaiian_Hula%2C_Waikiki_Beach%2C_Honolulu%2C_Hawaii%2C_USA2.jpg?width=800", cap: "와이키키 해변의 하와이 전통 훌라 공연" },
+        { src: W + "Waikiki_Beach_Honolulu._(53114898286).jpg?width=800", cap: "와이키키 해변과 리조트 스카이라인" },
+        { src: W + "Waikiki_beach_from_Diamond_Head_crater%2C_Oahu%2C_Hawaii_-_panoramio.jpg?width=800", cap: "다이아몬드 헤드에서 내려다본 쿠히오·와이키키 해변" },
+      ],
+    },
+    {
+      title: "힐튼 듀크 카하나모쿠 라군",
+      badge: "파도 없는 인공 라군 · 무료",
+      hours: "연중무휴 상시 개방 (인접 비치 공원 05:00–22:00)",
+      fee: "라군·해변 전 연령 무료 (비투숙객 개방)",
+      img: W + "Duke_Kahanamoku_Lagoon_in_Waikiki_(21987935366).jpg?width=800",
+      imgQuery: "Duke Kahanamoku Lagoon Hilton Hawaiian Village Waikiki",
+      officialUrl: "https://hiltonhawaiianvillage.com/resort-information/",
+      review: "파도가 전혀 없는 5에이커 인공 해수 라군으로, 만 2세 아이의 첫 바다 물놀이 장소로 가장 안전하며 아빠 학회 장소(힐튼)와 바로 붙어 있어 합류 동선도 완벽합니다.",
+      mapUrl: M + "Duke+Kahanamoku+Lagoon+Hilton+Hawaiian+Village",
+      bullets: [
+        "파도가 전혀 없고 수심이 완만해 만 2세·5세 유아 물놀이에 최적",
+        "아빠 학회(IEEE CDC) 개최지 힐튼 하와이안 빌리지 바로 앞이라 점심·퇴근 합류 편리",
+        "비투숙객도 라군·해변·리조트 내 화장실 및 카페 자유롭게 이용 가능",
+        "매주 금요일 19:45 불꽃놀이가 바로 위에서 터지는 최고의 관람 명당",
+      ],
+      details: [
+        "운영·요금: 라군과 앞 해변은 비투숙객에게도 100% 무료 개방됩니다(단, 호텔 수영장과 투숙객 전용 선베드는 이용 불가, 패들보드·수상자전거 대여는 현장 유료).",
+        "이동·주차: 숙소에서 도보 약 35분(1.6마일)으로 아이 동반 도보는 길므로 우버/리프트(Diamond Head Tower Porte Cochere 하차)나 버스를 추천합니다. 힐튼 주차장은 셀프 $72.25/일로 비싸므로 차량 이용 시 포트 드루시/할레 코아 주차장 활용이 유리합니다.",
+        "유모차·그늘: 라군 둘레 전체가 평탄한 산책로로 연결되어 유모차 이동이 매우 편하고, 주변 잔디밭과 야자수 그늘에 돗자리를 펴기 좋습니다.",
+        "준비물 팁: 라군 바닥 모래가 단단히 다져진 구간이 있어 아쿠아슈즈를 신기면 편합니다. 수질이 가장 맑고 한적한 오전 시간대 방문을 추천합니다.",
+        "연계 코스: 물놀이 후 리조트 내 레인보우 바자(Rainbow Bazaar) 상점가 산책이나 도보 5분 거리 포트 드루시 공원·미 육군 박물관과 묶기 좋습니다.",
+      ],
+      gallery: [
+        { src: W + "Duke_Kahanamoku_Lagoon_in_Waikiki_(21987935366).jpg?width=800", cap: "파도 없이 잔잔한 듀크 카하나모쿠 라군 전경" },
+        { src: W + "DukesLagoon4.jpg?width=800", cap: "레인보우 타워가 보이는 듀크 라군 북쪽 뷰" },
+        { src: W + "DukesLagoon1.jpg?width=800", cap: "바다 쪽으로 펼쳐진 듀크 라군 남쪽 뷰" },
+        { src: W + "Hilton_Waikiki_Hawaii._(16545672009).jpg?width=800", cap: "힐튼 하와이안 빌리지 앞 라군과 백사장" },
+        { src: "https://assets.hiltonstatic.com/images/c_fill,w_1920,h_1080,q_70,f_auto,g_auto/v1645552073/dx/wp/hnlhvhh-hilton-hawaiian-village-waikiki-beach-resort/media-library/HNLHVHH_AerialSunset-1/HNLHVHH_AerialSunset-1.jpg?_i=AA", cap: "노을 지는 힐튼 하와이안 빌리지와 라군 항공뷰" },
+        { src: "https://hiltonhawaiianvillage.com/wp-content/uploads/2025/07/hero-rainbow-tower-lagoon-768x338.jpg", cap: "레인보우 타워와 듀크 카하나모쿠 라군 공식 이미지" },
+        { src: W + "Hilton_Hawaiian_Village.jpg?width=800", cap: "힐튼 하와이안 빌리지 입구 표지판과 조형물" },
+        { src: W + "Rainbow_Tower.jpg?width=800", cap: "무지개 모자이크 벽화가 유명한 레인보우 타워" },
+        { src: W + "Hilton_Hawaiian_Village_from_sea%2C_Rainbow_tower_-_panoramio.jpg?width=800", cap: "바다에서 바라본 레인보우 타워와 힐튼 리조트" },
+        { src: W + "Grand_Islander_tower_in_the_Hilton_Hawaiian_Village_Waik%C4%ABk%C4%AB_Beach_Resort_02.jpg?width=800", cap: "힐튼 하와이안 빌리지 그랜드 아일랜더 타워" },
+      ],
+    },
+    {
+      title: "카피올라니 공원 & 와이키키 센터",
+      badge: "숙소 도보 10–20분 · 무료",
+      hours: "매일 05:00–24:00 (연중무휴 · 12/25 개방)",
+      fee: "전 연령 무료 (일요 로열 하와이안 밴드 무료)",
+      img: W + "Kapiolani_Park.jpg?width=800",
+      imgQuery: "Kapiolani Regional Park Waikiki Shell Diamond Head",
+      officialUrl: "https://www.honolulu.gov/dpr/kapiolani-regional-park/",
+      review: "100년 넘은 대형 반얀트리 그늘 아래 다이아몬드 헤드를 바라보며 아이들이 마음껏 뛰어놀고 피크닉하기 좋은 와이키키 최대 녹지 공원입니다.",
+      mapUrl: M + "Kapiolani+Regional+Park+Honolulu",
+      bullets: [
+        "다이아몬드 헤드 전경과 거대한 반얀트리·몽키포드 그늘이 풍부한 광활한 잔디밭",
+        "매주 일요일 오후 카피올라니 밴드스탠드에서 로열 하와이안 밴드 무료 공연",
+        "숙소에서 공원 초입(동물원·와이키키 셸 방면) 도보 10–12분, 중심부 도보 20분",
+        "카파훌루 거리에서 무스비·포케·말라사다를 포장해 돗자리 피크닉하기 최적",
+      ],
+      details: [
+        "운영시간·요금: 매일 05:00–24:00 개방(12월 공휴일 정상 개방), 입장료와 밴드스탠드 야외 공연 모두 무료입니다.",
+        "주차 정보: 차량 이용 시 와이키키 셸(Waikiki Shell) 무료 주차장(Monsarrat Ave 맞은편)이나 호놀룰루 동물원 주차장($1.50/시간, 최대 4시간)을 이용할 수 있습니다.",
+        "유모차·화장실: 평탄한 포장 산책로가 공원 전역으로 이어져 유모차 산책에 쾌적합니다. 공원이 넓으므로 밴드스탠드·해변 쪽 공중화장실 위치를 미리 확인해 두면 편합니다.",
+        "공연 포인트: 일요일 오후 로열 하와이안 밴드 무료 공연 외에도 와이키키 셸 인근 킬로하나 훌라 쇼(수–일 09:30–10:30) 일정을 함께 즐길 수 있습니다.",
+        "연계 코스: 공원 바로 안에 호놀룰루 동물원, 와이키키 아쿠아리움, 카이마나 비치가 모여 있어 유모차로 반나절 묶음 일정을 짜기 좋습니다.",
+      ],
+      gallery: [
+        { src: W + "Kapiolani_Park.jpg?width=800", cap: "푸른 잔디와 큰 나무가 어우러진 카피올라니 공원" },
+        { src: W + "Kapiolani_Park%2C_Waikiki%2C_Oahu%2C_Hawaii_-_panoramio_(2).jpg?width=800", cap: "다이아몬드 헤드가 보이는 카피올라니 공원 풍경" },
+        { src: W + "Back_side_view_of_Kapiolani_Bandstand_with_pond_2013-06-22_15-35.jpg?width=800", cap: "연못과 어우러진 카피올라니 밴드스탠드 전경" },
+        { src: W + "Royal_Hawaiian_Band_performance_at_the_bandstand_in_Kapiolani_Park._(26356009045).jpg?width=800", cap: "카피올라니 밴드스탠드 로열 하와이안 밴드 무료 공연" },
+        { src: W + "Waikiki_Shell_Amphitheater.jpg?width=800", cap: "다이아몬드 헤드 아래 자리한 와이키키 셸 야외 공연장" },
+        { src: W + "WaikikiShell2010.jpg?width=800", cap: "카피올라니 공원 내 와이키키 셸 전경" },
+        { src: W + "Diamond_Head_(6616557303).jpg?width=800", cap: "카피올라니 공원에서 바라본 다이아몬드 헤드 분화구" },
+        { src: "https://www.holidify.com/images/cmsuploads/compressed/kbp_20210331223019.jpg", cap: "여유로운 카피올라니 리저널 파크 산책로" },
+        { src: "https://www.honolulu.gov/dpr/wp-content/uploads/sites/34/2023/12/1915_makeeisland_resize-e1757452275781.jpg", cap: "호놀룰루 공원국 아카이브 속 카피올라니 공원 역사 풍경" },
+      ],
+    },
+    {
+      title: "알로힐라니 리조트 오셔나리움 (Alohilani Oceanarium)",
+      badge: "숙소 도보 5분 · 실내 무료",
+      hours: "로비 24시간 개방 · 먹이주기 매일 10:30 / 14:30",
+      fee: "로비 수족관·먹이주기 관람 전 연령 무료",
+      img: W + "Alohilani-Resort-Waikiki.jpg?width=800",
+      imgQuery: "Alohilani Resort Waikiki Beach Oceanarium fish feeding",
+      officialUrl: "https://www.alohilaniresort.com/hotel/oceanarium/",
+      review: "숙소에서 걸어서 단 5분! 2층 높이 28만 갤런 대형 수족관과 다이버 먹이주기를 시원한 실내에서 영어 부담 없이 무료로 관람할 수 있는 숨은 효자 코스입니다.",
+      mapUrl: M + "Alohilani+Resort+Waikiki+Beach",
+      bullets: [
+        "숙소에서 도보 5분(0.2마일)으로 가장 가까운 100% 실내 냉방 관람 스폿",
+        "28만 갤런 2층 높이 대형 해수 수족관에 하와이 토착 어종 약 48종·650여 마리 서식",
+        "매일 10:30–10:45 / 14:30–14:45 다이버 먹이주기 쇼 무료 관람",
+        "1층 카이 커피(Kai Coffee)에서 커피·간식을 사서 로비 휴식 가능",
+      ],
+      details: [
+        "운영시간·유의사항: 호텔 로비는 24시간 연중무휴 개방됩니다. 공식 먹이주기는 매일 10:30·14:30 진행되며 12월 중순에는 스쿠버 산타(Scuba Claus) 이벤트가 열리기도 합니다(단, 구 레스토랑은 폐업했으므로 당일 로비 프런트에서 먹이주기 진행 여부를 가볍게 확인하세요).",
+        "입장료·주차: 로비 수족관 및 먹이주기 관람은 비투숙객 포함 전 연령 무료입니다. 숙소에서 도보 5분 거리이므로 차량 이동은 불필요합니다(호텔 주차 셀프 $55/일).",
+        "유모차·편의시설: 호텔 로비와 엘리베이터 동선이 넓고 단차가 없어 유모차 이동이 최상이며, 로비 층 깔끔한 호텔 화장실을 이용할 수 있습니다.",
+        "아이 포인트: 마스코트 가시복어 오필리아(Ophelia)와 다이버가 수조 안에서 먹이를 주는 장면에 만 2세·5세 모두 눈을 떼지 못합니다.",
+        "연계 코스: 길 건너 바로 쿠히오 비치(1번 항목)여서 오전 해변 물놀이 후 10:30 먹이주기에 맞춰 시원하게 쉬어가기 완벽합니다.",
+      ],
+      gallery: [
+        { src: W + "Alohilani-Resort-Waikiki.jpg?width=800", cap: "알로힐라니 리조트 와이키키 비치 정문 외관" },
+        { src: "https://www.alohilaniresort.com/wp-content/uploads/2021/10/Alohilani_stock_0149-Ophelia-1.jpg", cap: "오셔나리움 마스코트 가시복어 오필리아(Ophelia)" },
+        { src: "https://www.alohilaniresort.com/wp-content/uploads/2025/05/ALO32525-56-1.jpg", cap: "알로힐라니 오셔나리움 공식 이벤트 현장" },
+        { src: "https://www.hotel-scoop.com/wp-content/uploads/2025/08/Alohilani-Oahu-lobby-Rebmann.jpg", cap: "산호 조형물이 인상적인 알로힐라니 리조트 로비" },
+        { src: "https://www.alohilaniresort.com/wp-content/uploads/2020/03/Kris-Goto-Mural-Retouched-Version_900x600.jpg", cap: "오셔나리움 물고기들이 그려진 리조트 내 크리스 고토 벽화" },
+        { src: "https://andathousandwords.com/wp-content/uploads/2019/11/alohilani-x-merel-pooldeck6549insta.jpg", cap: "알로힐라니 리조트 스웰(Swell) 인피니티 풀 데크" },
+        { src: "https://www.revealedtravelguides.com/wp-content/uploads/2022/11/Alohilani-Resort-Waikiki-Beach-e1669723730639.jpg", cap: "와이키키 해변 맞은편 알로힐라니 리조트 전경" },
+        { src: "https://hawaiitravelwithkids.com/wp-content/uploads/2021/10/Alohilani-Resort-in-Waikiki1.jpg", cap: "가족 여행객에게 인기 있는 알로힐라니 리조트 전경" },
+        { src: "https://cdn.thelocalmomsnetwork.net/wp-content/uploads/2023/07/20104832/IMG_4795-768x1024-1.jpg", cap: "개방감 있는 알로힐라니 리조트 야외 로비 공간" },
+      ],
+    },
+    {
+      title: "와이키키-카파훌루 공공 도서관 (Waikiki-Kapahulu Library)",
+      badge: "숙소 도보 10분 · 실내 무료",
+      hours: "화·수·토 09–16시 / 목 12–19시 / 금 11–16시 (일·월 휴관)",
+      fee: "입장·열람·어린이 프로그램 전 연령 무료",
+      img: W + "Honolulu-Waikiki-Kapahulu-Library-far.JPG?width=800",
+      imgQuery: "Waikiki Kapahulu Public Library Honolulu Hawaii",
+      officialUrl: "https://www.librarieshawaii.org/branch/waikiki-kapahulu-public-library/",
+      review: "한낮 뜨거운 햇볕이나 소나기를 피해 유아용 영어 그림책과 듀플로·레고 블록 놀이를 시원하게 즐길 수 있는 숙소 도보 10분 거리 로컬 보물 쉼터입니다.",
+      mapUrl: M + "Waikiki-Kapahulu+Public+Library+Honolulu",
+      bullets: [
+        "숙소에서 알라와이 운하변 평탄한 보행로로 도보 10분(0.5마일)",
+        "개방형 어린이 도서 구역에 유아용 가구·그림책·듀플로/레고 놀이 완비",
+        "화요일 오전(10:00–11:00) 무료 스토리타임 및 가족 공예 프로그램 운영",
+        "12/21(월)·12/28(월) 특별 개관, 12/25(금)–26(토) 휴관",
+      ],
+      details: [
+        "운영시간·12월 일정: 정규 운영은 화·수·토 09:00–16:00, 목 12:00–19:00, 금 11:00–16:00(일·월 휴관)입니다. 2026년 12월 연휴 조정으로 12/21(월)·12/28(월) 특별 개관하고 12/25(금)–26(토) 휴관합니다.",
+        "이용 요금: 관광객도 별도 절차나 영어 대화 없이 무료 입장·열람 및 무료 Wi-Fi 이용이 가능합니다(도서 외부 대출용 임시 회원증만 $10).",
+        "이동·주차: 숙소에서 유모차로 도보 10분 거리이며, 차량 이용 시 전용 무료 주차장 18면이 마련되어 있습니다.",
+        "유모차·시설: 단층 구조에 대성당형 통창으로 밝고 쾌적하며, 실내 화장실과 저렴한 중고 도서 코너(Friends Book Store)가 있습니다.",
+        "연계 코스: 카파훌루 애비뉴(레너즈 베이커리, 세이프웨이 등) 바로 입구여서 도서관 휴식 후 말라사다 간식이나 장보기 동선으로 이어가기 좋습니다.",
+      ],
+      gallery: [
+        { src: W + "Honolulu-Waikiki-Kapahulu-Library-far.JPG?width=800", cap: "카파훌루 애비뉴에 위치한 와이키키-카파훌루 공공 도서관 외관" },
+        { src: "https://www.librarieshawaii.org/wp-content/uploads/2017/09/Waikiki_Kapahulu.jpg", cap: "하와이 주립 도서관 공식 지점 전경 사진" },
+        { src: "https://i0.wp.com/libraryplanet.net/wp-content/uploads/2020/02/1de5e-img_0045.jpg?fit=1200%2C900&ssl=1", cap: "자연 채광이 가득한 도서관 실내 공간" },
+        { src: "https://www.waikikigetdown.com/dimages/15931/3627101732.jpg", cap: "와이키키-카파훌루 공공 도서관 입구 및 안내" },
+        { src: "https://www.librarieshawaii.org/wp-content/uploads/2024/12/Presentation1-1.jpg", cap: "어린이 스토리타임 공식 안내 이미지" },
+        { src: "https://www.librarieshawaii.org/wp-content/uploads/2025/08/Images-for-Library-Word-Press-2.jpg", cap: "어린이 레고 챌린지(LEGO Challenge) 프로그램" },
+        { src: "https://www.librarieshawaii.org/wp-content/uploads/2026/06/LEGO-Make-Take.jpg", cap: "가족 무료 참여 레고 만들기(LEGO Make & Take)" },
+        { src: "https://www.librarieshawaii.org/wp-content/uploads/2026/02/Celebrating-Black-History-Month.jpg", cap: "도서관 어린이·가족 스토리타임 행사 안내" },
+        { src: W + "Honolulu-Library-for-Blind%26Handicapped.JPG?width=800", cap: "바로 옆(402 Kapahulu Ave) 시각·신체장애인 도서관 건물" },
+      ],
+    },
+    {
+      title: "로열 하와이안 센터 · 쉐라톤 모래조각 · 핑크 팰리스 산책",
+      badge: "와이키키 중심 산책 · 무료",
+      hours: "센터 매일 10:00–21:00 (365일) · 호텔 로비 24시간",
+      fee: "산책·모래조각·무료 문화강좌 전 연령 무료",
+      img: W + "Sand_Sculpture_%40_Sheraton_Waikiki_(5216372872).jpg?width=800",
+      imgQuery: "Royal Hawaiian Center Sheraton Waikiki sand sculpture Royal Hawaiian Hotel",
+      officialUrl: "https://www.royalhawaiiancenter.com/visit",
+      review: "로열 하와이안 센터, 핑크 팰리스 정원, 쉐라톤 로비 크리스마스 대형 모래조각과 잉어 먹이주기까지 평탄한 유모차 동선으로 한 번에 즐기는 와이키키 핵심 산책 코스입니다.",
+      mapUrl: M + "Royal+Hawaiian+Center+Waikiki",
+      bullets: [
+        "쉐라톤 와이키키 로비의 12월 크리스마스 대형 모래조각 & 매일 11:00 잉어 먹이주기 무료",
+        "로열 하와이안 센터 로열 그로브 무료 문화 강좌(목 11:30 케이키 훌라, 월 우쿨렐레, 금 레이)",
+        "핑크 팰리스(로열 하와이안 호텔) 아치 복도·코코넛 정원 포토 산책",
+        "크리스마스(12/25) 포함 365일 연중무휴로 연말 일정에도 안심 방문",
+      ],
+      details: [
+        "운영시간·휴무: 로열 하와이안 센터는 매일 10:00–21:00(365일 정상 영업), 쉐라톤·로열 하와이안 호텔 로비와 정원은 24시간 개방됩니다.",
+        "이동·주차: 숙소에서 도보 18–19분(약 0.8마일) 평지 산책로로 연결됩니다. 차량 이용 시 센터 티켓리스 주차장은 $25 이상 구매 검증 시 1시간 무료 + 2·3시간째 각 $3(카드 전용)입니다.",
+        "유모차·그늘·식사: 센터(엘리베이터 완비)→로열 하와이안→쉐라톤이 모두 평탄하게 이어지며 아케이드·나무 그늘이 많습니다. B동 2층 파이나 라나이 푸드코트에 아기 의자와 다양한 메뉴가 있습니다.",
+        "아이 포인트: 쉐라톤 로비 매일 11:00–11:15 잉어 연못 먹이주기(예약 불필요)와 대형 크리스마스 모래조각, 로열 하와이안 베이커리 간식 타임이 인기입니다.",
+        "무료 편의: 센터 전역 무료 Wi-Fi(1일 2시간)와 B동 1층 헬루모아 할레(Helumoa Hale) 게스트 서비스를 이용할 수 있습니다.",
+      ],
+      gallery: [
+        { src: W + "Sand_Sculpture_%40_Sheraton_Waikiki_(5216372872).jpg?width=800", cap: "쉐라톤 와이키키 로비의 정교한 대형 모래조각" },
+        { src: "https://marriott.scene7.com/is/image/marriotts7prod/si-hnlws-pathway-decorations-41828:Feature-Hor?wid=1920&fit=constrain", cap: "쉐라톤 와이키키 12월 홀리데이 시즌 장식 통로" },
+        { src: W + "Royal_Hawaiian_Center.jpg?width=800", cap: "칼라카우아 애비뉴 로열 하와이안 센터 외관" },
+        { src: "https://images.squarespace-cdn.com/content/v1/5fd80073dba154430f784e70/2c019bf2-1fb2-4127-9679-7d99b85957c9/IMG_0051.jpeg", cap: "로열 하와이안 센터 공식 방문 안내 이미지" },
+        { src: W + "Royal_Hawaiian_Hotel%2C_Kalakaua_Avenue%2C_Waikiki%2C_Honolulu%2C_HI_-_52273410664.jpg?width=800", cap: "핑크 팰리스 로열 하와이안 호텔 외관" },
+        { src: W + "Royal_Hawaiian_Hotel%2C_Kalakaua_Avenue%2C_Waikiki%2C_Honolulu%2C_HI_-_52273413129.jpg?width=800", cap: "스페인 식민지 양식의 핑크빛 로열 하와이안 본관" },
+        { src: W + "Royal_Hawaiian_Hotel_seen_from_the_sea.jpg?width=800", cap: "와이키키 바다에서 바라본 로열 하와이안 호텔" },
+        { src: W + "The_Royal_Hawaiian_Hotel_-_panoramio.jpg?width=800", cap: "야자수와 어우러진 핑크 팰리스 정원 풍경" },
+        { src: W + "Sheraton_Waikiki_from_Waikiki_Beach.jpg?width=800", cap: "와이키키 해변에서 바라본 쉐라톤 와이키키 전경" },
+        { src: W + "Sheraton-waikiki.JPG?width=800", cap: "곡선형 외관이 돋보이는 쉐라톤 와이키키 호텔" },
+      ],
+    },
+    {
+      title: "하와이 미 육군 박물관 & 포트 드루시 비치 공원",
+      badge: "실내 무료 박물관 + 넓은 해변",
+      hours: "박물관 화–토 10:00–17:00 (일·월·공휴일 휴관)",
+      fee: "박물관·비치 공원 전 연령 무료 (자율 기부)",
+      img: W + "Honolulu-BatteryRandolph-ArmyMuseum.JPG?width=800",
+      imgQuery: "US Army Museum of Hawaii Fort DeRussy Beach Park Waikiki",
+      officialUrl: "https://home.army.mil/hawaii/army-museum",
+      review: "실물 전차·야포·요새 모형으로 만 5세 남자아이가 열광하는 무료 실내 박물관과, 와이키키에서 가장 한적하고 그늘이 많은 포트 드루시 잔디·해변을 함께 즐기는 알찬 코스입니다.",
+      mapUrl: M + "U.S.+Army+Museum+of+Hawaii+Honolulu",
+      bullets: [
+        "옛 해안포대(배터리 랜돌프) 내부의 실물 전차·야포·축소 모형 무료 관람",
+        "박물관 바로 앞 포트 드루시 비치 공원은 와이키키에서 가장 넓고 한적한 잔디·백사장",
+        "힐튼 듀크 라군(2번 항목)과 도보 5분 거리라 학회 날 반나절 연계에 최적",
+        "박물관 화–토 10:00–17:00 운영 (일·월 및 12/25 연방 공휴일 휴관)",
+      ],
+      details: [
+        "운영시간·휴무: 박물관은 화–토 10:00–17:00 개방(일·월·미국 연방 공휴일 12/25 휴관)이며, 포트 드루시 비치 공원은 연중무휴 개방됩니다.",
+        "이동·주차: 숙소에서 도보 27–29분(1.2마일)이므로 우버/차량 또는 6번(쉐라톤)에서 도보 8–10분 연계를 추천합니다. 맞은편 할레 코아 사라토가 주차장은 박물관 검증 시 첫 1시간 $4, 이후 시간당 $3입니다.",
+        "유모차·냉방·화장실: 박물관 실내와 공원 잔디·해변 보행로 모두 평탄해 유모차 이동이 편리하며, 박물관 실내 냉방·화장실과 공원 샤워기·피크닉 테이블이 완비되어 있습니다.",
+        "아이 관람 팁: 박물관 규모가 적당해 40–60분이면 지치지 않고 95식 경전차, 1902년식 야포, 배터리 랜돌프 미니어처를 재미있게 둘러볼 수 있습니다.",
+        "추천 동선: 오전 미 육군 박물관 관람 → 포트 드루시 나무 그늘 피크닉·모래놀이 → 도보 5분 힐튼 라군 합류 코스가 효율적입니다.",
+      ],
+      gallery: [
+        { src: W + "Honolulu-BatteryRandolph-ArmyMuseum.JPG?width=800", cap: "미 국가사적지로 등록된 하와이 미 육군 박물관 전경" },
+        { src: W + "Battery_Randolph.jpg?width=800", cap: "박물관 건물로 쓰이는 역사적 해안포대 배터리 랜돌프 외관" },
+        { src: W + "Hawaii_Army_Museum_2009_(1).jpg?width=800", cap: "하와이 미 육군 박물관 입구와 야외 전시 공간" },
+        { src: W + "U.S._Army_Museum_of_Hawaii_sign.jpg?width=800", cap: "하와이 미 육군 박물관 공식 표지판" },
+        { src: W + "US_Army_Museum_of_Hawaii_-_IMG_2408.JPG?width=800", cap: "박물관 내 실물 경전차(95식 하고) 전시" },
+        { src: W + "US_Army_Museum_of_Hawaii_-_IMG_2422.JPG?width=800", cap: "1902년식 3인치 야포가 전시된 박물관 내부" },
+        { src: W + "US_Army_Museum_of_Hawaii_-_IMG_2420.JPG?width=800", cap: "아이들이 흥미롭게 보는 배터리 랜돌프 축소 모형" },
+        { src: W + "US_Army_Museum_of_Hawaii_-_IMG_2418.JPG?width=800", cap: "박물관 내부 포탄실(Shell Room) 전시 공간" },
+        { src: W + "Fort_DeRussy_Beach_Park.jpg?width=800", cap: "넓고 한적한 포트 드루시 비치 공원 해변" },
+        { src: "https://images.squarespace-cdn.com/content/v1/678fddc5f21f90741f67139f/3a291dea-c38a-44a6-8d27-d373f71fca11/USAMH9527++cropped.jpg", cap: "하와이 육군 박물관 협회(HAMS) 공식 대표 사진" },
+      ],
+    },
+    {
+      title: "하얏트 리젠시 와이키키 파머스 마켓 & 폭포 아트리움",
+      badge: "숙소 도보 9분 · 월·수 마켓",
+      hours: "파머스 마켓 월·수 16:00–20:00 · 아트리움 상시 개방",
+      fee: "입장·관람 전 연령 무료",
+      img: W + "Hyatt_Regency_Waikiki_Beach_Resort_(15663814915).jpg?width=800",
+      imgQuery: "Hyatt Regency Waikiki Beach Resort waterfall atrium farmers market",
+      officialUrl: "https://www.hyatt.com/hyatt-regency/en-US/hnlrw-hyatt-regency-waikiki-beach-resort-and-spa/events-and-attractions",
+      review: "숙소에서 걸어서 9분 거리에 3층 높이 실내 인공 폭포가 있어 아이들이 좋아하고, 월·수요일 오후에는 신선한 하와이 과일·말라사다를 구경하는 파머스 마켓이 열립니다.",
+      mapUrl: M + "Hyatt+Regency+Waikiki+Beach+Resort+and+Spa",
+      bullets: [
+        "매주 월·수요일 16:00–20:00 1층 푸알레일라니 아트리움에서 무료 파머스 마켓 개최",
+        "1–3층을 시원하게 쏟아지는 실내 대형 폭포와 개방형 아트리움 상시 무료 관람",
+        "지붕이 덮인 아트리움이라 12월 갑작스러운 소나기(스콜)에도 쾌적하게 산책",
+        "숙소에서 도보 9분(0.4마일) 거리로 학회 마치는 오후 시간대 가볍게 방문",
+      ],
+      details: [
+        "운영시간·요금: 파머스 마켓은 매주 월·수 16:00–20:00(입장 무료), 폭포 아트리움은 매일 상시 무료 개방됩니다.",
+        "이동·주차: 숙소에서 도보 9분 거리라 도보·유모차 이동을 강력 권장합니다(호텔 주차장 투숙객 기준 셀프 $65+세금/박).",
+        "유모차·화장실: 1층 바닥이 평탄하고 아트리움 중앙 엘리베이터와 깔끔한 호텔 화장실이 바로 연결되어 2세 아이 기저귀 교체·휴식이 매우 편리합니다.",
+        "마켓 이용 팁: 인기 말라사다·컷 과일 부스는 저녁에 줄이 길어지므로 16:00–17:00 초반 방문을 추천합니다. 소규모 로컬 부스용으로 소액 현금($20–$40)을 챙기면 편합니다.",
+        "아이 포인트: 폭포 물소리를 구경하며 파파야·바나나·말라사다 간식을 먹고 바로 앞 와이키키 해변 일몰 산책으로 이어가기 좋습니다.",
+      ],
+      gallery: [
+        { src: "https://images.letsway.com/live/tr:w-640/https://storage.googleapis.com/kouto-api-media-live/2024/11/1be0be72e9407f023ec7509eda1bcf8a929975af60ac55d6.jpg", cap: "하얏트 리젠시 와이키키 파머스 마켓 로컬 부스" },
+        { src: W + "2021-10-12_04_51_20_First_floor_of_the_Hyatt_Regency_Waikiki_Resort_and_Spa_in_Waikiki%2C_Honolulu%2C_Oahu%2C_Hawaii.jpg?width=800", cap: "파머스 마켓이 열리는 하얏트 1층 개방형 아트리움" },
+        { src: W + "2021-10-12_04_50_12_Interior_of_the_second_floor_of_the_Hyatt_Regency_Waikiki_Resort_and_Spa_in_Waikiki%2C_Honolulu%2C_Oahu%2C_Hawaii.jpg?width=800", cap: "하얏트 리젠시 와이키키 2층 아트리움 내부 전경" },
+        { src: W + "2021-10-12_04_50_42_Escalator_from_the_second_floor_to_the_first_floor_of_the_Hyatt_Regency_Waikiki_Resort_and_Spa_in_Waikiki%2C_Honolulu%2C_Oahu%2C_Hawaii.jpg?width=800", cap: "2층에서 1층 아트리움으로 내려가는 에스컬레이터" },
+        { src: W + "Hyatt_Regency_Waikiki_Beach_Resort_(15663814915).jpg?width=800", cap: "푸알레일라니 아트리움 숍스(Pualeilani Atrium Shops)" },
+        { src: "https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2018/07/18/1542/Hyatt-Regency-Waikiki-Beach-Resort-and-Spa-P494-Exterior-Beach.jpg/Hyatt-Regency-Waikiki-Beach-Resort-and-Spa-P494-Exterior-Beach.4x3.jpg", cap: "와이키키 해변과 마주한 하얏트 리젠시 리조트 외관" },
+        { src: W + "Hyatt_Regency_Waikiki_in_Honolulu%2C_Hawaii.jpg?width=800", cap: "칼라카우아 애비뉴에서 바라본 하얏트 리젠시 타워" },
+        { src: W + "2021-10-12_09_26_38_View_northeast_from_the_beach_toward_the_Diamond_Head_Tower_of_the_Hyatt_Regency_Waikiki_Resort_and_Spa_in_Waikiki%2C_Honolulu%2C_Oahu%2C_Hawaii.jpg?width=800", cap: "와이키키 비치에서 바라본 다이아몬드 헤드 타워" },
+        { src: W + "Rainbow_Hyatt_Regency_Waikiki.jpg?width=800", cap: "하얏트 트윈 타워 위로 뜬 하와이 무지개" },
+        { src: W + "Waikiki_beach_near_Hyatt_Regency_-_panoramio.jpg?width=800", cap: "하얏트 리젠시 바로 앞 와이키키 해변 풍경" },
+      ],
+    },
+    {
+      title: "산스 수시 / 카이마나 비치 (Sans Souci Beach)",
+      badge: "로컬 가족 해변 · 몽크실 출몰",
+      hours: "연중무휴 24시간 개방 (라이프가드 상주)",
+      fee: "전 연령 무료",
+      img: "https://www.gohawaii.com/sites/default/files/styles/image_gallery_bg_xl/public/hero-unit-images/HTA_01278_SansSouciKaimanaBeach.jpg.webp?itok=lfTozJ_L",
+      imgQuery: "Sans Souci Kaimana Beach Waikiki Oahu Hawaii",
+      officialUrl: "https://www.gohawaii.com/islands/oahu/things-to-do/beaches/sans-souci-kaimana-beach-park",
+      review: "와이키키 중심보다 훨씬 한적하고 외곽 산호초가 파도를 막아 수심이 얕고 맑아, 현지 가족들이 사랑하는 물놀이 명소이자 하와이안 몽크실을 만날 수 있는 해변입니다.",
+      mapUrl: M + "Sans+Souci+Beach+Kaimana+Waikiki",
+      bullets: [
+        "외곽 산호초가 파도를 막아 바닥이 고운 모래이고 수심이 얕아 유아 물놀이에 안전",
+        "멸종위기종 하와이안 몽크실(Monk Seal)이 자주 올라와 쉬는 생태 해변",
+        "와이키키 아쿠아리움·카피올라니 공원 바로 옆이라 유모차 연계 산책 최적",
+        "라이프가드 상주, 인접 나타토리움 옆 공중화장실 및 야외 샤워기 완비",
+      ],
+      details: [
+        "운영·요금: 연중무휴 24시간 무료 개방되며, 라이프가드 타워와 인근 화장실·샤워기가 갖춰져 있습니다.",
+        "이동·주차: 숙소에서 칼라카우아 애비뉴 해변 산책로로 도보 20분(0.9마일)입니다. 전용 주차장은 없으며 카피올라니 공원 무료 노상 주차(평일 06:00–10:00 견인 구역 표지판 필수 확인!)나 동물원·아쿠아리움 주차($1.50/시간)를 이용합니다.",
+        "몽크실 안전 수칙: 해변에 몽크실이 올라와 있을 경우 일반 개체는 15m(50ft), 어미·새끼는 45m(150ft) 이상 거리를 두고 보호 펜스를 넘지 않도록 아이들에게 안내해 주세요.",
+        "물놀이 팁: 무역풍이 약한 오전에 물이 가장 맑고 잔잔합니다. 바깥쪽 카푸아 수로는 조류가 있을 수 있으므로 라이프가드 타워 앞 얕은 모래 구간에서 노세요.",
+        "그늘 준비: 백사장에 자연 그늘이 많지 않아 비치 우산이나 팝업 선셰이드를 챙기면 만 2세 아이 휴식에 유용합니다.",
+      ],
+      gallery: [
+        { src: "https://www.gohawaii.com/sites/default/files/styles/image_gallery_bg_xl/public/hero-unit-images/HTA_01278_SansSouciKaimanaBeach.jpg.webp?itok=lfTozJ_L", cap: "잔잔한 파도와 고운 모래가 펼쳐진 산스 수시·카이마나 비치" },
+        { src: "https://i0.wp.com/wanderlustyle.com/wp-content/uploads/2026/10/kaimana-beach-monk-seal-waikiki.jpg", cap: "카이마나 비치 모래사장에서 휴식하는 하와이안 몽크실" },
+        { src: "https://cdn.hawaiiguide.io/cdn-cgi/image/width=1200,height=630,fit=cover,quality=85,format=auto/images/jcogs_img/cache/MonkSealresize_-_abcdef_-_1875d062c973bdfdf2f28ff0f5193c8cfe91e893.jpg", cap: "카이마나 비치의 대표 야생동물 하와이안 몽크실" },
+        { src: W + "Waikiki_at_dusk.jpg?width=800", cap: "산스 수시 해변에서 바라본 와이키키 황혼 파노라마" },
+        { src: W + "Diamond_Head_Honolulu_Hawaii_(37870196185).jpg?width=800", cap: "다이아몬드 헤드 자락에 자리한 카이마나 비치와 와이키키 동단" },
+        { src: W + "Kaimana_Beach_Hotel%2C_Waikiki%2C_Oahu%2C_Hawaii_-_panoramio.jpg?width=800", cap: "카이마나 비치 바로 앞에 위치한 카이마나 비치 호텔" },
+        { src: W + "Bleachers--Waikiki_Natatorium_War_Memorial_near_Kaimana_Beach-sunny.jpg?width=800", cap: "카이마나 비치 인접 와이키키 나타토리움 전쟁 기념관" },
+        { src: W + "Ewa_Seawall--Waikiki_Natatorium_War_Memorial_near_Kaimana_Beach.jpg?width=800", cap: "카이마나 비치 옆 나타토리움 방파제와 에메랄드빛 바다" },
+        { src: W + "Kapiolani_Park%2C_Waikiki%2C_Oahu%2C_Hawaii_-_panoramio_(2).jpg?width=800", cap: "해변 바로 건너편에 펼쳐진 카피올라니 공원 잔디밭" },
+      ],
+    },
+    {
+      title: "알라모아나 센터 무료 훌라 쇼 & 매직 아일랜드 라군",
+      badge: "차량 6분 · 무료 주차 · 매일 15시 훌라",
+      hours: "훌라 쇼 매일 15:00 (20분) · 라군 04:00–22:00",
+      fee: "훌라 쇼·라군·주차 모두 전 연령 무료",
+      img: W + "Ala_Moana_Beach_Park%2C_Magic_Island%2C_Honolulu.jpg?width=800",
+      imgQuery: "Ala Moana Center Centerstage Hula Show Magic Island Lagoon",
+      officialUrl: "https://www.alamoanacenter.com/en/events/46997/",
+      review: "오후 3시 무료 홀리데이 훌라 쇼를 보고 횡단보도만 건너 파도 없는 매직 아일랜드 라군 물놀이와 선셋까지 원스톱으로 끝내는 가성비 최강 오후 코스입니다.",
+      mapUrl: M + "Ala+Moana+Center+Magic+Island+Lagoon",
+      bullets: [
+        "1층 센터스테이지 매일 15:00 무료 훌라 쇼 (11/27–12/24 홀리데이 버전, 일요일 케이키 훌라)",
+        "길 건너 매직 아일랜드 라군은 거대 방파제가 파도를 완전히 막아 수영장처럼 잔잔",
+        "알라모아나 센터·매직 아일랜드 공원 모두 대형 무료 주차장 완비",
+        "1층 마카이 마켓 푸드코트·3층 마우카 윙 어린이 놀이터로 식사·휴식 완벽 해결",
+      ],
+      details: [
+        "운영시간·요금: 센터스테이지 무료 훌라 쇼는 매일 15:00(20분간) 열리며, 매주 일요일은 어린이 무용수들이 출연하는 Keiki Hula Show입니다. 매직 아일랜드 라군은 매일 04:00–22:00 무료 개방됩니다.",
+        "이동·주차: 숙소에서 차량 5–7분(약 2마일) 거리이며, 알라모아나 센터 주차장과 매직 아일랜드 공원 주차장(450면 이상, 22시 이후 견인 주의) 모두 무료입니다.",
+        "관람 팁: 센터스테이지 앞줄 벤치가 빨리 차므로 14:40 전 도착해 유모차를 통로 가장자리에 세우면 시야가 좋습니다.",
+        "추천 동선: 15:00 훌라 쇼 → 15:30 3층 놀이터/간식 → 16:00 매직 아일랜드 라군 물놀이 → 17:50 전후 하와이 선셋 감상 순서가 황금 동선입니다.",
+        "편의시설: 알라모아나 센터 내부에 깨끗한 화장실·수유 공간·푸드코트가 모두 갖춰져 있어 영유아 동반 부담이 전혀 없습니다.",
+      ],
+      gallery: [
+        { src: W + "Ala_Moana_Centerstage_at_the_Ala_Mona_Center.jpg?width=800", cap: "매일 오후 3시 무료 훌라 쇼가 열리는 알라모아나 센터스테이지" },
+        { src: W + "Ala_Moana_Center_Stage_(23087254924).jpg?width=800", cap: "야자수와 조명이 어우러진 센터스테이지 전경" },
+        { src: W + "Hula_in_Ala_Moana_Center.jpg?width=800", cap: "알라모아나 센터 무대 위 훌라 공연" },
+        { src: W + "Hula_Performance_at_Ala_Moana_(10257625646).jpg?width=800", cap: "화려한 전통 의상의 센터스테이지 훌라 댄서들" },
+        { src: W + "Performance_by_Hula_La_Nei_Aloha_%40_Ala_Moana_Centerstage_(27787857564).jpg?width=800", cap: "로컬 훌라 할라우의 라이브 공연 모습" },
+        { src: W + "Watching_a_performance_at_Ala_Moana_Centerstage_(23419729910).jpg?width=800", cap: "센터스테이지 공연을 둘러싸고 관람하는 가족·방문객" },
+        { src: W + "Ala_Moana_Beach_Park%2C_Magic_Island%2C_Honolulu.jpg?width=800", cap: "매직 아일랜드 라군에서 바라본 호놀룰루 스카이라인" },
+        { src: W + "Ala_moana_beach_magic_island.jpg?width=800", cap: "잔잔한 물결의 알라모아나 비치와 매직 아일랜드 해변" },
+        { src: W + "Breakwaters_%40_Magic_Island_(9182269900).jpg?width=800", cap: "파도를 막아 잔잔한 라군을 만드는 매직 아일랜드 방파제" },
+        { src: W + "A_walk_at_Magic_Island%2C_Honolulu%2C_Hawaii.jpg?width=800", cap: "유모차 산책하기 좋은 매직 아일랜드 해안 산책로" },
+      ],
+    }
+  ];
+
+  window.TIPS_DATA.familyCourses = [
+    {
+      title: "하와이 칠드런스 디스커버리 센터",
+      badge: "실내 키즈 박물관 · 카카아코",
+      emblem: "실내",
+      hours: "화–금 09:00–13:00 / 토–일 10:00–15:00 (월·12/24–25 휴관)",
+      fee: "만 1세 이상 $15 (성인·만 5세·만 2세 각 $15, 1세 미만 무료)",
+      img: "https://www.hawaiimagazine.com/wp-content/uploads/2020/12/hawaii-childrens-discovery-ctr-1024x683.jpg",
+      imgQuery: "Hawaii Childrens Discovery Center Honolulu exhibits",
+      officialUrl: "https://www.discoverycenterhawaii.org/visit",
+      review: "하와이안 항공 기내·소방차·마트 역할놀이부터 0–3세 전용 유아 구역까지 만 5세와 만 2세 모두 시간 가는 줄 모르고 노는 오아후 최고의 실내 어린이 체험관입니다.",
+      mapUrl: M + "Hawaii+Childrens+Discovery+Center+Honolulu",
+      bullets: [
+        "만 5세 최애: Your Town(소방관·마트·은행) & Hawaiian Rainbows(비행기 조종·화물선)",
+        "만 2세 최애: 0–3세 전용 Little Explorers & 만 5세 이하 Tot Spot 안전 구역",
+        "3층 Your Rainbow World에 한국·일본 등 세계 문화 체험 전시 운영",
+        "숙소에서 차량 10분(3.6마일), 옆 카카아코 워터프론트 파크 무료 주차 가능",
+      ],
+      details: [
+        "운영시간·휴무: 화–금 09:00–13:00, 토–일 10:00–15:00 운영(매주 월요일 및 12/24–25·1/1 휴관). 열대우림 구역은 폐관 30분 전 조기 마감하므로 오픈 직후 입장이 유리합니다.",
+        "공식 입장료: 만 1세 이상 전원 $15(성인·만 5세·만 2세 동일, 성인 1인당 어린이 최대 4인 동반 필수)입니다.",
+        "유모차 규정: 전시관 내부 유모차 반입 금지(로비 유모차 주차 구역 보관)이며, 프런트 데스크에서 아기띠를 무료 대여할 수 있습니다.",
+        "식사·간식 규정: 전시관·로비 내 외부 음식물 반입 금지입니다. 내부 Kids Cafe를 이용하거나 바로 옆 카카아코 워터프론트 파크 야외 테이블에서 간식을 드세요.",
+        "소요 시간: 평균 2–3시간 추천. 우천 시나 한낮 자외선이 강한 날 실내 대피 코스로 가장 만족도가 높습니다.",
+      ],
+      gallery: [
+        { src: "https://www.hawaiimagazine.com/wp-content/uploads/2020/12/hawaii-childrens-discovery-ctr-1024x683.jpg", cap: "하와이 칠드런스 디스커버리 센터 체험 전시 전경" },
+        { src: "https://cdn.sanity.io/images/nxpteyfv/goguides/a0d08d8ab2a5b605ca95962622e158c4b67333cd-1600x1067.jpg?fp-x=0.5&fp-y=0.5&w=1600&q=75&fit=max&auto=format", cap: "카카아코에 위치한 칠드런스 디스커버리 센터 건물 외관" },
+        { src: "https://static.wixstatic.com/media/1ca00d_26d79759d0764054bc0f836ba951e4a0~mv2.jpg/v1/fill/w_768,h_664,fp_0.30_0.28,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/kids-portrait-05.jpg", cap: "어린이들이 참여하는 오감 체험 프로그램" },
+        { src: "https://static.wixstatic.com/media/1ca00d_9d78103b4dce4de7825d66f19c281320~mv2.jpg/v1/fill/w_980,h_1470,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/kids-portrait-20.jpg", cap: "센터 내부 인터랙티브 전시실 놀이 모습" },
+        { src: "https://hilittlebird.com/wp-content/uploads/2012/11/Little_bird_photography_7361.jpg", cap: "만 5세 이하 유아가 즐기기 좋은 실내 놀이 공간" },
+        { src: "https://www.alamoanahotelhonolulu.com/Portals/alamoanahotelhonolulu.com/Pages/ThingsToDo/Child-1920x720.jpg?ver=2018-09-21-095331-213", cap: "다양한 역할놀이와 학습이 결합된 어린이 박물관" },
+        { src: "https://www.familydaysout.com/application/files/2416/4325/2040/discovery.jpeg", cap: "하와이 칠드런스 디스커버리 센터 전시 갤러리" },
+        { src: "https://static.wixstatic.com/media/1ca00d_12c4082d62fe4a8d93109962aef54eba~mv2.png", cap: "하와이 칠드런스 디스커버리 센터 공식 대표 그래픽" },
+      ],
+    },
+    {
+      title: "비숍 박물관 (Bishop Museum)",
+      badge: "숙소 키 혜택(성인1+자녀 무료)",
+      hours: "매일 09:00–17:00 (12/24–25·1/1 휴관)",
+      fee: "일반 성인 ~$34–39 · 숙소 키 제시 시 성인 1+자녀 전원 무료!",
+      img: W + "Bishop_Museum_exterior.jpg?width=800",
+      imgQuery: "Bishop Museum Honolulu Hawaiian Hall Science Adventure Center",
+      officialUrl: "https://www.bishopmuseum.org/visit/",
+      review: "Aston Waikiki Sunset 객실 키 혜택으로 4인 가족이 성인 1인 요금만 내고 입장 가능하며, 용암 분출 과학관과 15m 향유고래 표본이 아이들에게 큰 감동을 줍니다.",
+      mapUrl: M + "Bishop+Museum+Honolulu",
+      bullets: [
+        "숙소 어메니티 피 혜택: 객실 키 제시 시 성인 1인 + 만 17세 미만 자녀 무료 (성인 1명분만 결제!)",
+        "사이언스 어드벤처 센터: 실시간 용암 분출 시연·화산·해양 인터랙티브 과학 체험",
+        "하와이안 홀: 천장에 매달린 15m 거대 향유고래 표본과 하와이 왕족 유물",
+        "플라네타리움 주간 쇼($3 추가, 만 3세 이하 무릎 착석 무료) 도착 즉시 시간표 확인",
+      ],
+      details: [
+        "운영시간·휴무: 매일 09:00–17:00 운영하며 추수감사절, 크리스마스 이브(12/24), 크리스마스 당일(12/25), 신정(1/1) 휴관합니다.",
+        "입장료·숙소 혜택: 일반 현장/온라인 기준 성인 $33.95–$38.95, 4–17세 $25.95–$30.95, 만 3세 이하 무료입니다. Aston Waikiki Sunset 객실 키 제시 시 성인 1+만 17세 미만 자녀 무료 혜택이 적용되어 4인 가족 기준 성인 1인 요금만 결제하면 됩니다.",
+        "이동·주차: 숙소에서 차량 약 12분(6.5마일) 소요되며, 주간 주차비는 차량당 $10(주차장 내 QR 코드 모바일 결제)입니다.",
+        "추천 동선·유모차: 사이언스 어드벤처 센터 → 하와이안 홀 → 플라네타리움(64석 선착순, 수요일 낮 일반 쇼 없음) 순으로 2.5–3시간 권장합니다. 캠퍼스가 평탄해 유모차 이동이 편리하고 중앙 잔디광장(Great Lawn)에서 휴식하기 좋습니다.",
+        "준비물: 전시관·플라네타리움 내부 음식물 반입 금지(야외 테이블·카페 이용)이며, 실내 냉방이 강해 얇은 겉옷을 챙기세요.",
+      ],
+      gallery: [
+        { src: W + "Bishop_Museum_exterior.jpg?width=800", cap: "1889년 설립된 비숍 박물관 본관 석조 외관" },
+        { src: W + "Bishop_Museum_-_Hawaiian_Hall_(22471241648).jpg?width=800", cap: "하와이안 홀 내부와 천장에 매달린 거대 향유고래 표본" },
+        { src: W + "BPBishopMuseum-Hawaiianhall-frontend.JPG?width=800", cap: "역사적인 하와이안 홀 정면 전경" },
+        { src: W + "Bishop_Museum_-_Science_Center_(22268411503).jpg?width=800", cap: "아이들이 좋아하는 사이언스 어드벤처 센터 외관" },
+        { src: W + "Bishop_Museum_-_Science_Center_(22268412723).jpg?width=800", cap: "화산·해양 체험이 가득한 사이언스 센터 전경" },
+        { src: W + "Richard_T._Mamiya_Science_Adventure_Center_(2854286932).jpg?width=800", cap: "리처드 마미야 사이언스 어드벤처 센터 입구" },
+        { src: W + "Bishop_Museum_-_Planetarium_(22701544380).jpg?width=800", cap: "폴리네시아 항해술과 별자리를 관람하는 플라네타리움" },
+        { src: W + "Bishop_Museum_Planetarium_(22701536840).jpg?width=800", cap: "돔 형태의 J. 와투물 플라네타리움 건물" },
+        { src: W + "Kalani%CA%BB%C5%8Dpu%CA%BBu_%CA%BBAhu_%CA%BBula_and_mahiole.jpg?width=800", cap: "하와이안 홀에 전시된 고대 왕족의 깃털 망토와 투구" },
+        { src: W + "Bishop_Museum_-_Bishop_Hall_(22471203387).jpg?width=800", cap: "비숍 홀 건축물과 야외 잔디광장" },
+      ],
+    },
+    {
+      title: "와이키키 아쿠아리움",
+      badge: "숙소 도보 16분 · 아담한 수족관",
+      hours: "매일 09:00–16:30 입장 (17:00 마감 · 12/25 휴관)",
+      fee: "성인 $12 / 만 5세(4–12세) $5 / 만 2세(3세 이하) 무료",
+      img: W + "Waikiki_Aquarium_entrance.JPG?width=800",
+      imgQuery: "Waikiki Aquarium Honolulu Hawaii jellyfish coral reef",
+      officialUrl: "https://www.waikikiaquarium.org/",
+      review: "하와이 대학교가 운영하는 아담하고 알찬 수족관으로, 60–90분이면 지치지 않고 해파리·거대 조개·흑기흉상어·살아있는 산호초를 가까이서 볼 수 있습니다.",
+      mapUrl: M + "Waikiki+Aquarium+Honolulu",
+      bullets: [
+        "성인 $12, 만 5세 $5, 만 2세 무료로 부담 없는 가격과 60–90분 컴팩트 동선",
+        "어두운 방의 몽환적 해파리 수조, 자이언트 클램, 흑기흉상어, 하와이 고유 산호초",
+        "실내외 전 구역 단층 평지라 유모차 관람이 매우 수월",
+        "호놀룰루 동물원·카피올라니 공원·카이마나 비치와 도보 연계 가능",
+      ],
+      details: [
+        "운영시간·휴무: 매일 09:00–16:30 입장(17:00 마감), 추수감사절·크리스마스 당일(12/25) 휴관합니다.",
+        "이동·주차: 숙소에서 도보 약 16분(0.7마일) 또는 차량 4분 거리입니다. 입구 앞 방문객 전용 소규모 무료 주차장이 있으며 혼잡 시 매표소에서 2시간 주차 패스를 받습니다.",
+        "리노베이션 참고: 일부 시설 개보수 공사로 하와이 몽크물범 서식지 구역이 일시 폐쇄될 수 있으니 방문 전 공식 사이트 공지를 확인하세요.",
+        "관람 팁: 해변 쪽 야외 산호초 수조와 실내 해파리·곰치 수조가 아이들 시선을 사로잡으며, 바로 옆 카이마나 비치 물놀이와 묶으면 반나절 코스로 완벽합니다.",
+        "소요 시간: 유아 동반 기준 60–90분이면 충분히 관람할 수 있습니다.",
+      ],
+      gallery: [
+        { src: W + "Waikiki_Aquarium_entrance.JPG?width=800", cap: "카피올라니 공원 해안가의 와이키키 아쿠아리움 정문" },
+        { src: W + "Waikiki_Aquarium_(7733361682).jpg?width=800", cap: "하와이 대학교가 운영하는 아담한 해양 수족관 전경" },
+        { src: W + "Waikiki_Aquarium_Jellyfish.jpg?width=800", cap: "몽환적인 조명의 라군 해파리 전시 수조" },
+        { src: W + "Giant_clams_and_fish_at_Waikiki_Aquarium.JPG?width=800", cap: "거대 조개(자이언트 클램)와 열대어가 공존하는 산호초 수조" },
+        { src: W + "Blacktip_Reef_Shark_(Waikiki_Aquarium).jpg?width=800", cap: "수조를 유영하는 흑기흉상어(Blacktip Reef Shark)" },
+        { src: W + "Hawaiian_monk_seal01.JPG?width=800", cap: "하와이 고유 멸종위기종 몽크물범(개보수 시 관람 여부 확인)" },
+        { src: W + "Xanthichthys_mento_at_Waikiki_Aquarium-01.jpg?width=800", cap: "하와이 해역의 화려한 크로스해치 트리거피시" },
+        { src: W + "Pocillopora_damicornis_at_Waikiki_Aquarium.jpg?width=800", cap: "살아 있는 하와이 고유 산호초 생태 전시" },
+        { src: W + "Dragon_eel3.JPG?width=800", cap: "독특한 무늬의 하와이 드래곤 곰치(Dragon Eel)" },
+        { src: "https://www.waikikiaquarium.org/wp-content/uploads/2026/08/1.1_Mangrove_FRONT.jpg", cap: "공식 웹사이트의 하와이 맹그로브 해양 생태 수조" },
+      ],
+    },
+    {
+      title: "포스터 식물원 (Foster Botanical)",
+      badge: "도심 속 열대 정원 · 만 5세 이하 무료",
+      hours: "매일 09:00–16:00 (최종 입장 15:30 · 12/25·1/1 휴무)",
+      fee: "성인 $5 / 만 5세·만 2세(5세 이하) 무료",
+      img: W + "Foster_Botanical_Garden_entrance.jpg?width=800",
+      imgQuery: "Foster Botanical Garden Honolulu Hawaii baobab orchid",
+      officialUrl: "https://www.honolulu.gov/dpr/honolulu-botanical-gardens/foster-botanical-garden/",
+      review: "호놀룰루 도심 한가운데에서 거대한 바오밥나무·반얀트리·나비 정원·난초 온실을 유모차로 1시간 남짓 여유롭게 산책하는 가성비 최고($5, 아이 무료) 식물원입니다.",
+      mapUrl: M + "Foster+Botanical+Garden+Honolulu",
+      bullets: [
+        "성인 $5, 만 5세·만 2세 모두 무료로 14에이커 평탄한 그늘 산책로 이용",
+        "거대 바오밥나무, 1850년대 반얀트리, 버터플라이 가든, 선사시대 소철원, 난초 온실",
+        "숙소에서 차량 약 12분(4.4마일) 거리로 접근성 우수",
+        "가마쿠라 대불 복제 불상과 열대 정자에서 가족 사진 촬영 추천",
+      ],
+      details: [
+        "운영시간·휴무: 매일 09:00–16:00(최종 입장 15:30), 크리스마스 당일(12/25)과 신정(1/1)만 휴무입니다.",
+        "이동·주차: 숙소에서 차량 12분 거리입니다. N Vineyard Blvd 입구 측 무료 주차장이 있으나 소규모이므로 만차 시 인근 노상 또는 차이나타운 유료 주차장을 이용하세요.",
+        "유모차·소요시간: 전체적으로 평탄하고 나무 그늘이 짙어 유모차 산책에 최적이며 1–1.5시간이면 충분히 돌아봅니다(월·수–토 10:30 무료 도슨트 투어도 있으나 유아 동반은 자유 산책 추천).",
+        "주의사항: 열대 수목이 울창해 유아용 모기 기피제가 필수입니다. 원내 독성 식물 구역(Poisonous Plants Garden)에서는 만 2세 아이가 잎이나 열매를 만지지 않도록 주의해 주세요.",
+        "연계 코스: 바로 인근 비숍 박물관이나 호놀룰루 미술관, 다운타운 차이나타운 점심과 묶기 좋습니다.",
+      ],
+      gallery: [
+        { src: W + "Foster_Botanical_Garden_entrance.jpg?width=800", cap: "호놀룰루 도심 속 오아시스 포스터 식물원 정문" },
+        { src: W + "Foster_Botanical_Garden_sign.jpg?width=800", cap: "포스터 식물원 입구 안내 표지판" },
+        { src: W + "Foster_Botanical_Garden_conservatory.jpg?width=800", cap: "희귀 난초와 열대 식물이 가득한 유리 온실(Conservatory)" },
+        { src: W + "Foster_Garden_Garden_Path.jpg?width=800", cap: "유모차 산책에 좋은 울창한 그늘 산책로" },
+        { src: W + "Foster_Garden_Gazebo_1.jpg?width=800", cap: "잠시 쉬어가기 좋은 식물원 내 열대 정자" },
+        { src: W + "Foster_Garden_Buddha_Statue.jpg?width=800", cap: "식물원 명소인 가마쿠라 대불 복제 불상" },
+        { src: W + "Banyan_tree_Foster_Botanical_Gardens.jpg?width=800", cap: "1850년대부터 자란 웅장한 반얀트리" },
+        { src: W + "Baobab_Tree01.jpg?width=800", cap: "아이들이 신기해하는 거대한 바오밥나무" },
+        { src: W + "Orchid%2C_Foster_Botanical_Garden_01.jpg?width=800", cap: "온실 주변의 화려한 열대 난초 꽃" },
+        { src: W + "Palms%2C_Foster_Botanical_Garden_22.jpg?width=800", cap: "하늘 높이 뻗은 희귀 야자수 정원" },
+      ],
+    },
+    {
+      title: "호놀룰루 동물원 (Honolulu Zoo)",
+      badge: "숙소 도보 7분 · 유모차 최적",
+      hours: "매일 10:00–15:00 입장 (16:00 마감 · 12/25 휴무)",
+      fee: "성인 $21 / 만 5세(3–12세) $13 / 만 2세 무료",
+      img: W + "Honolulu_Zoo.jpg?width=800",
+      imgQuery: "Honolulu Zoo Waikiki giraffe flamingo keiki zoo",
+      officialUrl: "https://www.honolulu.gov/des/zoo/",
+      review: "숙소에서 유모차를 끌고 단 7분이면 정문에 닿는 최고의 접근성! 기린·홍학·사자 등 아프리카 사바나 구역과 케이키 주 놀이터가 있어 아이 만족도가 매우 높습니다.",
+      mapUrl: M + "Honolulu+Zoo+Waikiki",
+      bullets: [
+        "숙소에서 평탄한 길로 도보 7분(0.3마일) — 주차 걱정 없이 유모차로 바로 방문",
+        "42.5에이커 전 구역 평지 포장도로로 유모차 이동 100% 최적화",
+        "아프리카 사바나(기린·얼룩말·사자·홍학) & 어린이 놀이터·케이키 주(Keiki Zoo)",
+        "만 2세 무료, 10:00 오픈런 시 선선하고 동물 활동량 최상",
+      ],
+      details: [
+        "운영시간·휴무: 매일 10:00–15:00 입장(관람 마감 16:00), 연중무휴이며 크리스마스 당일(12/25)만 휴무입니다.",
+        "공식 입장료: 일반 성인(13세+) $21, 어린이(3–12세) $13, 만 2세 이하 무료입니다.",
+        "이동·주차: 숙소에서 도보 7분 거리라 도보 이동을 추천합니다(차량 이용 시 Kapahulu Ave 주차장 $1.50/시간, 최대 4시간).",
+        "추천 동선·소요시간: 입장 마감이 15:00로 빠르므로 오전 10:00 오픈 직후 입장해 2–2.5시간 천천히 둘러보는 것이 가장 좋습니다.",
+        "준비물 팁: 그늘이 없는 사바나 구간이 있으므로 유모차 햇빛 가리개, 모자, 선크림, 충분한 물과 간식을 챙기세요.",
+      ],
+      gallery: [
+        { src: W + "Honolulu_Zoo.jpg?width=800", cap: "다이아몬드 헤드가 배경으로 보이는 호놀룰루 동물원 입구" },
+        { src: W + "Honolulu_Zoo%2C_Kapahulu_Ave%2C_Honolulu_(503268)_(17068998877).jpg?width=800", cap: "카파훌루 애비뉴 쪽 호놀룰루 동물원 정문 전경" },
+        { src: W + "Long_lines_%40_the_Honolulu_Zoo_(5608357054).jpg?width=800", cap: "가족 단위 방문객이 모이는 동물원 매표소 입구" },
+        { src: W + "Giraffe_(Giraffa_camelopardalis_reticulata).jpg?width=800", cap: "아프리카 사바나 구역의 인기 동물 그물무늬기린" },
+        { src: W + "Multiple_species_of_flamingo_at_the_Honolulu_Zoo.png?width=800", cap: "분홍빛 깃털이 화사한 홍학(플라밍고) 무리" },
+        { src: W + "White_Pelican_%40_Honolulu_Zoo_(18782624952).jpg?width=800", cap: "연못가에서 쉬고 있는 커다란 흰사다새(펠리컨)" },
+        { src: W + "Egret_%40_Honolulu_Zoo_(18166996793).jpg?width=800", cap: "열대 조류 구역의 백로" },
+        { src: W + "Toco_toucans_(Ramphastos_toco)_(2854233691).jpg?width=800", cap: "큰 부리가 인상적인 토코투칸(왕부리새)" },
+        { src: W + "Sun_Conures_(9163113923).jpg?width=800", cap: "알록달록한 색감의 썬코뉴어 앵무새" },
+        { src: W + "Warthog_%40_Honolulu_Zoo_(18599812598).jpg?width=800", cap: "아프리카 사바나 구역의 흑멧돼지(워트호그)" },
+      ],
+    },
+    {
+      title: "호오말루히아 식물원",
+      badge: "코올라우 산맥 절경 · 무료",
+      hours: "09:00–16:00 (최종 진입 15:30 · 목·12/25·1/1 휴무)",
+      fee: "입장·주차 전 연령 무료",
+      img: W + "Ho'omaluhia_Botanical_Garden_-_mountain_view.JPG?width=800",
+      imgQuery: "Hoomaluhia Botanical Garden Kaneohe Oahu Koolau mountains",
+      officialUrl: "https://www.honolulu.gov/dpr/honolulu-botanical-gardens/hoomaluhia-botanical-garden/",
+      review: "병풍처럼 솟은 코올라우 산맥과 400에이커 열대 숲을 차로 드라이브하며 즐기고, 호수 변 잔디밭에서 여유롭게 산책할 수 있는 오아후 최고의 무료 힐링 명소입니다.",
+      mapUrl: M + "Ho'omaluhia+Botanical+Garden+Kaneohe",
+      bullets: [
+        "400에이커 광활한 열대 수목원을 차량 드라이브 + 지정 주차장 산책으로 편안히 관람",
+        "입장료·주차료 전 연령 무료, 로코 와이말루히아 호수 무료 캐치앤릴리즈 낚시 운영",
+        "진입로 도로변 정차·촬영 금지 & 시속 15마일(15 MPH) 준수 필수",
+        "매주 목요일 휴무 — 동부 코스(뵤도인·카일루아)와 묶기 최적",
+      ],
+      details: [
+        "운영시간·휴무: 09:00–16:00(최종 차량 진입 15:30, 16:00 퇴장), 매주 목요일·크리스마스 당일(12/25)·신정(1/1) 휴무입니다.",
+        "이동·주차: 숙소에서 차량 약 24분(14.5마일) 소요되며 내부 지정 주차장은 모두 무료입니다. 입구 야자수 진입로에서 정차해 사진 찍는 행위는 안전상 엄격히 금지됩니다.",
+        "유모차·동선: 차로 세계 열대 지역별 테마 정원을 드라이브한 뒤 비지터 센터나 호수(Loko Waimaluhia) 주차장에 세우고 걷는 동선이 편합니다(비 온 뒤 흙길은 질퍽하므로 차량 이동 권장).",
+        "소요 시간: 드라이브와 호수 산책·잔디밭 휴식 포함 1.5–2시간을 권장합니다.",
+        "날씨·모기 대비: 윈드워드 산자락이라 12월 소나기가 잦고 모기가 많으므로 우비·우산, 여벌 옷, 유아용 모기 기피제를 꼭 챙기세요.",
+      ],
+      gallery: [
+        { src: W + "Ho'omaluhia_Botanical_Garden_-_mountain_view.JPG?width=800", cap: "병풍처럼 펼쳐진 코올라우 산맥과 식물원 전경" },
+        { src: "https://www.honolulu.gov/dpr/wp-content/uploads/sites/34/2024/04/hoomaluhia-4-1024x575.jpg", cap: "호놀룰루시 공식 대표 사진(야자수 길과 코올라우 산맥)" },
+        { src: W + "Ho'omaluhia_Botanical_Garden_-_lake_view.JPG?width=800", cap: "평화로운 분위기의 로코 와이말루히아 호수 풍경" },
+        { src: W + "Hoomaluhia_Botanical_Garden_-_Open_Area.jpg?width=800", cap: "아이들이 뛰놀기 좋은 넓고 푸른 잔디밭과 산맥" },
+        { src: W + "Hoomaluhia_Botanical_Garden_(5).jpg?width=800", cap: "웅장한 산봉우리 아래 펼쳐진 열대 수목원" },
+        { src: W + "Hoomaluhia_Botanical_Garden_-_Along_the_Stream_Trail.jpg?width=800", cap: "시냇물을 따라 이어지는 울창한 숲속 산책로" },
+        { src: W + "Hoomaluhia_Botanical_Garden_-_Along_the_Stream_Trail_(2).jpg?width=800", cap: "열대 식물이 우거진 스트림 트레일 풍경" },
+        { src: W + "Palm_Tree_Flowering_Bunch_-_Hoomaluhia_Botanical_Garden.jpg?width=800", cap: "이국적인 열대 야자수 꽃송이" },
+        { src: W + "Blue_Marble_Closeup_-_Hoomaluhia_Botanical_Garden.jpg?width=800", cap: "신비로운 파란 구슬 열매(블루 마블 트리)" },
+      ],
+    },
+    {
+      title: "쿠알로아 랜치 (Movie Sites)",
+      badge: "쥬라기 공원 촬영지 · 전 연령 버스",
+      hours: "매일 운영 (체크인 08:00–16:30 · 12/25·1/1 휴무)",
+      fee: "성인 $59.95 / 만 5세(3–12세) $39.95 / 만 2세 무료(+세금)",
+      img: W + "Jurassic_Valley.jpg?width=800",
+      imgQuery: "Kualoa Ranch Hollywood Movie Sites Tour Jurassic Valley Oahu",
+      officialUrl: "https://www.kualoa.com/tours-and-activities",
+      review: "영화 쥬라기 공원·콩의 압도적인 초록 협곡을 빈티지 스쿨버스로 누비는 투어로, 만 2세 유아까지 전 가족이 함께 탑승할 수 있는 유일한 대표 액티비티입니다.",
+      mapUrl: M + "Kualoa+Ranch+Kaneohe+Hawaii",
+      bullets: [
+        "Movie Sites & Ranch Tour(90분)는 만 2세 포함 전 연령 탑승 가능 (유아 무료, 예약 등록 필수)",
+        "쥬라기 공원 통나무 포토존, 콩: 스컬 아일랜드 세트, 2차 대전 벙커 하차 관람",
+        "숙소에서 차량 약 39분(23.6마일), 넓은 전용 주차장 무료",
+        "12월 성수기 오전 인기 타임은 조기 매진되므로 사전 온라인 예약 필수",
+      ],
+      details: [
+        "운영시간·휴무: 매일 운영(체크인 08:00–16:30, 카페 07:30–15:00), 크리스마스 당일(12/25)과 신정(1/1)만 휴무입니다.",
+        "공식 요금(Movie Sites 90분): 성인 $59.95, 어린이(만 3–12세) $39.95(+세금), 만 2세 이하 유아는 보호자 무릎 착석 무료이나 예약 시 Infant 인원으로 반드시 등록해야 합니다.",
+        "연령 제한 주의: UTV(만 5세+), 정글 익스페디션·쥬라기 어드벤처(만 3세+)는 만 2세 탑승 불가이므로 온 가족 동반은 Movie Sites & Ranch Tour가 정답입니다.",
+        "유모차·탑승 팁: 90분간 비포장 계곡길을 달리므로 만 2세는 아기띠 착용이나 보호자 품에 안는 것이 안전하며, 유모차는 차량이나 비지터 센터 라커에 보관하세요.",
+        "체크인·소요시간: 투어 출발 45분 전 도착 권장. 투어 90분 + 비지터 센터 식사·기념품 포함 총 2.5–3시간 소요되며, 맞은편 모콜리이 섬(중국인 모자섬) 뷰도 일품입니다.",
+      ],
+      gallery: [
+        { src: W + "Jurassic_Valley.jpg?width=800", cap: "영화 쥬라기 공원의 배경이 된 웅장한 쥬라기 밸리" },
+        { src: W + "2021-10-06_10_27_00_The_Kualoa_Ranch_main_entrance_on_Oahu%2C_Hawaii.jpg?width=800", cap: "카메하메하 하이웨이 변의 쿠알로아 랜치 메인 입구" },
+        { src: W + "Looking_Up_%40_Jurassic_Park_(16576548108).jpg?width=800", cap: "깎아지른 초록 절벽이 압도적인 카아아와 계곡" },
+        { src: W + "Kualoa_Ranch.jpg?width=800", cap: "쿠알로아 랜치 목장과 산맥의 파노라마 전경" },
+        { src: W + "Kualoa_Ranch_(15606090355).jpg?width=800", cap: "영화 촬영지 투어 중 마주하는 드넓은 계곡 초원" },
+        { src: W + "Kualoa_Ranch_(14992601213).jpg?width=800", cap: "투어 코스를 따라 이어지는 목장길과 산봉우리" },
+        { src: W + "Kualoa_Ranch_(15616262652).jpg?width=800", cap: "쿠알로아 랜치 특유의 극적인 산악 능선" },
+        { src: W + "Kualoa_Ranch_2014.jpg?width=800", cap: "초록빛 산자락과 목장이 어우러진 풍경" },
+        { src: W + "2021-10-06_10_35_10_View_west_up_Ka%CA%BBa%CA%BBawa_Valley_from_Hawaii_State_Route_83_(Kamehameha_Highway)_near_Ka'%C5%8C'Io_Point_on_Oahu%2C_Hawaii.jpg?width=800", cap: "해안도로에서 바라본 카아아와 밸리 전경" },
+        { src: W + "Chinaman's_Hat_-_Oahu_Hawaii.JPG?width=800", cap: "쿠알로아 랜치 맞은편 바다에 떠 있는 모콜리이 섬(중국인 모자섬)" },
+      ],
+    },
+    {
+      title: "하나우마 베이 스노클링",
+      badge: "이틀 전 07시 예약 · 만 12세 이하 무료",
+      hours: "수–일 06:45–16:00 (입장 –13:30 · 월·화·12/25 휴무)",
+      fee: "성인 $25(+수수료) / 만 5세·만 2세 무료 · 주차 $3",
+      img: W + "Hanauma_Bay.jpg?width=800",
+      imgQuery: "Hanauma Bay Nature Preserve Oahu snorkeling coral reef",
+      officialUrl: "https://www.honolulu.gov/dpr/hanauma-bay-nature-preserve/",
+      review: "화산 분화구가 만든 에메랄드빛 천연 해양 보호구역으로, 얕은 물가에서도 열대어를 볼 수 있어 성인 스노클링과 유아 모래놀이를 함께 즐기기 좋습니다.",
+      mapUrl: M + "Hanauma+Bay+Nature+Preserve+Honolulu",
+      bullets: [
+        "방문 이틀 전 오전 07:00(HST) 온라인 사전 예약 필수 (만 12세 이하 무료·인원 등록 필수)",
+        "매주 월·화요일 및 크리스마스(12/25)·신정(1/1) 휴무",
+        "입장 전 9분 해양 보호 교육 영상 시청 필수 (한국어 자막·안내 지원)",
+        "언덕 경사가 가팔라 10분 간격 운행하는 트램(Tramway) 이용 추천",
+      ],
+      details: [
+        "운영시간·휴무: 수–일요일 06:45–16:00(최종 입장 13:30, 해변 퇴장 15:30). 매주 월·화요일과 12/25·1/1은 휴무입니다.",
+        "입장료·주차: 비거주자 성인(13세+) $25(+수수료), 만 12세 이하 무료입니다. 숙소에서 차량 21분(11.4마일), 주차비 $3(조기 만차되므로 07:00–09:00 타임 예약 강력 권장)입니다.",
+        "유아 동반 팁: 오전 일찍이 가장 맑고 잔잔합니다. 만 5세는 어린이용 수경·마스크, 만 2세는 모래놀이 도구·래시가드를 챙기고 얕은 물에서도 보호자가 밀착 주시하세요.",
+        "준비물 필수: 하단 해변에는 매점이 없으므로 식수·간식·비치타월·돗자리와 리프 세이프(Reef-Safe) 선크림을 미리 챙겨 내려가야 합니다.",
+        "소요 시간: 영상 시청, 트램 이동, 물놀이, 야외 샤워까지 총 3–4시간이 적당합니다.",
+      ],
+      gallery: [
+        { src: W + "Hanauma_Bay.jpg?width=800", cap: "에메랄드빛 산호초가 한눈에 들어오는 하나우마 베이 대표 전경" },
+        { src: W + "Hanauma_Bay_Preserve_(53312032222).jpg?width=800", cap: "화산 분화구 지형에 형성된 하나우마 베이 자연보호구역" },
+        { src: W + "Hanauma_Bay_Panoramic.jpg?width=800", cap: "만 전체가 펼쳐지는 와이드 파노라마 뷰" },
+        { src: W + "Hanauma_Bay_from_Visitor_Center_HDR_-_August_2010_-_panoramio.jpg?width=800", cap: "상단 비지터 센터 전망대에서 내려다본 해변" },
+        { src: W + "Hanauma_Bay_from_the_Road_Down_HDR_-_August_2010_-_panoramio.jpg?width=800", cap: "해변으로 내려가는 언덕길에서 본 하나우마 베이" },
+        { src: W + "Hanauma_Bay_Beach_Detail.JPG?width=800", cap: "야자수와 하얀 모래사장이 이어지는 해변 디테일" },
+        { src: W + "Hanauma_Bay_beach%2C_view_from_water.jpg?width=800", cap: "바다 쪽에서 바라본 얕고 잔잔한 해변 풍경" },
+        { src: W + "Hanauma_Bay-aerial.JPG?width=800", cap: "산호초 지대가 선명하게 보이는 하나우마 베이 항공 뷰" },
+        { src: W + "Sea_turtle_hanauma_bay.jpg?width=800", cap: "운이 좋으면 만날 수 있는 하나우마 베이의 바다거북(호누)" },
+        { src: W + "Hanauma_Bay_and_Koko_Crater%2C_Honolulu_(503735)_(20914600892).jpg?width=800", cap: "코코 크레이터와 어우러진 하나우마 베이 해안선" },
+      ],
+    },
+    {
+      title: "돌 플랜테이션 (파인애플 기차)",
+      badge: "노스쇼어 길목 · 무료 주차",
+      hours: "매일 09:30–17:30 (티켓 –17:00 · 12/25 휴무)",
+      fee: "입장 무료 · 기차 성인 $15 / 만 5세 $12.85 / 만 2세 무료",
+      img: W + "Dole_Plantation_Pineapple_Express_Train_(3752644959).jpg?width=800",
+      imgQuery: "Dole Plantation Oahu Pineapple Express train Dole Whip",
+      officialUrl: "https://www.doleplantation.com/tours/",
+      review: "파인애플 농장을 20분간 달리는 꼬마 기차와 달콤한 원조 돌휩 아이스크림 조합으로 만 5세·만 2세 모두 기분 좋게 즐기는 노스쇼어 필수 경유지입니다.",
+      mapUrl: M + "Dole+Plantation+Wahiawa+Hawaii",
+      bullets: [
+        "파인애플 익스프레스 기차(약 20분): 성인 $15 / 만 5세 $12.85 / 만 2세 무료 (현장 선착순 발권)",
+        "비지터 센터·기프트숍·돌휩(Dole Whip) 매장·잉어 연못 무료 입장",
+        "숙소에서 차량 약 35분(26.2마일), 대형 주차장 무료",
+        "정오 단체 버스 혼잡을 피해 09:30–10:00 오픈 직후 기차부터 발권 추천",
+      ],
+      details: [
+        "운영시간·휴무: 매일 09:30–17:30(어트랙션 티켓 17:00 마감), 크리스마스 당일(12/25) 휴무입니다.",
+        "공식 요금: 기차 성인 $15 / 4–12세 $12.85 / 4세 미만 무료, 미로 성인 $10 / 어린이 $8, 콤보(기차+미로) 성인 $20.75 / 어린이 $16.25(현장 선착순 구매, 사전 예약 불가)입니다.",
+        "유모차·미로 팁: 비지터 센터와 정원은 유모차 이동이 수월하나 기차 탑승 시 유모차는 승강장에 보관해야 합니다. 미로는 그늘이 없고 40–60분 걸려 만 2세 동반 시 기차+돌휩 위주 1.5–2시간 코스를 추천합니다.",
+        "편의시설: 남녀 화장실 모두 기저귀 교환대가 있으나 별도 수유실·유모차 대여는 없으므로 개인 장비를 챙기세요.",
+        "연계 코스: 와이메아 밸리·할레이바 타운 등 노스쇼어 일정 가는 길에 오전에 들르면 동선이 매끄럽습니다(주차장 옆 레인보우 유칼립투스 나무도 볼거리).",
+      ],
+      gallery: [
+        { src: W + "Dole_Plantation_Pineapple_Express_Train_(3752644959).jpg?width=800", cap: "농장을 달리는 파인애플 익스프레스 기차" },
+        { src: W + "The_Pineapple_Express_(185696645).jpeg?width=800", cap: "야자수 아래 정차한 파인애플 익스프레스 열차" },
+        { src: W + "Dole_Pineapple_Plantation%2C_Oahu%2C_Hawaii%2C_USA1.jpg?width=800", cap: "돌 플랜테이션의 드넓은 파인애플 밭 전경" },
+        { src: W + "Dole_Pineapple_Plantation_Field.jpg?width=800", cap: "줄지어 자라는 하와이 파인애플 재배지" },
+        { src: W + "Pineapple_Garden_Maze_(2858310906).jpg?width=800", cap: "기네스북에 등재된 파인애플 가든 미로" },
+        { src: W + "USMC-14203.jpg?width=800", cap: "돌 플랜테이션 입구 안내판과 파인애플 조형물" },
+        { src: W + "2021-10-06_16_34_39_A_cup_of_Dole_Whip_at_the_Dole_Plantation_in_Oahu%2C_Hawaii.jpg?width=800", cap: "시원하고 달콤한 대표 디저트 돌휩(Dole Whip)" },
+        { src: W + "2021-10-06_16_25_54_Sugar_cane_growing_at_the_Dole_Plantation_in_Oahu%2C_Hawaii.jpg?width=800", cap: "농장 내 사탕수수와 열대 작물 정원" },
+        { src: W + "2021-10-06_16_02_10_Banana_trees_at_the_Dole_Plantation_in_Oahu%2C_Hawaii.jpg?width=800", cap: "열대 바나나 나무가 자라는 플랜테이션 가든" },
+      ],
+    },
+    {
+      title: "와이메아 밸리 (식물원+폭포)",
+      badge: "유모차 가능 폭포 · 12월 매일 개장",
+      hours: "12/1–30 매일 09:00–16:00 (12/24 –15시 · 12/25 휴무)",
+      fee: "성인 $26 / 만 5세(4–12세) $18 / 만 2세 무료 (셔틀 별도)",
+      img: W + "Waimea_Falls%2C_O%CA%BBahu_(2024)-104A4148.jpg?width=800",
+      imgQuery: "Waimea Valley Waimea Falls Oahu Hawaii botanical garden",
+      officialUrl: "https://www.waimeavalley.net/admission",
+      review: "입구에서 폭포까지 전 구간 완만한 포장도로여서 유모차를 밀고 오아후에서 가장 편하게 닿을 수 있는 폭포이자, 라이프가드와 무료 구명조끼가 구비된 안전한 폭포 물놀이 명소입니다.",
+      mapUrl: M + "Waimea+Valley+Haleiwa+Hawaii",
+      bullets: [
+        "입구–와이메아 폭포 편도 0.75마일(왕복 2.4km) 전 구간 평탄한 포장도로로 유모차 최적",
+        "12월(12/1–30)은 월요일 휴무 없이 매일 09:00–16:00 운영 (12/24 15시 마감, 12/25 휴무)",
+        "폭포 연못 라이프가드 상주 & 구명조끼 무료 대여 (기상·수질에 따라 수영 허용)",
+        "하산 시 아이가 지치면 편도 셔틀($10, 14:00 티켓 마감) 활용 가능",
+      ],
+      details: [
+        "운영시간·휴무: 12월은 매일 09:00–16:00 운영하며, 12/24(목)은 09:00–15:00 단축 운영, 크리스마스 당일(12/25)은 휴무입니다.",
+        "공식 요금: 성인 $26, 어린이(만 4–12세) $18, 만 3세 이하(만 2세) 무료입니다. 내부 셔틀은 선택 이용(편도 $10 / 왕복 $20, 14:00 발권 마감)입니다.",
+        "이동·주차: 숙소에서 차량 약 55분(38.2마일) 소요됩니다. 12월 노스쇼어 파도 시즌에는 주차장이 빠르게 차므로 오전 방문을 권장합니다(주차 요금 정책은 현장 안내 확인).",
+        "추천 동선·준비물: 올라갈 때 열대 식물원과 하와이 전통 가옥(카우할레)을 구경하고, 폭포에서 물놀이 후 하산 시 필요하면 셔틀을 타세요. 수영복·수건·아쿠아슈즈·유아용 모기 기피제가 필수입니다.",
+        "소요 시간·주의: 총 2–3시간 추천. 우천이나 유량 증가 시 폭포 수영이 일시 중단될 수 있으니 입장 시 매표소에서 당일 수영 가능 여부를 확인하세요.",
+      ],
+      gallery: [
+        { src: W + "Waimea_Falls%2C_O%CA%BBahu_(2024)-104A4148.jpg?width=800", cap: "울창한 열대 숲속으로 떨어지는 와이메아 폭포" },
+        { src: W + "Waimea_Falls_(5216452573).jpg?width=800", cap: "라이프가드가 상주하는 와이메아 폭포 연못" },
+        { src: W + "Waimea_Falls.jpg?width=800", cap: "시원하게 쏟아지는 와이메아 폭포 정면 풍경" },
+        { src: W + "Waimea_Valley_Audubon_Center_-_general_view.JPG?width=800", cap: "희귀 열대 식물이 가득한 와이메아 밸리 식물원" },
+        { src: W + "Waimea_Valley_Audubon_Center%2C_Oahu%2C_Hawaii_-_waterfall_view.JPG?width=800", cap: "계곡 깊숙이 자리한 와이메아 폭포 전경" },
+        { src: W + "Hale_Ola.JPG?width=800", cap: "하와이 전통 가옥 카우할레(할레 올라) 복원지" },
+        { src: W + "Hale_O_Lono_Heiau_01.JPG?width=800", cap: "고대 하와이 농경의 신전 할레 오 로노 헤이아우" },
+        { src: W + "2021-10-06_14_10_12_Forests_along_the_main_trail_to_Waihi_Falls_within_Waimea_Valley_on_Oahu%2C_Hawaii.jpg?width=800", cap: "유모차로 걷기 좋은 폭포 방향 포장 산책로" },
+        { src: W + "2021-10-06_13_45_31_Picnic_tables_and_snack_bar_along_the_trail_to_Waihi_Falls_within_Waimea_Valley_in_Oahu%2C_Hawaii.jpg?width=800", cap: "산책로 중간의 피크닉 테이블과 스낵바 쉼터" },
+        { src: W + "2021-10-06_13_27_13_View_northwest_down_the_Waimea_River_from_the_trail_to_Waihi_Falls_within_Waimea_Valley_in_Oahu%2C_Hawaii.jpg?width=800", cap: "산책로에서 내려다본 와이메아 강과 계곡" },
+      ],
+    },
+    {
+      title: "뵤도인 사원 (Byodo-In)",
+      badge: "코올라우 배경 · 잉어 먹이주기",
+      hours: "매일 08:30–16:30 (12/24 –12시 · 12/25 휴무)",
+      fee: "성인 $10 / 만 2–12세 $6 (카드 전용) · 주차 $6",
+      img: W + "Byodo-In_Temple_in_Hawaii.jpg?width=800",
+      imgQuery: "Byodo-In Temple Oahu Hawaii koi pond Koolau mountains",
+      officialUrl: "https://byodo-in.com/visit/",
+      review: "웅장한 코올라우 산맥 아래 평화로운 붉은 사원과 수백 마리 비단잉어·거북이·평화의 종 타종 체험까지 1시간 내외로 짧고 강렬한 인상을 남기는 동부 명소입니다.",
+      mapUrl: M + "Byodo-In+Temple+Kaneohe+Hawaii",
+      bullets: [
+        "기프트숍에서 잉어 먹이를 사서 수백 마리 비단잉어·거북이·흑고니 먹이주기 체험",
+        "사원 입구 대형 범종(평화의 종) 직접 타종 체험 — 만 5세·2세 모두 인기",
+        "현장 신용카드 결제만 가능(현금 불가), 성인 $10 / 만 2–12세 $6 / 주차 $6",
+        "코올라우 산맥 병풍 배경의 인생 가족 사진 스폿 (소요 시간 45–60분)",
+      ],
+      details: [
+        "운영시간·휴무: 매일 08:30–16:30(최종 입장 16:15), 크리스마스 이브(12/24)는 08:30–12:00 단축 운영, 크리스마스 당일(12/25) 휴무입니다.",
+        "공식 요금·주차: 성인 $10, 만 2–12세(만 5세·만 2세 모두 해당) $6, 주차 $6이며 현장 신용카드 결제만 가능합니다. 숙소에서 차량 약 33분(17마일) 거리로 묘지 공원 안쪽 도로 끝까지 들어가면 사원 앞 주차장에 닿습니다.",
+        "유모차·안전 주의: 연못 둘레와 정원은 평탄해 유모차 이동이 편하지만 본당 내부(아미타불) 입장 시 신발을 벗고 계단을 올라야 합니다. 연못 가장자리에 난간이 없는 구간이 있어 만 2세 아이 손을 꼭 잡아주세요.",
+        "날씨 대비: 코올라우 산맥 바로 아래라 소나기가 잦으므로 접이식 우산이나 유모차 레인커버를 챙기세요.",
+        "연계 코스: 카일루아 비치, 호오말루히아 식물원, 쿠알로아 랜치와 동부 드라이브 코스로 묶기 좋습니다.",
+      ],
+      gallery: [
+        { src: W + "Byodo-In_Temple_in_Hawaii.jpg?width=800", cap: "잔잔한 연못에 비친 뵤도인 사원 정면" },
+        { src: W + "Byodo-In_Temple_at_the_base_of_the_Ko'olau_Mountains.jpg?width=800", cap: "웅장한 코올라우 산맥 아래 자리한 뵤도인 사원" },
+        { src: W + "Byodo-In_Temple%2C_front_view.jpg?width=800", cap: "일본 교토 평등원을 본뜬 붉은 목조 본당" },
+        { src: W + "Byodo-In_temple_at_Valley_of_the_Temples_Memorial_Park.jpg?width=800", cap: "밸리 오브 더 템플스 메모리얼 파크 내 사원 전경" },
+        { src: W + "Byodo-In_Temple._Hawaii._(15077583556).jpg?width=800", cap: "푸른 잔디와 열대 나무에 둘러싸인 사원" },
+        { src: W + "Bridge_at_entrance_to_Byodo-in_Temple_-_panoramio.jpg?width=800", cap: "사원 경내로 들어서는 입구 다리" },
+        { src: W + "Koi_at_Byodo-In_Temple%2C_Oahu.JPG?width=800", cap: "연못을 가득 메운 형형색색 비단잉어 떼" },
+        { src: W + "Koi_Pond_%40_Byodo-In_Temple_(15402918187).jpg?width=800", cap: "평화로운 분위기의 뵤도인 사원 잉어 연못" },
+        { src: W + "Meditation_pavillion_(8622725037).jpg?width=800", cap: "연못가에서 쉬어갈 수 있는 명상 정자" },
+        { src: W + "Statue_of_the_Lotus_Buddha_at_Byodo-In_Temple.jpg?width=800", cap: "본당 내부에 모셔진 대형 금빛 아미타불 좌상" },
+      ],
+    },
+    {
+      title: "카일루아 비치 파크",
+      badge: "에메랄드 백사장 · 무료 주차·샤워",
+      hours: "공원 04:00–24:00 · 주차장·화장실 05:00–22:00 (연중무휴)",
+      fee: "입장·주차 전 연령 무료",
+      img: W + "Kailua_Beach_(4674122318).jpg?width=800",
+      imgQuery: "Kailua Beach Park Oahu Hawaii turquoise water Mokulua",
+      officialUrl: "https://www.honolulu.gov/dpr/park-closure-hours/",
+      review: "산호초 없이 고운 흰 모래와 에메랄드빛 잔잔한 바다, 화장실·샤워기·그늘 잔디밭·무료 주차장까지 완벽히 갖춰 영유아 가족에게 라니카이보다 훨씬 편한 최고의 비치입니다.",
+      mapUrl: M + "Kailua+Beach+Park+Oahu+Hawaii",
+      bullets: [
+        "바닥이 고운 백사장으로 완만하게 깊어지고 오전에는 잔잔해 만 2·5세 물놀이 최상",
+        "화장실·야외 샤워기·그늘진 잔디밭·피크닉 테이블·라이프가드(08:00–18:30) 완비",
+        "입구 앞 칼라파와이 마켓에서 샌드위치·커피를 사서 그늘 잔디 피크닉 추천",
+        "주말·연말에는 10시 이후 주차 만차 — 09:00–09:30 이전 도착 권장",
+      ],
+      details: [
+        "운영시간·휴무: 공원은 04:00–24:00, 주차장·화장실·샤워실은 05:00–22:00 개방(크리스마스 포함 연중무휴), 라이프가드는 매일 08:00–18:30 상주합니다.",
+        "이동·주차: 숙소에서 차량 약 31분(16.2마일, Pali Hwy 경유) 소요되며 공원 내 무료 공영 주차장이 여러 곳 있습니다(오전 9시 반 이전 도착 추천).",
+        "유모차 활용: 공원 잔디밭과 화장실·피크닉 구역까지 포장 보도가 이어지므로 백사장 진입 직전 그늘진 잔디밭에 베이스캠프를 잡으면 짐 이동이 매우 편합니다.",
+        "오전 방문 추천: 오후로 갈수록 동부 무역풍이 강해져 모래가 날리고 체감 수온이 내려갈 수 있으므로 오전 2–3시간 물놀이 후 카일루아 타운(차량 5분) 점심 코스가 이상적입니다.",
+        "준비물: 바람막이, 비치타월, 모래놀이 장난감, 여벌 옷을 챙기세요.",
+      ],
+      gallery: [
+        { src: W + "Kailua_Beach_(4674122318).jpg?width=800", cap: "에메랄드빛 바다와 고운 백사장이 펼쳐진 카일루아 비치" },
+        { src: W + "Kailua_Beach_lifeguard_tower_at_sunset.jpg?width=800", cap: "카일루아 비치 파크의 라이프가드 타워와 해변" },
+        { src: W + "Ka'ihekauila_(9215889526).jpg?width=800", cap: "카일루아 비치 파크 해변의 하와이 전통 카누" },
+        { src: W + "Ocean_view_from_Kailua%2C_Oahu.jpg?width=800", cap: "맑고 잔잔한 카일루아 바다 풍경" },
+        { src: W + "View_of_Kailua_Bay_(27217112054).jpg?width=800", cap: "드넓게 이어진 카일루아 베이 해안선" },
+        { src: W + "-View_of_Kailua_and_the_Mokulua_Islands%2C_Oahu_(27217135504).jpg?width=800", cap: "카일루아 해변과 앞바다의 모쿨루아 쌍둥이 섬" },
+        { src: W + "Mokulua_Islands%2C_Oahu_Hawaii.JPG?width=800", cap: "카일루아·라니카이 앞바다에 떠 있는 모쿨루아 섬" },
+        { src: W + "Kailua_Aerial.jpg?width=800", cap: "하늘에서 내려다본 카일루아 비치의 맑은 수색" },
+        { src: W + "Kalapawai_Market%2C_South_Kalaheo_Ave%2C_Kailua_(503418)_(18967348544).jpg?width=800", cap: "카일루아 비치 파크 입구의 명소 칼라파와이 마켓" },
+      ],
+    },
+    {
+      title: "마카푸우 등대 트레일",
+      badge: "유모차 포장 트레일 · 12월 고래 관찰",
+      hours: "동절기(12월) 매일 07:00–18:45 (365일 연중무휴)",
+      fee: "입장·주차 전 연령 무료",
+      img: W + "Makapu'u_Lighthouse_from_hiking_trail.JPG?width=800",
+      imgQuery: "Makapuu Point Lighthouse Trail Oahu Hawaii whales",
+      officialUrl: "https://dlnr.hawaii.gov/dsp/hiking/oahu/makapuu-point-lighthouse-trail/",
+      review: "왕복 3.2km 전 구간이 아스팔트로 포장되어 유모차를 밀고 정상 전망대까지 오를 수 있으며, 12월에는 붉은 지붕 등대 너머로 혹등고래를 찾는 재미가 쏠쏠합니다.",
+      mapUrl: M + "Makapu'u+Point+Lighthouse+Trail+Oahu",
+      bullets: [
+        "왕복 2마일(3.2km) 전 구간 아스팔트 포장도로로 유모차 하이킹 가능",
+        "11–5월 혹등고래 회유 시즌 — 트레일 중간 고래 관찰 포인트·망원경 활용",
+        "입장료·주차료 무료, 크리스마스(12/25) 포함 365일 연중무휴 개방",
+        "화장실·매점·그늘 없음 — 출발 전 화장실 다녀오고 식수·모자 필수",
+      ],
+      details: [
+        "운영시간·휴무: 동절기(노동절 다음 날–3/31) 매일 07:00–18:45 개방하며 크리스마스 포함 365일 무료 이용 가능합니다.",
+        "이동·주차: 숙소에서 차량 약 27분(14마일, H-1 E → HI-72 경유), 전용 무료 주차장을 이용합니다. 차량 절도 주의 구역이므로 차 안에 짐을 절대 보이지 않게 두세요.",
+        "화장실·그늘 주의: 트레일 입구와 정상 모두 화장실·매점·나무 그늘이 전혀 없습니다. 인근 샌디 비치나 하와이 카이 상가에서 화장실을 미리 다녀오고 식수를 충분히 챙기세요.",
+        "유모차·강풍 팁: 지속적인 오르막(고도차 약 150m)이므로 하산 시 유모차 손목 스트랩을 꼭 착용하고, 정상은 바람이 강하므로 턱끈 있는 모자·바람막이·선크림을 준비해 오전 07:30–09:00 방문을 추천합니다.",
+        "소요 시간·안전: 아이들과 천천히 왕복 1.5–2시간 소요됩니다. 등대 자체는 출입 금지이며 절벽 아래 비공식 샛길(타이드풀)은 매우 위험하니 절대 내려가지 마세요.",
+      ],
+      gallery: [
+        { src: W + "Makapu'u_Lighthouse_from_hiking_trail.JPG?width=800", cap: "하이킹 트레일에서 내려다본 붉은 지붕 마카푸우 등대" },
+        { src: W + "View_from_makapu%E2%80%99u_lighthouse_point.jpg?width=800", cap: "정상 전망대에서 바라본 동부 해안과 마나나(래빗) 섬" },
+        { src: W + "Makapu'u_Lighthouse.JPG?width=800", cap: "푸른 바다 절벽 위에 자리한 1909년 건립 마카푸우 등대" },
+        { src: W + "Makapu'u_Point_lighthouse_(2)_(46507456711).jpg?width=800", cap: "마카푸우 포인트 절벽과 에메랄드빛 파도" },
+        { src: W + "Makapuu_Point_Lighthouse%2C_Oahu%2C_Hawaii_-_panoramio.jpg?width=800", cap: "트레일 정상에서 감상하는 마카푸우 등대 클로즈업" },
+        { src: W + "A153%2C_Oahu%2C_Hawaii%2C_USA%2C_Makapu'u_Point%2C_lighthouse%2C_2007.JPG?width=800", cap: "카이위 해안 절벽과 마카푸우 등대 전경" },
+        { src: W + "Makapu%CA%BBu_Point_Hawaii.JPG?width=800", cap: "마카푸우 포인트 해안선과 깎아지른 절벽" },
+        { src: W + "Koko_Head_crater_and_Kaiwi_shoreline_from_Makapuu_trail%2C_Oahu%2C_Hawaii_-_panoramio.jpg?width=800", cap: "트레일에서 조망하는 코코 헤드 분화구와 카이위 해안" },
+        { src: W + "Koko_Head_crater_and_Kaiwi_shoreline_from_Makapuu_trail%2C_Oahu%2C_Hawaii_-_panoramio_(1).jpg?width=800", cap: "오르막길에서 뒤돌아본 남동부 해안 파노라마" },
+      ],
+    },
+    {
+      title: "진주만 국립 기념관",
+      badge: "역사 기념관 · 보트 예약 $1/인",
+      hours: "매일 07:00–17:00 (보트 08:00–15:30 · 12/25·1/1 휴무)",
+      fee: "비지터 센터 무료 · 보트 예약 $1/인(유아 포함) · 주차 $7",
+      img: W + "USS_Arizona_Memorial%2C_Pearl_Harbor%2C_Honolulu%2C_HI_-_52264431290.jpg?width=800",
+      imgQuery: "Pearl Harbor National Memorial USS Arizona Memorial Oahu",
+      officialUrl: "https://www.nps.gov/valr/planyourvisit/hours.htm",
+      review: "태평양 전쟁의 역사를 생생히 만나는 오아후 대표 사적지로, 미 해군 보트를 타고 침몰한 USS 애리조나함 위의 순백 기념관을 방문하는 경험이 인상적입니다.",
+      mapUrl: M + "Pearl+Harbor+National+Memorial+Honolulu",
+      bullets: [
+        "비지터 센터·전시관 2곳·기록영화 전원 무료, USS 애리조나 보트 예약 수수료 $1/인",
+        "구명조끼 정원 규정상 만 5세·만 2세도 반드시 1인 1티켓(Recreation.gov) 예약 필수",
+        "불투명 가방 반입 금지 — 기저귀·물티슈는 투명 지퍼백에 담아 유모차 하단 반입",
+        "해군 보트·기념관 내 유모차 반입 불가 (극장 앞 보관 + 아기띠 착용 필수)",
+      ],
+      details: [
+        "운영시간·휴무: 매일 07:00–17:00(USS 애리조나 보트 08:00–15:30, 12:00–13:00 휴항), 추수감사절·크리스마스 당일(12/25)·신정(1/1) 휴무(12/24 정상 운영)입니다.",
+        "이동·주차: 숙소에서 차량 약 21분(12.3마일, 출근 시간대 30–40분) 소요되며 주차비 1일 $7(주차장 내 QR 결제)입니다.",
+        "가방·유모차 규정: 백팩·기저귀 가방 등 불투명 가방 반입이 엄격히 금지됩니다(입구 유료 보관소 이용 가능). 기저귀·물티슈·여벌 옷은 투명 지퍼백에 담아 유모차 하단에 넣으면 반입 가능하며, 보트 탑승 시 유모차는 극장 앞에 세우고 아기띠를 사용하세요.",
+        "추천 동선: 예약 1시간 전 도착 → 무료 전시관 2곳 관람 → 10분 전 극장 체크인 → 23분 기록영화 → 해군 보트·애리조나 기념관(약 45분) 순으로 총 2–2.5시간 소요됩니다.",
+        "식음료·에티켓: 실내·보트·기념관에는 물만 반입 가능하며, 추모 공간이므로 정숙을 유지하고 Recreation.gov 예약 QR코드를 미리 캡처해 두세요.",
+      ],
+      gallery: [
+        { src: W + "USS_Arizona_Memorial%2C_Pearl_Harbor%2C_Honolulu%2C_HI_-_52264431290.jpg?width=800", cap: "진주만 바다 위에 떠 있는 USS 애리조나 기념관" },
+        { src: W + "USS_Arizona_Memorial_(10764991403).jpg?width=800", cap: "침몰한 애리조나함 선체 위에 세워진 순백의 기념관" },
+        { src: W + "USS_Arizona_Memorial%2C_Pearl_Harbor%2C_Oahu.jpg?width=800", cap: "푸른 하늘과 어우러진 USS 애리조나 기념관 전경" },
+        { src: W + "Pearl_Harbor_Visitor_Center_is_the_entry_point_of_the_Pearl_Harbor_National_Memorial.jpg?width=800", cap: "진주만 국립 기념관 비지터 센터와 애리조나 기념관" },
+        { src: W + "USS_Arizona_Memorial_from_the_boat.JPG?width=800", cap: "미 해군 셔틀 보트에서 바라본 기념관 모습" },
+        { src: W + "USS_Arizona_Memorial_from_the_tour_boat.JPG?width=800", cap: "보트로 접근하며 만나는 USS 애리조나 기념관" },
+        { src: W + "USS_Arizona_memorial_list_of_names_at_Pearl_Harbor.jpg?width=800", cap: "희생자들의 이름이 새겨진 기념관 내부 추모의 벽" },
+        { src: W + "USS_Arizona_from_USS_Arizona_Memorial%2C_Pearl_Harbor%2C_Honolulu%2C_HI_-_52263949251.jpg?width=800", cap: "기념관 아래 수면으로 보이는 애리조나함 잔해" },
+        { src: W + "USS_Arizona_Memorial_Flag%2C_Pearl_Harbor%2C_Oahu.jpg?width=800", cap: "기념관에 휘날리는 성조기" },
+        { src: W + "Arizona_Memorial_With_USS_Missouri_1.jpg?width=800", cap: "애리조나 기념관 너머로 보이는 USS 미주리 전함" },
+      ],
+    },
+    {
+      title: "호놀룰루 미술관 (Honolulu Museum of Art)",
+      badge: "숙소 키 혜택(성인1+자녀 무료)",
+      hours: "수·목·토·일 10–18시 / 금 10–21시 (월·화·12/25 휴관)",
+      fee: "일반 성인 $25 · 만 18세 이하 무료 · 숙소 키 성인 1+자녀 무료!",
+      img: W + "Honolulu_Museum_of_Art_-_entrance_veranda.JPG?width=800",
+      imgQuery: "Honolulu Museum of Art HoMA courtyard Monet Van Gogh",
+      officialUrl: "https://honolulumuseum.org/",
+      review: "Aston Waikiki Sunset 객실 키 혜택으로 성인 1명 요금($25)만으로 모네·고흐·고갱 명화와 아름다운 야외 중정을 유모차로 쾌적하게 누리는 품격 있는 실내 코스입니다.",
+      mapUrl: M + "Honolulu+Museum+of+Art+900+S+Beretania+St",
+      bullets: [
+        "숙소 어메니티 피 혜택: 성인 1명 + 만 18세 미만 자녀 전원 무료 (4인 가족 성인 1명분만 결제)",
+        "모네 〈수련〉, 반 고흐 〈밀밭〉, 세잔, 고갱 등 인상주의 거장 원화 소장",
+        "오픈에어 야외 중정(중앙·아시아·지중해식) 구조로 아이가 답답할 때 바로 야외 휴식 가능",
+        "숙소에서 차량 9–10분(3.1마일), 전 구역 유모차 친화 & 무료 유모차 대여 가능",
+      ],
+      details: [
+        "운영시간·휴무: 수·목·토·일 10:00–18:00, 금 10:00–21:00 운영하며 매주 월·화요일과 12/25·1/1 휴관합니다(12/24·12/31은 16:00 조기 마감).",
+        "입장료·숙소 혜택: 일반 성인 $25, 만 18세 이하 무료입니다. Aston Waikiki Sunset 어메니티 피 혜택(성인 1+만 18세 미만 자녀 무료)을 적용하면 성인 1명분($25)만 결제하면 됩니다(체크인 시 프런트 이용 방법 확인 권장).",
+        "이동·주차: 숙소에서 차량 9–10분 거리이며, 본관 뒤 HoMA 아트 스쿨 주차장(1111 Victoria St, 카드 전용, 시간당 $3·일 최대 $8 / 입장객 발리데이션 여부 입구 확인)을 이용합니다.",
+        "추천 동선: 개관(10:00) 또는 수·목 오후 방문 → 인상주의 명화실 → 아시아·하와이 컬렉션 → 야외 HoMA 카페(11:00–15:00) 순으로 1.5–2시간 관람을 추천합니다.",
+        "주의사항: 백팩·큰 가방·우산은 안내 데스크에 보관해야 하며 외부 음식·음료 반입 금지(플래시 없는 촬영은 대부분 허용)입니다.",
+      ],
+      gallery: [
+        { src: W + "Honolulu_Museum_of_Art_-_entrance_veranda.JPG?width=800", cap: "하와이·스페인 식민지 양식의 미술관 정면 베란다" },
+        { src: W + "Honolulu_Academy_of_Arts.jpg?width=800", cap: "열대 정원과 어우러진 호놀룰루 미술관 외관" },
+        { src: "https://hawaiitravelwithkids.com/wp-content/uploads/2020/01/Asian-Courtyard-at-Honolulu-Museum-of-Art.jpg", cap: "평화로운 분위기의 미술관 내부 야외 아시아 중정" },
+        { src: W + "Claude_Monet_-_Water_Lilies%2C_1917-1919.JPG?width=800", cap: "대표 소장품 클로드 모네 〈수련〉(1917–1919)" },
+        { src: W + "Vincent_van_Gogh%2C_Wheat_Field%2C_June_1888%2C_Oil_on_canvas.jpg?width=800", cap: "대표 소장품 빈센트 반 고흐 〈밀밭〉(1888)" },
+        { src: W + "Paul_C%C3%A9zanne_-_'Un_Clos'_('A_Close')%2C_c._1890.JPG?width=800", cap: "대표 소장품 폴 세잔 〈울타리 안〉(c. 1890)" },
+        { src: W + "Paul_Gauguin_(1848-1903)_-_Lomg-term_anonymous_loan_to_the_Honolulu_Academy_of_Arts.JPG?width=800", cap: "폴 고갱의 남태평양 유화 소장품" },
+        { src: W + "'La_Grande_Penelope'%2C_bronze_sculpture_by_--Antoine_Bourdelle--%2C_1912%2C_--Honolulu_Academy_of_Arts--.jpg?width=800", cap: "앙투안 부르델의 청동 조각 〈위대한 페넬로페〉" },
+        { src: W + "Aloha_wear_labels_from_the_Honolulu_Museum_of_Art.jpg?width=800", cap: "하와이 지역 문화를 보여주는 알로하 셔츠 컬렉션" },
+      ],
+    }
+  ];
+
+  window.TIPS_DATA.events = [
+    {
+      title: "Honolulu City Lights (호놀룰루 시청)",
+      badge: "12월 필수 야경 · 전 구역 무료",
+      when: "12/5 개막 – 12/30 매일 · 야외 점등 18:00– / 시청 내부 07:45–22:00",
+      fee: "전 구역 무료 · 시영 주차장 무료",
+      img: W + "Christmas_Tree_%40_Honolulu_City_Lights_(5272804675).jpg?width=800",
+      imgQuery: "Honolulu City Lights Shaka Santa Christmas tree Honolulu Hale",
+      officialUrl: "https://www.honolulucitylights.org/faq",
+      review: "21피트 샤카 산타·투투 멜레, 50피트 대형 트리, 시청 내부 캐릭터 트리 전시까지 12월 하와이에서만 만날 수 있는 압도적 규모의 무료 크리스마스 축제입니다.",
+      mapUrl: M + "Honolulu+Hale+530+S+King+St+Honolulu",
+      bullets: [
+        "21피트 샤카 산타·투투 멜레 분수대 조형물과 50피트 공식 크리스마스 트리 야경",
+        "호놀룰루 시청(Honolulu Hale) 내부 중정의 수십 개 테마·캐릭터 트리 전시 필수 관람",
+        "12/6–12/30 매일 18:00–21:00 시빅 센터 잔디광장 푸드 벤더 운영",
+        "숙소에서 차량 11–13분(3.7마일), Frank F. Fasi 시영 주차장 무료 이용",
+      ],
+      details: [
+        "운영시간·일정: 12/5 개막 후 12/30까지 매일 야외 광장 08:00–22:00(조명 점등 약 18:00–익일 06:00), 시청 내부 트리·리스 전시 07:45–22:00, 푸드 벤더 18:00–21:00 운영됩니다.",
+        "이동·주차: 숙소에서 차량 11–13분 거리이며 Frank F. Fasi Municipal Parking Lot(Beretania St→Alapaʻi St 좌측 진입)이 무료입니다. 주말·12/20–24는 만차가 빠르므로 평일 방문을 권장합니다.",
+        "황금 도착 시간: 17:45–18:15 일몰 직전에 도착하면 무료 주차 확보가 쉽고, 샤카 산타 앞에서 밝을 때 한 컷·18:00 점등 후 야경 한 컷을 모두 담을 수 있습니다.",
+        "유모차·복장: 시청 앞 광장과 내부 중정이 모두 평지라 유모차 이동이 쾌적합니다. 12월 저녁 바람이 선선할 수 있어 아이들 얇은 가디건을 챙기세요.",
+        "저녁 해결: 잔디광장 로컬 푸드 트럭·부스에서 간편하게 저녁이나 간식을 먹으며 피크닉 분위기를 즐길 수 있습니다.",
+      ],
+      gallery: [
+        { src: W + "Christmas_Tree_%40_Honolulu_City_Lights_(5272804675).jpg?width=800", cap: "호놀룰루 시티 라이츠 50피트 공식 크리스마스 트리" },
+        { src: W + "2014_Honolulu_City_Lights_Christmas_Tree_(15992775429).jpg?width=800", cap: "밤하늘 아래 화려하게 점등된 호놀룰루 시청 대형 트리" },
+        { src: W + "%22Shaka_Santa%22_with_Tutu_Mele_and_Turtle_with_drinks_(2853850017).jpg?width=800", cap: "분수대에 앉은 샤카 산타·투투 멜레와 거북이 조형물" },
+        { src: W + "Shaka_Santa_(2853849657).jpg?width=800", cap: "하와이식 샤카(Shaka) 인사를 건네는 21피트 샤카 산타" },
+        { src: W + "Mr_and_Mrs_SantaClaus.jpg?width=800", cap: "호놀룰루 시청 앞 인기 포토존 산타 부부" },
+        { src: W + "Christmas_Tree_%26_Honolulu_Hale_(5288750203).jpg?width=800", cap: "호놀룰루 시청(Honolulu Hale) 외관과 트리 야경" },
+        { src: W + "Mele_Kalikimaka_Blocks_(6615771201).jpg?width=800", cap: "대형 Mele Kalikimaka 알파벳 블록 포토존" },
+        { src: W + "Hau'oli_Makahiki_Hou_Blocks_(5272807061).jpg?width=800", cap: "하와이어 새해 인사 Hauoli Makahiki Hou 블록" },
+        { src: W + "Honolulu_City_Lights_Parade_2012_(8328159507).jpg?width=800", cap: "개막일 밤을 장식하는 일렉트릭 라이트 퍼레이드" },
+        { src: W + "Honolulu_City_Lights_(11701935453).jpg?width=800", cap: "호놀룰루 시티 라이츠 야외 테마 조명 전시" },
+      ],
+    },
+    {
+      title: "힐튼 금요일 밤 불꽃놀이 (12/18 · 12/25)",
+      badge: "확정 일정 · 매주 금 19:45 무료",
+      when: "12/18(금) & 12/25(금) 19:45 (약 5–10분간)",
+      fee: "해변·라군 산책로 관람 전 연령 무료",
+      img: "https://hiltonhawaiianvillage.com/wp-content/uploads/2025/05/fireworks-from-the-beach-1600x1000-r1.jpg",
+      imgQuery: "Hilton Hawaiian Village Friday Night Fireworks Waikiki",
+      officialUrl: "https://hiltonhawaiianvillage.com/friday-night-fireworks/",
+      review: "여행 기간 중 두 번(12/18 학회 종료일 & 12/25 크리스마스 밤) 모두 무료로 만나는 와이키키 밤하늘의 하이라이트 불꽃 쇼입니다.",
+      mapUrl: M + "Duke+Kahanamoku+Beach+Hilton+Hawaiian+Village",
+      bullets: [
+        "2026년 12/18(금)·12/25(금) 19:45 발사 확정 (약 5–10분, 기상 악화 시 취소 가능)",
+        "대부분 명소가 문을 닫는 12/25 크리스마스 밤을 채우는 최고의 무료 이벤트",
+        "최고 관람 명당: 듀크 카하나모쿠 라군 잔디·해변 또는 무료 주차 가능한 매직 아일랜드",
+        "만 2세 폭음 대비 유아용 귀마개 또는 라군 뒤쪽·매직 아일랜드 원거리 관람 추천",
+      ],
+      details: [
+        "일정·요금: 매주 금요일 19:45(12/18, 12/25 해당) 발사되며, 비투숙객도 해변과 라군 산책로에서 무료 관람할 수 있습니다.",
+        "이동·주차: 숙소에서 도보 33–34분(1.5마일)으로 아이 동반 도보는 길므로 우버/리프트를 추천합니다. 힐튼 주차장은 셀프 $72.25로 매우 비싸므로 차량 이용 시 매직 아일랜드 무료 주차장(원거리 관람)을 활용하세요.",
+        "자리 확보·소음 팁: 19:15 전 돗자리를 펴고 간식을 먹이며 대기하면 좋습니다. 해변 바로 앞은 폭음이 크므로 만 2세 아이가 놀라지 않도록 귀마개를 챙기거나 라군 뒤쪽 잔디에서 관람하세요.",
+        "귀가 정체 회피: 19:55 종료 직후 우버 호출과 인파가 몰리므로 리조트 카페에서 20분 쉬었다 이동하거나 포트 드루시 방면으로 걸어나가 호출하면 훨씬 빠릅니다.",
+        "안전 팁: 야간 해변 조명이 어두우므로 만 5세 아이에게 야광 팔찌를 채워두면 미아 방지에 효과적입니다.",
+      ],
+      gallery: [
+        { src: "https://hiltonhawaiianvillage.com/wp-content/uploads/2025/05/fireworks-from-the-beach-1600x1000-r1.jpg", cap: "힐튼 하와이안 빌리지 해변 위로 터지는 금요 불꽃놀이" },
+        { src: W + "Waikiki_Hilton_Fireworks_(4608140598).jpg?width=800", cap: "와이키키 밤하늘을 수놓는 힐튼 금요일 불꽃놀이" },
+        { src: W + "Waikiki_Hilton_Fireworks_(4607532157).jpg?width=800", cap: "바다 수면에 반사되는 힐튼 불꽃놀이 장관" },
+        { src: W + "Waikiki_Hilton_Fireworks_(4607529911).jpg?width=800", cap: "힐튼 하와이안 빌리지 앞바다 금요 불꽃 쇼" },
+        { src: W + "Duke_Kahanamoku_Lagoon_in_Waikiki_(21987935366).jpg?width=800", cap: "불꽃놀이 인기 관람 명당 듀크 카하나모쿠 라군" },
+        { src: W + "Hilton_Waikiki_Hawaii._(16545672009).jpg?width=800", cap: "힐튼 리조트 앞 듀크 카하나모쿠 비치와 라군 전경" },
+        { src: W + "Rainbow_Tower.jpg?width=800", cap: "불꽃 발사 지점 바로 옆 상징적 레인보우 타워" },
+        { src: W + "Lagoon_Tower_Night_(30551030651).jpg?width=800", cap: "불꽃놀이 전후로 아름다운 힐튼 라군 타워 야경" },
+        { src: W + "Hilton_Hawaiian_Village_from_sea%2C_Rainbow_tower_-_panoramio.jpg?width=800", cap: "바다에서 바라본 힐튼 하와이안 빌리지와 레인보우 타워" },
+        { src: W + "DukesLagoon4.jpg?width=800", cap: "가족 단위 관람객이 모이는 듀크 라군 해변 산책로" },
+      ],
+    },
+    {
+      title: "알라모아나 센터 산타 포토 & 홀리데이 쇼",
+      badge: "50피트 빅 산타 · 12/24까지",
+      when: "산타 포토 –12/24 · 홀리데이 훌라 매일 15:00 (12/25 휴무)",
+      fee: "빅 산타·훌라 쇼·편지쓰기 무료 (산타 포토 패키지 유료)",
+      img: "https://aloha-state-daily-img.imgix.net/Articles/ala-moana-center-big-santa-2026.jpg?ixlib=js-3.8.0&q=75&auto=compress&fm=webp",
+      imgQuery: "Ala Moana Center Big Santa Christmas holiday Honolulu",
+      officialUrl: "https://www.alamoanacenter.com/en/events/performances/",
+      review: "마카이 주차장 위의 50피트 초대형 빅 산타, 4층 산타 할레 포토존, 3층 산타 우체통과 매일 오후 3시 홀리데이 훌라 쇼까지 아이들과 크리스마스 기분을 만끽하는 곳입니다.",
+      mapUrl: M + "Ala+Moana+Center+Honolulu",
+      bullets: [
+        "50피트 빅 산타(마카이 주차 데크) 상시 전시 — 길 건너 매직 아일랜드 입구에서 전신 샷 추천",
+        "4층 Hoʻokipa Terrace 산타 포토(–12/24): 12/12–23 10:00–21:00(일 –20:00), 12/24 –18:00",
+        "3층 마우카 윙 어린이 놀이터 옆 무료 산타 편지 쓰기(Letters to Santa) & 1층 무료 선물 포장",
+        "1층 센터스테이지 매일 15:00 홀리데이 훌라 쇼 (12/25 센터 전체 휴무)",
+      ],
+      details: [
+        "운영시간·휴무: 12/4–23 월–토 10:00–21:00(일 20:00), 크리스마스 이브(12/24) 09:00–18:00 단축 영업, 크리스마스 당일(12/25) 휴무입니다.",
+        "이동·주차: 숙소에서 차량 5–7분(1.9마일), 대형 무료 주차장을 이용합니다(오후 혼잡 시 Mauka ʻEwa 주차타워 추천).",
+        "산타 포토 예약 팁: 낮잠 전 오전 10:00–11:30 타임슬롯을 Where Is Santa에서 사전 예약하면 만 2세 아이 컨디션이 좋고 대기 시간이 짧습니다.",
+        "Pet Night 주의: 12/14–15(16:00–21:00)는 반려동물 촬영 시간(Pet Night)이므로 강아지를 무서워하는 아이라면 해당 시간대를 피하세요.",
+        "무료 혜택: 1층 Guest Services에서 당일 영수증 제시 시 최대 3개까지 무료 선물 포장을 제공합니다.",
+      ],
+      gallery: [
+        { src: "https://aloha-state-daily-img.imgix.net/Articles/ala-moana-center-big-santa-2026.jpg?ixlib=js-3.8.0&q=75&auto=compress&fm=webp", cap: "알라모아나 센터 마카이 주차 데크 위 50피트 빅 산타" },
+        { src: "https://i.ytimg.com/vi/-vjK6NO8P4U/maxresdefault.jpg", cap: "알라모아나 대로를 내려다보는 빅 산타 전경" },
+        { src: "https://brookfieldproperties-ala-moana-center-prod.web.arc-cdn.net/resizer/v2/https%3A%2F%2Fcloudfront-us-east-1.images.arcpublishing.com%2Fbrookfieldproperties%2FQHFDOLDT6REXLL75DWQYH74EOE.jpg?smart=true&auth=64d5618d975698e562b27bd5ef7bce5c46853177efe0820ca8c94abc1fce1434", cap: "알라모아나 센터 공식 빅 산타 홀리데이 프로모션" },
+        { src: "https://media-production.lp-cdn.com/cdn-cgi/image/format=auto,quality=85,fit=scale-down,width=1280/https://media-production.lp-cdn.com/media/210f1fd6-130b-4697-948b-ce2a38098c53", cap: "연말 분위기로 꾸며진 알라모아나 센터" },
+        { src: W + "Performance_at_Ala_Moana_CenterStage_(5275038283).jpg?width=800", cap: "대형 크리스마스 트리 앞 센터스테이지 홀리데이 공연" },
+        { src: W + "Performance_at_Ala_Moana_CenterStage_(5275644868).jpg?width=800", cap: "연말 시즌 알라모아나 센터스테이지 특별 무대" },
+        { src: W + "Evening_Performance_at_Ala_Moana's_CenterStage_(5275648156).jpg?width=800", cap: "저녁 조명이 켜진 센터스테이지 홀리데이 쇼" },
+        { src: "https://cloudfront-us-east-1.images.arcpublishing.com/brookfieldproperties/SL2V3YARNRH2VJLZSLS4B2HZ7I.jpg", cap: "알라모아나 센터스테이지 공식 훌라 공연 모습" },
+      ],
+    },
+    {
+      title: "12/24–25 크리스마스 마트·명소 휴무 총정리",
+      badge: "필독 · 크리스마스 운영 체크",
+      emblem: "12/25",
+      warn: true,
+      when: "12/24(목) 단축·조기마감 / 12/25(금) 주요 마트·명소 대거 휴무",
+      fee: "12/25 정상 개방: 해변·공원·돈키호테(08–22시)·힐튼 불꽃놀이",
+      img: W + "Christmas_in_Waikiki_(5292085521).jpg?width=800",
+      imgQuery: "Waikiki Honolulu Christmas decorations beach Santa",
+      officialUrl: "https://www.donquijotehawaii.com/store-locations",
+      review: "12/25 당일은 코스트코·타깃·푸드랜드·알라모아나·주요 유료 명소가 모두 쉬므로 12/23까지 장보기를 마치고, 당일은 해변·호텔 트리 산책·돈키호테·19:45 힐튼 불꽃놀이로 채우는 것이 정답입니다.",
+      mapUrl: M + "Don+Quijote+Honolulu+801+Kaheka+St",
+      bullets: [
+        "12/25 휴무 마트·몰: 코스트코(주유소 포함), 타깃, 푸드랜드, 알라모아나 센터 전면 휴무",
+        "12/25 정상 영업: 돈키호테 호놀룰루(08:00–22:00), 와이키키 ABC 스토어(대부분 영업), 로열 하와이안 센터",
+        "12/24 이브부터 휴무 주의: 비숍 박물관, 하와이 칠드런스 디스커버리 센터",
+        "12/25 휴무 명소: 동물원, 아쿠아리움, 돌 플랜테이션, 진주만, 하나우마베이, 다이아몬드헤드, 호놀룰루 미술관",
+      ],
+      details: [
+        "12/23(수)까지 장보기 완료: 코스트코(12/24 17시 마감·12/25 휴무), 타깃(12/24 20시 마감·12/25 휴무), 푸드랜드(12/25 휴무)가 모두 닫으므로 숙소용 우유·과일·간식·기저귀는 미리 확보하세요.",
+        "12/25 비상 장보기: 돈키호테 호놀룰루(801 Kaheka St, 숙소 차량 10분)가 12/25 08:00–22:00 정상 영업하며, 세이프웨이(일부 단축)와 와이키키 ABC 스토어도 이용 가능합니다.",
+        "12/24(목) 단축 영업 체크: 알라모아나 센터 09:00–18:00, 돌 플랜테이션 09:30–16:00, 와이메아 밸리 09:00–15:00, 뵤도인 08:30–12:00, 호놀룰루 미술관 –16:00 마감입니다.",
+        "12/25(금) 추천 무료 일정: 오전 카이마나 비치 또는 매직 아일랜드 물놀이 → 오후 와이키키 호텔 로비 크리스마스 트리·모래조각 산책(모아나 서프라이더·쉐라톤·로열 하와이안) → 저녁 19:45 힐튼 금요 불꽃놀이.",
+        "12/25 야간 추천: 호놀룰루 시티 라이츠 야외 조명과 시청 내부 트리 전시도 12/25 정상 개방되어 크리스마스 밤 산책으로 훌륭합니다.",
+      ],
+      gallery: [
+        { src: W + "Christmas_in_Waikiki_(5292085521).jpg?width=800", cap: "12월 25일 크리스마스 당일 화창한 와이키키 풍경" },
+        { src: W + "Christmas_in_Waikiki_(5292686650).jpg?width=800", cap: "연말 장식으로 꾸며진 와이키키 거리" },
+        { src: "https://cache.marriott.com/is/image/marriotts7prod/wi-hnlwi-holiday-entrance-hero-22855:Feature-Hor?wid=1920&fit=constrain", cap: "모아나 서프라이더 호텔의 클래식 크리스마스 입구 장식" },
+        { src: "https://ca-times.brightspotcdn.com/dims4/default/1acafa8/2147483647/strip/true/crop/2048x1155+0+0/resize/1440x812!/quality/75/?url=https%3A%2F%2Fcalifornia-times-brightspot.s3.amazonaws.com%2Fb0%2F13%2Fe23766e5a2c84b846ddde8548350%2Fla-trb-hawaii-waikiki-christmas-pg-20141222-001", cap: "쉐라톤 와이키키 로비의 하와이안 크리스마스 모래 조각 산타" },
+        { src: "https://www.govisithawaii.com/wp-content/uploads/2014/12/waikiki-christmas.jpg", cap: "열대 야자수와 어우러진 와이키키 크리스마스 트리" },
+        { src: "https://waikikitrolley.com/wp-content/uploads/christmas-event-honolulu-2026.webp", cap: "2026년 호놀룰루 연말 크리스마스 이벤트 야경" },
+        { src: "https://i0.wp.com/wanderlustyle.com/wp-content/uploads/2026/07/honolulu-city-lights-mele-kalikimaka-hawaii.jpg", cap: "따뜻한 하와이의 밤을 밝히는 Mele Kalikimaka 조명" },
+        { src: "https://assets.st-note.com/production/uploads/images/166488318/rectangle_large_type_2_e880bb4b96638da1f4bc9f3ee3d940f6.jpeg?width=1200", cap: "알로하 셔츠를 입고 인사하는 하와이 스타일 산타" },
+      ],
+    }
+  ];
+
+  // v22: 전체화면 라이트박스 + 깨진 이미지 카드 자동 숨김 + 구글 이미지·공식 사이트 버튼
+  function openLightbox(photos, startIdx) {
+    if (!photos || !photos.length) return;
+    let cur = Math.max(0, Math.min(startIdx || 0, photos.length - 1));
+    let lb = document.getElementById('lb-overlay');
+    if (!lb) {
+      lb = document.createElement('div');
+      lb.id = 'lb-overlay';
+      lb.className = 'lb-overlay';
+
+      const top = document.createElement('div');
+      top.className = 'lb-top';
+      const counter = document.createElement('span');
+      counter.id = 'lb-counter';
+      counter.className = 'lb-counter';
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.id = 'lb-close';
+      closeBtn.className = 'lb-close';
+      closeBtn.textContent = '✕';
+      closeBtn.setAttribute('aria-label', '닫기');
+      top.appendChild(counter);
+      top.appendChild(closeBtn);
+
+      const stage = document.createElement('div');
+      stage.className = 'lb-stage';
+      const prevBtn = document.createElement('button');
+      prevBtn.type = 'button';
+      prevBtn.id = 'lb-prev';
+      prevBtn.className = 'lb-nav';
+      prevBtn.textContent = '‹';
+      prevBtn.setAttribute('aria-label', '이전');
+      const imgEl = document.createElement('img');
+      imgEl.id = 'lb-img';
+      imgEl.className = 'lb-img';
+      const nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.id = 'lb-next';
+      nextBtn.className = 'lb-nav';
+      nextBtn.textContent = '›';
+      nextBtn.setAttribute('aria-label', '다음');
+      stage.appendChild(prevBtn);
+      stage.appendChild(imgEl);
+      stage.appendChild(nextBtn);
+
+      const capEl = document.createElement('div');
+      capEl.id = 'lb-cap';
+      capEl.className = 'lb-cap';
+
+      lb.appendChild(top);
+      lb.appendChild(stage);
+      lb.appendChild(capEl);
+      document.body.appendChild(lb);
+
+      lb.addEventListener('click', (e) => {
+        if (e.target === lb) lb.classList.remove('open');
+      });
+      closeBtn.addEventListener('click', () => lb.classList.remove('open'));
+    }
+
+    const imgEl = lb.querySelector('#lb-img');
+    const capEl = lb.querySelector('#lb-cap');
+    const cntEl = lb.querySelector('#lb-counter');
+    const prevBtn = lb.querySelector('#lb-prev');
+    const nextBtn = lb.querySelector('#lb-next');
+
+    function show(i) {
+      cur = (i + photos.length) % photos.length;
+      imgEl.src = photos[cur].src;
+      imgEl.alt = photos[cur].cap || '';
+      capEl.textContent = photos[cur].cap || '';
+      cntEl.textContent = (cur + 1) + ' / ' + photos.length;
+      prevBtn.style.display = photos.length > 1 ? '' : 'none';
+      nextBtn.style.display = photos.length > 1 ? '' : 'none';
+    }
+    prevBtn.onclick = (e) => { e.stopPropagation(); show(cur - 1); };
+    nextBtn.onclick = (e) => { e.stopPropagation(); show(cur + 1); };
+    show(cur);
+    lb.classList.add('open');
+  }
+
+  function findExploreItemByTitle(titleText) {
+    if (!titleText || !window.TIPS_DATA) return null;
+    const all = []
+      .concat(window.TIPS_DATA.momKids || [])
+      .concat(window.TIPS_DATA.familyCourses || [])
+      .concat(window.TIPS_DATA.events || []);
+    return all.find((x) => (x.title || x.name) === titleText) || null;
+  }
+
+  function enhanceSheetModal(sheet) {
+    if (!sheet || sheet.dataset.v22Done === '1') return;
+    const h3 = sheet.querySelector('h3');
+    if (!h3) return;
+    const item = findExploreItemByTitle(h3.textContent.trim());
+    if (!item || !Array.isArray(item.gallery) || !item.gallery.length) return;
+    sheet.dataset.v22Done = '1';
+
+    const secBoxes = Array.from(sheet.querySelectorAll('.sec-box'));
+    const galBox = secBoxes.find((b) => {
+      const hd = b.querySelector('.sec-head');
+      return hd && hd.textContent.indexOf('참고 사진') !== -1;
+    });
+
+    let getVisiblePhotos = () => item.gallery.slice();
+
+    if (galBox) {
+      const head = galBox.querySelector('.sec-head');
+      const strip = galBox.querySelector('div[style*="overflow-x"]');
+      if (strip) {
+        const cards = Array.from(strip.children);
+        const refreshCount = () => {
+          const vis = cards.filter((c) => c.style.display !== 'none');
+          if (head) head.textContent = '참고 사진 (' + vis.length + '장 · 좌우 스와이프 · 탭하여 확대)';
+          vis.forEach((c, idx) => {
+            const spans = c.querySelectorAll('span');
+            if (spans.length >= 2) spans[spans.length - 1].textContent = (idx + 1) + ' / ' + vis.length;
+          });
+          if (vis.length === 0) galBox.style.display = 'none';
+        };
+        getVisiblePhotos = () =>
+          cards
+            .map((c, idx) => ({ card: c, photo: item.gallery[idx] }))
+            .filter((x) => x.card.style.display !== 'none' && x.photo)
+            .map((x) => x.photo);
+
+        cards.forEach((card) => {
+          card.style.cursor = 'zoom-in';
+          const img = card.querySelector('img');
+          if (img) {
+            img.loading = 'lazy';
+            img.onerror = () => {
+              card.style.display = 'none';
+              refreshCount();
+            };
+          }
+          card.addEventListener('click', () => {
+            const vis = cards.filter((c) => c.style.display !== 'none');
+            const pos = vis.indexOf(card);
+            openLightbox(getVisiblePhotos(), pos >= 0 ? pos : 0);
+          });
+        });
+        refreshCount();
+      }
+    }
+
+    const hero = sheet.querySelector('.sheet-img');
+    if (hero) {
+      hero.style.cursor = 'zoom-in';
+      hero.addEventListener('click', () => openLightbox(getVisiblePhotos(), 0));
+    }
+
+    const mapLink = sheet.querySelector('a.btn.ocean');
+    if (mapLink && mapLink.parentElement) {
+      const row = mapLink.parentElement;
+      const imgBtn = document.createElement('a');
+      imgBtn.className = 'btn';
+      imgBtn.href = 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(item.imgQuery || (item.title + ' Oahu Hawaii'));
+      imgBtn.target = '_blank';
+      imgBtn.rel = 'noopener noreferrer';
+      imgBtn.textContent = '구글 이미지 더보기 ↗';
+      row.appendChild(imgBtn);
+
+      if (item.officialUrl) {
+        const offBtn = document.createElement('a');
+        offBtn.className = 'btn';
+        offBtn.href = item.officialUrl;
+        offBtn.target = '_blank';
+        offBtn.rel = 'noopener noreferrer';
+        offBtn.textContent = '공식 사이트 ↗';
+        row.appendChild(offBtn);
+      }
+    }
+  }
+
+  if (typeof document !== 'undefined' && typeof MutationObserver !== 'undefined') {
+    const startObserver = () => {
+      const sheet = document.querySelector('.sheet');
+      if (!sheet) return;
+      const obs = new MutationObserver(() => {
+        delete sheet.dataset.v22Done;
+        enhanceSheetModal(sheet);
+      });
+      obs.observe(sheet, { childList: true, subtree: false });
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', startObserver);
+    } else {
+      startObserver();
+    }
+  }
+
+
+
+})();
