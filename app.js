@@ -260,8 +260,8 @@
       ` : ''}
       ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-head">핵심 포인트</div><ul class="sec-list">${item.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul></div>` : ''}
       ${(item.details && item.details.length) ? `<div class="sec-box ${item.warn ? 'warn' : ''}"><div class="sec-head">${item.warn ? '상세 주의사항' : '상세 가이드'}</div><ul class="sec-list">${item.details.map((d) => `<li>${esc(d)}</li>`).join('')}</ul></div>` : ''}
-  ${item.review ? `<div class="sec-box" style="background:rgba(13,148,136,0.06);border-left:3px solid var(--ocean,#0d9488);"><div class="sec-head">추천 이유 · 한줄 후기</div><div style="font-size:13px;line-height:1.55;">${esc(item.review)}</div></div>` : ''}
-      d<iv style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+  ${item.review ? `<div class="sec-box" style="background:rgba(13,148,136,0.06);border-left:3px solid var(--ocean,#0d9488);"><div class="sec-head">추천 이유 · 한줄 후기</div><div style="font-size:13px;line-height:1.55;">${esc(item.review)}</div></div>` : ''}${(item.gallery && item.gallery.length) ? `<div class="sec-box"><div class="sec-head">참고 사진 (${item.gallery.length}장 · 좌우 스와이프)</div><div style="display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:6px;">${item.gallery.map((g, idx) => `<div style="flex:0 0 86%;scroll-snap-align:start;border-radius:10px;overflow:hidden;border:1px solid rgba(0,0,0,0.08);background:#fff;"><img src="${esc(g.src)}" alt="${esc(g.cap || item.title || item.name)}" style="width:100%;height:190px;object-fit:cover;display:block;" onerror="this.style.display='none'"><div style="padding:8px 10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:12px;line-height:1.4;color:#334155;"><span>${esc(g.cap || '')}</span><span style="flex-shrink:0;color:#64748b;font-weight:600;">${idx + 1} / ${item.gallery.length}</span></div></div>`).join('')}</div></div>` : ''}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
         ${item.mapUrl ? `<a class="btn ocean" href="${esc(item.mapUrl)}" target="_blank" rel="noopener noreferrer">Google 지도 열기 ↗</a>` : ''}
       </div>
     `);
@@ -452,7 +452,7 @@
     shell.innerHTML = `
       <div class="seg-bar">
             <button class="seg-item ${state.exploreSub === 'familyCourses' ? 'active' : ''}" data-esub="familyCourses">가족 코스 (${T.familyCourses.length})</button>
-           <button class="seg-item ${state.exploreSub === 'momKids' ? 'active' : ''}" data-esub="momKids">학회(엄마+아이)</button>
+           <button class="seg-item ${state.exploreSub === 'momKids' ? 'active' : ''}" data-esub="momKids">학회(엄마+아이) (${T.momKids.length})</button>
            <button class="seg-item ${state.exploreSub === 'events' ? 'active' : ''}" data-esub="events">12월 행사</button>
       </div>
       ${body}
