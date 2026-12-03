@@ -121,7 +121,7 @@
       {
         title: '하나우마 베이 스노클링',
         badge: '12세 이하 무료 · 48h전 예약',
-        hours: '수–일 06:45–16:00 (월·화·12/25 휴무)',
+        hours: '수–일 07:00–16:00 (마지막 입장 14:00 · 월·화·12/25 휴무)',
         fee: '성인 $25 · 만 5·2세 무료 · 주차 $3(현금)',
         img: W + 'Hanauma_Bay%2C_Oahu%2C_Hawaii%2C_USA2.jpg?width=640',
         mapUrl: M + 'Hanauma+Bay+Nature+Preserve',
@@ -134,7 +134,7 @@
       {
         title: '돌 플랜테이션 (파인애플 기차)',
         badge: '만 2세 무료 · 노스쇼어',
-        hours: '매일 09:30–17:30 (12/24 16시 · 12/25 휴무)',
+        hours: '매일 09:30–17:30 (12/16·24 16시 · 12/25 휴무)',
         fee: '입장 무료 · 기차 성인 $15 / 만 5세 $12.85 / 만 2세 무료',
         img: W + 'Dole_Pineapple_Plantation%2C_Oahu%2C_Hawaii%2C_USA1.jpg?width=640',
         mapUrl: M + 'Dole+Plantation+Wahiawa+HI',
