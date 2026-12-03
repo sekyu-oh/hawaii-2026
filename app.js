@@ -75,6 +75,11 @@
     return true;
   }
 
+  function toMinutes(hhmm) {
+    const [h, m] = String(hhmm || '07:00').split(':').map(Number);
+    return h * 60 + (m || 0);
+  }
+
   function renderEventModal(ev) {
     const badge = ev.type === 'confirmed'
       ? '<span class="badge badge-confirmed">확정·예약</span>'
@@ -159,27 +164,65 @@
         `;
       }).join('');
     } else {
-      const colMin = state.ttMode === 'full' ? '125px' : 'minmax(115px, 1fr)';
-      const gridCols = `56px repeat(${visibleDays.length}, ${colMin})`;
+      const hours = [];
+      for (let h = 7; h <= 20; h++) hours.push(h);
+      const pxPerHour = 44;
+      const startMinBase = 7 * 60;
+      const endMinMax = 21 * 60;
+      const totalHeight = hours.length * pxPerHour;
+      const colMin = state.ttMode === 'full' ? '125px' : 'minmax(112px, 1fr)';
+      const gridCols = `48px repeat(${visibleDays.length}, ${colMin})`;
+
       html += `<div class="timetable-wrap"><div class="tt-grid" style="grid-template-columns:${gridCols};">`;
       html += `<div class="tt-head">시간</div>`;
       visibleDays.forEach((d) => {
-        html += `<div class="tt-head ${d.isOpenDay ? 'is-open-day' : ''}">${esc(d.label)}<div style="font-size:10.5px;font-weight:500;">${esc(d.sub)}</div></div>`;
+        html += `<div class="tt-head ${d.isOpenDay ? 'is-open-day' : ''}">${esc(d.label)}<div style="font-size:10px;font-weight:500;">${esc(d.sub)}</div></div>`;
       });
-      S.slots.forEach((slotLabel, sIdx) => {
-        html += `<div class="tt-time-col">${esc(slotLabel.split(' ')[0])}<div style="font-size:9.5px;font-weight:500;">${esc(slotLabel.split(' ')[1])}</div></div>`;
-        visibleDays.forEach((d) => {
-          const cellEvs = filteredEvents.filter((e) => e.date === d.date && e.slot === sIdx);
-          html += `<div class="tt-cell">${cellEvs.map((ev) => `
-            <button class="tt-block ${ev.type}" data-ev-id="${ev.id}">
-              <span class="tt-block-time">${esc(ev.time)}</span>
-              <span class="tt-block-title">${esc(ev.title)}</span>
+
+      html += `<div class="tt-allday-label">종일</div>`;
+      visibleDays.forEach((d) => {
+        const allDayEvs = filteredEvents.filter((e) => e.date === d.date && e.isAllDay);
+        html += `<div class="tt-allday-cell">${allDayEvs.map((ev) => `
+          <button class="tt-block ${ev.type}" data-ev-id="${ev.id}">
+            <span class="tt-block-title">${esc(ev.title)}</span>
+          </button>
+        `).join('')}</div>`;
+      });
+
+      html += `<div class="tt-time-axis" style="height:${totalHeight}px;">${hours.map((h) => `<div class="tt-hour-label">${String(h).padStart(2, '0')}:00</div>`).join('')}</div>`;
+      visibleDays.forEach((d) => {
+        const timedEvs = filteredEvents
+          .filter((e) => e.date === d.date && !e.isAllDay)
+          .map((e) => {
+            const s = Math.max(startMinBase, toMinutes(e.start));
+            const en = Math.min(endMinMax, Math.max(s + 45, toMinutes(e.end)));
+            return { ev: e, s, en };
+          });
+
+        const blocksHtml = timedEvs.map((item, idx) => {
+          const overlaps = timedEvs.filter((other, oIdx) => oIdx !== idx && item.s < other.en && other.s < item.en);
+          let leftCss = 'left:3px;right:3px;';
+          if (overlaps.length > 0) {
+            const firstOverlapIdx = timedEvs.findIndex((other) => item.s < other.en && other.s < item.en);
+            leftCss = idx === firstOverlapIdx
+              ? 'left:3px;width:calc(50% - 4px);'
+              : 'left:calc(50% + 1px);width:calc(50% - 4px);';
+          }
+          const topPx = ((item.s - startMinBase) / 60) * pxPerHour + 1;
+          const heightPx = Math.max(32, ((item.en - item.s) / 60) * pxPerHour - 2);
+          return `
+            <button class="tt-abs-block ${item.ev.type}" data-ev-id="${item.ev.id}" style="top:${topPx.toFixed(1)}px;height:${heightPx.toFixed(1)}px;${leftCss}">
+              <span class="tt-block-time">${esc(item.ev.time)}</span>
+              <span class="tt-block-title">${esc(item.ev.title)}</span>
             </button>
-          `).join('')}</div>`;
-        });
+          `;
+        }).join('');
+
+        html += `<div class="tt-day-col" style="height:${totalHeight}px;">${blocksHtml}</div>`;
       });
+
       html += `</div></div>
-      <div class="card-meta" style="margin-top:8px;">일정 블록을 터치하면 예약 정보·주의사항·Google 지도 길찾기가 열립니다.</div>`;
+      <div class="card-meta" style="margin-top:8px;">07:00–20:00 시간대별 타임테이블입니다. 블록을 누르면 예약 정보·Google 지도가 열립니다.</div>`;
     }
 
     mainEl.innerHTML = html;
