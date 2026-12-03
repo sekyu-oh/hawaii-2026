@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>하와이 가족 여행 2026 (12/14–12/27)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-top">
+      <div>
+        <h1 class="brand-title">하와이 가족 여행 2026</h1>
+        <p class="brand-sub">12/14–12/27 (13박 14일) · Aston Waikiki Sunset 2510호</p>
+      </div>
+      <span class="badge badge-info">모바일 가이드</span>
+    </div>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="search" id="search-input" class="search-input" placeholder="일정, 주유, 바베큐, 식당, 카시트 등 통합 검색..." autocomplete="off">
+      <button type="button" id="search-clear" class="search-clear" aria-label="검색어 지우기">✕</button>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-content"></main>
+
+  <nav class="bottom-nav" aria-label="하단 메뉴">
+    <button type="button" class="nav-tab active" data-tab="schedule">
+      <span class="nav-tab-icon">📅</span><span>일정표</span>
+    </button>
+    <button type="button" class="nav-tab" data-tab="events">
+      <span class="nav-tab-icon">🌺</span><span>행사·코스</span>
+    </button>
+    <button type="button" class="nav-tab" data-tab="dining">
+      <span class="nav-tab-icon">🍽️</span><span>식당·팁</span>
+    </button>
+    <button type="button" class="nav-tab" data-tab="driving">
+      <span class="nav-tab-icon">🚗</span><span>렌트·운전</span>
+    </button>
+    <button type="button" class="nav-tab" data-tab="hotel">
+      <span class="nav-tab-icon">🏨</span><span>숙소·준비</span>
+    </button>
+  </nav>
+
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div id="modal-body" class="modal-sheet"></div>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <script src="schedule-data.js"></script>
+  <script src="tips-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
