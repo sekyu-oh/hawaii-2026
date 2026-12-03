@@ -6,7 +6,7 @@
     tab: 'schedule',
     calMode: 'grid',
     activeDate: '12/14',
-    exploreSub: 'momKids',
+    exploreSub: 'familyCourses',
     driveSub: 'hertz',
     hotelSub: 'hotel',
     diningArea: '전체',
@@ -260,7 +260,8 @@
       ` : ''}
       ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-head">핵심 포인트</div><ul class="sec-list">${item.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul></div>` : ''}
       ${(item.details && item.details.length) ? `<div class="sec-box ${item.warn ? 'warn' : ''}"><div class="sec-head">${item.warn ? '상세 주의사항' : '상세 가이드'}</div><ul class="sec-list">${item.details.map((d) => `<li>${esc(d)}</li>`).join('')}</ul></div>` : ''}
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+  ${item.review ? `<div class="sec-box" style="background:rgba(13,148,136,0.06);border-left:3px solid var(--ocean,#0d9488);"><div class="sec-head">추천 이유 · 한줄 후기</div><div style="font-size:13px;line-height:1.55;">${esc(item.review)}</div></div>` : ''}
+      d<iv style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
         ${item.mapUrl ? `<a class="btn ocean" href="${esc(item.mapUrl)}" target="_blank" rel="noopener noreferrer">Google 지도 열기 ↗</a>` : ''}
       </div>
     `);
@@ -414,6 +415,7 @@
             <ul class="e-bullets">
               ${(item.bullets || []).map((b) => `<li>${esc(b)}</li>`).join('')}
             </ul>
+          ${item.review ? `<div style="margin-top:8px;padding:7px 9px;background:rgba(13,148,136,0.07);border-left:3px solid var(--ocean,#0d9488);border-radius:6px;font-size:12px;line-height:1.45;"><strong>추천 이유 · 후기:</strong> ${esc(item.review)}</div>` : ''}
           </div>
         </div>
         <div class="e-foot">
@@ -449,9 +451,9 @@
 
     shell.innerHTML = `
       <div class="seg-bar">
-        <button class="seg-item ${state.exploreSub === 'momKids' ? 'active' : ''}" data-esub="momKids">학회(엄마+아이)</button>
-        <button class="seg-item ${state.exploreSub === 'familyCourses' ? 'active' : ''}" data-esub="familyCourses">가족 코스 (9)</button>
-        <button class="seg-item ${state.exploreSub === 'events' ? 'active' : ''}" data-esub="events">12월 행사</button>
+            <button class="seg-item ${state.exploreSub === 'familyCourses' ? 'active' : ''}" data-esub="familyCourses">가족 코스 (${T.familyCourses.length})</button>
+           <button class="seg-item ${state.exploreSub === 'momKids' ? 'active' : ''}" data-esub="momKids">학회(엄마+아이)</button>
+           <button class="seg-item ${state.exploreSub === 'events' ? 'active' : ''}" data-esub="events">12월 행사</button>
       </div>
       ${body}
     `;
