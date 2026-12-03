@@ -257,6 +257,7 @@
       },
       {
         area: '와이키키·카파훌루', name: '츠루톤탄 와이키키',
+        img: W + 'Curry_Udon_%40_Tsurutontan_%40_Roppongi_(13621767843).jpg?width=640',
         hours: '매일 11:30–21:30', badge: '키즈 메뉴 · 쾌적한 실내', emblem: '우동',
         mapUrl: M + 'Tsurutontan+Royal+Hawaiian+Center',
         bullets: ['로열 하와이안 센터 B동 3층 실내 매장', '전용 Hawaii Kids Menu 운영'],
@@ -295,6 +296,7 @@
       },
       {
         area: '알라모아나·카카아코', name: '지오바니 새우트럭 카카아코',
+        img: W + 'Shrimp_Scampi_(6434894099).jpg?width=640',
         hours: '일–목 11:00–20:00 · 금·토 21:00', badge: '실내 냉방 · 하프 플레이트', emblem: '슈림프',
         mapUrl: M + '458+Keawe+St+Honolulu+HI',
         bullets: ['H마트 2층 푸드홀 · 주차 1시간 무료', '아이용 하프($9.50)·핫도그($6) 주문 가능'],
@@ -341,6 +343,7 @@
       },
       {
         area: '다이아몬드헤드·동부', name: '부츠 앤 키모스 (카일루아)',
+        img: W + 'Macadamia_nut_pancakes_-Raina_Huang_from_Instagram_(cropped).jpg?width=640',
         hours: '월·목·금 08:00–13:00 · 토·일 14:00 (화·수 휴무)', badge: '마카다미아 팬케이크', emblem: '브런치',
         mapUrl: M + '1020+Keolu+Dr+Kailua+HI',
         bullets: ['바나나 마카다미아 넛 팬케이크 + 키즈메뉴', '대기 매우 김 → 온라인 픽업 주문 강력 추천'],
@@ -348,6 +351,7 @@
       },
       {
         area: '다이아몬드헤드·동부', name: '칼라파와이 마켓 (카일루아/와이마날로)',
+        img: W + 'Kalapawai_Market%2C_South_Kalaheo_Ave%2C_Kailua_(503418)_(18967348544).jpg?width=640',
         hours: '매일 06:00–20:00 (델리 06:30–18:00)', badge: '비치 피크닉 · 무료 주차', emblem: '델리',
         mapUrl: M + '306+S+Kalaheo+Ave+Kailua+HI',
         bullets: ['샌드위치·포케·피자·커피 + 화장실·야외석', '카일루아 비치 도보권 & 씨라이프 파크 인근'],
@@ -355,6 +359,7 @@
       },
       {
         area: '노스쇼어·PCC 방면', name: '지오바니 새우트럭 (카후쿠/할레이바)',
+        img: W + "Spicy_Shrimp_from_Giovanni's_shrimp_truck_(16774638669).jpg?width=640",
         hours: '카후쿠 10:30–18:30 · 할레이바 10:30–17:00', badge: '갈릭 슈림프 · 현금 권장', emblem: '슈림프',
         mapUrl: M + '56-505+Kamehameha+Hwy+Kahuku+HI',
         bullets: ['스캠피 $18.50 · 아이용 하프($9.50)·핫도그($6)', '야외 피크닉 테이블 · 물티슈 필수 지참'],
@@ -378,6 +383,7 @@
       },
       {
         area: '노스쇼어·PCC 방면', name: '쿠아 아이나 버거 (할레이바)',
+        img: W + 'Kua-aina_cheeseburger.jpg?width=640',
         hours: '평일 11:00–17:00 · 주말 11:00–20:00 (12/25 휴무)', badge: '아보카도 버거 · 감자튀김', emblem: '버거',
         mapUrl: M + '66-160+Kamehameha+Hwy+Haleiwa+HI',
         bullets: ['라바록 그릴 버거 + 얇고 바삭한 슈스트링 프라이', '전화(808-637-6067) 사전 포장 가능'],
