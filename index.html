@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Aloha 2026 · 하와이 가족 여행 가이드</title>
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
   <header class="topbar">
@@ -55,8 +55,9 @@
   <div id="toast" class="toast"></div>
   <script>window.onerror=function(m,u,l,c){var s=document.getElementById('app-shell');if(s)s.innerHTML+='<div style="padding:12px;color:#b00;font-size:13px;word-break:break-all;">ERR: '+m+' @ '+u+':'+l+':'+c+'</div>';};</script>
   
-  <script src="schedule-data.js?v=12"></script>
-  <script src="tips-data.js?v=12"></script>
-  <script src="app.js?v=12<"/script>
+  <script src="schedule-data.js?v=13" onerror="document.getElementById('app-shell').innerHTML+='<p style=color:red>LOAD FAIL: schedule-data.js</p>'"></script>
+  <script src="tips-data.js?v=13" onerror="document.getElementById('app-shell').innerHTML+='<p style=color:red>LOAD FAIL: tips-data.js</p>'"></script>
+  <script src="app.js?v=13" onerror="document.getElementById('app-shell').innerHTML+='<p style=color:red>LOAD FAIL: app.js</p>'"></script>
+  <script>if(!document.getElementById('app-shell').innerHTML.trim()){document.getElementById('app-shell').innerHTML='<p style=padding:16px;color:red>EMPTY: S='+!!window.SCHEDULE_DATA+' T='+!!window.TIPS_DATA+'</p>';}</script>
 </body>
 </html>
