@@ -166,7 +166,7 @@
     } else {
       const hours = [];
       for (let h = 7; h <= 20; h++) hours.push(h);
-      const pxPerHour = 44;
+      const pxPerHour = 32;
       const startMinBase = 7 * 60;
       const endMinMax = 21 * 60;
       const totalHeight = hours.length * pxPerHour;
@@ -179,20 +179,10 @@
         html += `<div class="tt-head ${d.isOpenDay ? 'is-open-day' : ''}">${esc(d.label)}<div style="font-size:10px;font-weight:500;">${esc(d.sub)}</div></div>`;
       });
 
-      html += `<div class="tt-allday-label">종일</div>`;
-      visibleDays.forEach((d) => {
-        const allDayEvs = filteredEvents.filter((e) => e.date === d.date && e.isAllDay);
-        html += `<div class="tt-allday-cell">${allDayEvs.map((ev) => `
-          <button class="tt-block ${ev.type}" data-ev-id="${ev.id}">
-            <span class="tt-block-title">${esc(ev.title)}</span>
-          </button>
-        `).join('')}</div>`;
-      });
-
       html += `<div class="tt-time-axis" style="height:${totalHeight}px;">${hours.map((h) => `<div class="tt-hour-label">${String(h).padStart(2, '0')}:00</div>`).join('')}</div>`;
       visibleDays.forEach((d) => {
         const timedEvs = filteredEvents
-          .filter((e) => e.date === d.date && !e.isAllDay)
+          .filter((e) => e.date === d.date)
           .map((e) => {
             const s = Math.max(startMinBase, toMinutes(e.start));
             const en = Math.min(endMinMax, Math.max(s + 45, toMinutes(e.end)));
@@ -209,7 +199,7 @@
               : 'left:calc(50% + 1px);width:calc(50% - 4px);';
           }
           const topPx = ((item.s - startMinBase) / 60) * pxPerHour + 1;
-          const heightPx = Math.max(32, ((item.en - item.s) / 60) * pxPerHour - 2);
+          const heightPx = Math.max(26, ((item.en - item.s) / 60) * pxPerHour - 2);
           return `
             <button class="tt-abs-block ${item.ev.type}" data-ev-id="${item.ev.id}" style="top:${topPx.toFixed(1)}px;height:${heightPx.toFixed(1)}px;${leftCss}">
               <span class="tt-block-time">${esc(item.ev.time)}</span>
