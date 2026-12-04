@@ -1,12 +1,13 @@
-const CACHE_NAME = 'aloha-2026-v35';
+const CACHE_NAME = 'aloha-2026-v36';
 const ASSETS = [
   './',
   './index.html',
-  './schedule-data.js?v=35',
-  './explore-data.js?v=35',
-  './dining-tips-data.js?v=35',
-  './shopping-data.js?v=35',
-  './guidebook-data.js?v=35'
+  './schedule-data.js?v=36',
+  './explore-data.js?v=36',
+  './dining-tips-data.js?v=36',
+  './shopping-data.js?v=36',
+  './guidebook-data.js?v=36',
+  './phrases-data.js?v=36'
 ];
 
 self.addEventListener('install', (event) => {
