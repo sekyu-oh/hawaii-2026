@@ -10,6 +10,8 @@
     driveSub: 'hertz',
     hotelSub: 'hotel',
     shopSub: 'instant',
+    shopInstantCat: '전체',
+    shopGrocCat: '전체',
     diningArea: '전체',
     packCat: '전체',
     diningChipScroll: 0,
@@ -114,7 +116,7 @@
         <h3 style="margin:0;font-size:17px;">전체 통합 검색</h3>
         <button class="btn" id="sheet-close">닫기</button>
       </div>
-      <input type="search" id="modal-search-inp" class="inp" placeholder="코스트코, 쿠키, 마카다미아, 불꽃놀이, 주유, 바베큐, 우동..." autocomplete="off">
+      <input type="search" id="modal-search-inp" class="inp" placeholder="코스트코, 아지노모토, 람부탄, 샤윌, 왕자님카레, 쿠키, 바베큐..." autocomplete="off">
       <div id="modal-search-res" style="margin-top:10px;"></div>
     `);
     document.getElementById('sheet-close').addEventListener('click', closeSheet);
@@ -149,7 +151,8 @@
         ['쇼핑 · 득템', shop.mustBuys || []]
       ].forEach(([label, arr]) => {
         arr.forEach((it) => {
-          const hay = (it.title || it.name || '') + ' ' + (it.area || '') + ' ' + (it.review || '') + ' ' + (it.bullets || []).join(' ') + ' ' + (it.details || []).join(' ');
+          const tblTxt = (it.table && it.table.rows) ? it.table.rows.map((r) => r.join(' ')).join(' ') : '';
+          const hay = (it.title || it.name || '') + ' ' + (it.area || '') + ' ' + (it.group || '') + ' ' + (it.review || '') + ' ' + (it.bullets || []).join(' ') + ' ' + (it.details || []).join(' ') + ' ' + tblTxt;
           if (hay.toLowerCase().includes(kw)) {
             hits.push({ cat: label, title: it.title || it.name, sub: (it.bullets || [])[0] || '', action: () => renderInfoModal(it) });
           }
@@ -266,6 +269,7 @@
         </div>
       ` : ''}
       ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-head">핵심 포인트</div><ul class="sec-list">${item.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul></div>` : ''}
+      ${(item.table && item.table.rows && item.table.rows.length) ? `<div class="sec-box"><div class="sec-head">${esc(item.table.title || '품목별 상세 가격 & 가이드')} (← 좌우 스크롤)</div><div class="tbl-wrap"><table><thead><tr>${item.table.headers.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${item.table.rows.map((r) => `<tr>${r.map((c, ci) => `<td>${ci === 0 ? `<strong>${esc(c)}</strong>` : esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>` : ''}
       ${(item.details && item.details.length) ? `<div class="sec-box ${item.warn ? 'warn' : ''}"><div class="sec-head">${item.warn ? '상세 주의사항' : '상세 가이드'}</div><ul class="sec-list">${item.details.map((d) => `<li>${esc(d)}</li>`).join('')}</ul></div>` : ''}
       ${item.review ? `<div class="sec-box" style="background:rgba(13,148,136,0.06);border-left:3px solid var(--ocean,#0d9488);"><div class="sec-head">추천 이유 · 한줄 후기</div><div style="font-size:13px;line-height:1.55;">${esc(item.review)}</div></div>` : ''}${(item.gallery && item.gallery.length) ? `<div class="sec-box"><div class="sec-head">참고 사진 (${item.gallery.length}장 · 좌우 스와이프)</div><div style="display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:6px;">${item.gallery.map((g, idx) => `<div style="flex:0 0 86%;scroll-snap-align:start;border-radius:10px;overflow:hidden;border:1px solid rgba(0,0,0,0.08);background:#fff;"><img src="${esc(g.src)}" alt="${esc(g.cap || item.title || item.name)}" style="width:100%;height:190px;object-fit:cover;display:block;" onerror="this.style.display='none'"><div style="padding:8px 10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:12px;line-height:1.4;color:#334155;"><span>${esc(g.cap || '')}</span><span style="flex-shrink:0;color:#64748b;font-weight:600;">${idx + 1} / ${item.gallery.length}</span></div></div>`).join('')}</div></div>` : ''}
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
@@ -660,21 +664,37 @@
 
   function renderShopping() {
     const shop = T.shopping || {};
-    const instant = shop.instant || [];
-    const groceries = shop.groceries || [];
+    const instantAll = shop.instant || [];
+    const groceriesAll = shop.groceries || [];
     const gifts = shop.gifts || [];
     const mustBuys = shop.mustBuys || [];
+
+    const instantCats = ['전체', '코스트코', '로컬·유기농 마트', '한·일식·도보권'];
+    const grocCats = ['전체', '하와이 과일', 'BBQ·풀키친·마트'];
+
+    const instantList = state.shopInstantCat === '전체'
+      ? instantAll
+      : instantAll.filter((x) => x.group === state.shopInstantCat);
+    const grocList = state.shopGrocCat === '전체'
+      ? groceriesAll
+      : groceriesAll.filter((x) => x.group === state.shopGrocCat);
 
     let body = '';
     if (state.shopSub === 'instant') {
       body = `
-        <div class="notice-strip"><strong>2510호 풀키친 맞춤:</strong> 오븐·전자레인지·전기밥솥으로 5분 만에 차리는 코스트코·타깃·H마트·푸드랜드 간편식입니다.</div>
-        ${renderCards(instant, 'instant')}
+        <div class="notice-strip"><strong>2510호 풀키친 맞춤:</strong> 각 카드를 탭하면 <strong>품목별 2026 가격·조리법·만 5세/2세 적합도 전체 표</strong>와 다중 사진을 볼 수 있습니다.</div>
+        <div class="chip-strip">
+          ${instantCats.map((c) => `<button class="chip-btn ${state.shopInstantCat === c ? 'active' : ''}" data-sicat="${c}">${c}</button>`).join('')}
+        </div>
+        ${renderCards(instantList, 'instant')}
       `;
     } else if (state.shopSub === 'groceries') {
       body = `
-        <div class="notice-strip warn"><strong>12/25 성탄절 장보기 주의:</strong> 코스트코·타깃·푸드랜드는 휴무! 대량 장보기는 12/23–24 오전에 마치고, 12/25 비상 구매는 <strong>돈키호테(08:00–22:00)</strong>를 이용하세요.</div>
-        ${renderCards(groceries, 'groceries')}
+        <div class="notice-strip warn"><strong>12/25 성탄절 장보기 주의:</strong> 코스트코·타깃·푸드랜드·홀푸드·니지야 휴무! 12/24 오후 5시 전 완료, 당일은 <strong>돈키호테(08–22)·세이프웨이</strong>를 이용하세요.</div>
+        <div class="chip-strip">
+          ${grocCats.map((c) => `<button class="chip-btn ${state.shopGrocCat === c ? 'active' : ''}" data-sgcat="${c}">${c}</button>`).join('')}
+        </div>
+        ${renderCards(grocList, 'groceries')}
       `;
     } else if (state.shopSub === 'gifts') {
       body = `
@@ -690,8 +710,8 @@
 
     shell.innerHTML = `
       <div class="seg-bar cols-4">
-        <button class="seg-item ${state.shopSub === 'instant' ? 'active' : ''}" data-ssub="instant">간편식 (${instant.length})</button>
-        <button class="seg-item ${state.shopSub === 'groceries' ? 'active' : ''}" data-ssub="groceries">과일·재료 (${groceries.length})</button>
+        <button class="seg-item ${state.shopSub === 'instant' ? 'active' : ''}" data-ssub="instant">간편식 (${instantAll.length})</button>
+        <button class="seg-item ${state.shopSub === 'groceries' ? 'active' : ''}" data-ssub="groceries">과일·재료 (${groceriesAll.length})</button>
         <button class="seg-item ${state.shopSub === 'gifts' ? 'active' : ''}" data-ssub="gifts">선물 (${gifts.length})</button>
         <button class="seg-item ${state.shopSub === 'mustBuys' ? 'active' : ''}" data-ssub="mustBuys">득템 (${mustBuys.length})</button>
       </div>
@@ -700,7 +720,13 @@
     shell.querySelectorAll('[data-ssub]').forEach((b) => b.addEventListener('click', () => {
       state.shopSub = b.dataset.ssub; render();
     }));
-    bindCards({ instant, groceries, gifts, mustBuys });
+    shell.querySelectorAll('[data-sicat]').forEach((b) => b.addEventListener('click', () => {
+      state.shopInstantCat = b.dataset.sicat; render();
+    }));
+    shell.querySelectorAll('[data-sgcat]').forEach((b) => b.addEventListener('click', () => {
+      state.shopGrocCat = b.dataset.sgcat; render();
+    }));
+    bindCards({ instant: instantList, groceries: grocList, gifts, mustBuys });
   }
 
   function render() {
