@@ -21,6 +21,7 @@
     diningChipScroll: 0,
     packChipScroll: 0,
     dateJumpScroll: 0,
+    stripScrolls: {},
     checks: {}
   };
 
@@ -33,6 +34,17 @@
   const sheetBg = document.getElementById('sheet-bg');
   const sheetBody = document.getElementById('sheet-body');
   const toastEl = document.getElementById('toast');
+
+
+  function bindStripScroll(el, key) {
+    if (!el) return;
+    if (typeof state.stripScrolls[key] === 'number') {
+      el.scrollLeft = state.stripScrolls[key];
+    }
+    el.addEventListener('scroll', () => {
+      state.stripScrolls[key] = el.scrollLeft;
+    }, { passive: true });
+  }
 
   function showToast(msg) {
     toastEl.textContent = msg;
@@ -598,11 +610,18 @@
       { id: 'crossCompare', label: '교차 비교' }
     ];
 
+    const renderSum = (box) => box ? `
+      <div class="gb-sum-card">
+        <div class="gb-sum-head">📌 ${esc(box.title)}</div>
+        <ul class="gb-sum-list">${box.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
+      </div>
+    ` : '';
+
     let content = '';
     if (sub === 'domesticPkg') {
       const ot = G.domesticPkg.optionsTable;
       content = `
-        <div class="notice-strip">${esc(G.domesticPkg.intro)}</div>
+        ${renderSum(G.domesticPkg.summaryBox)}
         ${renderGuideAccordion(G.domesticPkg.items)}
         <div class="e-card" style="padding:12px;">
           <h3 class="e-title" style="font-size:14.5px;margin-bottom:8px;">${esc(ot.title)}</h3>
@@ -616,13 +635,13 @@
       `;
     } else if (sub === 'globalBooks') {
       content = `
-        <div class="notice-strip">${esc(G.globalBooks.intro)}</div>
+        ${renderSum(G.globalBooks.summaryBox)}
         ${renderGuideAccordion(G.globalBooks.items)}
       `;
     } else if (sub === 'domesticBooks') {
       const D = G.domesticBooks;
       content = `
-        <div class="notice-strip">${esc(D.intro)}</div>
+        ${renderSum(D.summaryBox)}
         <div class="e-card" style="padding:12px;">
           <h3 class="e-title" style="font-size:14.5px;margin-bottom:6px;">국내 가이드북 권역 나누기 3가지 패턴</h3>
           ${D.patterns.map((p) => `<div class="gb-pat"><strong>${esc(p.name)}</strong><div>${esc(p.desc)}</div></div>`).join('')}
@@ -664,7 +683,7 @@
     } else if (sub === 'globalTours') {
       const ct = G.globalTours.compareTable;
       content = `
-        <div class="notice-strip">${esc(G.globalTours.intro)}</div>
+        ${renderSum(G.globalTours.summaryBox)}
         ${renderGuideAccordion(G.globalTours.items)}
         <div class="e-card" style="padding:12px;">
           <h3 class="e-title" style="font-size:14.5px;margin-bottom:8px;">${esc(ct.title)}</h3>
@@ -679,7 +698,7 @@
     } else {
       const C = G.crossCompare;
       content = `
-        <div class="notice-strip">${esc(C.intro)}</div>
+        ${renderSum(C.summaryBox)}
         <div class="gb-sec-label">패키지·가이드북엔 많지만 우리 일정엔 없는 곳 (${C.othersHaveWeSkip.length})</div>
         ${C.othersHaveWeSkip.map((x) => `
           <div class="e-card gb-cmp skip" style="padding:11px 13px;">
@@ -700,7 +719,7 @@
     }
 
     return `
-      <div class="gb-subbar">
+      <div class="gb-subbar" id="gb-subbar">
         ${chips.map((c) => `<button type="button" class="chip-btn ${sub === c.id ? 'active' : ''}" data-gsub="${c.id}">${c.label}</button>`).join('')}
       </div>
       ${content}
@@ -726,7 +745,7 @@
     }
 
     shell.innerHTML = `
-      <div class="seg-bar">
+      <div class="seg-bar cols-4">
         <button class="seg-item ${state.exploreSub === 'familyCourses' ? 'active' : ''}" data-esub="familyCourses">가족 코스 (${T.familyCourses.length})</button>
         <button class="seg-item ${state.exploreSub === 'momKids' ? 'active' : ''}" data-esub="momKids">학회 기간 (${T.momKids.length})</button>
         <button class="seg-item ${state.exploreSub === 'events' ? 'active' : ''}" data-esub="events">12월 행사</button>
@@ -738,10 +757,14 @@
       state.exploreSub = b.dataset.esub; render();
     }));
     if (state.exploreSub === 'guidebook') {
+      const gbBar = document.getElementById('gb-subbar');
+      bindStripScroll(gbBar, 'gbSubbar');
       shell.querySelectorAll('[data-gsub]').forEach((b) => b.addEventListener('click', () => {
+        if (gbBar) state.stripScrolls.gbSubbar = gbBar.scrollLeft;
         state.guideSub = b.dataset.gsub; render();
       }));
       shell.querySelectorAll('[data-gb-id]').forEach((b) => b.addEventListener('click', () => {
+        if (gbBar) state.stripScrolls.gbSubbar = gbBar.scrollLeft;
         const id = b.dataset.gbId;
         state.guideOpen[id] = !state.guideOpen[id];
         render();
@@ -985,7 +1008,7 @@
     if (state.shopSub === 'instant') {
       body = `
         <div class="notice-strip"><strong>2510호 풀키친 맞춤:</strong> 각 카드를 탭하면 <strong>품목별 2026 가격·조리법·만 5세/2세 적합도 전체 표</strong>와 다중 사진을 볼 수 있습니다.</div>
-        <div class="chip-strip">
+        <div class="chip-strip" id="shop-strip-instant">
           ${instantCats.map((c) => `<button class="chip-btn ${state.shopInstantCat === c ? 'active' : ''}" data-sicat="${c}">${c}</button>`).join('')}
         </div>
         ${renderCards(instantList, 'instant')}
@@ -993,7 +1016,7 @@
     } else if (state.shopSub === 'groceries') {
       body = `
         <div class="notice-strip warn"><strong>12/25 성탄절 장보기 주의:</strong> 코스트코·타깃·푸드랜드·홀푸드·니지야 휴무! 12/24 오후 5시 전 완료, 당일은 <strong>돈키호테(08–22)·세이프웨이</strong>를 이용하세요.</div>
-        <div class="chip-strip">
+        <div class="chip-strip" id="shop-strip-groceries">
           ${grocCats.map((c) => `<button class="chip-btn ${state.shopGrocCat === c ? 'active' : ''}" data-sgcat="${c}">${c}</button>`).join('')}
         </div>
         ${renderCards(grocList, 'groceries')}
@@ -1001,7 +1024,7 @@
     } else if (state.shopSub === 'gifts') {
       body = `
         <div class="notice-strip"><strong>처치 곤란 0% 실용·미식 선물:</strong> 받는 사람이 100% 소비·활용하는 선물만 엄선했습니다. <strong>Everything Bagel(양귀비 씨)·생과일·육포 반입 금지!</strong></div>
-        <div class="chip-strip">
+        <div class="chip-strip" id="shop-strip-gifts">
           ${giftCats.map((c) => `<button class="chip-btn ${state.shopGiftCat === c ? 'active' : ''}" data-sgiftcat="${c}">${c}</button>`).join('')}
         </div>
         ${renderCards(giftList, 'gifts')}
@@ -1009,7 +1032,7 @@
     } else {
       body = `
         <div class="notice-strip"><strong>우리 가족 추억 기념 + 저세율(4.712%) 실속 득템:</strong> 2026 각인 오너먼트·그림책부터 와이켈레·세포라·올루카이·폐점 7대 주의까지 총정리했습니다.</div>
-        <div class="chip-strip">
+        <div class="chip-strip" id="shop-strip-deals">
           ${dealCats.map((c) => `<button class="chip-btn ${state.shopDealCat === c ? 'active' : ''}" data-sdealcat="${c}">${c}</button>`).join('')}
         </div>
         ${renderCards(dealList, 'mustBuys')}
@@ -1025,19 +1048,28 @@
       </div>
       ${body}
     `;
+    const shopStripId = state.shopSub === 'instant' ? 'shop-strip-instant'
+      : state.shopSub === 'groceries' ? 'shop-strip-groceries'
+      : state.shopSub === 'gifts' ? 'shop-strip-gifts' : 'shop-strip-deals';
+    const shopStripEl = document.getElementById(shopStripId);
+    bindStripScroll(shopStripEl, shopStripId);
     shell.querySelectorAll('[data-ssub]').forEach((b) => b.addEventListener('click', () => {
       state.shopSub = b.dataset.ssub; render();
     }));
     shell.querySelectorAll('[data-sicat]').forEach((b) => b.addEventListener('click', () => {
+      if (shopStripEl) state.stripScrolls[shopStripId] = shopStripEl.scrollLeft;
       state.shopInstantCat = b.dataset.sicat; render();
     }));
     shell.querySelectorAll('[data-sgcat]').forEach((b) => b.addEventListener('click', () => {
+      if (shopStripEl) state.stripScrolls[shopStripId] = shopStripEl.scrollLeft;
       state.shopGrocCat = b.dataset.sgcat; render();
     }));
     shell.querySelectorAll('[data-sgiftcat]').forEach((b) => b.addEventListener('click', () => {
+      if (shopStripEl) state.stripScrolls[shopStripId] = shopStripEl.scrollLeft;
       state.shopGiftCat = b.dataset.sgiftcat; render();
     }));
     shell.querySelectorAll('[data-sdealcat]').forEach((b) => b.addEventListener('click', () => {
+      if (shopStripEl) state.stripScrolls[shopStripId] = shopStripEl.scrollLeft;
       state.shopDealCat = b.dataset.sdealcat; render();
     }));
     bindCards({ instant: instantList, groceries: grocList, gifts: giftList, mustBuys: dealList });
