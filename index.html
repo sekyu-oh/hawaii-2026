@@ -978,7 +978,181 @@ tr:last-child td { border-bottom: none; }
 .gb-metric small { font-size: 10.5px; color: #64748b; font-weight: 600; }
 .gb-metric strong { font-size: 12.5px; color: #0f172a; font-weight: 800; }
 
-  </style>
+  
+/* v33: 전 페이지 가독성 일괄 개편 (전체 폭 헤더 + 구조화 행 + 가격 배지 + keep-all) */
+.e-card, .sheet, .tbl-wrap, .chk-card, .notice-strip, .gb-sum-card {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.e-head {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+.e-head .e-thumb {
+  width: 68px;
+  height: 68px;
+  border-radius: 11px;
+}
+.e-head .e-emblem {
+  width: 48px;
+  height: 48px;
+  font-size: 12.5px;
+}
+.e-head-info { flex: 1; min-width: 0; }
+.e-head-info .tag-row { margin-bottom: 4px; }
+.e-head-info .tag { line-height: 1.3; white-space: normal; }
+.e-head-info .e-title { font-size: 15.5px; line-height: 1.32; }
+.e-head-info .e-sub { margin-top: 3px; font-size: 12px; line-height: 1.4; }
+
+.sr-list {
+  margin-top: 9px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  overflow: hidden;
+  background: #fbfcfd;
+}
+.sr-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.sr-row:last-child { border-bottom: none; }
+.sr-row:nth-child(even) { background: #fff; }
+.sr-ico {
+  flex-shrink: 0;
+  width: 22px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.45;
+  margin-top: 1px;
+}
+.sr-dot {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ocean);
+  margin-top: 8px;
+  margin-left: 3px;
+  margin-right: 2px;
+}
+.sr-main { flex: 1; min-width: 0; }
+.sr-label {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #075963;
+  background: var(--ocean-soft);
+  border: 1px solid rgba(10, 127, 138, 0.16);
+  border-radius: 6px;
+  padding: 1px 6px;
+  margin-bottom: 3px;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+.sr-text { display: block; color: var(--ink); }
+.sr-text.inline-txt { display: inline; }
+.sr-tip {
+  margin-top: 4px;
+  padding-left: 8px;
+  border-left: 2px solid rgba(10, 127, 138, 0.35);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.hl-price {
+  display: inline-block;
+  background: #fef3c7;
+  color: #92400e;
+  font-weight: 800;
+  font-size: 0.92em;
+  padding: 0 4px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.hl-code {
+  display: inline-block;
+  background: #e2e8f0;
+  color: #0f172a;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88em;
+  font-weight: 700;
+  padding: 0 4px;
+  border-radius: 4px;
+}
+
+.e-review {
+  margin-top: 9px;
+  padding: 8px 10px;
+  background: rgba(13, 148, 136, 0.07);
+  border-left: 3px solid var(--ocean, #0d9488);
+  border-radius: 8px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.e-tbl-toggle {
+  width: 100%;
+  margin-top: 9px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--ocean-border);
+  background: var(--ocean-soft);
+  color: #075963;
+  font-size: 12.5px;
+  font-weight: 800;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+.e-tbl-toggle:active { background: #d2ecee; }
+.e-inline-tbl {
+  margin-top: 7px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow-x: auto;
+  background: #fff;
+}
+.e-inline-tbl table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.e-inline-tbl th, .e-inline-tbl td {
+  padding: 7px 8px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.42;
+}
+.e-inline-tbl th {
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-weight: 800;
+  white-space: nowrap;
+}
+.e-inline-tbl tr:last-child td { border-bottom: none; }
+
+/* 주차 요금표 모바일 최적화 */
+.park-tbl th, .park-tbl td { padding: 8px 7px; font-size: 12px; line-height: 1.45; }
+.park-tbl th:nth-child(1), .park-tbl td:nth-child(1) { width: 27%; }
+.park-tbl th:nth-child(2), .park-tbl td:nth-child(2) { width: 25%; }
+.park-tbl th:nth-child(3), .park-tbl td:nth-child(3) { width: 48%; }
+
+/* 모달 내부 구조화 리스트 여백 보정 */
+.sec-box .sr-list { margin-top: 4px; }
+.sec-box.warn .sr-list { background: rgba(255, 255, 255, 0.65); border-color: var(--coral-border); }
+.sec-box.warn .sr-dot { background: var(--coral); }
+.sec-box.warn .sr-label { background: var(--coral-soft); color: var(--coral); border-color: var(--coral-border); }
+
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -1031,12 +1205,12 @@ tr:last-child td { border-bottom: none; }
     <div id="sheet-body" class="sheet"></div>
   </div>
   <div id="toast" class="toast"></div>
-<script src="schedule-data.js?v=32"></script>
-<script src="tips-data.js?v=32"></script>
-<script src="explore-data.js?v=32"></script>
-<script src="dining-tips-data.js?v=32"></script>
-<script src="shopping-data.js?v=32"></script>
-<script src="guidebook-data.js?v=32"></script>
+<script src="schedule-data.js?v=33"></script>
+<script src="tips-data.js?v=33"></script>
+<script src="explore-data.js?v=33"></script>
+<script src="dining-tips-data.js?v=33"></script>
+<script src="shopping-data.js?v=33"></script>
+<script src="guidebook-data.js?v=33"></script>
 <script>
 (function () {
   const S = window.SCHEDULE_DATA;
@@ -1049,6 +1223,7 @@ tr:last-child td { border-bottom: none; }
     exploreSub: 'familyCourses',
     guideSub: 'domesticPkg',
     guideOpen: { 'dp-hana': true, 'gb-lp': true, 'db-carmore4': true, 'gt-trafalgar': true },
+    cardTblOpen: {},
     driveSub: 'hertz',
     hotelSub: 'hotel',
     shopSub: 'instant',
@@ -1097,6 +1272,51 @@ tr:last-child td { border-bottom: none; }
     return String(str || '').replace(/[&<>"']/g, (m) => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[m]));
+  }
+
+  function fmt(str) {
+    let s = esc(str);
+    s = s.replace(/(\$\d+(?:,\d{3})*(?:\.\d+)?(?:\s*[–\-]\s*\$?\d+(?:,\d{3})*(?:\.\d+)?)?(?:\+|\/(?:lb|oz|개|통|팩|봉|병|박스|인|명|시간|일|회))?)/g, '<span class="hl-price">$1</span>');
+    s = s.replace(/\*\*([^*]+?)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/`([^`]+?)`/g, '<code class="hl-code">$1</code>');
+    return s;
+  }
+
+  function renderStructList(items) {
+    if (!items || !items.length) return '';
+    return `<div class="sr-list">${items.map((raw) => {
+      let s = String(raw || '').trim();
+      let ico = '';
+      const em = s.match(/^([\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{2300}-\u{23FF}]+)\s+/u);
+      if (em) {
+        ico = em[1];
+        s = s.slice(em[0].length);
+      }
+      let label = '';
+      let body = s;
+      const lm = s.match(/^([^:]{2,32}?):\s+([\s\S]+)$/);
+      if (lm && !/\d$/.test(lm[1].trim())) {
+        label = lm[1].trim();
+        body = lm[2].trim();
+      }
+      let mainText = body;
+      let tipText = '';
+      const tm = body.match(/^([\s\S]+?)\s+—\s+([\s\S]+)$/);
+      if (tm) {
+        mainText = tm[1].trim();
+        tipText = tm[2].trim();
+      }
+      return `
+        <div class="sr-row">
+          ${ico ? `<span class="sr-ico">${esc(ico)}</span>` : '<span class="sr-dot"></span>'}
+          <div class="sr-main">
+            ${label ? `<span class="sr-label">${fmt(label)}</span>` : ''}
+            <span class="sr-text${label ? '' : ' inline-txt'}">${fmt(mainText)}</span>
+            ${tipText ? `<div class="sr-tip">↳ ${fmt(tipText)}</div>` : ''}
+          </div>
+        </div>
+      `;
+    }).join('')}</div>`;
   }
 
   function openSheet(html) {
@@ -1292,10 +1512,10 @@ tr:last-child td { border-bottom: none; }
         <div class="kv"><small>장소</small>${esc(ev.place)}</div>
         <div class="kv"><small>상태/예약</small>${esc(ev.booking || '확인')}</div>
       </div>
-      ${(ev.points && ev.points.length) ? `<div class="sec-box"><div class="sec-head">핵심 안내</div><ul class="sec-list">${ev.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
-      ${(ev.bring && ev.bring.length) ? `<div class="sec-box"><div class="sec-head">챙길 것</div><ul class="sec-list">${ev.bring.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
-      ${(ev.tips && ev.tips.length) ? `<div class="sec-box"><div class="sec-head">동선 · 실전 팁</div><ul class="sec-list">${ev.tips.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
-      ${(ev.warn && ev.warn.length) ? `<div class="sec-box warn"><div class="sec-head">꼭 주의할 점</div><ul class="sec-list">${ev.warn.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+      ${(ev.points && ev.points.length) ? `<div class="sec-box"><div class="sec-head">핵심 안내</div>${renderStructList(ev.points)}</div>` : ''}
+      ${(ev.bring && ev.bring.length) ? `<div class="sec-box"><div class="sec-head">챙길 것</div>${renderStructList(ev.bring)}</div>` : ''}
+      ${(ev.tips && ev.tips.length) ? `<div class="sec-box"><div class="sec-head">동선 · 실전 팁</div>${renderStructList(ev.tips)}</div>` : ''}
+      ${(ev.warn && ev.warn.length) ? `<div class="sec-box warn"><div class="sec-head">꼭 주의할 점</div>${renderStructList(ev.warn)}</div>` : ''}
       ${(() => {
         const refs = (ev.exploreRefs || []).map((r) => {
           const list = (window.TIPS_DATA && window.TIPS_DATA[r.sub]) || [];
@@ -1374,10 +1594,10 @@ tr:last-child td { border-bottom: none; }
           ${item.fee ? `<div class="kv"><small>요금 / 가격</small>${esc(item.fee)}</div>` : ''}
         </div>
       ` : ''}
-      ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-head">핵심 포인트</div><ul class="sec-list">${item.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul></div>` : ''}
-      ${(item.table && item.table.rows && item.table.rows.length) ? `<div class="sec-box"><div class="sec-head">${esc(item.table.title || '품목별 상세 가격 & 가이드')} (← 좌우 스크롤)</div><div class="tbl-wrap"><table><thead><tr>${item.table.headers.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${item.table.rows.map((r) => `<tr>${r.map((c, ci) => `<td>${ci === 0 ? `<strong>${esc(c)}</strong>` : esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>` : ''}
-      ${(item.details && item.details.length) ? `<div class="sec-box ${item.warn ? 'warn' : ''}"><div class="sec-head">${item.warn ? '상세 주의사항' : '상세 가이드'}</div><ul class="sec-list">${item.details.map((d) => `<li>${esc(d)}</li>`).join('')}</ul></div>` : ''}
-      ${item.review ? `<div class="sec-box" style="background:rgba(13,148,136,0.06);border-left:3px solid var(--ocean,#0d9488);"><div class="sec-head">추천 이유 · 한줄 후기</div><div style="font-size:13px;line-height:1.55;">${esc(item.review)}</div></div>` : ''}${(item.gallery && item.gallery.length) ? `<div class="sec-box"><div class="sec-head">참고 사진 (${item.gallery.length}장 · 좌우 스와이프)</div><div style="display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:6px;">${item.gallery.map((g, idx) => `<div style="flex:0 0 86%;scroll-snap-align:start;border-radius:10px;overflow:hidden;border:1px solid rgba(0,0,0,0.08);background:#fff;"><img src="${esc(g.src)}" alt="${esc(g.cap || item.title || item.name)}" style="width:100%;height:190px;object-fit:cover;display:block;" onerror="this.style.display='none'"><div style="padding:8px 10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:12px;line-height:1.4;color:#334155;"><span>${esc(g.cap || '')}</span><span style="flex-shrink:0;color:#64748b;font-weight:600;">${idx + 1} / ${item.gallery.length}</span></div></div>`).join('')}</div></div>` : ''}
+      ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-head">핵심 포인트</div>${renderStructList(item.bullets)}</div>` : ''}
+      ${(item.table && item.table.rows && item.table.rows.length) ? `<div class="sec-box"><div class="sec-head">${esc(item.table.title || '품목별 상세 가격 & 가이드')}</div><div class="tbl-wrap"><table><thead><tr>${item.table.headers.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${item.table.rows.map((r) => `<tr>${r.map((c, ci) => `<td>${ci === 0 ? `<strong>${fmt(c)}</strong>` : fmt(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>` : ''}
+      ${(item.details && item.details.length) ? `<div class="sec-box ${item.warn ? 'warn' : ''}"><div class="sec-head">${item.warn ? '상세 주의사항' : '상세 가이드'}</div>${renderStructList(item.details)}</div>` : ''}
+      ${item.review ? `<div class="sec-box" style="background:rgba(13,148,136,0.06);border-left:3px solid var(--ocean,#0d9488);"><div class="sec-head">추천 이유 · 한줄 후기</div><div style="font-size:13px;line-height:1.55;">${fmt(item.review)}</div></div>` : ''}${(item.gallery && item.gallery.length) ? `<div class="sec-box"><div class="sec-head">참고 사진 (${item.gallery.length}장 · 좌우 스와이프)</div><div style="display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:6px;">${item.gallery.map((g, idx) => `<div style="flex:0 0 86%;scroll-snap-align:start;border-radius:10px;overflow:hidden;border:1px solid rgba(0,0,0,0.08);background:#fff;"><img src="${esc(g.src)}" alt="${esc(g.cap || item.title || item.name)}" style="width:100%;height:190px;object-fit:cover;display:block;" onerror="this.style.display='none'"><div style="padding:8px 10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:12px;line-height:1.4;color:#334155;"><span>${esc(g.cap || '')}</span><span style="flex-shrink:0;color:#64748b;font-weight:600;">${idx + 1} / ${item.gallery.length}</span></div></div>`).join('')}</div></div>` : ''}
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
         ${item.mapUrl ? `<a class="btn ocean" href="${esc(item.mapUrl)}" target="_blank" rel="noopener noreferrer">Google 지도 열기 ↗</a>` : ''}
         ${fromSub ? `<button class="btn soft" id="sheet-go-explore">탐험 탭에서 보기 →</button>` : ''}
@@ -1544,36 +1764,61 @@ tr:last-child td { border-bottom: none; }
   }
 
   function renderCards(list, key) {
-    return list.map((item, idx) => `
+    return list.map((item, idx) => {
+      const tid = `${key}-${idx}`;
+      const hasTbl = !!(item.table && item.table.rows && item.table.rows.length);
+      const isTblOpen = !!(hasTbl && state.cardTblOpen[tid]);
+      return `
       <div class="e-card clickable" data-ckey="${key}" data-cidx="${idx}">
-        <div class="e-media">
+        <div class="e-head">
           ${item.img
             ? `<img class="e-thumb" src="${esc(item.img)}" alt="${esc(item.title || item.name)}" loading="lazy" onerror="this.style.display='none'">`
             : item.emblem
               ? `<div class="e-emblem ${item.warn ? 'warn' : ''}">${esc(item.emblem)}</div>`
               : ''}
-          <div class="e-body">
+          <div class="e-head-info">
             <div class="tag-row">
               ${item.badge ? `<span class="tag ${item.warn ? 'coral' : ''}">${esc(item.badge)}</span>` : ''}
               ${item.area ? `<span class="tag sand">${esc(item.area)}</span>` : ''}
             </div>
             <h3 class="e-title">${esc(item.title || item.name)}</h3>
-            ${(item.hours || item.when) ? `<div class="e-sub">${esc(item.hours || item.when)}</div>` : ''}
-            <ul class="e-bullets">
-              ${(item.bullets || []).map((b) => `<li>${esc(b)}</li>`).join('')}
-            </ul>
-          ${item.review ? `<div style="margin-top:8px;padding:7px 9px;background:rgba(13,148,136,0.07);border-left:3px solid var(--ocean,#0d9488);border-radius:6px;font-size:12px;line-height:1.45;"><strong>추천 이유 · 후기:</strong> ${esc(item.review)}</div>` : ''}
+            ${(item.hours || item.when) ? `<div class="e-sub">${fmt(item.hours || item.when)}</div>` : ''}
           </div>
         </div>
+        ${renderStructList(item.bullets || [])}
+        ${hasTbl ? `
+          <button type="button" class="e-tbl-toggle" data-tbl-toggle="${tid}">
+            <span>📊 ${esc(item.table.title || '품목별 상세 가격표')} (${item.table.rows.length}종)</span>
+            <span>${isTblOpen ? '접기 ▲' : '표 펼치기 ▼'}</span>
+          </button>
+          ${isTblOpen ? `
+            <div class="e-inline-tbl" onclick="event.stopPropagation()">
+              <table>
+                <thead><tr>${item.table.headers.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead>
+                <tbody>${item.table.rows.map((r) => `<tr>${r.map((c, ci) => `<td>${ci === 0 ? `<strong>${fmt(c)}</strong>` : fmt(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+              </table>
+            </div>
+          ` : ''}
+        ` : ''}
+        ${item.review ? `<div class="e-review"><strong>추천 이유 · 후기:</strong> ${fmt(item.review)}</div>` : ''}
         <div class="e-foot">
-          <span style="color:var(--ocean);">자세히 보기 →</span>
+          <span style="color:var(--ocean);">자세히 보기${(item.gallery && item.gallery.length) ? ` (사진 ${item.gallery.length}장)` : ''} →</span>
           ${item.mapUrl ? `<a href="${esc(item.mapUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Google 지도 ↗</a>` : ''}
         </div>
       </div>
-    `).join('');
+      `;
+    }).join('');
   }
 
   function bindCards(mapObj) {
+    shell.querySelectorAll('[data-tbl-toggle]').forEach((btn) => btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const tid = btn.dataset.tblToggle;
+      state.cardTblOpen[tid] = !state.cardTblOpen[tid];
+      const y = window.scrollY;
+      render();
+      window.scrollTo(0, y);
+    }));
     shell.querySelectorAll('[data-ckey]').forEach((el) => el.addEventListener('click', () => {
       const item = mapObj[el.dataset.ckey][Number(el.dataset.cidx)];
       if (item) renderInfoModal(item);
@@ -1936,14 +2181,14 @@ tr:last-child td { border-bottom: none; }
     } else if (state.driveSub === 'parking') {
       body = `
         <div class="tbl-wrap">
-          <table>
+          <table class="park-tbl">
             <thead><tr><th>장소</th><th>2026 요금</th><th>핵심 주의사항</th></tr></thead>
             <tbody>
               ${T.parkingTable.map((p) => `
                 <tr>
-                  <td><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer"><strong>${esc(p.place)}</strong></a></td>
-                  <td>${esc(p.fee)}</td>
-                  <td>${esc(p.note)}</td>
+                  <td><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--ocean);text-decoration:none;"><strong>${esc(p.place)} ↗</strong></a></td>
+                  <td>${fmt(p.fee)}</td>
+                  <td>${fmt(p.note)}</td>
                 </tr>
               `).join('')}
             </tbody>
