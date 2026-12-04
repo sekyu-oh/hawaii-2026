@@ -1031,12 +1031,12 @@ tr:last-child td { border-bottom: none; }
     <div id="sheet-body" class="sheet"></div>
   </div>
   <div id="toast" class="toast"></div>
-<script src="schedule-data.js?v=31"></script>
-<script src="tips-data.js?v=31"></script>
-<script src="explore-data.js?v=31"></script>
-<script src="dining-tips-data.js?v=31"></script>
-<script src="shopping-data.js?v=31"></script>
-<script src="guidebook-data.js?v=31"></script>
+<script src="schedule-data.js?v=32"></script>
+<script src="tips-data.js?v=32"></script>
+<script src="explore-data.js?v=32"></script>
+<script src="dining-tips-data.js?v=32"></script>
+<script src="shopping-data.js?v=32"></script>
+<script src="guidebook-data.js?v=32"></script>
 <script>
 (function () {
   const S = window.SCHEDULE_DATA;
@@ -1048,7 +1048,7 @@ tr:last-child td { border-bottom: none; }
     activeDate: '12/14',
     exploreSub: 'familyCourses',
     guideSub: 'domesticPkg',
-    guideOpen: { 'dp-hana': true, 'gb-lp': true, 'gt-trafalgar': true },
+    guideOpen: { 'dp-hana': true, 'gb-lp': true, 'db-carmore4': true, 'gt-trafalgar': true },
     driveSub: 'hertz',
     hotelSub: 'hotel',
     shopSub: 'instant',
@@ -1645,7 +1645,7 @@ tr:last-child td { border-bottom: none; }
     const chips = [
       { id: 'domesticPkg', label: '국내 패키지 (10)' },
       { id: 'globalBooks', label: '해외 가이드북 (6)' },
-      { id: 'domesticBooks', label: '국내 가이드북 (10)' },
+      { id: 'domesticBooks', label: '국내 가이드북 (6+10)' },
       { id: 'globalTours', label: '글로벌 투어 (6)' },
       { id: 'crossCompare', label: '교차 비교' }
     ];
@@ -1726,6 +1726,9 @@ tr:last-child td { border-bottom: none; }
       const D = G.domesticBooks;
       content = `
         ${renderSum(D.summaryBox)}
+        <div class="gb-sec-label">한국어 공개 일차별 추천 코스 6종 (2026 기준)</div>
+        ${D.items && D.items.length ? renderGuideAccordion(D.items) : ''}
+        <div class="gb-sec-label" style="margin-top:16px;">국내 출판 가이드북 10종 (권역·목차 참고 · 본문 세부 일차 웹 미공개)</div>
         <div class="e-card" style="padding:12px;">
           <h3 class="e-title" style="font-size:14.5px;margin-bottom:6px;">국내 가이드북 권역 나누기 3가지 패턴</h3>
           ${D.patterns.map((p) => `<div class="gb-pat"><strong>${esc(p.name)}</strong><div>${esc(p.desc)}</div></div>`).join('')}
