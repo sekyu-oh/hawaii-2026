@@ -206,12 +206,22 @@
     document.getElementById('sheet-copy').addEventListener('click', () => copyText(p.en, '영어 문장을 복사했습니다'));
   }
 
+  const EV_STATUS = {
+    confirmed: { label: '확정', icon: '✅', modalTag: '<span class="tag palm">✅ 확정 일정</span>' },
+    dad: { label: '학회', icon: '🎓', modalTag: '<span class="tag">🎓 아빠 학회 확정</span>' },
+    event: { label: '이벤트', icon: '🎆', modalTag: '<span class="tag plum">🎆 특별 이벤트</span>' },
+    recommended: { label: '추천', icon: '💡', modalTag: '<span class="tag muted">💡 추천 · 고려중</span>' },
+    open: { label: '자유', icon: '🌿', modalTag: '<span class="tag muted">🌿 자유 · 휴식</span>' }
+  };
+
   function renderEventModal(ev) {
+    const st = EV_STATUS[ev.type] || EV_STATUS.open;
     const tagMap = {
-      confirmed: '<span class="tag palm">확정·예약</span>',
-      dad: '<span class="tag">아빠 학회</span>',
-      event: '<span class="tag plum">특별 이벤트</span>',
-      open: '<span class="tag sand">자유·추천</span>'
+      confirmed: st.modalTag,
+      dad: st.modalTag,
+      event: st.modalTag,
+      recommended: st.modalTag,
+      open: st.modalTag
     };
     openSheet(`
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
@@ -296,6 +306,13 @@
           <button class="mode-btn ${state.calMode === 'list' ? 'active' : ''}" data-cmode="list">목록</button>
         </div>
       </div>
+      <div class="cal-legend">
+        <span class="leg-item confirmed">✅ 확정</span>
+        <span class="leg-item dad">🎓 학회</span>
+        <span class="leg-item event">🎆 이벤트</span>
+        <span class="leg-item recommended">💡 추천(고려)</span>
+        <span class="leg-item open">🌿 자유·휴식</span>
+      </div>
     `;
 
     if (state.calMode === 'list') {
@@ -305,21 +322,27 @@
           <div class="e-card" id="list-day-${day.short}">
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <h3 class="e-title">${esc(day.label)} <span style="font-weight:500;color:var(--ink-2);font-size:13px;">· ${esc(day.sub)}</span></h3>
-              ${day.isOpenDay ? '<span class="tag sand">자유 일정</span>' : ''}
+              ${day.isOpenDay ? '<span class="tag muted">추천 구성일</span>' : ''}
             </div>
-            ${dayEvs.map((ev) => `
-              <button class="list-ev-btn ${ev.type}" data-ev-id="${ev.id}">
-                <div class="ev-time">${esc(ev.time)} · ${esc(ev.place)}</div>
-                <div class="ev-title" style="font-size:13.5px;">${esc(ev.title)}</div>
-              </button>
-            `).join('')}
+            ${dayEvs.map((ev) => {
+              const st = EV_STATUS[ev.type] || EV_STATUS.open;
+              return `
+                <button class="list-ev-btn ${ev.type}" data-ev-id="${ev.id}">
+                  <div class="ev-meta-row">
+                    <span class="ev-badge ${ev.type}">${st.icon} ${st.label}</span>
+                    <span class="ev-time">${esc(ev.time)} · ${esc(ev.place)}</span>
+                  </div>
+                  <div class="ev-title" style="font-size:13.5px;">${esc(ev.title)}</div>
+                </button>
+              `;
+            }).join('')}
           </div>
         `;
       }).join('');
     } else {
       const hours = [];
       for (let h = 7; h <= 20; h++) hours.push(h);
-      const pxPerHour = 36;
+      const pxPerHour = 42;
       const startMinBase = 7 * 60;
       const endMinMax = 21 * 60;
       const totalHeight = hours.length * pxPerHour;
@@ -336,7 +359,7 @@
                 .filter((e) => e.date === d.date)
                 .map((e) => {
                   const s = Math.max(startMinBase, toMinutes(e.start));
-                  const en = Math.min(endMinMax, Math.max(s + 50, toMinutes(e.end)));
+                  const en = Math.min(endMinMax, Math.max(s + 55, toMinutes(e.end)));
                   return { ev: e, s, en };
                 });
 
@@ -350,10 +373,14 @@
                     : 'left:calc(50% + 1px);width:calc(50% - 4px);';
                 }
                 const topPx = ((item.s - startMinBase) / 60) * pxPerHour + 1;
-                const heightPx = Math.max(28, ((item.en - item.s) / 60) * pxPerHour - 2);
+                const heightPx = Math.max(36, ((item.en - item.s) / 60) * pxPerHour - 2);
+                const st = EV_STATUS[item.ev.type] || EV_STATUS.open;
                 return `
                   <button class="ev-box ${item.ev.type}" data-ev-id="${item.ev.id}" style="top:${topPx.toFixed(1)}px;height:${heightPx.toFixed(1)}px;${leftCss}">
-                    <span class="ev-time">${esc(item.ev.time)}</span>
+                    <span class="ev-meta-row">
+                      <span class="ev-badge ${item.ev.type}">${st.icon} ${st.label}</span>
+                      <span class="ev-time">${esc(item.ev.time)}</span>
+                    </span>
                     <span class="ev-title">${esc(item.ev.title)}</span>
                   </button>
                 `;
