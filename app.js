@@ -7,6 +7,8 @@
     calMode: 'grid',
     activeDate: '12/14',
     exploreSub: 'familyCourses',
+    guideSub: 'domesticPkg',
+    guideOpen: { 'dp-hana': true, 'gb-lp': true, 'gt-trafalgar': true },
     driveSub: 'hertz',
     hotelSub: 'hotel',
     shopSub: 'instant',
@@ -526,6 +528,185 @@
     }));
   }
 
+  function renderGuideAccordion(items) {
+    const badgeLabel = { stop: '하차', drive: '차창', opt: '선택·자유' };
+    const allOpen = items.length > 0 && items.every((it) => state.guideOpen[it.id]);
+    return `
+      <div class="gb-ctrl-row">
+        <span class="gb-count">총 ${items.length}개 코스 · 탭하면 세로 타임라인 펼침</span>
+        <button type="button" class="gb-all-btn" data-gb-toggle-all="${allOpen ? 'close' : 'open'}">${allOpen ? '모두 접기 ▲' : '모두 펼치기 ▼'}</button>
+      </div>
+      ${items.map((it) => {
+        const isOpen = !!state.guideOpen[it.id];
+        return `
+          <div class="gb-acc ${isOpen ? 'open' : ''}" id="gb-card-${it.id}">
+            <button type="button" class="gb-acc-head" data-gb-id="${it.id}" aria-expanded="${isOpen}">
+              <div class="gb-head-top">
+                <span class="gb-tag">${esc(it.tag)}</span>
+                <span class="gb-caret">${isOpen ? '▲' : '▼'}</span>
+              </div>
+              <div class="gb-head-title">${esc(it.title)}</div>
+              <div class="gb-head-meta">${esc(it.meta)}</div>
+              <div class="gb-head-sum">${esc(it.summary)}</div>
+            </button>
+            ${isOpen ? `
+              <div class="gb-acc-body">
+                <div class="gb-tl">
+                  ${it.steps.map((st) => `
+                    <div class="gb-step">
+                      <span class="gb-dot ${st.badge || 'stop'}"></span>
+                      <div class="gb-step-top">
+                        <span class="gb-step-time">${esc(st.time)}</span>
+                        ${st.zone ? `<span class="gb-zone">${esc(st.zone)}</span>` : ''}
+                        ${st.badge ? `<span class="gb-sbadge ${st.badge}">${badgeLabel[st.badge] || st.badge}</span>` : ''}
+                      </div>
+                      <div class="gb-step-place">${esc(st.place)}</div>
+                      ${st.desc ? `<div class="gb-step-desc">${esc(st.desc)}</div>` : ''}
+                    </div>
+                  `).join('')}
+                </div>
+                ${it.kidsList && it.kidsList.length ? `
+                  <div class="gb-kids-box">
+                    <div class="gb-kids-head">Frommer's 공식 어린이 추천 15선</div>
+                    <div class="gb-kids-chips">${it.kidsList.map((k) => `<span class="gb-kchip">${esc(k)}</span>`).join('')}</div>
+                  </div>
+                ` : ''}
+                ${it.note ? `<div class="gb-note">${esc(it.note)}</div>` : ''}
+                <div class="gb-foot-row">
+                  <div class="gb-src-row">
+                    ${(it.sources || []).map((s) => `<a class="gb-src-link" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a>`).join('')}
+                  </div>
+                  <button type="button" class="gb-close-foot" data-gb-close="${it.id}">접기 ▲</button>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('')}
+    `;
+  }
+
+  function renderGuidebookBody() {
+    const G = window.GUIDEBOOK_DATA;
+    if (!G) return '<div class="e-card">가이드북 데이터를 불러오는 중입니다.</div>';
+    const sub = state.guideSub || 'domesticPkg';
+    const chips = [
+      { id: 'domesticPkg', label: '국내 패키지 (10)' },
+      { id: 'globalBooks', label: '해외 가이드북 (6)' },
+      { id: 'domesticBooks', label: '국내 가이드북 (10)' },
+      { id: 'globalTours', label: '글로벌 투어 (6)' },
+      { id: 'crossCompare', label: '교차 비교' }
+    ];
+
+    let content = '';
+    if (sub === 'domesticPkg') {
+      const ot = G.domesticPkg.optionsTable;
+      content = `
+        <div class="notice-strip">${esc(G.domesticPkg.intro)}</div>
+        ${renderGuideAccordion(G.domesticPkg.items)}
+        <div class="e-card" style="padding:12px;">
+          <h3 class="e-title" style="font-size:14.5px;margin-bottom:8px;">${esc(ot.title)}</h3>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr>${ot.headers.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead>
+              <tbody>${ot.rows.map((r) => `<tr>${r.map((c, ci) => `<td>${ci === 0 ? `<strong>${esc(c)}</strong>` : esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    } else if (sub === 'globalBooks') {
+      content = `
+        <div class="notice-strip">${esc(G.globalBooks.intro)}</div>
+        ${renderGuideAccordion(G.globalBooks.items)}
+      `;
+    } else if (sub === 'domesticBooks') {
+      const D = G.domesticBooks;
+      content = `
+        <div class="notice-strip">${esc(D.intro)}</div>
+        <div class="e-card" style="padding:12px;">
+          <h3 class="e-title" style="font-size:14.5px;margin-bottom:6px;">국내 가이드북 권역 나누기 3가지 패턴</h3>
+          ${D.patterns.map((p) => `<div class="gb-pat"><strong>${esc(p.name)}</strong><div>${esc(p.desc)}</div></div>`).join('')}
+        </div>
+        <div class="gb-sec-label">최신 개정판 5종 (2024–2026)</div>
+        ${D.latest.map((b) => `
+          <div class="e-card" style="padding:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+              <div>
+                <h3 class="e-title" style="font-size:14.5px;">${esc(b.title)}</h3>
+                <div class="e-sub">${esc(b.pub)}</div>
+              </div>
+              <a class="gb-src-link" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">공식/서점 ↗</a>
+            </div>
+            <div class="gb-kids-chips" style="margin-top:8px;">
+              ${b.zones.map((z) => `<span class="gb-zone">${esc(z)}</span>`).join('')}
+            </div>
+            <div class="gb-step-desc" style="margin-top:8px;">${esc(b.courses)}</div>
+          </div>
+        `).join('')}
+        <div class="gb-sec-label">스테디셀러 5종 (2018–2022)</div>
+        <div class="e-card" style="padding:12px;">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>도서명</th><th>권역 구분</th><th>확인된 코스 목차</th></tr></thead>
+              <tbody>
+                ${D.steady.map((b) => `
+                  <tr>
+                    <td><strong><a href="${esc(b.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--ocean);text-decoration:none;">${esc(b.title)} ↗</a></strong><br><small style="color:var(--ink-3);">${esc(b.pub)}</small></td>
+                    <td>${esc(b.zones)}</td>
+                    <td>${esc(b.courses)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    } else if (sub === 'globalTours') {
+      const ct = G.globalTours.compareTable;
+      content = `
+        <div class="notice-strip">${esc(G.globalTours.intro)}</div>
+        ${renderGuideAccordion(G.globalTours.items)}
+        <div class="e-card" style="padding:12px;">
+          <h3 class="e-title" style="font-size:14.5px;margin-bottom:8px;">${esc(ct.title)}</h3>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr>${ct.headers.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead>
+              <tbody>${ct.rows.map((r) => `<tr>${r.map((c, ci) => `<td>${ci === 0 ? `<strong>${esc(c)}</strong>` : esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    } else {
+      const C = G.crossCompare;
+      content = `
+        <div class="notice-strip">${esc(C.intro)}</div>
+        <div class="gb-sec-label">패키지·가이드북엔 많지만 우리 일정엔 없는 곳 (${C.othersHaveWeSkip.length})</div>
+        ${C.othersHaveWeSkip.map((x) => `
+          <div class="e-card gb-cmp skip" style="padding:11px 13px;">
+            <h3 class="e-title" style="font-size:14px;">${esc(x.place)}</h3>
+            <div class="gb-cmp-where">${esc(x.where)}</div>
+            <div class="gb-step-desc" style="margin-top:5px;">${esc(x.note)}</div>
+          </div>
+        `).join('')}
+        <div class="gb-sec-label">우리 일정엔 있지만 패키지·일부 가이드북엔 드문 곳 (${C.weHaveOthersRare.length})</div>
+        ${C.weHaveOthersRare.map((x) => `
+          <div class="e-card gb-cmp pick" style="padding:11px 13px;">
+            <h3 class="e-title" style="font-size:14px;">${esc(x.place)}</h3>
+            <div class="gb-cmp-where">${esc(x.where)}</div>
+            <div class="gb-step-desc" style="margin-top:5px;">${esc(x.note)}</div>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    return `
+      <div class="gb-subbar">
+        ${chips.map((c) => `<button type="button" class="chip-btn ${sub === c.id ? 'active' : ''}" data-gsub="${c.id}">${c.label}</button>`).join('')}
+      </div>
+      ${content}
+    `;
+  }
+
   function renderExplore() {
     let body = '';
     if (state.exploreSub === 'momKids') {
@@ -538,6 +719,8 @@
         <div class="notice-strip warn"><strong>12/25 성탄절 체크:</strong> 유료 관광지는 대부분 휴무입니다. 성탄절 당일은 <strong>카일루아 비치·마카푸우 등대</strong>를 추천합니다.</div>
         ${renderCards(T.familyCourses, 'familyCourses')}
       `;
+    } else if (state.exploreSub === 'guidebook') {
+      body = renderGuidebookBody();
     } else {
       body = renderCards(T.events, 'events');
     }
@@ -545,15 +728,44 @@
     shell.innerHTML = `
       <div class="seg-bar">
         <button class="seg-item ${state.exploreSub === 'familyCourses' ? 'active' : ''}" data-esub="familyCourses">가족 코스 (${T.familyCourses.length})</button>
-        <button class="seg-item ${state.exploreSub === 'momKids' ? 'active' : ''}" data-esub="momKids">학회(엄마+아이) (${T.momKids.length})</button>
+        <button class="seg-item ${state.exploreSub === 'momKids' ? 'active' : ''}" data-esub="momKids">학회 기간 (${T.momKids.length})</button>
         <button class="seg-item ${state.exploreSub === 'events' ? 'active' : ''}" data-esub="events">12월 행사</button>
+        <button class="seg-item ${state.exploreSub === 'guidebook' ? 'active' : ''}" data-esub="guidebook">가이드북</button>
       </div>
       ${body}
     `;
     shell.querySelectorAll('[data-esub]').forEach((b) => b.addEventListener('click', () => {
       state.exploreSub = b.dataset.esub; render();
     }));
-    bindCards({ momKids: T.momKids, familyCourses: T.familyCourses, events: T.events });
+    if (state.exploreSub === 'guidebook') {
+      shell.querySelectorAll('[data-gsub]').forEach((b) => b.addEventListener('click', () => {
+        state.guideSub = b.dataset.gsub; render();
+      }));
+      shell.querySelectorAll('[data-gb-id]').forEach((b) => b.addEventListener('click', () => {
+        const id = b.dataset.gbId;
+        state.guideOpen[id] = !state.guideOpen[id];
+        render();
+      }));
+      shell.querySelectorAll('[data-gb-close]').forEach((b) => b.addEventListener('click', () => {
+        const id = b.dataset.gbClose;
+        state.guideOpen[id] = false;
+        render();
+        const card = document.getElementById('gb-card-' + id);
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }));
+      const toggleAllBtn = shell.querySelector('[data-gb-toggle-all]');
+      if (toggleAllBtn && window.GUIDEBOOK_DATA) {
+        toggleAllBtn.addEventListener('click', () => {
+          const G = window.GUIDEBOOK_DATA;
+          const list = (G[state.guideSub] && G[state.guideSub].items) || [];
+          const openFlag = toggleAllBtn.dataset.gbToggleAll === 'open';
+          list.forEach((it) => { state.guideOpen[it.id] = openFlag; });
+          render();
+        });
+      }
+    } else {
+      bindCards({ momKids: T.momKids, familyCourses: T.familyCourses, events: T.events });
+    }
   }
 
   function renderDining() {
