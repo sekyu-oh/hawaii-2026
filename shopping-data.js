@@ -1,5 +1,5 @@
-// 하와이 가족 여행 2026 — 6번째 탭 '쇼핑' 확장 데이터 (v25)
-// 간편식(10) · 과일·재료(8) · 선물(5) · 득템(4) 총 27개 카드 + 품목별 전체 시세표(table) + 다중 검증 사진 + 라이트박스/구글 이미지/공식 사이트 확장
+// 하와이 가족 여행 2026 — 6번째 탭 '쇼핑' 최종 완전판 데이터 (v26)
+// 간편식(10) · 과일·재료(8) · 선물(9) · 득템(10) 총 37개 카드 + 37개 상세 시세표(table) + 다중 검증 사진 + 라이트박스/구글 이미지/공식 사이트 확장
 (function () {
   if (!window.TIPS_DATA) window.TIPS_DATA = {};
   window.TIPS_DATA.shopping = {
@@ -1821,180 +1821,488 @@
   ],
   "gifts": [
     {
-      "title": "호놀룰루 쿠키 컴퍼니 (2026 Mele 홀리데이·코스트코)",
-      "badge": "하와이 대표 선물 · 12월 한정 패키지",
-      "hours": "와이키키 매장(09:00–22:00) · 알라모아나 마카이 마켓(10:00–20:00)",
-      "fee": "$5.95–$34.95 (코스트코 16oz 미니 바이츠 $9.99–$10.39)",
-      "img": "https://www.honolulucookie.com/images/holiday-2026/assets/images/products-red/Mele-Peppermint-Macadamia-Mini-Bites-1200.jpg",
-      "imgQuery": "Honolulu Cookie Company 2026 Holiday Mele collection Costco mini bites",
-      "officialUrl": "https://www.honolulucookie.com/category/holiday-collection/",
-      "mapUrl": "https://maps.google.com/?q=Honolulu+Cookie+Company+Royal+Hawaiian+Center+Honolulu",
-      "review": "하와이 귀국 선물의 부동의 1위! 2026년 12월에는 하와이 로컬 브랜드 NOHO HOME과 협업한 홀리데이 Mele 컬렉션이 출시되어 연말 선물용으로 패키지 완성도가 매우 높습니다.",
+      "group": "대상별",
+      "title": "받는 대상별 최적 선물 매트릭스 (어린이집·선생님·직장·부모님)",
+      "badge": "실용·소모품 엄선 · 처치 곤란 0%",
+      "hours": "Target · Costco · 돈키호테 · 알라모아나 · 와이키키",
+      "fee": "어린이집 친구 $2–$5 · 선생님 $10–$20 · 직장 $4–$10 · 부모님/VIP $25–$50+",
+      "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Crayola_crayons.jpg?width=800",
+      "imgQuery": "Crayola 24 pack Target Burts Bees lip balm Honolulu Cookie Manoa Honey Hawaii gift",
+      "officialUrl": "https://www.target.com/p/crayola-24ct-kids-crayons/-/A-14151826",
+      "mapUrl": "https://maps.google.com/?q=Target+1450+Ala+Moana+Blvd+Honolulu+HI+96814",
+      "review": "하와이에 가지 않은 사람이 받아도 부담 없이 100% 잘 쓰는 '먹어서 사라지거나 매일 쓰는 실용 소모품'만 엄선했습니다. 남의 여행지 키링·마그넷 대신 아래 조합으로 준비하면 실패율 0%!",
       "bullets": [
-        "🎄 2026 홀리데이 한정 맛: 다크초콜릿 페퍼민트 마카다미아 · 화이트초콜릿 진저스파이스 · 펌킨",
-        "🎁 소형 선물: 5개입 박스 $5.95 · 6개입 틴 $9.95 · 8개입 윈도우 박스 $9.95 · 미니 바이츠 7oz $8.95",
-        "🍍 중·대형 선물: 12개입 $19.95 · 트리 틴 14개입 $18.95 · 24개입 박스 $26.95 · 30개입 대용량 틴 $34.95",
-        "🛒 코스트코 미니 바이츠(16oz 대용량 백): $9.99–$10.39 (할인 시 $2.97–$7.99) — 가성비 최고"
+        "🖍️ 어린이집 친구($2.5–$3.5): Target Crayola 24색 크레용($1.12–$1.49, 2세는 점보 8색 $3.99) + 개별 호놀룰루 쿠키 / 꿀 마카다미아",
+        "💄 한겨울 보습·친한 친구: Burt's Bees 립밤($1.83/개) + 쿠키 / Hawaiian Sun 팬케이크 믹스($3.64) · Mānoa 곰돌이 꿀($5)",
+        "👩‍🏫 어린이집 담임 선생님($10–$20): 서퍼스 살브($6.40–$8)+립밤 / 하와이안 티($3.98)+호놀룰루 6입 틴($9.95) / 릴리코이 버터($16.50)",
+        "🏢 직장·부모님: 직장(코스트코 쿠키·마카다미아·티백 36g) / 부모님·VIP(빅 아일랜드 캔디스·100% 코나 피베리·빈투바 초콜릿·코하나 럼)"
       ],
+      "table": {
+        "title": "받는 대상별 추천 선물 조합 & 1인당 예산 (2026)",
+        "headers": [
+          "받는 대상",
+          "1인 예산",
+          "추천 조합 (처치 곤란 0%)",
+          "핵심 구매처"
+        ],
+        "rows": [
+          [
+            "어린이집 친구 (단체)",
+            "$2.5–$3.5",
+            "Crayola 24색($1.12–$1.49) + 호놀룰루 쿠키 1–2개 (또는 마우나로아 0.5oz $1.41)",
+            "Target + Costco"
+          ],
+          [
+            "어린이집 친구 (보습)",
+            "$2–$3",
+            "Burt's Bees 립밤($1.83/개, 4팩 $7.34) + 하와이 쿠키 1개 (12/27 귀국 한겨울 보습)",
+            "Target + Costco"
+          ],
+          [
+            "친한 친구 가정",
+            "$3.64–$5",
+            "Hawaiian Sun 우베/바나나 팬케이크 믹스($3.64) 또는 Mānoa 2oz 곰돌이 꿀($5)",
+            "Walmart · 돈키호테"
+          ],
+          [
+            "어린이집 담임 선생님",
+            "$10–$18",
+            "① 서퍼스 살브($6.40–$8)+립밤 ② 하와이안 티($3.98)+호놀룰루 6입 틴($9.95) ③ 릴리코이 버터($16.50)",
+            "Island Soap · 돈키 · 와이키키"
+          ],
+          [
+            "직장 팀원·탕비실",
+            "$4–$10",
+            "코스트코 호놀룰루 미니 바이츠($9.99) · 마우나로아 6컵($26대) · 하와이안 티($3.98) · 라이온 3팩($21.99)",
+            "Costco · 돈키호테"
+          ],
+          [
+            "부모님·시댁·처가·VIP",
+            "$25–$50+",
+            "빅 아일랜드 캔디스($25–$32.50) + Island Vintage 피베리($42) + Mānoa/Lonohana 빈투바($15–$20)",
+            "알라모아나 1층 · 와이키키"
+          ]
+        ]
+      },
       "details": [
-        "매장 위치 팁: 와이키키 내 로열 하와이안 센터, 인터내셔널 마켓 플레이스, 아웃리거 와이키키, 와이키키 비치 워크 등 도보권 매장이 매우 많고, 알라모아나 센터 마카이 마켓 푸드코트 다이아몬드헤드 쪽에도 입점해 있습니다.",
-        "현명한 구매 배분: 직장 동료·지인 낱개 나눔이나 가족 간식용은 코스트코 16oz 대용량 미니 바이츠($9.99대)로 채우고, 시댁·친정이나 소중한 분께 드릴 선물은 공식 매장에서 12월 한정 Mele 틴 케이스나 파인애플 박스를 고르세요.",
-        "항공 수하물 팁: 개별 포장된 쿠키라 기내 반입·위탁 수하물 모두 문제없으나, 초콜릿 코팅 제품은 직사광선이나 고온에 녹지 않도록 주의하고 틴 케이스는 파손 방지를 위해 옷 사이에 넣어 위탁하세요.",
-        "참고 출처: Honolulu Cookie Company 2026 Holiday Collection(honolulucookie.com), NOHO HOME 협업 안내, Warehouse Runner."
+        "어린이집 선물 철학: 하와이 글씨가 박힌 저가 키링·목걸이는 받는 아이나 엄마가 실제로 잘 안 쓰게 됩니다. 알레르기가 없는 반이라면 미국 정품 크레용·겨울 립밤·파인애플 쿠키처럼 100% 소비·활용되는 조합이 만족도가 압도적입니다.",
+        "보육 선생님 배려: 어린이집 선생님은 하루 종일 손을 씻겨 손·입술이 매우 건조하므로, 앞치마 주머니에 넣고 매일 바르는 서퍼스 살브(0.8oz)나 Lanikai Bath 로션 + 버츠비 립밤 조합이 특히 반응이 좋습니다.",
+        "출처: Target 공식(target.com), Island Soap, Hawaiian Islands Tea, Honolulu Cookie, Mānoa Honey (2026)."
+      ],
+      "gallery": [
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Crayola_crayons.jpg?width=800",
+          "cap": "개당 $1.12–$1.49 정품 크레욜라 24색 (Target)"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Burts_Bees_Lip_Balm.jpg?width=800",
+          "cap": "한겨울 귀국 직후 딱 좋은 버츠비 립밤 4팩"
+        },
+        {
+          "src": "https://www.honolulucookie.com/images/holiday-2026/assets/images/products-red/Mele-Peppermint-Macadamia-Mini-Bites-1200.jpg",
+          "cap": "개별 포장 호놀룰루 쿠키 2026 Mele 컬렉션"
+        },
+        {
+          "src": "https://i5.walmartimages.com/seo/Surfer-s-Salve-Hawaiian-Skin-Care-Secret-Island-Soap-and-Candleworks_b3d1c281-1af0-4a51-a6c9-b0a859d4ee17.1150b3f1f35bcd698f6633b37094691d.jpeg?odnHeight=328&odnWidth=328&odnBg=FFFFFF",
+          "cap": "선생님 손 보습용 서퍼스 살브 0.8oz"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Honey_jar_%28411317929%29.jpg?width=800",
+          "cap": "파손 걱정 없는 Mānoa 곰돌이 꿀·빅아일랜드 꿀"
+        }
+      ]
+    },
+    {
+      "group": "과자·초콜릿",
+      "title": "프리미엄 쿠키 3대 브랜드 (호놀룰루·빅아일랜드·쿠키코너)",
+      "badge": "2026 Mele 한정 · JCB 무료 초콜릿 · 현지인 1위 버터바",
+      "hours": "알라모아나(10–20) · 와이키키(09–22) · 코스트코(12/25 휴무)",
+      "fee": "$5.95–$50 (호놀룰루 5입 $5.95 / 빅아일랜드 $25–$32.50 / 쿠키코너 버터바 $17.50)",
+      "img": "https://www.honolulucookie.com/images/holiday-2026/assets/images/products-red/Mele-Peppermint-Macadamia-Mini-Bites-1200.jpg",
+      "imgQuery": "Honolulu Cookie 2026 Mele Big Island Candies Ala Moana The Cookie Corner butter bars",
+      "officialUrl": "https://www.honolulucookie.com/category/holiday-collection/",
+      "mapUrl": "https://maps.google.com/?q=Big+Island+Candies+1450+Ala+Moana+Blvd+Honolulu+HI+96814",
+      "review": "호놀룰루 쿠키만 알고 가면 아쉽습니다! VIP·부모님은 빅 아일랜드 캔디스(알라모아나 1층 유일), 진짜 맛으로는 1982년 현지인 1위 '더 쿠키 코너'의 릴리코이·레몬 버터바가 최고 평점을 받습니다.",
+      "bullets": [
+        "🍍 호놀룰루 쿠키: 2026 NOHO HOME 협업 Mele 5입 $5.95–30입 틴 $34.95 / 코스트코 16oz 미니 바이츠 $7.99–$10.39",
+        "🎁 빅 아일랜드 캔디스(알라모아나 1층): 소형 $9.50–$14.50 / 중·대형 $25.25–$32.50 (**JCB $100 이상 미니 초콜릿 증정!**)",
+        "🍋 더 쿠키 코너(알라모아나 2층·쉐라톤 와이키키): 트로피컬 프루트 버터바 9입 $17.50 · 카키모치 초코칩 $11.50",
+        "🛒 기타 가성비 로컬 쿠키: 다이아몬드 베이커리($8.99) · 빅 아일랜드 딜라이츠 12입 개별포장($17.99, ABC/돈키호테)"
+      ],
+      "table": {
+        "title": "하와이 프리미엄 쿠키 3대 브랜드 비교 (2026)",
+        "headers": [
+          "브랜드",
+          "대표 상품 & 2026 가격",
+          "오아후 매장",
+          "추천 대상 · 팁"
+        ],
+        "rows": [
+          [
+            "호놀룰루 쿠키 (공식)",
+            "2026 Mele 5입 $5.95 / 6입 틴 $9.95 / 24입 $26.95 / 30입 $34.95",
+            "와이키키 전역 · 알라모아나 마카이",
+            "개별포장 정석! 다크 페퍼민트·코나커피 추천"
+          ],
+          [
+            "호놀룰루 쿠키 (코스트코)",
+            "16oz 대용량 미니 바이츠 $7.99–$10.39 (할인 $2.97–$5.97)",
+            "Costco Iwilei",
+            "직장 탕비실·어린이집 대량 나눔 가성비 1위"
+          ],
+          [
+            "빅 아일랜드 캔디스",
+            "소형 $9.50–$14.50 / Tropical Midnight 24입 $32.50 / 대형 약 $50",
+            "알라모아나 1층 센터스테이지 (유일)",
+            "부모님·VIP 1순위! JCB $100 이상 무료 증정"
+          ],
+          [
+            "더 쿠키 코너",
+            "릴리코이·레몬 버터바 9입 $17.50 / 27입 $50 / 쇼트브레드 $16.25+",
+            "알라모아나 2층 · 쉐라톤 와이키키",
+            "현지인 1위! 버터바는 귀국 직전 12/26 구매"
+          ]
+        ]
+      },
+      "details": [
+        "JCB 카드 꿀팁: 빅 아일랜드 캔디스 알라모아나 매장에서 JCB 카드로 $100 이상 단일 결제 시 결제 전 오퍼를 제시하면 미니 초콜릿 상자 1개를 무료로 받습니다.",
+        "더 쿠키 코너 구매 시점: 트로피컬 프루트 버터바(릴리코이·레몬·키라임)는 쇼트브레드보다 유통기한이 짧으므로 귀국 전날인 12/26 구매를 권장합니다.",
+        "출처: Honolulu Cookie 공식, Ala Moana Center, JCB Special Offers, The Cookie Corner 공식(cookiecorner.com)."
       ],
       "gallery": [
         {
           "src": "https://www.honolulucookie.com/images/holiday-2026/assets/images/products-red/Mele-Peppermint-Macadamia-Mini-Bites-1200.jpg",
-          "cap": "2026 홀리데이 한정 Mele 페퍼민트 미니 바이츠"
+          "cap": "2026 홀리데이 Mele 페퍼민트 미니 바이츠"
         },
         {
           "src": "https://nohohomehawaii.com/cdn/shop/files/HonoluluCookieCompany_L9A2094.jpg?v=1792982409&width=2400",
-          "cap": "2026 NOHO HOME 협업 홀리데이 컬렉션"
+          "cap": "2026 NOHO HOME 협업 홀리데이 틴·박스"
         },
-        {
-          "src": "https://d4y0xvy7dr31n.cloudfront.net/images/pineapple-window-box-202208-cookies-p-400.jpg?v=3999157527",
-          "cap": "시그니처 파인애플 윈도우 기프트 박스"
-        },
-        {
-          "src": "https://irp.cdn-website.com/0e650340/dms3rep/multi/opt/Thisweek_1-1920w.jpg",
-          "cap": "파인애플 모양 쇼트브레드 쿠키 어소트먼트"
-        },
-        {
-          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/2021-10-12_13_03_16_A_pineapple-shaped_chocolate_chip_cookie_from_the_Honolulu_Cookie_Company_served_aboard_a_Hawaiian_Airlines_flight_from_Hawaii_to_California.jpg?width=800",
-          "cap": "개별 포장된 초콜릿 칩 마카다미아 쿠키"
-        },
-        {
-          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/2021-10-12_13_03_38_A_pineapple-shaped_chocolate_chip_cookie_from_the_Honolulu_Cookie_Company_served_aboard_a_Hawaiian_Airlines_flight_from_Hawaii_to_California.jpg?width=800",
-          "cap": "파인애플 쇼트브레드 실물 클로즈업"
-        },
-        {
-          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ala_Moana_Centerstage_at_the_Ala_Mona_Center.jpg?width=800",
-          "cap": "매장이 입점한 알라모아나 센터 전경"
-        }
-      ]
-    },
-    {
-      "title": "빅 아일랜드 캔디스 (알라모아나 1층 VIP 선물)",
-      "badge": "오아후 유일 매장 · 부모님·VIP 1순위",
-      "hours": "매일 10:00–20:00 (알라모아나 센터 1층 센터스테이지 인근 #1230)",
-      "fee": "$14.50–$50대 (2026 Tropical Midnight Box 24입 $32.50)",
-      "img": "https://www.hawaiibusiness.com/content/uploads/2025/09/f/w/2025-09-18-native-content-2.jpg",
-      "imgQuery": "Big Island Candies Ala Moana Center shortbread cookies gift box",
-      "officialUrl": "https://www.alamoanacenter.com/en/directory/14221/",
-      "mapUrl": "https://maps.google.com/?q=Big+Island+Candies+1450+Ala+Moana+Blvd+Honolulu+HI+96814",
-      "review": "전 세계 오프라인 매장이 빅아일랜드 힐로 본점과 알라모아나 센터 1층 단 2곳뿐입니다. 진한 리얼 버터와 100% 코나 커피, 프리미엄 초콜릿을 사용해 부모님·은사님·VIP 선물로 격이 다릅니다.",
-      "bullets": [
-        "📍 오아후 유일 매장: Ala Moana Center 1층 Street Level (#1230, 센터스테이지 앞)",
-        "🍪 2026 확인 소매가: Tropical Midnight Box(쿠키 22+브라우니 2) $32.50 / 대형 시즌 기프트 박스 약 $50대",
-        "🎀 소형 참고가: 5.8oz 소형 기프트 박스(쿠키 4+브라우니 2 등) $14.50대 (매장 시점에 따라 변동 가능)",
-        "✨ 추천 구성: 마카다미아 쇼트브레드(다크·밀크·화이트 디핑) + 쫀득한 초콜릿 브라우니 콤보"
-      ],
-      "details": [
-        "호놀룰루 쿠키와의 차이: 호놀룰루 쿠키가 아삭하고 가벼운 대중적 선물이라면, 빅 아일랜드 캔디스는 훨씬 도톰하고 버터 풍미가 깊으며 선물 상자 패키지가 고급스럽습니다.",
-        "알라모아나 쇼핑 동선: 알라모아나 센터 1층 센터스테이지 바로 근처에 있어, 2층 타깃·푸드랜드나 3층 알로하 컬렉션·예티 매장과 함께 한 번에 둘러보기 좋습니다.",
-        "구매 팁: 인기 시즌 박스는 연말에 조기 품절되는 경우가 있으니 알라모아나 방문 초반에 먼저 들르거나, 귀국 2–3일 전 구매해 숙소 시원한 실내에 보관하세요.",
-        "참고 출처: Ala Moana Center 공식 디렉터리, Hawaii Business Magazine, Givebutter 2026 리테일 표기, Big Island Candies 카탈로그."
-      ],
-      "gallery": [
         {
           "src": "https://www.hawaiibusiness.com/content/uploads/2025/09/f/w/2025-09-18-native-content-2.jpg",
-          "cap": "빅 아일랜드 캔디스 시즌 한정 기프트 박스"
+          "cap": "부모님·VIP 1순위 빅 아일랜드 캔디스 기프트 박스"
         },
         {
           "src": "https://bigisland.org/wp-content/uploads/2022/11/20211210_133931-1025x461.jpg",
-          "cap": "다양한 선물 상자가 진열된 매장 쇼룸"
-        },
-        {
-          "src": "https://ak-d.tripcdn.com/images/1mi3o224x9bdfmw7e8EED.jpg?proc=resize%2Fm_z%2Cw_375%2Ch_0%3Bformat%2Ff_webp%2C9C2E",
-          "cap": "알라모아나 센터 1층 빅 아일랜드 캔디스 매장"
-        },
-        {
-          "src": "https://assets.st-note.com/production/uploads/images/175635828/rectangle_large_type_2_7cebe7c78e5526d36053fcc13d0ba9d4.jpeg?width=1200",
-          "cap": "마카다미아넛 쇼트브레드 선물 패키지"
-        },
-        {
-          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ala_Moana_Center_Stage_(23087254924).jpg?width=800",
-          "cap": "매장 바로 앞 알라모아나 센터스테이지"
+          "cap": "빅 아일랜드 캔디스 매장 쇼룸"
         },
         {
           "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Shortbread_cookies_stacked_on_a_wire_rack.jpg?width=800",
-          "cap": "두툼하고 진한 버터 쇼트브레드 참고 이미지"
+          "cap": "더 쿠키 코너·로컬 수제 버터 쇼트브레드 참고"
         }
       ]
     },
     {
-      "title": "마카다미아넛 & 초콜릿 (Mauna Loa·Hawaiian Host)",
-      "badge": "코스트코 vs 돈키호테 vs ABC 가격 비교",
-      "hours": "코스트코 · 돈키호테(24시간) · ABC 스토어(와이키키 전역)",
-      "fee": "멀티팩 개당 약 $4.2–$5.0 (ABC 단품 $10.49 대비 절반 이하!)",
+      "group": "과자·초콜릿",
+      "title": "마카다미아넛 & 4대 채널 가격 비교 (Mauna Loa·Hawaiian Host)",
+      "badge": "코스트코 절반 이하 · 추천 맛 5종",
+      "hours": "코스트코 · 돈키호테(24시간) · 롱스드럭스(24시간) · ABC",
+      "fee": "코스트코 개당 $4.2–$5.0 vs ABC 단품 $10.49–$16.99 (2배 이상 차이!)",
       "img": "https://cdn11.bigcommerce.com/s-do3nxddvbo/images/stencil/1280x1280/products/7860/15456/62000-ML-SingleCup-Natural-s26__83191.1767145137.jpg?c=1",
-      "imgQuery": "Mauna Loa macadamia nuts Hawaiian Host AlohaMacs Costco Don Quijote",
+      "imgQuery": "Mauna Loa macadamia nuts Hawaiian Host Costco Don Quijote Longs Drugs",
       "officialUrl": "https://hawaiianhost.com/collections/mauna-loa",
       "mapUrl": "https://maps.google.com/?q=Don+Quijote+Honolulu+801+Kaheka+St+Honolulu+HI+96814",
-      "review": "같은 마카다미아넛·초콜릿이라도 어디서 사느냐에 따라 가격이 2배 이상 차이 납니다. 대량 나눔용은 무조건 코스트코 멀티팩이나 돈키호테 전단 특가를 노리세요.",
+      "review": "같은 마카다미아넛·초콜릿이라도 구매처에 따라 가격이 2배 이상 차이 납니다. 대량 구매는 코스트코, 다양한 맛과 전단 특가는 돈키호테·롱스드럭스(무료 CVS 카드)로 공략하세요.",
       "bullets": [
-        "🥜 Mauna Loa 코스트코: 6컵 버라이어티팩(4–5oz×6) $25.29–$32.99 / 4oz 6캔 박스 $29.99 (개당 $4.2–$5)",
-        "🍫 Hawaiian Host 코스트코: AlohaMacs 다크 6oz×6박스 $27.79(박스당 $4.63) / Aloha Gems 8oz×3팩",
-        "🏪 돈키호테·공식몰: 컵·박스 단품 $8.49–$10.99, 7oz 파우치 $13.99 (돈키호테 주간 전단 특가 활용)",
-        "⭐ 추천 맛: 마우이 어니언&갈릭(맥주 안주 1위) · 허니 로스티드(아이·가족 추천) · 마우이 카라맥스"
+        "🛒 코스트코(최저가): Mauna Loa 6컵 버라이어티 $25.29–$31.99(평균 $26.29) · Hawaiian Host 6박스 $27.79",
+        "🐧 돈키호테 카헤카: 멀티팩 전단 특가 빈번 + 종류 최다 (마카다미아+로컬 스낵 원스톱)",
+        "💊 롱스드럭스 와이키키(2155 Kalakaua 2층): 무료 CVS ExtraCare 카드 가입 시 Hawaiian Host 3oz $4.99 등 세일",
+        "⭐ 추천 맛 5종: 마우이 어니언&갈릭(안주 1위) · 허니 로스티드(아이·여성) · 씨솔트(부모님) · Founder's · Ube White"
       ],
+      "table": {
+        "title": "마카다미아넛·초콜릿 4대 채널 가격 비교 (2026)",
+        "headers": [
+          "구매처",
+          "2026 검증 가격 예시",
+          "장점 · 단점",
+          "추천 용도"
+        ],
+        "rows": [
+          [
+            "코스트코 이윌레이",
+            "Mauna Loa 6컵 $25.29–$31.99 / Hawaiian Host 6박스 $27.79",
+            "단위당 최저가 / 맛 선택 폭 제한",
+            "직장·가족 대량 구매"
+          ],
+          [
+            "돈키호테 카헤카",
+            "홀리데이 핸디팩·6팩 주간 전단 특가 상시",
+            "종류 최다·24시간 / 저녁 계산대 대기",
+            "원스톱 선물 쇼핑"
+          ],
+          [
+            "롱스드럭스 (CVS)",
+            "CVS 카드 시 Hawaiian Host 3oz $4.99 등 수시 특가",
+            "와이키키 도보권·24시간 / 정가는 비쌈",
+            "와이키키 가성비 보충"
+          ],
+          [
+            "ABC 스토어",
+            "Mauna Loa 7oz $16.99 / 0.5oz 24팩 $33.99 / HH 5oz $10.49",
+            "블록마다 위치 / 4곳 중 단가 최고",
+            "출국 직전 부족분 보충"
+          ]
+        ]
+      },
       "details": [
-        "채널별 가격 전략: 와이키키 ABC 스토어에서 4oz 마우나로아 싱글컵을 1개씩 사면 온라인 기준 $10.49로 비쌉니다(매장 내 멀티팩 세일 제외). 직장·모임 나눔용으로 6개 이상 구매할 때는 코스트코 이윌레이점 대용량 박스를 사면 개당 $4–$5선으로 절반 이하에 구매할 수 있습니다.",
-        "맛 고르기 팁: 마우나로아의 Maui Onion & Garlic은 짭짤하고 감칠맛이 강해 어른들 간식·안주로 인기가 높고, Honey Roasted는 달콤고소해 아이들도 잘 먹습니다. 초콜릿은 통 마카다미아가 2알씩 들어간 Hawaiian Host AlohaMacs(밀크/다크)나 캐러멜이 더해진 Maui Caramacs가 정석입니다.",
-        "참고 출처: Warehouse Runner Costco 가격 트래커, Hawaiian Host/Mauna Loa 공식몰(hawaiianhost.com), ABC Stores 공식몰, Don Quijote Hawaii 전단."
+        "Founder's Collection 추천: Hawaiian Host 기본 Tiki 박스보다 초콜릿 밸런스가 깔끔한 Founder's Collection(밀크/다크)이나 신상 Ube White Chocolate·Sea Salt Toffee가 선물 반응이 훨씬 좋습니다.",
+        "출처: Warehouse Runner Costco, Don Quijote 2026 전단, Longs Drugs, Hawaiian Host 공식, ABC Stores."
       ],
       "gallery": [
         {
           "src": "https://cdn11.bigcommerce.com/s-do3nxddvbo/images/stencil/1280x1280/products/7860/15456/62000-ML-SingleCup-Natural-s26__83191.1767145137.jpg?c=1",
-          "cap": "마우나로아 마카다미아넛 4oz 싱글컵"
+          "cap": "마우나로아 마카다미아넛 싱글컵"
         },
         {
           "src": "https://hawaiianhost.com/cdn/shop/files/24_5OZ_MauiCaramac_360x.webp?v=1794963262",
-          "cap": "하와이안 호스트 마우이 카라맥스 5oz 박스"
+          "cap": "하와이안 호스트 마우이 카라맥스 5oz"
         },
         {
           "src": "https://gdx-assets.costco.com/adobe/assets/urn:aaid:aem:5001f04d-aa4a-4ac0-b584-afa841d558ba/as/100662852-847__1.avif?width=727&height=727&fit=contain",
-          "cap": "코스트코 하와이안 호스트 알로하 젬스 3팩"
+          "cap": "코스트코 하와이안 호스트 대용량 3팩"
         },
         {
           "src": "https://cdn11.bigcommerce.com/s-fnc0mtzrrh/images/stencil/640x640/products/3310/13623/macnuts-chocolate-lifestyle-3__22191.1755299022.jpg?c=1",
-          "cap": "달콤고소한 초콜릿 코팅 마카다미아넛"
-        },
-        {
-          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Macadamia_integrifolia.jpg?width=800",
-          "cap": "하와이 특산물 마카다미아 열매"
+          "cap": "통마카다미아 초콜릿 코팅"
         },
         {
           "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Macadamia_nuts.jpg?width=800",
-          "cap": "껍질을 벗긴 마카다미아넛 알맹이"
-        },
-        {
-          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/ABC_Stores_(15383628951).jpg?width=800",
-          "cap": "와이키키 ABC 스토어 매장"
+          "cap": "하와이 특산 마카다미아넛"
         }
       ]
     },
     {
-      "title": "하와이 커피 & 릴리코이 버터·유기농 꿀",
-      "badge": "100% 코나 vs 10% 블렌드 · 미식 선물",
-      "hours": "돈키호테 · 푸드랜드 · ABC · 공식 온라인/매장",
-      "fee": "$12.79–$34.95 (라이언 바닐라 마카다미아 10oz $13.95 · 100% 코나 7oz $34.95)",
-      "img": "https://www.lioncoffee.com/wp-content/uploads/FLAV-VanillaMac-10oz-GRND-Angle-800px__54603.1564097243.1280.1280.jpg_c_22526_ga_2.185448233.1816539156.1589827548-198775971__02761.1606181023.1280.1280-370x370.jpg",
-      "imgQuery": "Lion Coffee Vanilla Macadamia Royal Kona 100% Aunty Lilikoi Big Island Bees",
-      "officialUrl": "https://www.lioncoffee.com/",
-      "mapUrl": "https://maps.google.com/?q=Don+Quijote+Honolulu+801+Kaheka+St+Honolulu+HI+96814",
-      "review": "커피 애호가에게 주는 100% 코나 싱글 오리진부터 달콤한 향의 가향 블렌드, 요거트·스콘에 발라 먹는 릴리코이 버터와 화이트 허니까지 감각적인 식료품 선물입니다.",
+      "group": "과자·초콜릿",
+      "title": "VIP 로컬 빈투바 프리미엄 초콜릿 (마노아·로노하나·코호)",
+      "badge": "부모님·상사·미식가 VIP 1순위",
+      "hours": "로노하나 와이키키(10–21) · House of Mana Up(10–21) · 초코레아(화–토 10–17)",
+      "fee": "$9–$45 (마노아 $11–$15 · 로노하나 $9–$20 · KOHO 약 $34 · 초코레아 $20.99+)",
+      "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Dark_chocolate_bar.jpg?width=800",
+      "imgQuery": "Manoa Chocolate Kailua Lonohana Estate Chocolate KOHO Hawaii Choco lea",
+      "officialUrl": "https://manoachocolate.com/collections/chocolate-bars",
+      "mapUrl": "https://maps.google.com/?q=Lonohana+Estate+Chocolate+226+Lewers+St+Honolulu+HI+96815",
+      "review": "일반 마트 초콜릿과 격이 다른 하와이 로컬 빈투바·트리투바 장인 초콜릿! 패키지 디자인과 카카오 원산지 스토리가 훌륭해 부모님·상사·미식가 지인 선물로 극찬받습니다.",
       "bullets": [
-        "☕ 100% 코나 vs 10% 블렌드: 2026년 기준 \"Kona Blend\"는 코나 원두 10%만 섞여도 표기 가능(51% 의무화는 2027년 시행 예정)",
-        "🦁 Lion Coffee: 바닐라 마카다미아 10oz $13.95(24oz $31.95) / 24k Gold 100% 코나 7oz $34.95",
-        "👑 Royal Kona: 바닐라 마카다미아 10% 블렌드 8oz $13.95 / 프라이빗 리저브 100% 코나 7oz $34.95",
-        "🍯 Aunty Lilikoi 릴리코이 버터 10oz $12.79–$16.50 · Big Island Bees 오히아 레후아 꿀 9oz 약 $15.50(3병 $40)"
+        "🍫 Mānoa Chocolate(카일루아 · 와이키키 House of Mana Up): 70% Island Bar $15 / 릴리코이·씨솔트·코나커피 $11–$12",
+        "🌱 Lonohana Estate(SALT 카카아코 · 와이키키 226 Lewers St): 오아후 자체 농장 트리투바! Full Bar $16 / Estate $20 / Onomea $9",
+        "💎 KOHO(아웃리거 와이키키): Hawaiian Host 럭셔리 수제 트러플 라인, 보석 같은 박스 약 $34",
+        "✨ Choco leʻa(마노아 밸리, 평점 4.8): 수제 트러플 6구 $20.99 · 9구 $34.99 · 다크초콜릿 딥 망고 $7.99"
       ],
+      "table": {
+        "title": "하와이 VIP 로컬 프리미엄 초콜릿 4대 브랜드 (2026)",
+        "headers": [
+          "브랜드",
+          "2026 검증 가격",
+          "오아후 구매처",
+          "특징 · 추천 맛"
+        ],
+        "rows": [
+          [
+            "Mānoa Chocolate",
+            "싱글오리진 70% $15 / 트로피컬 $11–$12",
+            "카일루아 본점 · 로열하와이안 House of Mana Up",
+            "오아후 대표 빈투바! Lilikoʻi·Paʻakai 씨솔트 추천"
+          ],
+          [
+            "Lonohana Estate",
+            "Full Bar $16 / Estate 70–77% $20 / Onomea $9 / 5종 $45",
+            "SALT 카카아코 · 와이키키(226 Lewers St)",
+            "노스쇼어 자체 농장 재배 트리투바, 시식 가능"
+          ],
+          [
+            "KOHO Chocolate",
+            "럭셔리 봉봉 트러플 박스 약 $34",
+            "아웃리거 와이키키 비치 리조트",
+            "보석 상자 같은 고급 패키지, VIP 선물 최상"
+          ],
+          [
+            "Choco leʻa",
+            "트러플 6구 $20.99 / 9구 $34.99 / 초코망고 $7.99",
+            "마노아 밸리 (2909 Lowrey Ave, 화–토)",
+            "구글 평점 4.8 부티크 쇼콜라티에"
+          ]
+        ]
+      },
       "details": [
-        "커피 고르는 법: 원두 본연의 깊은 산미·풍미를 즐기는 분께는 패키지 전면에 \"100% Kona Coffee\"가 적힌 제품($34.95대, 7oz)을, 사무실이나 가볍게 향긋한 모닝커피를 즐기는 분께는 Lion Coffee·Royal Kona의 바닐라 마카다미아($13.95대)를 추천합니다(분쇄 여부 Ground vs Whole Bean 확인).",
-        "릴리코이 버터 & 오히아 레후아 꿀: 카우아이산 Aunty Lilikoi 패션프루트 버터는 새콤달콤해 팬케이크·토스트에 찰떡이며, 빅아일랜드 고유종 꽃에서 채밀한 오히아 레후아 꿀은 크리미한 흰색 질감이 특징입니다.",
-        "수하물 주의: 릴리코이 버터와 꿀은 10oz/9oz 유리병(액체·젤류)이므로 100mL 기내 반입이 불가합니다. 반드시 에어캡이나 옷으로 단단히 감싸 위탁 수하물에 넣으세요.",
-        "참고 출처: Lion Coffee 공식몰, Royal Kona 공식몰, Sprudge 하와이 코나 법안 보도, Big Island Bees, The Compleat Kitchen Hawaii."
+        "와이키키 동선 꿀팁: 카일루아까지 가지 않아도 로열하와이안 센터 1층 'House of Mana Up'에서 Mānoa 초콜릿과 Kō Hana 럼 페어링을, 바로 인근 Lewers St에서 Lonohana 초콜릿을 한 번에 살 수 있습니다.",
+        "출처: Mānoa Chocolate 공식, Lonohana 공식, Choco leʻa 공식, Wanderlog 리뷰."
+      ],
+      "gallery": [
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Dark_chocolate_bar.jpg?width=800",
+          "cap": "하와이 싱글 오리진 빈투바 다크 초콜릿 참고"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/2026_Lindt_Excellence_90_percent_cocoa_dark_chocolate_bar_with_10_embossed_chocolate_squares.jpg?width=800",
+          "cap": "프리미엄 카카오 바 초콜릿 참고"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Royal_Hawaiian_Center.jpg?width=800",
+          "cap": "House of Mana Up이 입점한 로열 하와이안 센터"
+        },
+        {
+          "src": "https://cdn11.bigcommerce.com/s-fnc0mtzrrh/images/stencil/640x640/products/3310/13623/macnuts-chocolate-lifestyle-3__22191.1755299022.jpg?c=1",
+          "cap": "하와이산 마카다미아·카카오 초콜릿"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Macadamia_integrifolia.jpg?width=800",
+          "cap": "하와이 로컬 농장 원재료"
+        }
+      ]
+    },
+    {
+      "group": "과자·초콜릿",
+      "title": "하와이 로컬 스낵 · 팬케이크 믹스 · 한정 스팸",
+      "badge": "허리케인 팝콘 · 타로칩 · 우베 팬케이크",
+      "hours": "돈키호테 · 롱스드럭스 · 월마트 · 코스트코 · 푸드랜드",
+      "fee": "$3.00–$19.69 (팬케이크 믹스 $3.64 · 한정 스팸 2캔 $6 · 타로칩 $10.50+)",
+      "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Spam_Can_in_the_Spam_Shack%2C_SPAM_Museum%2C_Austin_MN_%2833527236353%29.jpg?width=800",
+      "imgQuery": "Hawaiian Hurricane Popcorn Hawaiian Chip Company taro chips Hawaiian Sun pancake mix spam",
+      "officialUrl": "https://www.hurricanepopcorn.com/collections/all",
+      "mapUrl": "https://maps.google.com/?q=Don+Quijote+Honolulu+801+Kaheka+St+Honolulu+HI+96814",
+      "review": "흔한 쿠키 대신 현지인들이 진짜 즐겨 먹는 센스 만점 먹거리! 특히 Hawaiian Sun 우베·바나나 팬케이크 믹스($3.64)는 주말 아침 가족 간식으로 친구·육아 가정 반응이 폭발적입니다.",
+      "bullets": [
+        "🍿 허리케인 팝콘: 전자레인지 1팩 $13 / 3팩 $30 / 완제품 $9.50 — 버터+후리카케+아라레 단짠 중독",
+        "🍠 Hawaiian Chip Company 타로·고구마 칩: 코스트코 12.75oz $18.79–$19.69 / 소매 $10.50+ (질소충전 파손 적음)",
+        "🥞 팬케이크 믹스: Hawaiian Sun 6oz $3.64(우베·바나나 마카다미아) · Mulvadi $4.99 · Eggs 'n Things $7.95",
+        "🥫 하와이 한정 스팸: 돈키호테 특가 2캔 $6(Teriyaki·Portuguese Sausage — **돼지고기 100% 5kg 이하 검역 신고 필수**)"
+      ],
+      "table": {
+        "title": "하와이 로컬 스낵·믹스·한정 스팸 시세표 (2026)",
+        "headers": [
+          "품목",
+          "2026 검증 가격",
+          "추천 맛 · 특징",
+          "구매처"
+        ],
+        "rows": [
+          [
+            "허리케인 팝콘",
+            "렌지 1팩 $13 / 3팩 $30 / 완제품 $9.50",
+            "버터+후리카케+아라레(모찌크런치) 단짠",
+            "롱스드럭스·돈키호테·ABC"
+          ],
+          [
+            "Hawaiian Chip 타로칩",
+            "코스트코 12.75oz $18.79–$19.69 / 4oz $10.50+",
+            "Zesty Garlic·Original, 비행 시 부서짐 적음",
+            "코스트코·돈키호테·칼리히본점"
+          ],
+          [
+            "리힝무이 건망고·구미",
+            "소포장 $2.77–$4.75 / Lin's $11–$12",
+            "새콤짭짤 매실가루 — 건망고·구미베어 입문 추천",
+            "롱스드럭스·Lin's·돈키호테"
+          ],
+          [
+            "하와이 팬케이크 믹스",
+            "Hawaiian Sun $3.64 / Mulvadi $4.99 / Eggs'n $7.95",
+            "물만 부어 조리! 우베·바나나+코코넛시럽 최고",
+            "월마트·돈키·롱스·에그슨띵스"
+          ],
+          [
+            "하와이 한정 스팸",
+            "돈키호테 특가 2캔 $6 (정가 $5/캔)",
+            "Teriyaki·Portuguese Sausage (5kg 이하 신고)",
+            "돈키호테·푸드랜드·월마트"
+          ]
+        ]
+      },
+      "details": [
+        "스팸(SPAM) 한국 입국 주의: 반드시 100% 돼지고기 멸균 통조림(소고기·닭고기 성분 제외) 5kg 이하만 구매하고, 인천공항 입국 시 여행자 휴대품 신고서에 체크해 자진 검역 확인을 받으세요.",
+        "출처: Hurricane Popcorn 공식, Warehouse Runner, Walmart, Don Quijote 2026 전단, Eggs 'n Things."
+      ],
+      "gallery": [
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Spam_Can_in_the_Spam_Shack%2C_SPAM_Museum%2C_Austin_MN_%2833527236353%29.jpg?width=800",
+          "cap": "하와이 한정판 스팸 (돼지고기 100% 5kg 이하 신고)"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Hawaiian_sweet_bread_rolls.jpg?width=800",
+          "cap": "주말 아침용 팬케이크·브런치 믹스 참고"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Biki_Station_at_Don_Quijote_2021-03-03.jpg?width=800",
+          "cap": "로컬 스낵·한정 스팸 특가 천국 돈키호테"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Inside_Costco_Wholesale_Sun_Prairie_-_panoramio_%281%29.jpg?width=800",
+          "cap": "대용량 타로칩스 구매처 코스트코"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/ABC_Stores_%2815383628951%29.jpg?width=800",
+          "cap": "허리케인 팝콘·시럽 구매처 ABC 스토어"
+        }
+      ]
+    },
+    {
+      "group": "커피·주류·소스",
+      "title": "하와이 커피 6대 브랜드 & 2027 주법 변화 (Kona vs Kaʻū)",
+      "badge": "2027년 51% 의무화 전환기 · VIP 피베리 vs 코스트코 3팩",
+      "hours": "코스트코 · 돈키호테 · 롱스드럭스 · 와이키키 직영점",
+      "fee": "$7.99–$80 (코스트코 라이온 3팩 $21.99 / 멀바디 100% $19.99 / 피베리 $42)",
+      "img": "https://www.lioncoffee.com/wp-content/uploads/FLAV-VanillaMac-10oz-GRND-Angle-800px__54603.1564097243.1280.1280.jpg_c_22526_ga_2.185448233.1816539156.1589827548-198775971__02761.1606181023.1280.1280-370x370.jpg",
+      "imgQuery": "Island Vintage Coffee 100% Kona Peaberry Lion Coffee Costco Royal Kona Mulvadi",
+      "officialUrl": "https://www.islandvintagecoffee.com/products/peaberry",
+      "mapUrl": "https://maps.google.com/?q=Island+Vintage+Coffee+Royal+Hawaiian+Center+Honolulu",
+      "review": "2027년 7월 1일부터 하와이 블렌드 커피 최소 하와이 원두 비율이 10%→51%로 의무 상향됩니다! 2026년 말은 가성비 10% 블렌드를 살 수 있는 전환기이며, VIP 선물은 여전히 '100% Kona' 또는 신흥 스페셜티 'Kaʻū(카우)'를 고르세요.",
+      "bullets": [
+        "👑 Island Vintage Coffee: 100% 코나 피베리 7oz $42 / 엑스트라 팬시 $38 / 카우 $35 — 한국인 VIP 만족도 1위",
+        "🦁 Lion Coffee: 코스트코 10% 골드 7oz×3팩 $21.99(대량 나눔 1위) / 가향 10oz $13.95 / 100% 24K $34.95",
+        "💰 Mulvadi(마트 가성비 최강): 100% 코나 7oz $19.99–$27.99 / 100% 피베리 $24.99 / 2oz 미니팩 $7.99",
+        "☕ Royal Kona(100% $32–$42) · Kona Coffee Purveyors($28–$55, 원두 전용 짧은 줄) · Hawaiian Isles($11.95)"
+      ],
+      "table": {
+        "title": "하와이 커피 6대 브랜드 2026 시세 & 추천 용도",
+        "headers": [
+          "브랜드",
+          "2026 검증 가격",
+          "주요 구매처",
+          "특징 · 추천 용도"
+        ],
+        "rows": [
+          [
+            "Island Vintage Coffee",
+            "100% 피베리 7oz $42 / 1lb $80 / 카우 $35",
+            "로열하와이안 · 알라모아나",
+            "수확량 5% 미만 피베리! VIP·부모님 1순위"
+          ],
+          [
+            "Lion Coffee",
+            "코스트코 3팩 $21.99 / 10oz $13.95 / 100% $34.95",
+            "코스트코 · 돈키호테 · 롱스",
+            "바닐라 마카다미아 진한 향, 대량 나눔 1위"
+          ],
+          [
+            "Mulvadi",
+            "100% 코나 7oz $19.99–$27.99 / 2oz $7.99",
+            "돈키호테 · 롱스드럭스 · ABC",
+            "100% 코나 최저가·소포장 지인 선물 실속"
+          ],
+          [
+            "Royal Kona",
+            "100% 코나 7oz $32.26–$42.90 / 10% $16.11",
+            "코스트코 · 돈키호테 · 푸드랜드",
+            "향 과하지 않고 부드러운 데일리 드립용"
+          ],
+          [
+            "Kona Coffee Purveyors",
+            "100% 싱글 에스테이트 $28–$55",
+            "인터내셔널 마켓 플레이스",
+            "원두 구매 시 내부 짧은 전용 줄 이용 가능"
+          ],
+          [
+            "Hawaiian Isles",
+            "10% 블렌드 $11.95",
+            "롱스드럭스 · 돈키호테",
+            "롱스드럭스 세일 빈번한 로컬 가성비 블렌드"
+          ]
+        ]
+      },
+      "details": [
+        "100% Kona vs Kaʻū(카우): 코나는 부드러운 초콜릿·마카다미아·캐러멜 향으로 호불호가 없고, 카우는 마우나로아 남쪽 사면 고지대 원두로 화사한 플로럴·과일 산미가 돋보여 스페셜티 애호가에게 인기입니다.",
+        "검역 참고: 볶은 원두·분쇄 커피·드립백은 자유 반입 가능하지만, 볶지 않은 생두(Green Bean)는 식물검역 반입 금지입니다.",
+        "출처: HDOA 커피 표기법(HRS §486-120.6), Savor Brands, Island Vintage, Lion Coffee, Mulvadi, Warehouse Runner."
       ],
       "gallery": [
         {
@@ -2003,43 +2311,278 @@
         },
         {
           "src": "https://www.royalkonacoffee.com/wp-content/uploads/Reg8oz_FIN3_VanMacNut__54061.1718759743.1280.1280.png",
-          "cap": "로열 코나 바닐라 마카다미아 10% 블렌드"
+          "cap": "로열 코나 바닐라 마카다미아 블렌드"
         },
         {
           "src": "https://sprudge.com/wp-content/uploads/2015/10/Sprudge-TylerZimmerQA-EvanCJones-Kaldis_QA_Kona_Coffee_Bag_Evan_Jones_14.jpg",
-          "cap": "100% 코나 싱글 오리진 원두 패키지"
+          "cap": "100% 코나 싱글 오리진 패키지"
         },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Growing_Kona_Coffee_%285077679000%29.jpg?width=800",
+          "cap": "하와이 빅아일랜드 코나 커피 농장"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Royal_Hawaiian_Center.jpg?width=800",
+          "cap": "Island Vintage Coffee가 있는 로열 하와이안 센터"
+        }
+      ]
+    },
+    {
+      "group": "커피·주류·소스",
+      "title": "하와이 티 · 유기농 꿀 · 릴리코이 버터 · 알라에아 솔트",
+      "badge": "초경량 36g 티백(직장 1위) · 금메달 머스터드 · 화이트 허니",
+      "hours": "돈키호테 · 홀푸드 · 푸드랜드 · 카할라몰 · 롱스드럭스",
+      "fee": "$3.98–$40 (하와이안 티 $3.98 · 곰돌이 꿀 $5 · 화이트 허니 $15 · 릴리코이 버터 $16.50)",
+      "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/6e1962b2-9d1b-4394-a384-e501a47ffff1-retina-large.jpg",
+      "imgQuery": "Hawaiian Islands Tea Aunty Lilikoi butter Big Island Bees white honey Manoa Honey Alaea salt",
+      "officialUrl": "https://bigislandbees.com/products/ohia-lehua-honey",
+      "mapUrl": "https://maps.google.com/?q=Whole+Foods+Market+388+Kamakee+St+Honolulu+HI+96814",
+      "review": "커피를 안 마시는 분이나 선생님·부모님·미식가에게 최고의 선물! 특히 Hawaiian Islands Tea는 1박스가 36g으로 초경량·$4대라 직장 대량 나눔 부동의 1위입니다.",
+      "bullets": [
+        "🍵 Hawaiian Islands Tea: 망고마우이·파인애플 20티백 $3.98–$5.94(무게 36g 초경량, 냉침 아이스티 인기)",
+        "🍋 Aunty Lilikoʻi: 패션프루트 버터 10oz $16.50 · **패션프루트 머스터드 $16.50**(월드와이드 머스터드 금메달!)",
+        "🍯 Big Island Bees 화이트 허니(9oz $15 / 3병 $40, 평점 4.95) · **Mānoa Honey 2oz 플라스틱 곰돌이 꿀($5 / 3종 $15)**",
+        "🧂 하와이안 알라에아 레드 솔트 · 블랙 라바 솔트(5.1oz $10.79–$15) — 스테이크·삼겹살·포케 피니싱 솔트"
+      ],
+      "table": {
+        "title": "하와이 티·꿀·스프레드·솔트 5대 미식 선물 (2026)",
+        "headers": [
+          "브랜드 · 품목",
+          "2026 검증 가격",
+          "오아후 구매처",
+          "활용 · 수하물 팁"
+        ],
+        "rows": [
+          [
+            "Hawaiian Islands Tea (20티백)",
+            "$3.98–$5.94",
+            "돈키호테·월마트·롱스",
+            "36g 초경량! 직장·선생님 대량 나눔 1위"
+          ],
+          [
+            "Aunty Lilikoʻi 버터·머스터드",
+            "10oz 각 $16.50",
+            "카할라몰·홀푸드·푸드랜드",
+            "유리병 100mL 초과 → 반드시 위탁 수하물"
+          ],
+          [
+            "Big Island Bees 화이트 허니",
+            "9oz $15 (3병 $40)",
+            "홀푸드·다운투어스·푸드랜드",
+            "크리미한 질감, 어르신 선물 최상 (위탁 필수)"
+          ],
+          [
+            "Mānoa Honey 곰돌이 꿀",
+            "2oz $5 / 3종 $15",
+            "홀푸드·푸드랜드·파머스마켓",
+            "플라스틱 보틀이라 안 깨지고 가벼워 소분 최적"
+          ],
+          [
+            "알라에아 레드·블랙 라바 솔트",
+            "5.1oz $10.79–$15",
+            "돈키호테·푸드랜드·카일루아",
+            "고급 화산점토 해수 소금 (가루라 패킹 쉬움)"
+          ]
+        ]
+      },
+      "details": [
+        "꿀·버터 수하물 주의: 릴리코이 버터·머스터드·벌꿀은 100mL 초과 액체·젤류로 분류되어 기내 반입 시 공항에서 압수됩니다. 반드시 지퍼백 2중 밀봉 후 위탁 수하물로 부치세요(벌꿀은 1인 5kg·농축산물 합산 10만 원 이내 면세).",
+        "출처: Hawaiian Islands Tea, The Compleat Kitchen, Big Island Bees, Mānoa Honey, The Spice House."
+      ],
+      "gallery": [
         {
           "src": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/6e1962b2-9d1b-4394-a384-e501a47ffff1-retina-large.jpg",
           "cap": "앤티 릴리코이 패션프루트 버터 10oz"
         },
         {
-          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Growing_Kona_Coffee_(5077679000).jpg?width=800",
-          "cap": "하와이 코나 커피 농장 원두"
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Honey_jar_%28411317929%29.jpg?width=800",
+          "cap": "크리미한 오히아 레후아 화이트 허니·마노아 꿀"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ang_passion_fruit.jpg?width=800",
+          "cap": "하와이산 패션프루트(릴리코이) 원재료"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Whole_Foods_Grocery_Store_%2813933379468%29.jpg?width=800",
+          "cap": "빅 아일랜드 비즈·릴리코이 구매처 홀푸드"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Biki_Station_at_Don_Quijote_2021-03-03.jpg?width=800",
+          "cap": "하와이안 티·솔트 최저가 돈키호테"
         }
       ]
     },
     {
-      "title": "한국 귀국 검역 & 면세 주의사항 (2026 공식 기준)",
-      "badge": "공항 압수·과태료 방지 · 스팸 5kg 신고 필수",
-      "hours": "귀국 12/27 KE052 입국 전 수하물 최종 점검 필수",
-      "fee": "면세 한도 1인 $800 + 주류 2L($400 이하) · 미신고 과태료 최대 1,000만 원",
-      "img": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%9D%B8%EC%B2%9C%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD_%EC%84%B8%EA%B4%80%EA%B2%80%EC%83%89%EB%8C%80_01.jpg?width=800",
-      "imgQuery": "Incheon airport customs Korea quarantine spam canned meat duty free",
-      "officialUrl": "https://www.customs.go.kr/kcs/cm/cntnts/cntntsView.do?mi=2837&cntntsId=829",
-      "mapUrl": "https://maps.google.com/?q=Incheon+International+Airport+Terminal+2",
-      "review": "하와이에서 사 온 소중한 선물을 공항에서 폐기하거나 과태료를 물지 않도록, 농림축산검역본부(APQA)와 관세청 2026 공식 규정을 가족 단위로 꼭 체크하세요.",
+      "group": "커피·주류·소스",
+      "title": "귀국 집밥용 시즈닝·소스 & 로컬 크래프트 주류 (4L 면세)",
+      "badge": "Aloha Shoyu · NOH 포케 · 부부 주류 4L/$800 면세",
+      "hours": "Target · 돈키호테 · 코스트코 · 푸드랜드 · Kō Hana 증류소",
+      "fee": "시즈닝 $2.67–$9.69 / 주류 $19–$89.99 (부부 합산 4L · $800, 병 수 무관!)",
+      "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Appleton_Estate_V-X_Jamaica_Rum-with_glass.jpg?width=800",
+      "imgQuery": "Aloha Shoyu NOH poke mix Kirkland vanilla Ko Hana Rum Ocean Organic Vodka Hawaii",
+      "officialUrl": "https://www.kohanarum.com/shop",
+      "mapUrl": "https://maps.google.com/?q=Ko+Hana+Rum+92-1770+Kunia+Rd+Kunia+HI+96759",
+      "review": "트레이더조가 없는 하와이에서 현지 마트로 챙기는 집밥 꿀템(Aloha Shoyu·NOH 포케믹스·후리카케·코스트코 바닐라)과, 2병 제한이 폐지된 주류 면세(부부 4L/$800)를 꽉 채우는 크래프트 주류입니다.",
       "bullets": [
-        "🚫 절대 반입 금지: 생과일(파인애플·망고·파파야), 육포·소시지·햄·베이컨 (미신고 시 최대 1,000만 원 과태료)",
-        "✅ 반입 가능 (가공식품): 밀봉 쿠키·초콜릿 · 로스팅 커피 · 볶은 마카다미아 · 식용 꿀·잼(품목당 5kg 이내)",
-        "🥫 스팸(SPAM) 통조림 조건부 가능: 100% 돼지고기 멸균 캔 5kg 이하만 입국 시 검역 자진신고 후 반입",
-        "🛂 2026 면세 한도(성인 1인): 기본 $800 + 주류 총 2L($400 이하, 병수 무관) · 향수 100mL · 담배 200개비"
+        "🥢 하와이 집밥 소스: Aloha Shoyu(12oz $2.89/24oz $3.99, 덜 짜고 달콤) · NOH 포케믹스(약 $5)·차슈/갈비($2.90) · 후리카케($2.67+)",
+        "🧁 미국 마트 베이킹·시즈닝: Kirkland 퓨어 바닐라 16oz($9.59–$9.69!) · Tajin($2.99) · Lawry's($3.59) · Old Bay($4.99) · 기라델리($5.99)",
+        "🥃 로컬 크래프트 주류: **Kō Hana Rum**(KEA $30– · 카카오/꿀 KOKOLEKA $30– · 보틀 각인 $10–) · **Ocean Organic Vodka**($28.99 파란 지구본 병)",
+        "🍍 하와이 와인·미드: MauiWine 파인애플 와인($19–$32) · Mānoa 릴리코이 미드($20–$23.50) *(맥주는 현지 생맥주만 추천)*"
       ],
+      "table": {
+        "title": "집밥 시즈닝·소스 & 로컬 크래프트 주류 시세표 (2026)",
+        "headers": [
+          "구분 · 품목",
+          "2026 검증 가격",
+          "구매처",
+          "활용 · 주의 팁"
+        ],
+        "rows": [
+          [
+            "Aloha Shoyu (오리지널/저염)",
+            "12oz $2.89 / 24oz $3.99",
+            "Target·Foodland·돈키",
+            "덜 짜고 달콤해 아이 간장계란밥·불고기 최고"
+          ],
+          [
+            "NOH 포케·차슈·갈비 믹스",
+            "포케 약 $5 / 일반 $2.90",
+            "Foodland·돈키·롱스",
+            "로코모코 그레이비는 소고기 성분 → 귀국 제외!"
+          ],
+          [
+            "JFC 후리카케 & 무색소 리힝무이",
+            "$2.67–$4.49 / $5.99",
+            "돈키호테(최저가)·롱스",
+            "아이 주먹밥·과일·팝콘 활용"
+          ],
+          [
+            "Kirkland 바닐라 16oz · 메이플 1L",
+            "$9.59–$9.69 / $14.99",
+            "Costco Iwilei",
+            "압도적 가성비! 100mL 초과 → 위탁 수하물"
+          ],
+          [
+            "Tajin · Lawry's · Old Bay · 기라델리",
+            "$2.99 · $3.59 · $4.99 · $5.99",
+            "Target Ala Moana",
+            "에어프라이어·감바스·홈베이킹 만능"
+          ],
+          [
+            "Kō Hana Rum (KEA/KOKOLEKA/KOHO)",
+            "$30– / $30– / $45– ($89.99)",
+            "쿠니아 증류소·푸드랜드",
+            "하와이 토종 사탕수수 럼, 보틀 각인 $10–"
+          ],
+          [
+            "Ocean Organic Vodka (750mL)",
+            "약 $28.99",
+            "코스트코·푸드랜드·ABC",
+            "둥근 파란 지구본 병 디자인 선물 반응 최상"
+          ],
+          [
+            "MauiWine 파인애플 / Mānoa 미드",
+            "$19–$32 / $20–$23.50",
+            "푸드랜드·ABC·와히아와",
+            "부부 합산 4L/$800 (병 수 무관) 내 조합"
+          ]
+        ]
+      },
       "details": [
-        "육가공품 & 스팸 주의: 소시지·포르투갈 소시지·베이컨·비프 저키(육포)는 진공포장·가열 제품이라도 반입이 금지됩니다. 스팸 캔은 소고기 성분 미함유(100% 돼지고기) + 상업적 멸균 실온 보관 통조림에 한해 5kg 이하까지 허용되나 반드시 입국장 검역대에 자진신고해 확인을 받아야 합니다.",
-        "농축수산물 면세 한도: 식용 꿀·릴리코이 버터·마카다미아 등 농축수산물은 품목당 5kg, 총 40kg 및 해외취득가 합계 10만 원 이내에서 면세됩니다(2026년부터 양봉용 벌꿀·화분은 동물검역 대상).",
-        "가족 면세 한도 계산: 만 19세 미만 자녀(만 5세·만 2세)는 주류·담배 면세 한도가 제외되며, 기본 $800 한도는 1인당 적용되나 1개 단일 고가 물품($800 초과)을 가족이 합산해 분할 면세 받을 수는 없습니다. 초과 시 자진신고하면 관세 30%(최대 20만 원) 감면 혜택을 받습니다.",
-        "참고 출처: 관세청 여행자 휴대품 통관 안내(customs.go.kr), 농림축산검역본부·대한민국 정책브리핑, 농림축산식품부 2026 보도자료."
+        "절대 주의: Everything Bagel 시즈닝은 양귀비 씨(Poppy Seed) 함유로 한국 마약류 관리법상 반입 절대 금지입니다! NOH 로코모코 그레이비도 소고기 지방·육수 포함이라 현지 숙소에서만 드세요.",
+        "출처: Target, Warehouse Runner Costco, NOH Foods, Kō Hana Rum, Caskers, MauiWine."
+      ],
+      "gallery": [
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Appleton_Estate_V-X_Jamaica_Rum-with_glass.jpg?width=800",
+          "cap": "부부 4L 면세로 챙기는 하와이 크래프트 럼·보드카"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Bottle_and_glass.jpg?width=800",
+          "cap": "디저트 럼·파인애플 와인 참고"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Fish_soy_sauce_bottle_%2837082990452%29.jpg?width=800",
+          "cap": "아이 간장계란밥 필수 Aloha Shoyu 간장"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Saury_broiled_with_soy_sauce_and_furikake_atop_sticky_rice_-_Massachusetts.jpg?width=800",
+          "cap": "집밥 활용도 최강 하와이안 후리카케"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Inside_Costco_Wholesale_Sun_Prairie_-_panoramio_%281%29.jpg?width=800",
+          "cap": "바닐라 익스트랙·메이플시럽 최저가 코스트코"
+        }
+      ]
+    },
+    {
+      "group": "검역·면세",
+      "title": "2026 귀국 검역(APQA)·면세·패킹 & 절대 금지 리스트",
+      "badge": "공항 압수·과태료 1,000만 원 방지 필독",
+      "hours": "귀국 12/27 KE052 패킹 전 최종 체크 필수",
+      "fee": "1인 $800 + 주류 2L/$400(2병 제한 폐지) · 영양제 6병 · 꿀/스팸 5kg",
+      "img": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%9D%B8%EC%B2%9C%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD_%EC%84%B8%EA%B4%80%EA%B2%80%EC%83%89%EB%8C%80_01.jpg?width=800",
+      "imgQuery": "Incheon airport Korea customs duty free quarantine prohibited items packing",
+      "officialUrl": "https://www.customs.go.kr/kcs/ad/tax/ItemTaxCalculation.do",
+      "mapUrl": "https://maps.google.com/?q=Incheon+International+Airport+Terminal+2",
+      "review": "인천공항 압수 1순위 품목과 2026년 최신 관세청·검역본부 규정을 한 장에 모았습니다. 특히 Everything Bagel 시즈닝(양귀비 씨)과 꿀·릴리코이 버터 기내 반입 실수를 꼭 피하세요.",
+      "bullets": [
+        "🚫 절대 반입 금지(Blacklist): 생과일 · 육포/소시지/베이컨 · **Everything Bagel 시즈닝(양귀비 씨)** · NOH 로코모코 믹스(소고기) · 생두 · 멜라토닌 구미",
+        "🛂 2026 면세 한도(성인 1인): 기본 **$800** + 별도 **주류 2L & $400(병 수 무관, 부부 4L/$800)** + 향수 100mL + 담배 200개비",
+        "🥫 조건부 가능: **스팸 캔**(100% 돼지고기 멸균 5kg 이하, **자진신고 필수**) · 벌꿀(5kg·농축산물 10만 원 이내) · 영양제(**6병 이하**)",
+        "🧳 수하물 패킹: 꿀·릴리코이 버터·시럽·간장·바닐라·주류(100mL 초과) **무조건 위탁** (테이핑→2중 지퍼백→옷 감싸 캐리어 중앙)"
+      ],
+      "table": {
+        "title": "2026 한국 입국 검역·면세·수하물 최종 체크표",
+        "headers": [
+          "구분",
+          "해당 품목",
+          "기준 · 신고 방법",
+          "기내 vs 위탁"
+        ],
+        "rows": [
+          [
+            "절대 금지",
+            "생과일·육포·소시지·베이컨·생두",
+            "적발 시 전량 폐기 + 최대 1,000만 원 과태료",
+            "반입 불가"
+          ],
+          [
+            "절대 금지",
+            "Everything Bagel(양귀비 씨) · 멜라토닌",
+            "마약류 관리법·식약처 불허 성분 압수/단속",
+            "반입 불가"
+          ],
+          [
+            "조건부 신고",
+            "스팸 통조림 (돼지고기 100% 멸균)",
+            "1인 5kg 이하, 입국 시 검역 자진신고 필수",
+            "위탁 권장"
+          ],
+          [
+            "수량 제한",
+            "벌꿀 · 건강기능식품(영양제)",
+            "꿀 5kg(농축산물 10만 원) / 영양제 6병 이하",
+            "꿀 위탁 / 알약 기내·위탁"
+          ],
+          [
+            "별도 면세",
+            "주류 (럼·보드카·와인)",
+            "성인 1인 2L & $400 (병 수 무관, 도수 70% 이하)",
+            "반드시 위탁 (2중 밀봉)"
+          ],
+          [
+            "자유 반입",
+            "쿠키·초콜릿·볶은 커피·티백·솔트·후리카케",
+            "기본 면세 $800 내 포함 (가족 합산 불가)",
+            "가루 12oz 초과는 위탁"
+          ]
+        ]
+      },
+      "details": [
+        "자진신고 혜택: $800 초과 시 모바일 '여행자 세관신고'로 자진신고하면 산출 관세의 30%(최대 20만 원)가 감면되며, 미신고 적발 시 40%(반복 60%) 가산세가 부과됩니다.",
+        "TSA 액체·분말 주의: 꿀·릴리코이 버터·머스터드 같은 크림·스프레드도 액체류로 분류되어 100mL 초과 시 호놀룰루 공항 보안검색대에서 압수됩니다. 대용량 가루(350mL/12oz 초과)도 위탁이 안전합니다.",
+        "출처: 관세청(customs.go.kr), 농림축산검역본부, 인천본부세관, 주시카고 총영사관(양귀비 씨 경고), TSA 공식."
       ],
       "gallery": [
         {
@@ -2048,181 +2591,793 @@
         },
         {
           "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Few_people_in_arrival_hall_at_Incheon_International_Airport_Terminal_1_during_the_coronavirus_outbreak_20200306_114257.jpg?width=800",
-          "cap": "인천국제공항 입국장 검역·세관 통과 구역"
-        },
-        {
-          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Spam_Can_in_the_Spam_Shack%2C_SPAM_Museum%2C_Austin_MN_(33527236353).jpg?width=800",
-          "cap": "스팸 캔 (돼지고기 100%·5kg 이하 자진신고 시 가능)"
+          "cap": "입국장 검역·세관 구역"
         },
         {
           "src": "https://www.customs.go.kr/images/common/cstms/img_020303_1.png",
-          "cap": "관세청 여행자 휴대품 통관 공식 안내"
+          "cap": "관세청 여행자 휴대품 통관 안내"
         },
         {
           "src": "https://www.korea.kr/newsWeb/resources/attaches/2023.04/15/20230303_023719.jpg",
-          "cap": "농림축산검역본부 반입 금지 생과일·식물 단속"
+          "cap": "농림축산검역본부 반입 금지 품목 단속"
         },
         {
           "src": "https://www.pigpeople.net/data/photos/20260730/art_17848042100513_485e0a.jpg?iqs=0.8289361762292468",
-          "cap": "2026 농축산물 해외여행객 특별검역 안내"
+          "cap": "2026 해외여행객 휴대 농축산물 특별검역"
         }
       ]
     }
   ],
   "mustBuys": [
     {
-      "title": "알로하 컬렉션 (ALOHA Collection 방수 파우치·토트)",
-      "badge": "방수 타이벡 소재 · 육아·비치 만능템",
-      "hours": "모아니 서프라이더(09:00–22:00) · 알라모아나 3층 플래그십(10:00–20:00)",
-      "fee": "$26–$80 (Small $36–$40 · Mid $46–$50 · MAX $48–$52 · Day Tripper $76–$80)",
-      "img": "https://cdn.shopify.com/s/files/1/1119/6322/files/cc_sunny_dots_pink_1_op_b6adcc6a-18af-47e4-9b4c-26cf61987c4e.jpg?v=1780958378",
-      "imgQuery": "ALOHA Collection Waikiki Moana Surfrider Ala Moana pouch tote",
-      "officialUrl": "https://aloha-collection.com/pages/store-locator",
-      "mapUrl": "https://maps.google.com/?q=ALOHA+Collection+2369+Kalakaua+Ave+Honolulu+HI+96815",
-      "review": "가볍고 물에 강한 타이벡(Splash-Proof) 소재라 하와이 물놀이 후 젖은 유아 수영복, 기저귀, 간식을 분리 수납하기에 최고입니다. 하와이 현지 매장에서만 파는 한정 프린트를 노려보세요.",
+      "group": "가족 추억 기념",
+      "title": "12월 크리스마스 오너먼트(2026 각인) & 집 거실 아트",
+      "badge": "우리 가족 2026 추억템 · 무료 이름 각인",
+      "hours": "Santa's Pen·Nick Kuchar(모애나 서프라이더 09–22) · 알라모아나(10–20, 12/25 휴무)",
+      "fee": "$16.95–$45 (오너먼트 $16.95–$25.95 · 로컬 아트 프린트 $30–$45)",
+      "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Christmas_ornaments_in_Hawaii_1.jpg?width=800",
+      "imgQuery": "Santas Pen Waikiki Hawaii Christmas ornament Nick Kuchar Heather Brown art print",
+      "officialUrl": "https://santaspen.com/",
+      "mapUrl": "https://maps.google.com/?q=Santas+Pen+2365+Kalakaua+Ave+Honolulu+HI+96815",
+      "review": "매년 12월 크리스마스 트리를 꾸밀 때마다 아이들과 2026년 하와이 여행을 꺼내 보는 최고의 추억템! 모애나 서프라이더 1층에 Santa's Pen과 Nick Kuchar가 나란히 있어 동선도 완벽합니다.",
       "bullets": [
-        "📍 오아후 매장: 와이키키 모아니 서프라이더(2369 Kalākaua Ave) / 알라모아나 센터 3층 Unit 3703",
-        "👛 파우치 2026 정가: Mini $26–$28 · Small $36–$40 · Mid $46–$50 · MAX $48–$52",
-        "👜 토트백 정가: Holo Holo(오픈형 비치백) $68 · Day Tripper(지퍼형) $76–$80 · Go-To Tote $78",
-        "👶 가족 활용: Small(유아 젖은 수영복) · Mid(기저귀·물티슈·여벌옷) · MAX(비치타월·모래놀이)"
+        "🎄 Santa's Pen(모애나·쉐라톤·힐튼): 서핑 산타·호누·파인애플 오너먼트 $16.95 — **가족 이름 + `2026` 무료 수작업 각인!**",
+        "🪵 코아 우드 실속 소품: Martin & MacArthur 3D 조립형/플랫 코아 오너먼트 $24.50 · 비숍박물관 숍 $25.95 · 아울라니 $17–$35",
+        "🖼️ 우리 집 거실 액자: **Nick Kuchar**(모애나 1층, 빈티지 하와이 프린트 $30, 평점 5.0) · **Heather Brown**(8×10 $30, 알라모아나) · **Lauren Roth**(카일루아)",
+        "🛍️ 로컬 편집숍: House of Mana Up(로열하와이안 A동) · Nohea Gallery(카할라몰) · MORI(다운타운 이전, 수–토 10–15)"
       ],
+      "table": {
+        "title": "가족 추억 오너먼트 & 로컬 아티스트 프린트 시세표 (2026)",
+        "headers": [
+          "매장 · 아티스트",
+          "대표 품목 & 2026 가격",
+          "오아후 위치",
+          "실전 팁"
+        ],
+        "rows": [
+          [
+            "Santa's Pen",
+            "서핑 산타·호누·파인애플 오너먼트 $16.95–$18.95",
+            "모애나 서프라이더 · 쉐라톤 · 힐튼",
+            "무료 수작업 이름·2026 각인 필수!"
+          ],
+          [
+            "Martin & MacArthur",
+            "플랫/3D 조립형 코아 오너먼트 $24.50",
+            "알라모아나 · 인터내셔널마켓 · 힐튼",
+            "3D 코아는 납작하게 분해해 캐리어 보관"
+          ],
+          [
+            "비숍박물관 / 아울라니",
+            "이올라니/코아 $25.95 / 디즈니·스티치 $17–$35",
+            "비숍박물관 · 아울라니 리조트",
+            "12/25 휴무 주의 → 12/23 전 구매"
+          ],
+          [
+            "Nick Kuchar",
+            "12×18 트래블 프린트 $30 · 코스터 $16 · 토트 $45",
+            "모애나 서프라이더 1층 · 카일루아",
+            "구글 5.0 만점, Santa's Pen 바로 옆!"
+          ],
+          [
+            "Heather Brown",
+            "매트 프린트 8×10 $30 / 12×12 $40",
+            "알라모아나 Martin & MacArthur · 할레이바",
+            "Greenroom 와이키키점 영구 폐점 주의!"
+          ],
+          [
+            "Lauren Roth",
+            "우드 엽서 $9 · 컬러링북 $22 · 프린트 $40+",
+            "카일루아 (131 Hekili St #105)",
+            "카일루아 비치 일정과 도보 연계 추천"
+          ]
+        ]
+      },
       "details": [
-        "사이즈 선택 가이드: 만 2세·만 5세 동반 가족이라면 기저귀와 물티슈·여벌옷이 딱 들어가는 Mid Pouch(11.5\"×8.5\")와 비치타월·장난감이 들어가는 MAX Pouch(14.5\"×11.5\"), 그리고 상단 지퍼가 있어 기내가방·유모차 가방으로 쓰기 좋은 Day Tripper 토트 조합이 가장 실용적입니다.",
-        "한정판 팁: 알라모아나 3층 플래그십 매장은 규모가 크고 오프라인 매장 한정(In-Store Exclusive) 패턴 재고가 가장 풍부합니다.",
-        "참고 출처: ALOHA Collection 공식몰(aloha-collection.com), Nordstrom."
+        "2026년 폐점·이전 주의: Greenroom Gallery 와이키키점은 영구 폐점(할레이바점만 운영)했고, MORI by Art+Flea는 다운타운(250 S Hotel St, 수–토 10–15시)으로 이전했습니다.",
+        "출처: Santa's Pen 공식, Martin & MacArthur, Nick Kuchar, Heather Brown, House of Mana Up."
       ],
       "gallery": [
         {
-          "src": "https://cdn.shopify.com/s/files/1/1119/6322/files/cc_sunny_dots_pink_1_op_b6adcc6a-18af-47e4-9b4c-26cf61987c4e.jpg?v=1780958378",
-          "cap": "알로하 컬렉션 공식 방수 파우치 라인업"
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Christmas_ornaments_in_Hawaii_1.jpg?width=800",
+          "cap": "하와이 바다·산타 테마 크리스마스 트리 오너먼트"
         },
         {
-          "src": "https://cdn.shopify.com/s/files/1/1119/6322/files/1_Blog_D_78d8a779-fc71-4ab5-be60-812a782c5d84.jpg?v=1793404428",
-          "cap": "가족 비치 나들이용 방수 토트·파우치"
-        },
-        {
-          "src": "https://cdn.shopify.com/s/files/1/1119/6322/files/MAX_Tahaa_Chocolate_CU1_opt_7e435978-d547-4180-ba41-f9314a1a3f23.jpg?v=1782831455&width=184&height=184&crop=center",
-          "cap": "비치타월 수납용 MAX 방수 파우치"
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Painting_of_a_Glass_christmas_ornament.jpg?width=800",
+          "cap": "무료 이름·2026 연도 각인 수작업 오너먼트"
         },
         {
           "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Moana_Surfrider%2C_A_Westin_Resort_%26_Spa%2C_Waikiki_Beach.jpg?width=800",
-          "cap": "와이키키 매장이 있는 모아니 서프라이더"
+          "cap": "Santa's Pen & Nick Kuchar가 나란히 있는 모애나 서프라이더"
         },
         {
-          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ala_Moana_Center_packed_before_Hurricane_Lane_(43869925284).jpg?width=800",
-          "cap": "3층 플래그십이 위치한 알라모아나 센터"
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Hawaiian_quilt%2C_%27Ka_Ua_Kani_Lehua%27_%28The_Rain_that_Rustles_Lehua_Blossoms%29%2C_late_19th_century.JPG?width=800",
+          "cap": "하와이 전통 퀼트 파우치·쿠션 참고"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Royal_Hawaiian_Center.jpg?width=800",
+          "cap": "로컬 편집숍 House of Mana Up & Royal Hawaiian Quilt"
         }
       ]
     },
     {
-      "title": "파타고니아 파탈로하 & 하와이 한정 캐릭터 굿즈",
-      "badge": "할레이바·워드·ABC · 오아후 현지 한정",
-      "hours": "파타고니아 워드(10–19) · 스누피 서프숍 할레이바(11:00–17:00) · ABC(심야)",
-      "fee": "$4–$50대 (파탈로하 티 약 $40–$50 · 스누피 토트 $20–$38 · 태닝 헬로키티 키링 $9.99)",
-      "img": "https://halehawaiian.com/cdn/shop/files/ABCMiniCanvasTote-pink.jpg?v=1769937890&width=1200",
-      "imgQuery": "Patagonia Haleiwa Pataloha Snoopys Surf Shop ABC suntan Hello Kitty",
-      "officialUrl": "https://store.snoopysurf.com/en",
-      "mapUrl": "https://maps.google.com/?q=Patagonia+Honolulu+535+Ward+Ave+Honolulu+HI+96814",
-      "review": "온라인 직구가 불가능한 하와이 매장 전용 파타고니아 파탈로하(Pataloha)와 노스쇼어 스누피 서프숍, ABC 스토어 태닝 헬로키티 등 하와이 감성 100% 한정 굿즈입니다.",
+      "group": "가족 추억 기념",
+      "title": "만 5세·2세 추억템 (영어 그림책·Crocs 지비츠·캐릭터·스왑밋)",
+      "badge": "아이 눈높이 추억 · 아울라니 무료주차 팁 · 스왑밋 이전 반영",
+      "hours": "Crocs 와이키키(08:30–22) · 아울라니(07:30–22) · 스왑밋(수/토 08–15, 일 06:30–15)",
+      "fee": "$4.99–$39.99 (그림책 $8.94–$19.99 · 지비츠 $4.99+ · 스왑밋 입장 성인 $2/아이 무료)",
+      "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Crocs_with_charms.png?width=800",
+      "imgQuery": "Crocs Hawaii Jibbitz Aulani Olu Mel ABC suntan Hello Kitty Aloha Stadium Swap Meet",
+      "officialUrl": "https://alohastadium.hawaii.gov/directions-parking/a-z-guide-of-guest-services-and-policies-2/",
+      "mapUrl": "https://maps.google.com/?q=Aloha+Stadium+Swap+Meet+99-500+Salt+Lake+Blvd+Aiea+HI+96701",
+      "review": "만 5세·만 2세 아이들이 하와이에서 직접 고르고 한국에 돌아와서도 오래 기억할 그림책·크록스 지비츠·한정 캐릭터 굿즈와, Upper Halawa 주차장으로 이전한 알로하 스왑밋 최신 정보입니다.",
       "bullets": [
-        "🏔️ 파타고니아 파탈로하(할레이바·워드점): 반팔 티셔츠 $40–$50대(세일 코너 $23–$30) · 토트 약 $30대",
-        "🏄 스누피 서프숍(할레이바 11:00–17:00 · 다이아몬드헤드 10:00–16:00): 토트 $20–$38 · 티 $35 · 키링 $4",
-        "🎀 ABC 스토어 태닝 헬로키티: 4인치 인형 $18.99 · 미니 캔버스 토트 $16.99 · 키링 $9.99 · 폴더블 백 $14.99",
-        "💡 태닝 스누피는 Moni Honolulu(와이키키), 서핑 스누피는 스누피 서프숍으로 매장이 다름"
+        "📚 하와이 영어 그림책 5선(Barnes & Noble 알라모아나·비숍박물관): Mama Turtle's Eggs($9.95) · Good Night Hawaii($8.94) · Punky Aloha($11.79) · Pele($16.95) · ʻOhana Means Family($17.97)",
+        "🐊 하와이 한정 Crocs 지비츠($4.99–$6.99 / 5팩 $14.99+) & 키즈 크록스($34.99–$39.99) — **와이키키 Princess Kaiulani점** 구색 최다",
+        "🎀 캐릭터 4대 성지: ABC 태닝 산리오($18.99, **$100 영수증 무료백**) · **아울라니 올루멜**($50 단일 영수증 2.5h 무료주차) · 스누피 서프숍(16–17시 마감) · Moni(모아나 단독, 에스더버니·리락쿠마)",
+        "🎪 알로하 스왑밋(**Upper Halawa 주차장 이전, Halawa Gate 3 진입**): 12/16·19·20·23·26·27 개장, 성인 $2 **현금 전용**/아이 무료, 키즈 알로하 의류·우쿨렐레 구경"
       ],
+      "table": {
+        "title": "만 5세·2세 하와이 추억템 & 구매처 비교 (2026)",
+        "headers": [
+          "항목",
+          "2026 검증 가격",
+          "오아후 구매처",
+          "실전 팁"
+        ],
+        "rows": [
+          [
+            "하와이 영어 그림책 5선",
+            "보드북 $8.94–$9.95 / 하드커버 $11.79–$18.99",
+            "Barnes & Noble 알라모아나 · 비숍박물관",
+            "2세 보드북(Mama Turtle) · 5세(Punky Aloha·Pele)"
+          ],
+          [
+            "Crocs 하와이 지비츠·키즈",
+            "지비츠 $4.99–$6.99 / 키즈 $34.99–$39.99",
+            "와이키키 Princess Kaiulani · 알라모아나 · 와이켈레",
+            "지비츠는 와이키키점 최다, 신발 세일은 와이켈레"
+          ],
+          [
+            "ABC 태닝 산리오",
+            "4인치 $18.99 / 미니토트 $16.99 / 백 $6.99",
+            "와이키키 전역 대형 ABC",
+            "14일 내 영수증 $100 합산 시 무료 리유저블백"
+          ],
+          [
+            "아울라니 Kālepa's Store",
+            "올루멜·더피 하와이 한정 약 $35대",
+            "코올리나 아울라니 리조트 로비",
+            "비투숙객 가능! 단일 $50 구매 시 2.5시간 무료주차"
+          ],
+          [
+            "Snoopy's Surf / Moni",
+            "스누피 티 $35·토트 $20–$38 / Moni 굿즈",
+            "할레이바(17시)·다이아몬드(16시) / 모아나",
+            "Moni 쉐라톤 폐점·태닝 스누피 축소(에스더버니 주력)"
+          ],
+          [
+            "알로하 스타디움 스왑밋",
+            "성인 $2(현금)·아이/주차 무료 / 티 $4–$5",
+            "Upper Halawa 주차장 (Halawa Gate 3)",
+            "주말 07:30 출발→08:00–10:30 공략(그늘 없음·현금 필수)"
+          ]
+        ]
+      },
       "details": [
-        "파타고니아 매장 팁: 할레이바(66-250 Kamehameha Hwy)와 호놀룰루 워드점(535 Ward Ave) 두 곳 모두 Pataloha 로고 한정판이 들어오지만 인기 사이즈(M/L)는 오전에 빠지므로 일찍 들르는 것이 좋습니다.",
-        "아이·엄마 취향 저격: ABC 스토어 카운터 근처에 진열된 구릿빛 피부의 태닝 헬로키티 미니 캔버스 토트($16.99)와 마스코트 키링($9.99)은 가격 부담 없이 기념품으로 챙기기 좋습니다.",
-        "참고 출처: Patagonia 공식, Snoopy's Surf Shop 공식(store.snoopysurf.com), ABC Stores 공식, Moni Honolulu."
+        "스왑밋 2026 최신 변경: 스타디움 철거 공사로 Upper Halawa 주차장으로 부스가 재배치되었습니다. Halawa Gate 3 진입 → Salt Lake Blvd Gate 1 진출이며, 아스팔트 노천이라 선크림·모자·얼음물과 소액 현금($1/$5/$10)이 필수입니다.",
+        "출처: Crocs 공식, Aloha Stadium 공식, Disney Aulani, ABC Stores, Barnes & Noble, Moni Honolulu."
       ],
       "gallery": [
         {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Crocs_with_charms.png?width=800",
+          "cap": "하와이 한정 샤카·호누 지비츠로 꾸미는 키즈 크록스"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Aulani%2C_a_Disney_Resort_%26_Spa_by_Anthony_Quintano.jpg?width=800",
+          "cap": "올루멜·더피 한정 굿즈 아울라니 디즈니 리조트"
+        },
+        {
           "src": "https://halehawaiian.com/cdn/shop/files/ABCMiniCanvasTote-pink.jpg?v=1769937890&width=1200",
-          "cap": "ABC 스토어 한정 태닝 헬로키티 미니 캔버스 토트"
+          "cap": "ABC 스토어 한정 태닝 헬로키티 미니 토트"
         },
         {
-          "src": "https://dis-eu.patagonia.com/dw/image/v2/bdjb_PRD/on/demandware.static/-/Library-Sites-PatagoniaShared/default/dwc1123702/images/stores/Haleiwa_johnson_jeff_1843.jpg?q=85&sw=334&",
-          "cap": "노스쇼어 파타고니아 할레이바 공식 매장"
-        },
-        {
-          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/North_Shore_Haleiwa_Hawaii_Oahu_(33673671985).jpg?width=800",
-          "cap": "파타고니아·스누피 서프숍이 있는 할레이바 타운"
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Aloha_Stadium_Swap_Meet_%282853705205%29.jpg?width=800",
+          "cap": "Upper Halawa 주차장으로 이전한 알로하 스왑밋"
         },
         {
           "src": "https://store.snoopysurf.com/cdn/shop/files/DSC03598_4ca28166-55f6-430f-be53-1db048a28547_300x300.jpg?v=1614350305",
           "cap": "스누피 서프숍 하와이 공식 굿즈"
-        },
-        {
-          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/ABC_Store_in_Waikiki.jpg?width=800",
-          "cap": "태닝 헬로키티를 파는 와이키키 ABC 스토어"
         }
       ]
     },
     {
-      "title": "하와이 바디케어 & 리프 세이프 선케어",
-      "badge": "유아용 논나노 징크 선크림 · 쿠쿠이 넛 오일",
-      "hours": "ABC 스토어 · 롱스드럭스(Longs Drugs) · 타깃 · 돈키호테",
-      "fee": "$5.99–$34.99 (쿠쿠이 오일 $19.99 · Baby Bum $10.99 · Kōkua SPF 50 $29.99–$34.99)",
-      "img": "https://cdn11.bigcommerce.com/s-do3nxddvbo/products/6941/images/12397/59804-PacificMist-OOA-OrganicKukuiMoisturizingCream-4oz__28423.1706748956.386.513.jpg?c=1",
-      "imgQuery": "Oils of Aloha Kukui Nut Oil Maui Babe Kokua Sun Care Island Soap",
-      "officialUrl": "https://www.kokuasuncare.com/collections/all",
-      "mapUrl": "https://maps.google.com/?q=Longs+Drugs+Ala+Moana+1450+Ala+Moana+Blvd+Honolulu+HI+96814",
-      "review": "하와이는 산호초 보호법상 화학 자외선 차단제 판매가 금지되어 있어, 아이들과 안전하게 쓸 미네랄 선크림과 건조·일광 진정용 하와이 로컬 바디케어를 현지에서 사는 것이 좋습니다.",
+      "group": "하와이 한정",
+      "title": "하와이 한정 방수백·에코백·패션 (알로하·딘앤델루카·파탈로하)",
+      "badge": "2026 Sunrise Yellow · 육아 방수백 · Kith 우베 아이스크림",
+      "hours": "딘앤델루카(07시 오픈런) · 알로하컬렉션(09–22) · 파타고니아 워드(10–19) · Kith(10–21)",
+      "fee": "$1.19–$138 (에코백 $1.19+ · 딘앤델루카 $27–$38 · 알로하 $26–$76 · 파탈로하 $45+)",
+      "img": "https://cdn.shopify.com/s/files/1/1119/6322/files/cc_sunny_dots_pink_1_op_b6adcc6a-18af-47e4-9b4c-26cf61987c4e.jpg?v=1780958378",
+      "imgQuery": "ALOHA Collection Dean and Deluca Hawaii 2026 tote Patagonia Pataloha Kith Hawaii",
+      "officialUrl": "https://www.deandeluca-hawaii.com/tote/",
+      "mapUrl": "https://maps.google.com/?q=DEAN+%26+DELUCA+HAWAII+Royal+Hawaiian+Center+Honolulu",
+      "review": "실용성과 하와이 한정 희소성을 모두 잡는 대표 패션·잡화! 4인 가족이라면 새벽 5시 반 줄이 필요한 Stüssy 대신, 오전 7시 딘앤델루카·오전 10시 Kith Hawaii·규모 큰 파타고니아 워드점이 훨씬 현실적입니다.",
       "bullets": [
-        "🌿 Oils of Aloha: 쿠쿠이 넛 오일 4oz $19.99 · 로션 $15.99 · 크림 $16.99 (무향 버전 유아 보습 추천)",
-        "☀️ 리프 세이프 선크림: 하와이산 Kōkua SPF 50 $29.99–$34.99 / 타깃 Baby Bum $10.99 · Sun Bum 미네랄 $17.49",
-        "🧴 Island Soap & Candle Works: 로션 8.5oz $15.99 · 2oz 4팩 $23.99 · 서퍼스 살브 $8.49 · 비누 $7",
-        "🤎 Maui Babe 브라우닝 로션 4oz: ABC $13.99 (온라인 $10.69) · 3팩 기프트 세트 $30.49 (성인 태닝용)"
+        "💧 ALOHA Collection(모아나·알라모아나 3층): Mini $26 · Small $36 · Mid $46 · Holo Holo $68 · Day Tripper $76 (매장 한정 프린트)",
+        "👜 DEAN & DELUCA(매장별 한정 상이!): 로열하와이안(캔버스 S $29/L $36 · **2026 Sunrise Yellow 폴더블 $27**) vs 리츠칼튼(**메쉬 S $34/L $38**)",
+        "🛍️ Foodland 에코백($1.19–$2.79)·보냉백($4.29+) & Whole Foods 퀸 **Tag Aloha 미니 캔버스 토트**",
+        "👕 Patagonia Pataloha(**워드점 535 Ward Ave** 추천, $45–$55) · **Kith Hawaii**(티 $65–$75 + **Kith Treats 우베 소프트서브 $11.50**) · Tori Richard/Reyn Spooner($128–$138)"
       ],
+      "table": {
+        "title": "하와이 한정 가방·패션 6대 브랜드 비교 (2026)",
+        "headers": [
+          "브랜드",
+          "2026 검증 가격",
+          "오아후 추천 매장",
+          "4인 가족 실전 팁"
+        ],
+        "rows": [
+          [
+            "ALOHA Collection",
+            "파우치 $26–$46 / 토트 $68–$76",
+            "모아나 서프라이더 · 알라모아나 3층",
+            "젖은 유아 수영복·기저귀 수납 만능템"
+          ],
+          [
+            "DEAN & DELUCA",
+            "폴더블 $27 / 캔버스 $29–$36 / 메쉬 $34–$38",
+            "로열하와이안(07–21) · 리츠칼튼(07–17)",
+            "매장별 한정품 다름! 인기 컬러 오전 7시 방문"
+          ],
+          [
+            "Foodland · Whole Foods",
+            "Foodland $1.19–$8.99 / Tag Aloha 토트",
+            "알라모아나 1층 · 카카아코 퀸점",
+            "가벼운 육아 보조가방·지인 선물 겸용"
+          ],
+          [
+            "Patagonia Pataloha",
+            "반팔 티셔츠 약 $45–$55대",
+            "호놀룰루 워드점(535 Ward) · 할레이바",
+            "할레이바 품절 잦음 → 워드점이 여유롭고 재고 풍부"
+          ],
+          [
+            "Kith Hawaii & Treats",
+            "한정 티 $65–$75 / 우베 소프트서브 $11.50",
+            "로열하와이안 센터 C동 1층 (10–21)",
+            "Stüssy(새벽 5:30 줄)보다 10시 워크인 수월 + 디저트"
+          ],
+          [
+            "Tori Richard · Reyn",
+            "알로하 셔츠 $128–$138 (키즈 라인 운영)",
+            "알라모아나 2층 Macy's 인근 나란히",
+            "부부·아이 패밀리 시밀러룩 비교 시착 최적"
+          ]
+        ]
+      },
       "details": [
-        "유아 선크림 선택 팁: Kōkua Sun Care(논나노 징크 옥사이드 25%)는 하와이 로컬 브랜드로 눈시림이 없고 백탁이 적어 아이·어른 겸용으로 인기가 높습니다. 가성비로는 타깃·롱스드럭스의 Baby Bum SPF 50($10.99)이 좋습니다.",
-        "쿠쿠이 넛 오일: 하와이 주 나무인 쿠쿠이 열매 오일은 피부 진정·보습력이 뛰어나며 무향(Fragrance Free) 제품이 있어 아기 건조 부위나 엄마 페이스·바디 오일로 안성맞춤입니다.",
-        "참고 출처: ABC Stores 공식몰, Kōkua Sun Care, Target, Island Soap & Candle Works, Maui Babe."
+        "Stüssy Honolulu 참고: 꼭 원한다면 리스톡 데이 새벽 5:30–6:00 구 케이트스페이드 인근 'LINE START'에 줄 서고 직원에게 사이즈를 직접 요청해야 합니다(1인 3장 제한).",
+        "출처: ALOHA Collection, DEAN & DELUCA Hawaii 2026, Patagonia, Kith Treats Hawaii, Waikiki Resort Guide."
+      ],
+      "gallery": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/1119/6322/files/cc_sunny_dots_pink_1_op_b6adcc6a-18af-47e4-9b4c-26cf61987c4e.jpg?v=1780958378",
+          "cap": "방수 타이벡 소재 알로하 컬렉션 파우치"
+        },
+        {
+          "src": "https://cdn.shopify.com/s/files/1/1119/6322/files/1_Blog_D_78d8a779-fc71-4ab5-be60-812a782c5d84.jpg?v=1793404428",
+          "cap": "가족 비치백·기내가방용 방수 토트"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Royal_Hawaiian_Center.jpg?width=800",
+          "cap": "딘앤델루카·Kith Hawaii가 있는 로열 하와이안 센터"
+        },
+        {
+          "src": "https://dis-eu.patagonia.com/dw/image/v2/bdjb_PRD/on/demandware.static/-/Library-Sites-PatagoniaShared/default/dwc1123702/images/stores/Haleiwa_johnson_jeff_1843.jpg?q=85&sw=334&",
+          "cap": "파타고니아 파탈로하 오아후 매장"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/North_Shore_Haleiwa_Hawaii_Oahu_%2833673671985%29.jpg?width=800",
+          "cap": "노스쇼어 할레이바 타운 쇼핑 거리"
+        }
+      ]
+    },
+    {
+      "group": "하와이 한정",
+      "title": "하와이 발(發) 프리미엄 신발 & 선글라스 (OluKai·Island Slipper·Maui Jim)",
+      "badge": "현지인 평점 최강 · Island Slipper 알라모아나 폐점 주의",
+      "hours": "OluKai 쉐라톤(09–21) · Island Slipper 로열하와이안(10–21) · Nordstrom(10–20)",
+      "fee": "$80–$369 (올루카이 $80–$120 · 아일랜드 슬리퍼 $144.95 · 마우이 짐 $199–$369)",
+      "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Woman_wearing_leather_flip_flops.jpg?width=800",
+      "imgQuery": "OluKai Ohana Nohea Moku Island Slipper PT202 Maui Jim polarized sunglasses",
+      "officialUrl": "https://olukai.com/",
+      "mapUrl": "https://maps.google.com/?q=Island+Slipper+2201+Kalakaua+Ave+Honolulu+HI+96815",
+      "review": "부부가 직접 신어보고 써보면 '왜 하와이에서 다들 이걸 사는지' 바로 납득하는 하와이 태생 3대 명품! 특히 올루카이 슬립온과 마우이 짐 편광 렌즈는 남은 하와이 일정 동안 바로 꺼내 쓰기 최고입니다.",
+      "bullets": [
+        "🩴 OluKai(쉐라톤·힐튼·할레이바): Ohana 방수 쪼리 $80 · Tuahine 방수 가죽 $100 · Nohea Moku($120)·Pehuea($100) 슬립온",
+        "👞 Island Slipper(오아후 수제 가죽): PT202/PB202 $144.95(세일 $108.71) — **알라모아나점 영구 폐점 → 로열하와이안 A동 2층 단독!**",
+        "🕶️ Maui Jim 편광 선글라스: Ho'okipa $229 · Peahi $289 · Kawika $339 — **Hawaii Lava 렌즈** 해변·운전 눈부심 차단 최강",
+        "🔧 마우이 짐 추천 구매처: 알라모아나 1층 **Honolulu Sunglass Shop**(정품 부품·무상 수리) · Nordstrom 알라모아나"
+      ],
+      "table": {
+        "title": "하와이 발(發) 신발 & 선글라스 3대 브랜드 (2026, 세전)",
+        "headers": [
+          "브랜드 · 모델",
+          "2026 정가(세전)",
+          "오아후 추천 매장",
+          "실착 후기 · 주의"
+        ],
+        "rows": [
+          [
+            "OluKai · Ohana / Tuahine",
+            "$80 / $100",
+            "쉐라톤 와이키키 · 힐튼 · 할레이바",
+            "인체공학 아치 지지, 물놀이 OK 최다 판매"
+          ],
+          [
+            "OluKai · Nohea Moku / Pehuea",
+            "$120 / $100",
+            "쉐라톤 와이키키 · 힐튼",
+            "Drop-In Heel(뒤축 접기)로 하루 15km도 편함"
+          ],
+          [
+            "Island Slipper · PT202 / PB202",
+            "$144.95 (세일 $108.71)",
+            "로열하와이안 A동 2층 (#A211)",
+            "평점 4.8 수제 가죽! 물기 엄금(리조트·시내용)"
+          ],
+          [
+            "Maui Jim · Ho'okipa / Peahi",
+            "$229 / $289",
+            "Honolulu Sunglass Shop · Nordstrom",
+            "PolarizedPlus2 편광, 하와이 직사광선 눈 피로 제로"
+          ],
+          [
+            "Maui Jim · Kawika / 프리미엄",
+            "$339 / $369+",
+            "알라모아나 1층 · Nordstrom",
+            "SuperThin Glass 선명도 최상, 4.712% 저세율"
+          ]
+        ]
+      },
+      "details": [
+        "Island Slipper 주의: 알라모아나 센터점은 2024년 10월 영구 폐점했으므로 반드시 로열하와이안 센터 A동 2층으로 가세요. 천연 가죽이라 해변 물놀이용이 아니라 시내·레스토랑용으로 신어야 오래 갑니다.",
+        "출처: OluKai 공식, Island Slipper 공식, Maui Jim, Locally Nordstrom Ala Moana, Sunglass Science."
+      ],
+      "gallery": [
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Woman_wearing_leather_flip_flops.jpg?width=800",
+          "cap": "하와이 프리미엄 가죽 플립플랍 (OluKai · Island Slipper)"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Starr-101230-6300-Cenchrus_ciliaris-habitat_with_beach_and_surf_reflection_in_Kims_sunglasses-Honokanaia-Kahoolawe_%2824966664811%29.jpg?width=800",
+          "cap": "강렬한 하와이 해변 반사광을 차단하는 편광 선글라스"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Royal_Hawaiian_Center.jpg?width=800",
+          "cap": "Island Slipper 단독 매장이 있는 로열 하와이안 센터"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ala_Moana_Center_Stage_%2823087254924%29.jpg?width=800",
+          "cap": "Honolulu Sunglass Shop & Nordstrom 알라모아나"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/North_Shore_Haleiwa_Hawaii_Oahu_%2833673671985%29.jpg?width=800",
+          "cap": "OluKai 직영점이 있는 노스쇼어 할레이바"
+        }
+      ]
+    },
+    {
+      "group": "하와이 한정",
+      "title": "하와이 럭셔리·로컬 바디케어 & 리프 세이프 선케어 (2026 법령)",
+      "badge": "5성급 어메니티 Mālie · 유아 논나노 징크 선크림",
+      "hours": "Mālie(인터내셔널마켓 10–21) · Target · ABC · Down to Earth",
+      "fee": "$8–$81 (서퍼스 살브 $8 · Baby Bum $10.99 · Kōkua SPF 50 $29.99 · Mālie 미스트 $40)",
+      "img": "https://cdn11.bigcommerce.com/s-do3nxddvbo/products/6941/images/12397/59804-PacificMist-OOA-OrganicKukuiMoisturizingCream-4oz__28423.1706748956.386.513.jpg?c=1",
+      "imgQuery": "Malie Organics Hawaii Oils of Aloha Kukui oil Island Soap Surfers Salve Kokua Sun Care",
+      "officialUrl": "https://www.kokuasuncare.com/collections/all",
+      "mapUrl": "https://maps.google.com/?q=Malie+Organics+2330+Kalakaua+Ave+Honolulu+HI+96815",
+      "review": "하와이 5성급 리조트 향을 집으로 가져오는 Mālie Organics, 아이 모기·건조 피부를 책임지는 서퍼스 살브·무향 쿠쿠이 오일, 그리고 2026년 하와이 산호초 법령을 100% 지키는 무기자차 선크림 모음입니다.",
+      "bullets": [
+        "🌺 Mālie Organics(인터내셔널마켓·알라모아나 3층): Kōkeʻe·Pikake 룸스프레이 $40 · 바디크림 $38 · 디퓨저 $81",
+        "🌿 유아·가족 로컬 케어: Oils of Aloha 무향 쿠쿠이 오일 4oz($10.97–$19.99) · Island Soap 서퍼스 살브($8 / 6팩 $38.40) · Jules & Gem 캔들($18–$48)",
+        "☀️ 리프 세이프 선크림 3종: **Kōkua SPF 50**($29.99–$34, 무눈시림) · **Raw Elements Baby+Kids**($22.49–$24.99) · **Target Baby Bum Mineral**($10.99–$12.59)",
+        "🪸 2026 법령 주의: 옥시벤존·옥티녹세이트 금지(2026.06 FDA 승인 BEMT도 마우이 불가) → **하얀색 'Mineral(Zinc Oxide)' 표기 필수!**"
+      ],
+      "table": {
+        "title": "하와이 바디케어·향수 & 리프 세이프 선케어 시세표 (2026)",
+        "headers": [
+          "브랜드 · 품목",
+          "2026 검증 가격",
+          "오아후 구매처",
+          "가족 추천 포인트"
+        ],
+        "rows": [
+          [
+            "Mālie Organics (Kōkeʻe·Pikake)",
+            "룸스프레이 $40 / 크림 $38 / 디퓨저 $81",
+            "인터내셔널마켓 · 알라모아나 3층",
+            "5성급 리조트 어메니티! 룸스프레이 만족도 1위"
+          ],
+          [
+            "Oils of Aloha 쿠쿠이 넛 오일 4oz",
+            "월마트 $10.97+ / ABC $19.99",
+            "Walmart · Longs · ABC",
+            "무향(Fragrance-Free)은 만 2세·5세 건조피부 안전"
+          ],
+          [
+            "Island Soap 서퍼스 살브 0.8oz",
+            "$8 (6개 번들 $38.40) / 비누 $7",
+            "로열하와이안 · 다운타운",
+            "아이 모기 물린 곳·일광 진정·선생님 선물 만능"
+          ],
+          [
+            "Lanikai Bath / Jules & Gem",
+            "모기기피제 $10.50 / 캔들 $18–$48",
+            "카일루아 / 워드 사우스쇼어마켓",
+            "천연 모기기피제 & 하와이 레이 꽃향 캔들"
+          ],
+          [
+            "Kōkua Sun Care SPF 50 (3oz)",
+            "공식 $29.99 / 현지 리테일 $34",
+            "ABC · Down to Earth · Waikiki Mkt",
+            "로컬 논나노 징크 25%, 무눈시림 전 가족 올인원"
+          ],
+          [
+            "Raw Elements / Baby Bum Mineral",
+            "Raw $22.49–$24.99 / Baby Bum $10.99",
+            "Down to Earth · Target",
+            "얼굴은 Baby Bum 무향 스틱($12.59) + 몸은 Kōkua"
+          ]
+        ]
+      },
+      "details": [
+        "Sun Bum 구매 시 주의: 노란색 일반 'Original' 패키지는 유기자차(화학 자외선 차단제)이므로 반드시 하얀색 패키지 또는 'Mineral(Zinc Oxide)' 표기를 확인하고 Target에서 사세요(ABC보다 $3–$5 저렴).",
+        "출처: Mālie Organics, Island Soap, Kōkua Sun Care, Raw Elements, Target, Hawaii-Guide (Oct 2026)."
       ],
       "gallery": [
         {
           "src": "https://cdn11.bigcommerce.com/s-do3nxddvbo/products/6941/images/12397/59804-PacificMist-OOA-OrganicKukuiMoisturizingCream-4oz__28423.1706748956.386.513.jpg?c=1",
-          "cap": "Oils of Aloha 쿠쿠이 넛 보습 크림 4oz"
-        },
-        {
-          "src": "https://cdn11.bigcommerce.com/s-do3nxddvbo/products/3054/images/7799/3-Pack-4-oz__51992.1656709065.386.513.png?c=1",
-          "cap": "Maui Babe 브라우닝 로션 4oz 3팩 세트"
-        },
-        {
-          "src": "https://cdn11.bigcommerce.com/s-yycsbb8w/images/stencil/original/y/organzas__71156.original.jpg",
-          "cap": "Island Soap & Candle Works 하와이 바디케어"
-        },
-        {
-          "src": "https://i5.walmartimages.com/seo/Surfer-s-Salve-Hawaiian-Skin-Care-Secret-Island-Soap-and-Candleworks_b3d1c281-1af0-4a51-a6c9-b0a859d4ee17.1150b3f1f35bcd698f6633b37094691d.jpeg?odnHeight=328&odnWidth=328&odnBg=FFFFFF",
-          "cap": "피부 진정 멀티밤 서퍼스 살브"
+          "cap": "저자극 보습 Oils of Aloha 쿠쿠이 넛 크림·오일"
         },
         {
           "src": "https://www.kokuasuncare.com/cdn/shop/files/Kokua-SPF-50-Beach-Diamond-Head-Web-HighresUpdated2023.jpg?v=1685637141",
-          "cap": "리프 세이프 미네랄 선크림 Kōkua SPF 50"
+          "cap": "논나노 징크 25% Kōkua Sun Care SPF 50"
+        },
+        {
+          "src": "https://i5.walmartimages.com/seo/Surfer-s-Salve-Hawaiian-Skin-Care-Secret-Island-Soap-and-Candleworks_b3d1c281-1af0-4a51-a6c9-b0a859d4ee17.1150b3f1f35bcd698f6633b37094691d.jpeg?odnHeight=328&odnWidth=328&odnBg=FFFFFF",
+          "cap": "모기·일광 진정 만능밤 서퍼스 살브"
+        },
+        {
+          "src": "https://cdn11.bigcommerce.com/s-yycsbb8w/images/stencil/original/y/organzas__71156.original.jpg",
+          "cap": "Island Soap & Candle Works 핸드메이드 바디케어"
+        },
+        {
+          "src": "https://cdn11.bigcommerce.com/s-do3nxddvbo/products/3054/images/7799/3-Pack-4-oz__51992.1656709065.386.513.png?c=1",
+          "cap": "참고: 성인 태닝용 Maui Babe (SPF 0 주의)"
         }
       ]
     },
     {
-      "title": "미국 마트 가족 실속템 & 하와이 한정 텀블러",
-      "badge": "어린이 비타민·유아복 · 스타벅스·YETI·하이드로플라스크",
-      "hours": "타깃 알라모아나(07:00–22:00) · 예티 알라모아나 3층(10:00–20:00) · T&C Surf",
-      "fee": "$4–$64 (Cat & Jack 티 $4–$8 · L'il Critters $10.99 · YETI $35–$64)",
+      "group": "아울렛·뷰티·마트",
+      "title": "와이켈레 프리미엄 아울렛 12월 연말·박싱데이 공략",
+      "badge": "12/26–27 애프터 크리스마스 세일 · Simon+ 무료 쿠폰북",
+      "hours": "월–목 10–19 · 금–토 10–20 · 일 11–18 (12월 연장 영업 · 12/25 휴무 유력)",
+      "fee": "상시 25–65% 할인 + VIP 쿠폰 추가 10–20% (무료 주차)",
+      "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Ala_Moana_Center_packed_before_Hurricane_Lane_%2843869925284%29.jpg?width=800",
+      "imgQuery": "Waikele Premium Outlets Oahu Polo Ralph Lauren Coach Tory Burch Carters",
+      "officialUrl": "https://www.premiumoutlets.com/outlet/waikele/map/106593/",
+      "mapUrl": "https://maps.google.com/?q=Waikele+Premium+Outlets+94-790+Lumiaina+St+Waipahu+HI+96797",
+      "review": "오아후 유일 대형 아울렛! 단층 야외 구조라 유모차 동선이 편하고, 12/14–27 일정에 홀리데이 세일과 12/26–27 애프터 크리스마스 추가 클리어런스가 딱 겹칩니다.",
+      "bullets": [
+        "👔 부부 TOP: 폴로 랄프로렌(추가 20–40%) · 코치(50–60%+추가 15–20%, 지갑 5–7만대) · 토리버치(#406) · 케이트스페이드 · 타미(40%) · 캘빈클라인",
+        "👟 신발·키즈 TOP: **카터스/오시코시(#206, 유아복 $5–$12대)** · 스케쳐스(BOGO 50%) · Famous Footwear(컨버스·크록스 BOGO 50%)",
+        "🎟️ 출국 전 **Simon+ 무료 가입** → 인포메이션 $10 쿠폰북 무료 수령 / **Saks OFF 5TH는 영구 폐점**",
+        "🚗 Aston 출발 25–30분(오전 9:20 출발→10시 오픈런, 무료 주차) + 주차장 인근 **Leonard's 말라사다 트럭** 간식!"
+      ],
+      "table": {
+        "title": "와이켈레 아울렛 한국 가족 만족도 TOP 브랜드 (2026)",
+        "headers": [
+          "브랜드",
+          "추천 타깃 · 품목",
+          "현장 할인 · 공략 팁"
+        ],
+        "rows": [
+          [
+            "Polo Ralph Lauren",
+            "부부 셔츠·니트 / 5·2세 키즈 폴로티·원피스",
+            "아울렛가 + 20–40% 추가 세일 (성인 피팅 필수)"
+          ],
+          [
+            "Coach / Kate Spade / MK",
+            "데일리백·부모님 선물용 지갑",
+            "50–60% + 입구 15–20% 추가 (지갑 5–7만·가방 10–20만대)"
+          ],
+          [
+            "Tory Burch (#406)",
+            "밀러 샌들·플랫·미니백·카드지갑",
+            "최대 50% + $200–$250 이상 추가 프로모션"
+          ],
+          [
+            "Tommy / Calvin Klein",
+            "남편 폴로·맨투맨·속옷 멀티팩",
+            "타미 전 품목 40% 빈번, CK 속옷 팩 가성비 최강"
+          ],
+          [
+            "Skechers / Famous Footwear",
+            "부부 워킹화(Slip-ins) · 컨버스·크록스",
+            "BOGO 50% (2번째 켤레 반값) + 무료 멤버십 $5 적립"
+          ],
+          [
+            "Carter's / OshKosh (#206)",
+            "만 2세 바디수트·파자마 / 만 5세 상하복",
+            "클리어런스 랙 벌당 $5–$12대 쟁이기 최고"
+          ]
+        ]
+      },
+      "details": [
+        "최적 방문일: 재고·사이즈가 풍부한 **12/15–22** 또는 가격을 더 낮춘 **12/26–27 애프터 크리스마스 세일** 중 선택하세요. 오후 출퇴근·주말 정체 시 편도 1시간 넘게 걸리므로 오전 9:20 출발이 정답입니다.",
+        "출처: Waikele Premium Outlets 공식, Hawaii Guide, Skechers Waikele, Carter's, Famous Footwear."
+      ],
+      "gallery": [
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ala_Moana_Center_packed_before_Hurricane_Lane_%2843869925284%29.jpg?width=800",
+          "cap": "오아후 연말 홀리데이 쇼핑 분위기"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Crocs-synthetic-clogs.jpg?width=800",
+          "cap": "와이켈레 아울렛 Crocs & Famous Footwear"
+        },
+        {
+          "src": "https://corporate.target.com/getmedia/fcae961b-4b48-46b5-a9b6-2f51c6acb5a4/gigglescape-target-brand-overview.jpg?width=1144",
+          "cap": "카터스·오시코시 등 키즈 의류 득템"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ross_Dress_For_Less.jpg?width=800",
+          "cap": "연말 클리어런스 할인 쇼핑 참고"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Hoka_Demo_at_running_store.png?width=800",
+          "cap": "가족 워킹화·운동화 쇼핑"
+        }
+      ]
+    },
+    {
+      "group": "아울렛·뷰티·마트",
+      "title": "Sephora & Ulta 12월 홀리데이 뷰티 (12/14 20% 막차)",
+      "badge": "4.712% 저세율 · 12/14 막차 & 12/26 추가 20% 세일",
+      "hours": "Sephora 와이키키(09–22) · 알라모아나 2층(10–20, 12/25 휴무) · Ulta 3곳(펄시티·카일루아·카폴레이)",
+      "fee": "$12–$98 (Rare Beauty $16–$25 · Summer Fridays $24 · 향수 샘플러 $98)",
+      "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Sephora_Store_%2814606936859%29.jpg?width=800",
+      "imgQuery": "Sephora Waikiki Ala Moana Rare Beauty Summer Fridays Sol de Janeiro holiday gift set",
+      "officialUrl": "https://www.sephora.com/happening/stores/honolulu-ala-moana",
+      "mapUrl": "https://maps.google.com/?q=Sephora+1450+Ala+Moana+Blvd+Honolulu+HI+96814",
+      "review": "한국 미입점·직구 인기 미국 뷰티템을 배대지 없이 4.712% 저세율 + 12월 홀리데이 미니 세트 + 연말 20% 세일로 득템하는 최고의 기회! **Target 내 Ulta는 2026.08 종료**되었으니 단독 매장으로 가세요.",
+      "bullets": [
+        "🔥 12/14(도착 첫날) 저녁: 와이키키점(22시 마감)에서 **Gifts For All 20% OFF** 막차 확인 → **12/26 오전** 알라모아나 추가 20%!",
+        "💄 인기템(세전): Rare Beauty 블러셔 $25(미니 $16) · Summer Fridays 립밤 $24(미니 세트 $25) · Sol de Janeiro 미스트 $26–$39",
+        "✨ Tower 28 SOS 스프레이($12–$28) · Glossier You 향수($32–$116) · Gisou 헤어오일($25–$46) · Charlotte Tilbury 세팅스프레이 듀오($32)",
+        "🎁 **Sephora Favorites 향수 샘플러($98, $170 가치)**: 동봉 본품 교환 바우처는 **반드시 귀국 전 미국 매장에서 교환 필수!**"
+      ],
+      "table": {
+        "title": "Sephora 한국인 최애 미국 뷰티 & 2026 홀리데이 세트",
+        "headers": [
+          "브랜드",
+          "대표 품목 & 2026 정가(세전)",
+          "12월 홀리데이 세트 · 팁"
+        ],
+        "rows": [
+          [
+            "Rare Beauty",
+            "리퀴드 블러셔 $25 (미니 $16) / 하이라이터 $28",
+            "인기 셰이드 Hope·Happy, 미니만 사도 1년 이상 사용"
+          ],
+          [
+            "Summer Fridays",
+            "립 버터 밤 15g $24",
+            "Vanilla Beige·Pink Sugar 인기 / 홀리데이 미니 Pink Set $25"
+          ],
+          [
+            "Sol de Janeiro",
+            "Cheirosa 62 미스트 90mL $26 / 범범크림 $24–$48",
+            "홀리데이 Lifted Set $49($82 가치) · Splash Duo $42"
+          ],
+          [
+            "Tower 28",
+            "SOS 스프레이 미니 $12·본품 $28 / 립젤리 $16",
+            "기내·자외선 진정 호평 / SOS 미니 스타터 $28($38 가치)"
+          ],
+          [
+            "Glossier · Gisou",
+            "Glossier You $32–$116 / Gisou 오일 $25–$46",
+            "Glossier 미니 워드로브 $64 / Gisou 미니 립 트리오 $35"
+          ],
+          [
+            "Charlotte Tilbury",
+            "립스틱 $37 / 세팅 스프레이 $25–$39",
+            "하와이 습도 방어! Mini Setting Spray Duo $32($50 가치)"
+          ],
+          [
+            "Sephora Favorites",
+            "Holiday Must-Haves $25–$59 / 향수 샘플러 $98",
+            "향수 바우처는 미국 내 교환 전용 → 귀국 전 본품 수령!"
+          ]
+        ]
+      },
+      "details": [
+        "Beauty Insider 무료 가입 필수: 출발 전 이메일로 무료 가입하면 20% 세일 코드 적용과 함께, 12월 생일자는 매장 무구매 무료 생일 기프트(Tower 28·Glossier·Gisou 등)를 받을 수 있습니다.",
+        "Ulta Beauty 위치: 도심엔 없지만 펄시티(와이켈레 동선)·카일루아(해변 동선)·카폴레이(아울라니 동선)에 단독 매장 3곳이 있어 e.l.f.·NYX·Tree Hut 등을 함께 살 수 있습니다.",
+        "출처: Sephora 공식, Target Press Release (2025.08 Ulta 종료), Beauty Deals BFF, Biedazzle Beauty 2026."
+      ],
+      "gallery": [
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Sephora_Store_%2814606936859%29.jpg?width=800",
+          "cap": "4.712% 저세율 & 12월 홀리데이 세일 Sephora"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ala_Moana_Center_Stage_%2823087254924%29.jpg?width=800",
+          "cap": "재고가 풍부한 Sephora 알라모아나 2층"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Burts_Bees_Lip_Balm.jpg?width=800",
+          "cap": "미국 인기 립밤·보습 뷰티템 참고"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Royal_Hawaiian_Center.jpg?width=800",
+          "cap": "밤 10시까지 운영하는 와이키키 쇼핑가"
+        },
+        {
+          "src": "https://cdn11.bigcommerce.com/s-yycsbb8w/images/stencil/original/y/organzas__71156.original.jpg",
+          "cap": "연말 홀리데이 뷰티 기프트 세트 참고"
+        }
+      ]
+    },
+    {
+      "group": "아울렛·뷰티·마트",
+      "title": "미국 마트 영양제·상비약·유아 의류 & 물놀이 신발",
+      "badge": "영양제 6병 한도 · 무멜라토닌 확인 · Native/KEEN",
+      "hours": "Target 알라모아나(07–23:59) · 와이키키(07–23) · Longs(24시간) · Nordstrom Rack(10–21)",
+      "fee": "$4–$60 (L'il Critters $10.99 · 어린이 타이레놀 $7.69 · Native Rack $29.97+)",
+      "img": "https://gdx-assets.costco.com/adobe/assets/urn:aaid:aem:cf2d1cea-8dcb-48e0-8965-d8ee34503963/as/100403712-847__1.avif?width=727&height=727&fit=bounds&canvas=727%2C727",
+      "imgQuery": "Target Lil Critters SmartyPants Childrens Tylenol Neosporin Crest Whitestrips Native Shoes",
+      "officialUrl": "https://www.target.com/sl/oahu-honolulu-ala-moana/2870",
+      "mapUrl": "https://maps.google.com/?q=Nordstrom+Rack+1170+Auahi+St+Honolulu+HI+96814",
+      "review": "만 5세·만 2세 육아 가정이라면 한국 직구보다 훨씬 저렴하게 쟁여 오는 미국 마트 필수 실속템! 영양제 6병 한도와 무멜라토닌 확인, 그리고 12월 물놀이 신발 재고 팁까지 한 번에 정리했습니다.",
+      "bullets": [
+        "🧸 영양제(통관 6병 한도): L'il Critters 190정 $10.99 · SmartyPants $14.29–$22.99 · OLLY $12.89+ (**Melatonin-Free 확인!**) · 센트룸 실버 200정 $36.66 · 커클랜드 오메가3($12–$15)/비타민D($14.99)",
+        "💊 상비약·뷰티: 어린이 타이레놀/모트린($7.69–$7.99) · 네오스포린($4.99+) · 애드빌 리퀴겔($7.29+) · 텀스($5.99+) · 아쿠아포($4.40+) · 크레스트 3D 미백($29.99–$38.49)",
+        "👕 키즈 의류·완구: Target Cat & Jack(티 $4–$8, 레깅스 $5, 1년 보증) · Old Navy 알라모아나(12월 40–50% 세일) · 레고/스퀴시멜로우",
+        "👟 물놀이 신발·선글라스: **Native Jefferson**(Nordstrom Rack 워드 $29.97–$41.97!) · **KEEN Newport H2**($55–$60) · **Babiators**($29–$43)"
+      ],
+      "table": {
+        "title": "미국 마트 가족 실속템 2026 시세표",
+        "headers": [
+          "구분 · 품목",
+          "2026 검증가(세전)",
+          "추천 구매처",
+          "주의 · 실전 팁"
+        ],
+        "rows": [
+          [
+            "L'il Critters / SmartyPants / OLLY",
+            "$10.99 / $14.29+ / $12.89+",
+            "Target · Costco(대용량)",
+            "한국 통관 6병 한도! 무멜라토닌 제품 확인"
+          ],
+          [
+            "센트룸 실버 200정 · 커클랜드 D3/오메가",
+            "$36.66 / $14.99 / $12–$15",
+            "Target · Costco Iwilei",
+            "양가 부모님·부부 선물 가성비 최강"
+          ],
+          [
+            "어린이 타이레놀 · 모트린 · 네오스포린",
+            "$7.69–$7.99 / $4.99–$9.99",
+            "Target · Longs(24시간)",
+            "2세 무색소 시럽·5세 츄어블, 의약품 6병 기준"
+          ],
+          [
+            "애드빌 · 텀스 · 아쿠아포 · 크레스트 미백",
+            "$7.29+ · $5.99+ · $4.40+ · $29.99+",
+            "Target · Walmart",
+            "크레스트 3D 미백 패치는 한국 미출시 인기템"
+          ],
+          [
+            "Cat & Jack · Old Navy · 레고/스퀴시",
+            "$4–$12 / 12월 40–50% 세일",
+            "Target · 알라모아나",
+            "Cat & Jack은 영수증 시 1년 품질보증"
+          ],
+          [
+            "Native Jefferson · KEEN H2 · Babiators",
+            "$29.97+ · $55–$60 · $29–$43",
+            "Nordstrom Rack · Nordstrom",
+            "12월 재고 대비 Nordstrom 무료 매장 픽업 추천"
+          ]
+        ]
+      },
+      "details": [
+        "Native Shoes 주의: 초경량 EVA 소재라 하와이 한낮 직사광선에 오래 벗어두면 수축할 수 있으므로 해변에서는 꼭 그늘에 두세요.",
+        "출처: Target 공식, Costco, 인천공항본부세관 자가사용기준, Nordstrom Rack, KEEN, Babiators."
+      ],
+      "gallery": [
+        {
+          "src": "https://gdx-assets.costco.com/adobe/assets/urn:aaid:aem:cf2d1cea-8dcb-48e0-8965-d8ee34503963/as/100403712-847__1.avif?width=727&height=727&fit=bounds&canvas=727%2C727",
+          "cap": "코스트코 대용량 L'il Critters 어린이 비타민 300정"
+        },
+        {
+          "src": "https://corporate.target.com/getmedia/fcae961b-4b48-46b5-a9b6-2f51c6acb5a4/gigglescape-target-brand-overview.jpg?width=1144",
+          "cap": "Cat & Jack·키즈 완구·상비약 천국 Target"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Burts_Bees_Lip_Balm.jpg?width=800",
+          "cap": "버츠비·아쿠아포 등 미국 보습 꿀템"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Costco_Exterior.jpg?width=800",
+          "cap": "성인·어린이 대용량 영양제 코스트코"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Crocs-synthetic-clogs.jpg?width=800",
+          "cap": "유아 물놀이 신발·샌들 쇼핑"
+        }
+      ]
+    },
+    {
+      "group": "아울렛·뷰티·마트",
+      "title": "하와이 한정 텀블러·보틀 4대 브랜드 (스벅·YETI·하이드로·스탠리)",
+      "badge": "알라모아나 3층 YETI 각인 · T&C Surf 커스텀 · 타깃 스탠리",
+      "hours": "YETI 알라모아나 3층(10–20/21) · T&C Surf · Target 알라모아나",
+      "fee": "$14.95–$64 (스벅 머그 $14.95+ · YETI 키즈 $28/20oz $35 · 스탠리 $38–$50)",
       "img": "https://tcsurf.com/cdn/shop/files/20CapeTaupe_362e81fe-0f6b-4aa1-a0f8-326a51289f65.jpg?v=1796133426&width=1080",
-      "imgQuery": "Target Lil Critters SmartyPants YETI Ala Moana Starbucks Hawaii Hydro Flask",
+      "imgQuery": "Starbucks Hawaii Discovery Series YETI Honolulu Ala Moana Hydro Flask Hawaii Stanley Target",
       "officialUrl": "https://www.yeti.com/honolulu-store.html",
       "mapUrl": "https://maps.google.com/?q=YETI+1450+Ala+Moana+Blvd+Honolulu+HI+96814",
-      "review": "미국 본토 마트(타깃·코스트코)에서만 누리는 어린이 비타민 구미·유아복 가성비와, 매일 손이 가는 하와이 한정 텀블러 컬렉션을 한 번에 정리했습니다.",
+      "review": "하와이 여행 중 얼음물 보냉병으로 바로 쓰고, 한국에 돌아와서도 매일 손이 가는 실용성 100% 기념품! 알라모아나 센터 한 곳에서 4대 브랜드를 전부 비교할 수 있습니다.",
       "bullets": [
-        "🧸 어린이 비타민 구미: L'il Critters 190정 $10.99(타깃)/300정(코스트코) · SmartyPants 90정 $18.39–$22.99",
-        "👕 유아·키즈 의류(타깃): Cat & Jack 반팔티 $4–$8 · Carter's Just One You 파자마 $10–$12대",
-        "☕ 스타벅스 하와이 Discovery Series: 하와이·호놀룰루·와이키키 머그·텀블러·콜드컵 (매장별 재고 확인)",
-        "🧊 YETI & 하이드로플라스크: YETI 알라모아나 3층 $35–$55 (T&C Surf 커스텀 $46–$64) · 하이드로플라스크 한정 $49.95–$51.95"
+        "☕ 스타벅스 하와이: Discovery Series 머그($14.95–$16.95)·파인애플 스터드 콜드컵($22.95–$29.95) — 타깃 내 스벅·외곽 매장 재고 풍부",
+        "🧊 YETI(알라모아나 3층 #3100): 키즈 Rambler Jr. 12oz $28 · 20oz $35 · 26oz $40 (샤카·호누 하와이 각인) / T&C Surf 커스텀 $46–$64",
+        "🌊 Hydro Flask 하와이 컬렉션: 일반 24–32oz $35.49–$44.99 / 하와이 한정 그래픽(+$5–$10, T&C Surf·HIC)",
+        "🥤 Stanley: Quencher 30oz $38–$40 / 40oz $45–$50 — 12월 **Target 알라모아나 단독 홀리데이 컬러** 출시!"
       ],
+      "table": {
+        "title": "하와이 한정 텀블러·보틀 4대 브랜드 시세표 (2026)",
+        "headers": [
+          "브랜드",
+          "하와이 한정 라인업",
+          "2026 정가(세전)",
+          "추천 구매처 · 팁"
+        ],
+        "rows": [
+          [
+            "스타벅스 하와이",
+            "Discovery 머그·스텐텀블러 / 파인애플 콜드컵",
+            "$14.95–$29.95",
+            "와이키키 품절 잦음 → Target 내 스벅·마노아·카일루아"
+          ],
+          [
+            "YETI (예티)",
+            "하와이 각인 램블러(12oz–36oz) & T&C 커스텀",
+            "Jr. $28 / 20oz $35 / 커스텀 $46–$64",
+            "알라모아나 3층 플래그십 12종 하와이 갤러리 각인"
+          ],
+          [
+            "Hydro Flask",
+            "Hawaii Collection (몬스테라·샤카·무지개)",
+            "일반 $35.49–$44.99 (한정 +$5–$10)",
+            "T&C Surf · HIC · 알라모아나 서프숍"
+          ],
+          [
+            "Stanley",
+            "H2.0 Quencher / ProTour 누수방지 30–40oz",
+            "20oz $35 / 30oz $38+ / 40oz $45+",
+            "12월 Target 알라모아나 단독 홀리데이 컬러 노리기"
+          ]
+        ]
+      },
       "details": [
-        "어린이 비타민 주의: L'il Critters(만 2세 이상)와 SmartyPants(만 4세 이상)는 한국 직구가 대비 현지 마트 가격이 매우 저렴합니다. 한국 입국 시 자가 소비용 건강기능식품 면세 통관 기준은 일반 1인당 6병 이내입니다.",
-        "한정 텀블러 구매 팁: YETI 호놀룰루 플래그십(알라모아나 3층 Spc 3100)에서는 기본 램블러($35–$55)에 하와이 한정 각인/컬러를 고를 수 있고, 같은 알라모아나 센터 내 T&C Surf Designs에서는 서핑 로고가 들어간 하와이 커스텀 YETI(20oz $46 / 26oz $54 / 36oz $64)를 판매합니다.",
-        "스타벅스 하와이 한정: 와이키키·알라모아나 지점마다 Discovery Series 디자인과 파인애플·리프 프린트 콜드컵 재고가 다르니 보이는 매장에서 바로 구매하는 것이 안전합니다.",
-        "참고 출처: Target, Costco, YETI Honolulu Store, T&C Surf Designs, Maui Now."
+        "아이용 강추: YETI Rambler Jr. 12oz($28)는 빨대 뚜껑이 튼튼하고 보냉력이 뛰어나 하와이 해변·스왑밋 나들이 때 만 5세·만 2세 물병으로 바로 쓰기 완벽합니다.",
+        "출처: YETI Honolulu Store, T&C Surf Designs, HIC, Target, Locally."
       ],
       "gallery": [
         {
@@ -2231,19 +3386,103 @@
         },
         {
           "src": "https://tcsurf.com/cdn/shop/files/AlaMoana_Store.jpg?v=1640125729&width=1080",
-          "cap": "하와이 커스텀 보틀 판매 알라모아나 T&C Surf"
+          "cap": "알라모아나 센터 T&C Surf 커스텀 보틀 매장"
         },
         {
-          "src": "https://gdx-assets.costco.com/adobe/assets/urn:aaid:aem:cf2d1cea-8dcb-48e0-8965-d8ee34503963/as/100403712-847__1.avif?width=727&height=727&fit=bounds&canvas=727%2C727",
-          "cap": "코스트코 대용량 L'il Critters 비타민 구미 300정"
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ala_Moana_Center_Stage_%2823087254924%29.jpg?width=800",
+          "cap": "YETI·T&C·Target이 모두 모인 알라모아나 센터"
         },
         {
-          "src": "https://corporate.target.com/getmedia/fcae961b-4b48-46b5-a9b6-2f51c6acb5a4/gigglescape-target-brand-overview.jpg?width=1144",
-          "cap": "가성비 좋은 타깃 유아·키즈 PB 상품군"
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Royal_Hawaiian_Center.jpg?width=800",
+          "cap": "와이키키 스타벅스·서프숍 라인"
         },
         {
-          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Costco_Exterior.jpg?width=800",
-          "cap": "대용량 가족 실속템을 채우는 코스트코 매장"
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/North_Shore_Haleiwa_Hawaii_Oahu_%2833673671985%29.jpg?width=800",
+          "cap": "하와이 한정 보틀을 취급하는 로컬 서프숍"
+        }
+      ]
+    },
+    {
+      "group": "아울렛·뷰티·마트",
+      "title": "저세율(4.712%) 러닝화·애플·보물찾기 & 2026 폐점 7대 총정리",
+      "badge": "GET 4.712% · Ross 캐리어 · 헛걸음 방지 필독",
+      "hours": "알라모아나(10–20, 12/25 휴무) · Ross 와이키키(07–24) · Nordstrom Rack(10–21)",
+      "fee": "세금 4.712%(미 본토 절반!) · Ross 캐리어 $50–$90 · On Cloudtilt $170",
+      "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Hoka_Demo_at_running_store.png?width=800",
+      "imgQuery": "Hoka Bondi 9 On Cloudtilt Apple Ala Moana Ross Dress for Less Honolulu luggage",
+      "officialUrl": "https://www.alamoanacenter.com/en/visit/",
+      "mapUrl": "https://maps.google.com/?q=Ross+Dress+for+Less+711+Keeaumoku+St+Honolulu+HI+96814",
+      "review": "오아후 세율 4.712%(본토 8–10%의 절반!)를 살린 러닝화·애플·룰루레몬 쇼핑, 귀국 짐이 늘었을 때 구원투수 Ross 캐리어, 그리고 2026년 폐점·이전 매장 7곳 총정리입니다.",
+      "bullets": [
+        "🏃 Hoka · On Running · Havaianas: Bondi 9 세일 $140(약 19.3만 원) · **On Cloudtilt $170**(한국 대비 3.4만 원 저렴+와이드 재고) · Havaianas 한정 키즈 $30/성인 $34",
+        "🍎 Apple Ala Moana(2층, *와이키키점 영구 폐점*) · 룰루레몬(We Made Too Much 세일랙) · 알라모아나 1층 **무료 선물포장 3개**",
+        "🧳 보물찾기: **Ross 키아모쿠점**(월마트 맞은편 — **대형 캐리어 $50–$90** 재고 최강!) · **Nordstrom Rack 워드**(무료 주차, 디자이너·키즈 30–70%)",
+        "⚠️ 2026 폐점·이전 7곳: Apple 와이키키 / Island Slipper 알라모아나 / Greenroom 와이키키 / Moni 쉐라톤 / Ulta at Target / MORI→다운타운 / 스왑밋→Upper Halawa"
+      ],
+      "table": {
+        "title": "2026 오아후 저세율 쇼핑 & 헛걸음 방지 총정리",
+        "headers": [
+          "항목 · 매장",
+          "2026 가격 · 변경 내역",
+          "추천 위치 · 대안"
+        ],
+        "rows": [
+          [
+            "Hoka Bondi 9 / Clifton 10",
+            "정가 $175/$150 · 세일 $140(약 19.3만 원)",
+            "Runner's Route(1322 Kapiolani) · Nordstrom · Foot Locker"
+          ],
+          [
+            "On Cloudtilt / Cloudmonster 2",
+            "정가 $170(약 23.4만) / 세일 $144(약 19.8만)",
+            "Runner's Route(공식 피팅) · Nordstrom 알라모아나"
+          ],
+          [
+            "Havaianas 하와이 한정",
+            "키즈 $30 / 성인 $34 (커스텀 참 추가)",
+            "힐튼 하와이안 빌리지 · 하얏트 · 알라모아나 #1204"
+          ],
+          [
+            "Ross Dress for Less",
+            "샘소나이트 등 하드캐리어 $50–$90 / 키즈 신발 $15–$25",
+            "캐리어는 키아모쿠점(711 Keeaumoku), 야간은 와이키키(24시)"
+          ],
+          [
+            "Apple / Island Slipper / Greenroom",
+            "와이키키/알라모아나 구 매장 영구 폐점!",
+            "Apple→알라모아나 2층 / Island→로열하와이안 / Greenroom→할레이바"
+          ],
+          [
+            "Moni / Ulta / MORI / 스왑밋",
+            "쉐라톤·Target 종료 / 다운타운·Halawa 이전",
+            "Moni→모아나 / Ulta→펄시티·카일루아·카폴레이 / 스왑밋→Halawa Gate 3"
+          ]
+        ]
+      },
+      "details": [
+        "알라모아나 무료 선물포장: 1층 센터 코트 게스트 서비스에 당일 영수증을 제시하면 1인당 최대 3개까지 무료로 연말 선물 포장을 해줍니다.",
+        "출처: Ala Moana Center, Apple, On Running, Foot Locker, Ross, Nordstrom, DAVO Sales Tax (GET 4.712%)."
+      ],
+      "gallery": [
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Hoka_Demo_at_running_store.png?width=800",
+          "cap": "4.712% 저세율·와이드 재고 Hoka & On 러닝화"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ross_Dress_For_Less.jpg?width=800",
+          "cap": "귀국 캐리어 $50–$90 보물찾기 Ross Dress for Less"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ala_Moana_Center_Stage_%2823087254924%29.jpg?width=800",
+          "cap": "Apple·Nordstrom·룰루레몬·무료포장 알라모아나"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Woman_wearing_leather_flip_flops.jpg?width=800",
+          "cap": "가족 커플 쪼리 Havaianas 하와이 한정"
+        },
+        {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Aloha_Stadium_Swap_Meet_%282853705205%29.jpg?width=800",
+          "cap": "Upper Halawa 주차장 이전 최신 정보 반영"
         }
       ]
     }
@@ -2251,9 +3490,9 @@
 };
 
   // =========================================================================
-  // v25 쇼핑 모달 라이트박스 · 깨진 이미지 숨김 · 구글 이미지 · 공식 사이트 버튼
+  // v26 쇼핑 모달 라이트박스 · 깨진 이미지 숨김 · 구글 이미지 · 공식 사이트 버튼
   // =========================================================================
-  function findV25ShoppingItem(title) {
+  function findV26ShoppingItem(title) {
     const shop = window.TIPS_DATA && window.TIPS_DATA.shopping;
     if (!shop) return null;
     const all = []
@@ -2264,14 +3503,14 @@
     return all.find((x) => x && (x.title === title || x.name === title)) || null;
   }
 
-  function openLightboxV25(photos, startIndex) {
+  function openLightboxV26(photos, startIndex) {
     if (!photos || !photos.length) return;
     let idx = Math.max(0, Math.min(startIndex || 0, photos.length - 1));
-    const old = document.getElementById('v25-lb-overlay');
+    const old = document.getElementById('v26-lb-overlay');
     if (old) old.remove();
 
     const ov = document.createElement('div');
-    ov.id = 'v25-lb-overlay';
+    ov.id = 'v26-lb-overlay';
     ov.className = 'lb-overlay open';
     ov.innerHTML =
       '<div class="lb-top">' +
@@ -2335,13 +3574,13 @@
     renderLb();
   }
 
-  function enhanceV25Sheet(sheet) {
-    if (!sheet || sheet.dataset.v25Done === '1') return;
+  function enhanceV26Sheet(sheet) {
+    if (!sheet || sheet.dataset.v26Done === '1') return;
     const h3 = sheet.querySelector('h3');
     if (!h3) return;
-    const item = findV25ShoppingItem(h3.textContent.trim());
+    const item = findV26ShoppingItem(h3.textContent.trim());
     if (!item) return;
-    sheet.dataset.v25Done = '1';
+    sheet.dataset.v26Done = '1';
 
     const hasGallery = Array.isArray(item.gallery) && item.gallery.length > 0;
     let getVisiblePhotos = () => (hasGallery ? item.gallery.slice() : (item.img ? [{ src: item.img, cap: item.title }] : []));
@@ -2385,7 +3624,7 @@
             card.addEventListener('click', () => {
               const vis = cards.filter((c) => c.style.display !== 'none');
               const pos = vis.indexOf(card);
-              openLightboxV25(getVisiblePhotos(), pos >= 0 ? pos : 0);
+              openLightboxV26(getVisiblePhotos(), pos >= 0 ? pos : 0);
             });
           });
           refreshCount();
@@ -2396,7 +3635,7 @@
     const hero = sheet.querySelector('.sheet-img');
     if (hero) {
       hero.style.cursor = 'zoom-in';
-      hero.addEventListener('click', () => openLightboxV25(getVisiblePhotos(), 0));
+      hero.addEventListener('click', () => openLightboxV26(getVisiblePhotos(), 0));
     }
 
     let btnRow = null;
@@ -2409,20 +3648,20 @@
     }
 
     if (btnRow) {
-      if (item.imgQuery && !btnRow.querySelector('[data-v25-imgbtn]')) {
+      if (item.imgQuery && !btnRow.querySelector('[data-v26-imgbtn]')) {
         const imgBtn = document.createElement('a');
         imgBtn.className = 'btn';
-        imgBtn.setAttribute('data-v25-imgbtn', '1');
+        imgBtn.setAttribute('data-v26-imgbtn', '1');
         imgBtn.href = 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(item.imgQuery);
         imgBtn.target = '_blank';
         imgBtn.rel = 'noopener noreferrer';
         imgBtn.textContent = '구글 이미지 더보기 ↗';
         btnRow.appendChild(imgBtn);
       }
-      if (item.officialUrl && !btnRow.querySelector('[data-v25-offbtn]')) {
+      if (item.officialUrl && !btnRow.querySelector('[data-v26-offbtn]')) {
         const offBtn = document.createElement('a');
         offBtn.className = 'btn';
-        offBtn.setAttribute('data-v25-offbtn', '1');
+        offBtn.setAttribute('data-v26-offbtn', '1');
         offBtn.href = item.officialUrl;
         offBtn.target = '_blank';
         offBtn.rel = 'noopener noreferrer';
@@ -2437,8 +3676,8 @@
       const sheet = document.querySelector('.sheet');
       if (!sheet) return;
       const obs = new MutationObserver(() => {
-        delete sheet.dataset.v25Done;
-        enhanceV25Sheet(sheet);
+        delete sheet.dataset.v26Done;
+        enhanceV26Sheet(sheet);
       });
       obs.observe(sheet, { childList: true, subtree: false });
     };
