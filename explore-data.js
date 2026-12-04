@@ -899,6 +899,39 @@
         { src: W + "'La_Grande_Penelope'%2C_bronze_sculpture_by_--Antoine_Bourdelle--%2C_1912%2C_--Honolulu_Academy_of_Arts--.jpg?width=800", cap: "앙투안 부르델의 청동 조각 〈위대한 페넬로페〉" },
         { src: W + "Aloha_wear_labels_from_the_Honolulu_Museum_of_Art.jpg?width=800", cap: "하와이 지역 문화를 보여주는 알로하 셔츠 컬렉션" },
       ],
+    },
+    {
+      title: "할레이바 타운 (Haleiwa Town)",
+      badge: "노스쇼어 서핑 마을 · 돌/와이메아 경유",
+      hours: "상점·식당 매일 10:00–18:00 전후 (해변 공원 연중무휴, 12/25 상점 다수 휴무)",
+      fee: "타운 산책·주차 무료 (식사·간식 별도)",
+      img: "https://www.gohawaii.com/sites/default/files/styles/image_gallery_bg_xl/public/hero-unit-images/Haleiwa%20Sign%20Photo%20Op%202.jpg.webp?itok=168AKmYv",
+      imgQuery: "Haleiwa Town North Shore Oahu Store Lots Matsumoto Shave Ice",
+      officialUrl: "https://haleiwastorelots.com/",
+      review: "돌 플랜테이션·와이메아 밸리와 노스쇼어 일직선으로 묶기 좋은 레트로 서핑 마을입니다. 마츠모토 쉐이브아이스와 지오바니 새우트럭, 레인보우 브릿지 포토스팟까지 한 번에 즐기기 좋습니다.",
+      mapUrl: M + "Haleiwa+Store+Lots+Oahu+HI",
+      bullets: [
+        "대표 먹거리: 마츠모토 쉐이브아이스(1951년 창업, 10:00–18:00) & 지오바니 갈릭 새우트럭(10:30–17:00)",
+        "할레이바 스토어 로츠(Haleiwa Store Lots): 유모차 산책이 편한 깔끔한 오픈에어 상점가·공용 주차장",
+        "랜드마크 포토스팟: 할레이바 서퍼 표지판, 아나훌루 강 위 아치형 레인보우 브릿지",
+        "12월 겨울 노스쇼어 해변(알리이 비치 파크)은 큰 파도 시즌 → 아이들 입수 금지, 거북이·서퍼 구경만!"
+      ],
+      details: [
+        "위치·동선: 돌 플랜테이션에서 북쪽으로 차 15분, 와이메아 밸리에서 남쪽으로 차 15분 거리에 있어 12/19 노스쇼어 원데이 점심·간식 경유지로 완벽합니다.",
+        "주차 팁: 할레이바 스토어 로츠(66-111 Kamehameha Hwy, 약 95면) 또는 할레이바 알리이 비치 파크(66-167 Haleiwa Rd) 무료 주차장을 이용하세요. 주말 정오–14시는 만차가 잦아 약간 일찍 도착하는 게 유리합니다.",
+        "아이 동반 포인트: 마츠모토 쉐이브아이스는 레인보우 시럽+바닐라 아이스크림 토핑이 만 5세·2세에게 인기 만점이며, 바로 옆 Teddy's Bigger Burgers·Island Vintage Coffee로 어른 식사도 해결됩니다.",
+        "안전·보안 주의: 12월은 노스쇼어 대형 파도 시즌이므로 해변 물놀이는 절대 피하고 잔디·모래 위에서 구경만 하세요. 주차 시 차 안에 가방이나 쇼핑백을 절대 노출하지 마세요."
+      ],
+      gallery: [
+        { src: "https://www.gohawaii.com/sites/default/files/styles/image_gallery_bg_xl/public/hero-unit-images/Haleiwa%20Sign%20Photo%20Op%202.jpg.webp?itok=168AKmYv", cap: "노스쇼어 서핑 마을의 상징 할레이바 타운 표지판" },
+        { src: "https://www.islands.com/img/gallery/hawaiis-stunning-bridge-in-the-heart-of-haleiwa-is-situated-on-a-pristine-river-with-photogenic-beauty/intro-1759851452.jpg", cap: "아나훌루 강 위에 놓인 할레이바 레인보우 브릿지" },
+        { src: "https://www.hawaiiactivities.com/travelguide/wp-content/uploads/Haleiwa_Town_Bridge.jpg", cap: "할레이바 타운 북쪽 관문 아치형 다리 전경" },
+        { src: "https://images.squarespace-cdn.com/content/v1/55e2518ee4b077beb02498cf/1677101213038-0HL1KYI58YTQO0C5GBZ2/DSC_0962.JPG?format=750w", cap: "할레이바 스토어 로츠 내 마츠모토 쉐이브 아이스" },
+        { src: "https://ak-d.tripcdn.com/images/0101212000o0zf50sF933_W_400_0_R5_Q90.jpg", cap: "시그니처 레인보우 시럽 마츠모토 쉐이브 아이스" },
+        { src: "https://www.travelonthereg.com/wp-content/uploads/2020/02/Garlic-Shrimp.jpeg", cap: "노스쇼어 명물 지오바니 갈릭 쉬림프 플레이트" },
+        { src: "https://aloalotravel.com/en/wp-content/uploads/2026/06/haleiwa-beach-1-600x338.jpg", cap: "할레이바 알리이 비치 파크 해변과 야자수 풍경" },
+        { src: W + "Matsumoto_Shave_Ice_(4571070822).jpg?width=800", cap: "1951년부터 이어온 레트로 감성 마츠모토 매장" }
+      ]
     }
   ];
 
