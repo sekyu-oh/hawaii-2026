@@ -1,0 +1,541 @@
+(function () {
+  window.GUIDEBOOK_DATA = {
+    meta: {
+      note: '2026년 12월 기준 실제 공식 상품 일정표·서점 목차·해외 가이드북 웹 원문을 2단계 교차검증해 수록했습니다. 웹에 비공개된 책 본문 세부 일차는 추정하지 않고 미공개로 명시했습니다.'
+    },
+
+    /* ① 국내 패키지·일일투어 (10개 개별 세로 타임라인 + 2026 선택관광 검증 요금표) */
+    domesticPkg: {
+      intro: '국내 대형사·세미패키지는 1–2일차 핵심 관광(시내 + 동부·북부 섬일주) 후 잔여일 자유·선택관광 구조가 주류입니다. 각 카드를 눌러 세로 타임라인과 하차/차창 구분을 확인하세요.',
+      items: [
+        {
+          id: 'dp-hana',
+          title: '하나투어 2일관광 (4박 6일–5박 7일)',
+          tag: '대형사 세미팩',
+          meta: '2일 관광 + 2–3일 자유 · 노팁/노쇼핑(하나팩 2.0)',
+          summary: 'Day 1 시내·카카아코 → Day 2 동부해안·쿠알로아·할레이바·돌·와이켈레 → Day 3–5 자유',
+          steps: [
+            { time: 'Day 1', zone: '남부·시내', place: '호놀룰루 시내관광 + 웰컴 중식', badge: 'stop', desc: '이올라니 궁전 · 카메하메하 동상 · 카카아코 벽화거리 + 울프강 스테이크 또는 로코모코' },
+            { time: 'Day 2 오전', zone: '동남 72번', place: '오아후 동부 해안 드라이브', badge: 'stop', desc: '마카푸우 포인트 · 할로나 블로우홀 등 남동부 해안 핵심 경유' },
+            { time: 'Day 2 중반', zone: '동부·북부', place: '쿠알로아 랜치 무비사이트 · 갈릭새우 · 할레이바', badge: 'stop', desc: '쿠알로아 무비사이트 포함, 북부 갈릭새우 중식 후 할레이바 타운' },
+            { time: 'Day 2 오후', zone: '중·서부', place: '돌 플랜테이션 · 와이켈레 프리미엄 아울렛', badge: 'stop', desc: '파인애플 농장 경유 후 와이켈레 자유쇼핑 후 숙소 복귀' },
+            { time: 'Day 3–5', zone: '자유·옵션', place: '전일 자유일정 (4박 2일 / 5박 3일)', badge: 'opt', desc: '이웃섬 1일($450+팁$10) · 디너크루즈($145–$250+) · 터틀 스노클링($155) 등 선택' }
+          ],
+          sources: [
+            { label: '하나투어 2일관광 일정표', url: 'https://m.hanatour.com/trp/pkg/CHPC0PKG0200M100?_layout=empty&partnerYn=Y&ptnCd=&pkgCd=HHP107260812YPY' },
+            { label: '하나투어 선택관광(2026–27)', url: 'https://m.hanatour.com/trp/pkg/CHPC0PKG0200M100?pkgCd=HHW123270103KEB' }
+          ]
+        },
+        {
+          id: 'dp-mode',
+          title: '모두투어 계열 6일 (동부 선행 + PCC)',
+          tag: '대형사 세미팩',
+          meta: '1일차 동부해안 선행 · 2일차 시내+북부+PCC',
+          summary: 'Day 1 동부 72번·카카아코 → Day 2 다운타운·섬일주·PCC·카후쿠·돌 → Day 3–4 자유',
+          steps: [
+            { time: 'Day 1', zone: '동남 72번', place: '동부 해안 드라이브 + 카카아코', badge: 'drive', desc: '다이아몬드헤드·카할라·하나우마베이(차창), 할로나 블로우홀(정차), 샌디비치·마카푸우·카카아코' },
+            { time: 'Day 2 오전', zone: '남부·시내', place: '알라모아나 비치파크 · 호놀룰루 다운타운', badge: 'stop', desc: '이올라니 궁전 · 카메하메하 동상 경유 후 북상' },
+            { time: 'Day 2 오후', zone: '북부 노스쇼어', place: '오아후 섬일주 + 폴리네시안 문화센터(PCC)', badge: 'stop', desc: '카후쿠 갈릭새우 중식 · 노스쇼어 · 돌 파인애플 농장 + PCC 연계' },
+            { time: 'Day 3–4', zone: '자유·옵션', place: '전일 자유일정 (시그니처 풀팩은 쿠알로아·크루즈 포함)', badge: 'opt', desc: '특식 3회 포함 세미팩 또는 반일자유 풀패키지 선택 가능' }
+          ],
+          sources: [
+            { label: '모두투어 계열 6일 상세', url: 'https://www.k-thumbsuptour.com/tour/TourView2?code=1793844104&rcode=1794028725&iday=2027-02-10&jday=2027-02-15' },
+            { label: '모두투어 5박 7일 요약', url: 'https://travel-moabogi.oopy.io/travel/eegfccadbeeeecgeafbj' }
+          ]
+        },
+        {
+          id: 'dp-yb',
+          title: '노랑풍선 NHP1038 (라이트팩 2일관광)',
+          tag: '대형사 세미팩',
+          meta: '4박 6일 기준 2일 관광 + 2일 전일 자유',
+          summary: 'Day 1 주청사·이올라니·카메하메하·카카아코 → Day 2 72번 동부·중국인모자섬·카후쿠·돌·아울렛',
+          steps: [
+            { time: 'Day 1', zone: '남부·시내', place: '호놀룰루 시내관광 + 카카아코 자유시간', badge: 'stop', desc: '주정부청사·이올라니 궁전(차창), 카메하메하 동상(정차), 카카아코 벽화거리 자유시간' },
+            { time: 'Day 2 오전', zone: '동남 72번', place: '72번 국도 동부 해안', badge: 'drive', desc: '다이아몬드헤드·카할라·한국지도마을(차창) → 할로나 블로우홀(정차)' },
+            { time: 'Day 2 오후', zone: '동부·북부', place: '중국인 모자섬 · 카후쿠 새우 · 돌 플랜테이션', badge: 'stop', desc: '동북부 해안 경유, 카후쿠 갈릭새우 중식 후 중부 돌 농장 방문' },
+            { time: 'Day 2 늦오후', zone: '중·서부', place: '와이켈레 프리미엄 아울렛 (약 2시간)', badge: 'stop', desc: '아울렛 자유쇼핑 후 와이키키 호텔 복귀' },
+            { time: 'Day 3–4', zone: '자유·옵션', place: '전일 자유일정', badge: 'opt', desc: '터틀 스노클링($130) · 이웃섬($450) 등 선택관광 가능' }
+          ],
+          sources: [
+            { label: '노랑풍선 NHP1038 일정표', url: 'http://mall.ybtour.co.kr/m/schedule.do?evCd=NHP1038-270528KE03' },
+            { label: '노랑풍선 옵션 참고', url: 'https://bongtour.com/products/pkg-yb-0055' }
+          ]
+        },
+        {
+          id: 'dp-vg',
+          title: '참좋은여행 UPP170 (노쇼핑 단독 · 쿠알로아)',
+          tag: '대형사 단독팩',
+          meta: '1일차 탄탈루스 전망대 · 2일차 쿠알로아 포함',
+          summary: 'Day 1 블로우홀·코코마리나·카카아코·탄탈루스 → Day 2 섬일주·쿠알로아·와이켈레 → Day 3–4 자유',
+          steps: [
+            { time: 'Day 1', zone: '동남 72번', place: '동부 해안 + 카카아코 + 탄탈루스 전망대', badge: 'stop', desc: '할로나 블로우홀 · 코코마리나센터 · 카카아코 벽화거리 · 탄탈루스 전망대' },
+            { time: 'Day 2', zone: '동부·중서부', place: '오아후 섬일주 + 쿠알로아 랜치 + 와이켈레 아울렛', badge: 'stop', desc: '기본 일정에 쿠알로아 랜치 목장과 아울렛을 포함한 노쇼핑 단독 구성' },
+            { time: 'Day 3–4', zone: '자유·옵션', place: '전일 자유 (풀패키지 UPP156은 4일 전일관광)', badge: 'opt', desc: '4박 6일 2일 자유 / 5박 7일 3일 자유 구조 선택' }
+          ],
+          sources: [
+            { label: '참좋은여행 UPP170', url: 'https://m.verygoodtour.com/Product/PackageDetail?masterCode=UPP170' },
+            { label: '참좋은여행 코스 상세', url: 'https://shinhan.verygoodtour.com/shinhan/Product/ShowPlaceInfoList?ProCode=UPP170-221130OZ&PriceSeq=1' }
+          ]
+        },
+        {
+          id: 'dp-kyowon',
+          title: '교원투어 여행이지 MHW073 (스케치 아일랜드+초이스)',
+          tag: '허니문 세미팩',
+          meta: '5박 7일 · 실제 하차 ☆ 6곳 명확 표기',
+          summary: 'Day 1 시내(하차 3) → Day 2 스케치 아일랜드(하차 6) → Day 3 초이스 5종 택1 → Day 4–5 트롤리·스냅',
+          steps: [
+            { time: 'Day 1', zone: '남부·시내', place: '허니문 시내관광 + 현지식 중식', badge: 'stop', desc: '다운타운·하와이극장·주청사·이올라니·카메하메하 경유 → 알로하 타워(하차) · 카카아코(하차) · 알라모아나 비치파크(하차)' },
+            { time: 'Day 2', zone: '동남·북부·서부', place: '오아후 스케치 아일랜드 투어 (월·화·목·일 운영)', badge: 'stop', desc: '하차 6곳(☆다이아몬드헤드 전망대[등반X]·☆블로우홀·☆중국인 모자섬·☆할레이바 올드타운·☆돌 플랜테이션·☆와이켈레 아울렛 1시간) / 카할라·샌디·마카푸·선셋·와이메아는 차창 드라이브' },
+            { time: 'Day 3', zone: '초이스 택1', place: '하와이 초이스 일정 5종 중 택 1', badge: 'opt', desc: '① 터틀 스노클링(씨스쿠터·패들·투명카약) ② 허츠 풀사이즈 렌터카 24시간 ③ 쿠알로아 무비사이트(셔틀 +$35, 3개월 전 예약 필수) ④ 한인 서핑 90분 ⑤ 트롤리 4일권' },
+            { time: 'Day 4–5', zone: '남부·시내', place: '전일 자유 + 핑크 트롤리 1일권 · 와이키키 스냅', badge: 'opt', desc: '30분 간격 핑크 트롤리 무제한 + 와이키키 스트릿 스냅(촬영 팁 1인 $30 별도)' }
+          ],
+          sources: [
+            { label: '교원투어 MHW073', url: 'https://m.kyowontour.com/goods/goodsEventDetail?tourCode=MHW073261204KE06&menuCode=' },
+            { label: '교원투어 4박 6일 MHP910', url: 'https://www.kyowontour.com/goods/goodsEventDetail?tourCode=MHP910261210XX02' }
+          ]
+        },
+        {
+          id: 'dp-palm',
+          title: '팜투어 NEW 프리미엄 5박 7일 (교차검증 PASS)',
+          tag: '허니문·가족 세미팩',
+          meta: '2일차 완섬 + 수·목 무료셔틀 + 4일차 초이스 3종',
+          summary: 'Day 1 자유·런치 → Day 2 완섬 일주 → Day 3 무료 셔틀 → Day 4 초이스 택1 → Day 5 자유',
+          steps: [
+            { time: 'Day 1', zone: '남부·시내', place: '호놀룰루 도착 · 호텔 세트 런치 바우처 · 자유', badge: 'opt', desc: 'KE053 09:40 도착 → 가이드 미팅·호텔 이동(얼리체크인 또는 짐 보관)' },
+            { time: 'Day 2', zone: '전 권역 순환', place: '카카아코 벽화 + 동부·북부 완섬 일주 (중식 포함)', badge: 'stop', desc: '카카아코 → 다이아몬드헤드 전망대 → 카할라 → 블로우홀 → 중국인 모자섬 → 북부 새우트럭 중식 → 거북이 터틀비치 → 돌 농장 → 와이키키' },
+            { time: 'Day 3', zone: '자유·쇼핑', place: '전일 자유 + 수·목 전용 무료 셔틀', badge: 'opt', desc: '와이키키 ↔ 월마트 · 알라모아나 · TJ MAXX · 와이켈레 아울렛 왕복(수·목 한정)' },
+            { time: 'Day 4', zone: '초이스 택1', place: '오아후 투어 프로그램 3종 중 택 1', badge: 'opt', desc: '① 하나우마베이 스노클링(입장료 $25 별도, 월·화 휴무) ② 쿠알로아 무비투어(90분, 셔틀 $35 별도) ③ 중형(풀사이즈) 렌터카 24시간(풀커버 보험 포함)' },
+            { time: 'Day 5', zone: '자유', place: '전일 자유일정 (Day 6 출국 → Day 7 인천)', badge: 'opt', desc: '와이키키 해변·쇼핑·휴양 자유 구성' }
+          ],
+          sources: [
+            { label: '팜투어 5박 7일 공식 일정표', url: 'https://www.palmtour.co.kr/product/detail/schedule.asp?Go_Code=G5667&Re_Code=R3178&Ev_Code=E29853&SEQ=2' }
+          ]
+        },
+        {
+          id: 'dp-planet',
+          title: '플래닛투어 레드팩 · 퍼플팩 (5박 7일)',
+          tag: '허니문 세미팩',
+          meta: '동부(1일차)·북부(2일차) 분할형 또는 초이스 6종형',
+          summary: '레드팩: Day 1 동부+시내 / Day 2 북부 역순 · 퍼플팩: Day 1 시내 / Day 2 초이스 6종 / Day 3 섬일주',
+          steps: [
+            { time: '레드 Day 1', zone: '동남·시내', place: '도착 직후 동부 해안 + 호놀룰루 시내관광', badge: 'stop', desc: '마카푸·블로우홀·하나우마베이·한국지도마을·카할라·다이아몬드헤드 → 중식 → 주청사·이올라니·카메하메하 → 체크인' },
+            { time: '레드 Day 2', zone: '북부·동북부', place: '북부 맛집 섬일주 (시계 방향 역순)', badge: 'stop', desc: '돌 농장(하차) → 할레이바(하차·쉐이브아이스) → 거북이·와이메아(차창) → 선셋비치(하차) → 카후쿠 새우 → 쿠알로아·중국인모자섬·마카다미아' },
+            { time: '퍼플 Day 2', zone: '초이스 택1', place: '초이스 6종 중 택 1 (가이드 미동행)', badge: 'opt', desc: '컨버터블 렌터카 24h / 터틀 스노클링 / 서핑 90분 / 쿠알로아 90분 / 제트스키 / 패러세일링' },
+            { time: '퍼플 Day 3–5', zone: '전 권역', place: 'Day 3 섬일주+아울렛 · Day 4 스냅 · Day 5 핑크 트롤리', badge: 'stop', desc: '하차 명시: 블로우홀 · 중국인 모자섬 · 카후쿠 새우 · 돌 농장 · 와이켈레' }
+          ],
+          sources: [
+            { label: '플래닛투어 레드팩·퍼플팩', url: 'https://www.planittour.kr/hawaii_honeymoonpack' }
+          ]
+        },
+        {
+          id: 'dp-klook',
+          title: '클룩 한국어 소그룹 완섬 일주 (와이켈레 포함)',
+          tag: '현지 일일투어',
+          meta: '약 8시간 (16:00–17:00 드롭) · 정차/차창 명확 구분',
+          summary: '정차 7곳(다이아몬드헤드·블로우홀·모자섬·카후쿠점심·할레이바·돌·와이켈레) vs 차창 7곳',
+          steps: [
+            { time: '1구간', zone: '남부·동남', place: '다이아몬드 헤드 로드 전망대 (등반 X)', badge: 'stop', desc: '정차 포토스탑 후 카할라 고급 주택가 차창 통과' },
+            { time: '2구간', zone: '동남 72번', place: '할로나 블로우홀 정차 · 샌디/마카푸 차창', badge: 'stop', desc: '할로나 블로우홀 하차 관람 후 샌디비치·마카푸우·카네오헤 차창 드라이브' },
+            { time: '3구간', zone: '동북부', place: '중국인 모자섬 정차 · 카후쿠 지역 중식', badge: 'stop', desc: '모자섬 포토스탑 후 카후쿠 지역에서 점심 식사 정차' },
+            { time: '4구간', zone: '북부 노스쇼어', place: '선셋·와이메아·할레이바 비치 차창 → 할레이바 타운', badge: 'drive', desc: '해변 3곳 드라이브 통과 후 할레이바 올드타운 하차 산책' },
+            { time: '5구간', zone: '중·서부', place: '돌 플랜테이션 → 와이켈레 아울렛 (1시간)', badge: 'stop', desc: '돌 파인애플 농장 정차 후 와이켈레 아울렛 1시간 자유쇼핑 → 16–17시 복귀' }
+          ],
+          sources: [
+            { label: '클룩 한국어 소그룹 섬일주', url: 'https://www.klook.com/ko/activity/233399-hawaii-oahu-full-day-small-group-tour-with-waikele-outlets/' },
+            { label: 'KKday 동일 계열 코스', url: 'https://www.kkday.com/ko/product/130858' }
+          ]
+        },
+        {
+          id: 'dp-zoom',
+          title: '줌줌투어 단독 맞춤 섬일주 (09:30–16:30 시각표)',
+          tag: '가족 단독투어',
+          meta: '총 7시간 · 점심 포함 · 분 단위 샘플 시간표 공개',
+          summary: '09:30 픽업 → 10:30 블로우홀 → 11:45 마카다미아 → 12:30 카후쿠 → 14:30 할레이바 → 15:45 돌',
+          steps: [
+            { time: '09:30–10:30', zone: '남부·동남', place: '와이키키 픽업 → 다이아몬드헤드 전망대 · 카할라', badge: 'stop', desc: '10:00 다이아몬드헤드 비치 전망대 및 카할라 주택가 드라이브' },
+            { time: '10:30–11:45', zone: '동남 72번', place: '라나이 룩아웃 · 블로우홀 · 샌디비치 · 마카푸', badge: 'stop', desc: '11:15 마카푸 전망대 및 카네오헤 베이 해안 드라이브' },
+            { time: '11:45–13:45', zone: '동북부', place: '마카다미아 농장 → 중국인 모자섬 · 카후쿠 새우(점심)', badge: 'stop', desc: '11:45 마카다미아 시식 → 12:30 모자섬 공원 및 카후쿠 새우트럭 점심' },
+            { time: '13:45–15:45', zone: '북부 노스쇼어', place: '선셋·와이메아 → 거북이비치 · 할레이바 올드타운', badge: 'stop', desc: '13:45 선셋·푸푸케아·와이메아 → 14:30 라니아케아 거북이비치·할레이바 산책' },
+            { time: '15:45–16:30', zone: '중부', place: '돌 플랜테이션 → 와이키키 호텔 복귀', badge: 'stop', desc: '파인애플 농장 방문 후 16:30 숙소 리턴' }
+          ],
+          sources: [
+            { label: '줌줌투어 단독 섬일주', url: 'https://www.zoomzoomtour.com/tour/17438' }
+          ]
+        },
+        {
+          id: 'dp-half',
+          title: '반일·집중형 투어 2종 (동부 3시간 / 북부 셔틀)',
+          tag: '반일·집중 투어',
+          meta: '동부 13:00–16:00(또는 선셋) / 북부 07:50 출발 셔틀',
+          summary: '동부 3h: 72번 해안+코코마리나 / 북부 셔틀: 돌(2h)→새우(45m)→할레이바(1h)→마카다미아(15m)',
+          steps: [
+            { time: '동부 3시간', zone: '동남 72번', place: '다이아몬드헤드 → 카할라 → 한국지도마을 → 블로우홀 → 마카푸 → 코코마리나', badge: 'stop', desc: '13:00–16:00 또는 16:00–19:00(선셋) 압축 동선, 말라사다 간식 휴식' },
+            { time: '북부 ① 2시간', zone: '중부', place: '돌 플랜테이션 (07:50–08:30 와이키키 픽업)', badge: 'stop', desc: '파인애플 기차·미로·돌휩 자유시간 2시간 체류' },
+            { time: '북부 ② 45분', zone: '북부 노스쇼어', place: '할레이바 Jenny\'s Shrimp Truck 점심 정차', badge: 'stop', desc: '노스쇼어 갈릭 새우트럭 식사 정차 45분' },
+            { time: '북부 ③ 1h+15m', zone: '북부·동북부', place: '할레이바 타운 센터(1시간) → 마카다미아 넛 컴퍼니(15분)', badge: 'stop', desc: '타운 자유산책 후 마카다미아 농장 정차 → 와이키키 복귀' }
+          ],
+          sources: [
+            { label: '마이리얼트립 동부 3시간', url: 'https://experiences.myrealtrip.com/products/3753929' },
+            { label: '마이리얼트립 북부 셔틀', url: 'https://experiences.myrealtrip.com/products/4895156' }
+          ]
+        }
+      ],
+      optionsTable: {
+        title: '국내 패키지 2026 검증 선택관광(옵션) 요금대',
+        headers: ['선택관광 항목', '2026 검증 성인 요금 (USD)', '비고 · 확인 출처'],
+        rows: [
+          ['이웃섬 1일 투어 (빅아일랜드·마우이·카우아이)', '$450 선 (가이드 팁 $10 별도)', '주내선 왕복·중식 포함 (노랑풍선·롯데관광 기준)'],
+          ['스타 오브 호놀룰루 선셋 디너크루즈', '$145–$260 (금요일 불꽃 +$20)', '퍼시픽스타 $145 / 3스타 $195 / 5스타 $250–$260'],
+          ['쿠알로아 랜치 (성인 패키지 옵션)', '$135–$235', 'E바이크 $135 · 승마 $155 · UTV $170 · 익스피리언스 $205–$235'],
+          ['와이키키 터틀 스노클링 (해양 4–5종)', '$130–$160', '노랑풍선 $130 · 하나투어 $155 · 롯데관광 $160'],
+          ['폴리네시안 문화센터 (PCC) 패키지', '약 $180 전후 (공식 $95–$294)', '기본 일·수 휴무 (2026 공휴일 주간 수요일 11/25·12/23·12/30 예외 개장)'],
+          ['24시간 렌터카 (보험 포함)', '소형 $150 / SUV·컨버터블 $210', '하나투어·모두투어 옵션표 기준']
+        ]
+      }
+    },
+
+    /* ② 해외 가이드북 6종 (4개 개별 Day-by-Day 타임라인 + 웹 미공개 2종) */
+    globalBooks: {
+      intro: '공식 웹사이트에 일차별(Day-by-Day) 원문이 공개된 4종은 그대로 타임라인으로 정리했고, 유료 책 본문에만 있는 2종(DK·Oahu Revealed)은 웹 미공개로 정직히 표기했습니다.',
+      items: [
+        {
+          id: 'gb-lp',
+          title: 'Lonely Planet — 3일 주말 코스 (금–일)',
+          tag: '3일 · 4개 권역',
+          meta: 'Honolulu & Waikiki · Leeward · Windward · North Shore',
+          summary: 'Day 1 와이키키 서핑·차이나타운 → Day 2 노스쇼어(거북이·새우) → Day 3 라니카이·카일루아',
+          steps: [
+            { time: 'Day 1 (금)', zone: '남부·시내', place: '와이키키 비치 서핑 → 카파훌루 → 차이나타운/하우트리', badge: 'stop', desc: 'Sunrise Shack/Heavenly 아침 → 75분 서핑 레슨 → 레인보우 드라이브인/오노 시푸드 → Hau Tree 또는 차이나타운 Fête 저녁 → 블루노트/House Without a Key' },
+            { time: 'Day 2 (토)', zone: '북부 노스쇼어', place: '카메하메하 하이웨이 → 테즈 베이커리 → 라니아케아 → 카후쿠 → 터틀베이', badge: 'stop', desc: '30마일 해안 드라이브 → Kaya\'s Store/Ted\'s Bakery → 거북이 비치(또는 여름 샥스코브) → 지오바니 새우/카후쿠 팜스 → Roy\'s Beach House' },
+            { time: 'Day 3 (일)', zone: '동부·윈드워드', place: '라니카이 필박스 일출 → 카일루아 비치 → 아일랜드 스노우', badge: 'stop', desc: 'Kaʻiwa Ridge 일출 하이킹 → Over Easy 아침 → 카일루아 2.5마일 해변 → Kalapawai Market · Island Snow 쉐이브아이스 · Bookends 서점' }
+          ],
+          note: '4·5·7일 전용 Day-by-Day 일정 및 별도 가족 일차 코스는 웹 미공개입니다.',
+          sources: [
+            { label: 'Lonely Planet 3일 원문', url: 'https://www.lonelyplanet.com/articles/ultimate-weekend-on-oahu-hawaii' },
+            { label: 'Lonely Planet 공식 스토어', url: 'https://shop.lonelyplanet.com/products/honolulu-waikiki-oahu' }
+          ]
+        },
+        {
+          id: 'gb-fodor',
+          title: 'Fodor\'s Oahu — 5일 일차별 코스',
+          tag: '5일 · 6개 권역',
+          meta: '시차 적응 + 동남/동부(씨라이프) + 북부 + 진주만 + 다운타운(비숍)',
+          summary: 'Day 1 다이아몬드헤드 → Day 2 하나우마·마카푸·씨라이프·카일루아 → Day 3 북부 → Day 4 진주만·스왑밋 → Day 5 다운타운·비숍',
+          steps: [
+            { time: 'Day 1', zone: '남부·시내', place: '와이키키 새벽 수영 → 몬사라트 → 다이아몬드 헤드', badge: 'stop', desc: '시차로 새벽 기상 활용 → 정상 등반(1.5h) → 몬사라트 점심 → 모일릴리·카이무키 소상점·식당 저녁' },
+            { time: 'Day 2', zone: '동남·동부', place: '하나우마 베이 → 블로우홀 → 마카푸우 → (선택) 씨라이프 → 카일루아·라니카이', badge: 'stop', desc: 'H1 동행 → 하나우마 스노클링 → 샌디비치·마카푸우 등대 → 씨라이프 파크(선택) → 와이마날로·카일루아 → 라니카이 일몰' },
+            { time: 'Day 3', zone: '북부 노스쇼어', place: 'H-2 파인애플 밭 → 할레이바 타운 → 노스쇼어 해변', badge: 'stop', desc: '와이알루아·할레이바 쇼핑·쉐이브아이스 → 카메하메하 하이웨이 빅웨이브 비치·거북이 코브·과일 가판대' },
+            { time: 'Day 4', zone: '중·서부', place: '진주만 (07:30 도착) → (수·토·일) 알로하 스타디움 스왑밋', badge: 'stop', desc: 'USS 애리조나 기념관 · USS 보우핀 잠수함 · 무료 트롤리로 USS 미주리 전함 → 5분 거리 스왑밋 쇼핑' },
+            { time: 'Day 5', zone: '남부·시내', place: '다운타운 역사지구 → 차이나타운 → 비숍 박물관 → 퀸 엠마·포스터 식물원', badge: 'stop', desc: '이올라니·카메하메하·카와이아하오 교회 → 차이나타운 → 비숍 박물관 → 퀸 엠마 여름궁전 → 포스터 식물원(선택)' }
+          ],
+          note: '원문 Day 5에 기재된 Hawaii Maritime Center는 과거 폐관된 장소이므로 참고용으로만 보세요.',
+          sources: [
+            { label: 'Fodor\'s 5일 일정 원문', url: 'https://www.fodors.com/world/north-america/usa/hawaii/oahu/experiences/news/5-itineraries-to-explore-oahu-day-by-day' }
+          ]
+        },
+        {
+          id: 'gb-frommer',
+          title: 'Frommer\'s — 7일 코스 + 어린이 추천 15선',
+          tag: '7일 · 6개 권역',
+          meta: '하루 1권역 + 1액티비티 원칙 · 공식 어린이 15선 공개',
+          summary: 'Day 1 와이키키 → Day 2 서핑·진주만 → Day 3 북부 → Day 4 하나우마·마카푸 → Day 5 다운타운·비숍 → Day 6 카일루아 → Day 7 샹그릴라',
+          steps: [
+            { time: 'Day 1', zone: '남부·시내', place: '와이키키 비치 수영 · House Without a Key 일몰', badge: 'stop', desc: '도착 당일 무리 없이 해변 휴식 후 하와이안 음악·훌라와 일몰 감상' },
+            { time: 'Day 2', zone: '남부·중서부', place: '와이키키 새벽 서핑 → 오노 시푸드 → 진주만 USS 애리조나', badge: 'stop', desc: '시차 활용 새벽 서핑 → 포케 점심 → 오후 진주만 → Highway Inn 하와이안 로컬 저녁' },
+            { time: 'Day 3', zone: '북부 노스쇼어', place: '레오나즈 말라사다 → 할레이바(마츠모토) → 와이메아·파이프라인·카후쿠', badge: 'stop', desc: '말라사다 픽업 후 북상, 할레이바 쉐이브아이스·피크닉 → 겨울 빅웨이브 관람 → 카후쿠 새우트럭' },
+            { time: 'Day 4', zone: '동남 72번', place: '하나우마 베이 스노클링 → 샌디비치 → 마카푸우 등대 → 팔리 전망대', badge: 'stop', desc: '다이아몬드헤드 마켓 아침 → 하나우마 → 마카푸우 하이킹 → 팔리 하이웨이 전망대 경유 복귀' },
+            { time: 'Day 5', zone: '남부·시내', place: '다운타운(이올라니) → 차이나타운 → 비숍 박물관 → 탄탈루스 일몰', badge: 'stop', desc: 'Koko Head Café 브런치 → 다운타운·차이나타운 → 오후 비숍 박물관 → Puʻu ʻUalakaʻa 일몰' },
+            { time: 'Day 6', zone: '동부·윈드워드', place: '팔리 하이웨이 → Moke\'s 팬케이크 → 카일루아 비치 (카약/SUP)', badge: 'stop', desc: '릴리코이 팬케이크 후 하루 종일 카일루아 해변 휴식 (원문 저녁 Alan Wong\'s는 폐업 참고)' },
+            { time: 'Day 7', zone: '남부·시내', place: '샹그릴라 이슬람 미술관 투어 → Holokai 카타마란 선셋', badge: 'stop', desc: '호놀룰루 미술관 출발 샹그릴라 투어 후 바다에서 다이아몬드헤드 조망' }
+          ],
+          kidsList: [
+            '칠드런스 디스커버리 센터', '호놀룰루 미술관(Family Sunday)', '비숍 박물관 본관', '비숍 사이언스 어드벤처 센터',
+            '호놀룰루 동물원', '알로하 스타디움 스왑밋', '카피올라니 공원 연날리기', '쉐이브 아이스 먹기',
+            '폴리네시안 문화센터(PCC)', '웻앤와일드 워터파크', 'USS 보우핀 잠수함', '와이키키 아쿠아리움',
+            '하나우마 베이 스노클링', '다이아몬드 헤드 하이킹', '씨라이프 파크'
+          ],
+          sources: [
+            { label: 'Frommer\'s 7일 원문', url: 'https://www.frommers.com/destinations/oahu/suggested-itineraries/in-one-week/' },
+            { label: 'Frommer\'s 어린이 15선', url: 'https://www.frommers.com/destinations/oahu/things-to-do/especially-for-kids/' }
+          ]
+        },
+        {
+          id: 'gb-moon',
+          title: 'Moon Honolulu & Oahu — 7일 코스',
+          tag: '7일 · 4개 권역',
+          meta: 'Honolulu · Waikiki · Central/Leeward/Windward · North Shore',
+          summary: 'Day 1 와이키키 → Day 2 다운타운·알라모아나 → Day 3 동남·카일루아·PCC → Day 4 진주만·서부 → Day 5 다이아몬드·동물원 → Day 6 북부 → Day 7 와이키키 해양',
+          steps: [
+            { time: 'Day 1', zone: '남부·시내', place: 'Historic Waikiki Trail 도보 · 해변 수영 · 칼라카우아 산책', badge: 'stop', desc: '셀프 가이드 역사 산책 후 해변 해피아워·저녁' },
+            { time: 'Day 2', zone: '남부·시내', place: '다운타운 역사지구 → 알라모아나 센터 → 차이나타운', badge: 'stop', desc: '주청사·이올라니·카메하메하·카와이아하오 교회·미션하우스 → 알라모아나 점심/쇼핑 → 차이나타운 갤러리' },
+            { time: 'Day 3', zone: '동남·동부', place: '하나우마 베이(9시 전 주차) → 마카푸우·카일루아 → (여유 시) PCC', badge: 'stop', desc: '오전 하나우마 → 샌디비치·카일루아 해변/카약 → 카메하메하 하이웨이 북상 라이에·PCC' },
+            { time: 'Day 4', zone: '중·서부', place: '진주만 역사지구 → 서부 카에나 포인트 / 코올리나 일몰', badge: 'stop', desc: '오전 진주만 → 오후 골프(에바/코올리나) 또는 서부 요코하마 베이·카에나 포인트 하이킹' },
+            { time: 'Day 5', zone: '남부·시내', place: '다이아몬드 헤드 → 몬사라트 → 호놀룰루 동물원 / 와이키키 아쿠아리움', badge: 'stop', desc: '이른 아침 등반 → 보가츠 점심 → 카피올라니 공원 건너 동물원 또는 아쿠아리움 → 듀크스 저녁' },
+            { time: 'Day 6', zone: '북부 노스쇼어', place: '할레이바(마츠모토) → 아나훌루 강 카약 → 와이메아·파이프라인·선셋', badge: 'stop', desc: '할레이바 쇼핑·쉐이브아이스 → 노스쇼어 해변 드라이브 → 터틀베이 또는 카후쿠 포케' },
+            { time: 'Day 7', zone: '남부·시내', place: '와이키키 서핑/SUP · 아웃리거 카누 · 스노클링 · 카타마란', badge: 'stop', desc: '와이키키 해변 해양 액티비티로 여행 마무리' }
+          ],
+          sources: [
+            { label: 'Moon 7일 일정 원문', url: 'https://www.moontravelguides.com/travel/planning/best-of-oahu-7-days/' },
+            { label: 'Moon 오아후 권역 지도', url: 'https://www.moontravelguides.com/maps/us/hawaii/oahu/' }
+          ]
+        },
+        {
+          id: 'gb-closed',
+          title: 'DK Eyewitness & Oahu Revealed (일차별 웹 미공개)',
+          tag: '웹 미공개 · 참고',
+          meta: '유료 단행본·앱 본문 전용 (공식 공개 범위만 기록)',
+          summary: 'DK: 당일/주말/1주 일정 책 수록 안내만 공개 · Oahu Revealed: 4권역 및 가족 하이킹 4곳 공개',
+          steps: [
+            { time: 'DK Eyewitness', zone: '웹 미공개', place: 'DK Top 10 Honolulu & Oʻahu (2025.10) / DK Hawaii (2025.02)', badge: 'opt', desc: '공식 페이지상 당일치기·주말·1주일 일정과 6개 지역 지도가 책 내부에 수록된다는 안내만 공개(원문 웹 미공개)' },
+            { time: 'Oahu Revealed', zone: '4개 권역', place: 'Waikiki & Honolulu · East Oʻahu · North Shore · Waianae & Central', badge: 'opt', desc: '9판 도서·유료 GPS 앱에 일차별 일정 수록(웹 미공개). 가족 거점으로 코올리나 인공 석호 4곳·아울라니 리조트 추천' },
+            { time: '가족 하이킹 4선', zone: '블로그 공개', place: '다이아몬드 헤드 · 리케케 폭포 · 오히킬롤로 포인트 · 마노아 폭포', badge: 'stop', desc: 'Oahu Revealed 공식 블로그 공개 아이 동반 단거리 하이킹 4곳(편도 0.5–1마일)' }
+          ],
+          sources: [
+            { label: 'DK Top 10 공식', url: 'https://dk.com/products/9780241756225-dk-top-10-honolulu-and-oahu' },
+            { label: 'Oahu Revealed 가족 하이킹', url: 'https://www.revealedtravelguides.com/blog/oahu-with-family-short-hikes-for-minimum-complaining/' }
+          ]
+        }
+      ]
+    },
+
+    /* ③ 국내 가이드북 10종 (최신판 5종 + 스테디셀러 5종) */
+    domesticBooks: {
+      intro: '국내 가이드북 10종은 출판사·서점 공식 목차와 책소개 기준으로 교차검증했습니다. 저작권상 책 본문의 일차별 세부 방문지 전체는 웹에 미공개이므로, 실제 확인된 권역 분류와 추천 코스 목차만 정확히 수록합니다.',
+      patterns: [
+        { name: '① 방위형 (3–5개 대권역)', desc: '남부·동부·북부·중서부로 크게 묶음 — 무작정 따라하기(3), 셀프트래블·홀리데이·렌터카(4), 오! 마이 하와이(5)' },
+        { name: '② 타운 세분형 (6–10개 권역)', desc: '호놀룰루 내부를 와이키키·알라모아나·카카아코·다운타운·다이아몬드헤드로 세분 — 리얼·인조이(6), 프렌즈(10)' },
+        { name: '③ 비권역·테마형', desc: '방위 대신 명소 BEST·비치 Top 10·여행법 14가지 등 목적별 분류 — 하와이 100배 즐기기, 디스 이즈 하와이' }
+      ],
+      latest: [
+        {
+          title: '리얼 하와이 2026–2027',
+          pub: '김화정 · 한빛라이프 · 2025.11.27',
+          zones: ['와이키키', '다이아몬드 헤드', '알라모아나·카카아코', '다운타운·차이나타운', '오아후 동부', '오아후 서북부'],
+          courses: '코스 가이드 · 드라이브 코스(휴대용 지도) · 아이들과 함께 가족여행 등 16개 테마 (일차별 세부 방문지 웹 미공개)',
+          url: 'https://www.hanbit.co.kr/books/%EB%A6%AC%EC%96%BC-%ED%95%98%EC%99%80%EC%9D%B4-2026~2027?code=B4302060770'
+        },
+        {
+          title: '프렌즈 하와이 2025–2026',
+          pub: '이미정 · 중앙북스 · 2025.08.11',
+          zones: ['와이키키', '알라모아나', '다운타운', '카할라–카이무키', '마노아–마키키', '하와이 카이', '카일루아–카네오헤', '노스 쇼어', '리워드', '진주만'],
+          courses: '4박 6일·5박 7일 오아후 집중 권장 · 일주일 테마 플랜(일주/쇼핑/가족/역사) · 베스트 드라이브 (일차별 세부 방문지 웹 미공개)',
+          url: 'https://www.yes24.com/product/goods/150110766'
+        },
+        {
+          title: '무작정 따라하기 하와이 2025–2026',
+          pub: '박재서 · 길벗 · 2025.08.18 (전2권)',
+          zones: ['남부 와이키키', '북동부 오아후', '서부 오아후'],
+          courses: '1권 테마북(드라이브 MANUAL 05) + 2권 코스북(4단계 오아후 추천 코스) 분권 구성 (일차별 세부 방문지 웹 미공개)',
+          url: 'https://www.gilbut.co.kr/book/view?bookcode=BN004645'
+        },
+        {
+          title: '하와이 렌터카 여행',
+          pub: '양인선 · 꿈의지도 · 2025.03.25',
+          zones: ['호놀룰루(와이키키·알라모아나·카카아코·다운타운)', '북부 노스쇼어', '동부 호놀룰루', '서부 일일 나들이'],
+          courses: '오아후 세 가지 드라이브 코스 · 오아후 추천 일정 · 주차좌표/구글맵 연동 (일차별 세부 방문지 웹 미공개)',
+          url: 'https://www.yes24.com/product/goods/143655254'
+        },
+        {
+          title: '오! 마이 하와이 1 개정판',
+          pub: '박성혜·전동준 · 두사람 · 2024.10.30',
+          zones: ['오아후 남부', '오아후 동부', '오아후 북부', '오아후 서부', '오아후 중심부'],
+          courses: 'OAHU BEST COURSE 추천 코스 · DRIVE 드라이브 · 가족/커플 여행 안내 (일차별 세부 방문지 웹 미공개)',
+          url: 'https://www.yes24.com/product/goods/135903815'
+        }
+      ],
+      steady: [
+        { title: '하와이 셀프트래블 (2022–2023)', pub: '상상출판 · 2022.01', zones: '4권역 (호놀룰루·동·북·중부)', courses: '5박 7일 기본 / 8박 10일 장기 / 10박 12일(이웃섬) · 아이와 즐기는 명소', url: 'https://www.yes24.com/product/goods/106475265' },
+        { title: '하와이 100배 즐기기 (\'19–\'20)', pub: 'RHK · 2019.05', zones: '비권역 테마형 (BEST 9 등)', courses: '오아후 베스트 여행 코스(서평상 3박 4일 테마별 확인) · 가족 아이콘 표기', url: 'https://www.yes24.com/product/goods/73442294' },
+        { title: '인조이 하와이 (2019 개정)', pub: '넥서스BOOKS · 2019.04', zones: '6권역 (와이키키·다운타운·진주만·윈드워드·북부·리워드)', courses: '4박 5일(활동파/허니문) · 3박+이웃섬(3종) · 아이와 함께하는 하와이', url: 'https://www.yes24.com/product/goods/71763466' },
+        { title: '하와이 홀리데이 (\'19–\'20)', pub: '꿈의지도 · 2018.11', zones: '4권역 (사우스·이스트·노스·센트럴)', courses: '권역별 ONE FINE DAY 1일 코스 · 어린이를 위한 여행지 · 드라이브 코스', url: 'https://www.yes24.com/product/goods/67009047' },
+        { title: '디스 이즈 하와이 (\'18–\'19, 절판)', pub: '테라 · 2018.05 (절판)', zones: '비권역 테마형 (여행법 14가지)', courses: '5박 7일 추천 루트 · 오아후 여행 스케줄 · 아이와 함께 여행지 BEST 3', url: 'https://www.yes24.com/product/goods/60507860' }
+      ]
+    },
+
+    /* ④ 해외 글로벌 패키지·투어 (6개 타임라인 + Costco + 국내 vs 글로벌 표본 비교표) */
+    globalTours: {
+      intro: '북미·유럽 대상 글로벌 패키지는 10–12일간 3–4개 섬을 순회하며 오아후에는 초반 2–3박(진주만·펀치볼·다운타운 역사 중심)만 배정하는 구조가 특징입니다.',
+      items: [
+        {
+          id: 'gt-trafalgar',
+          title: 'Trafalgar — Hawaiian Discovery (11일 중 오아후 2박)',
+          tag: '글로벌 멀티데이',
+          meta: 'US$4,654–5,766 (4개섬) · 이올라니 외관 통과 · PCC 미포함',
+          summary: 'Day 1 와이키키 도착 → Day 2 진주만(애리조나)·펀치볼·이올라니(외관)·다운타운 → Day 3 빅아일랜드 이동',
+          steps: [
+            { time: 'Day 1', zone: '남부·시내', place: '호놀룰루·와이키키 도착 및 웰컴', badge: 'stop', desc: '오아후 2박 일정 시작' },
+            { time: 'Day 2', zone: '중서부·시내', place: '진주만(USS 애리조나) · 펀치볼 국립묘지(통과) · 다운타운 도보', badge: 'stop', desc: '이올라니 궁전은 외관 통과(pass by) · 호놀룰루 시내 도보 해설 (PCC 기본 미포함)' },
+            { time: 'Day 3', zone: '이웃섬 이동', place: '호놀룰루 출발 → 빅아일랜드(힐로) 항공 이동', badge: 'drive', desc: '10일 3개섬 상품은 Day 3에 오아후 섬일주를 추가 후 Day 4 마우이 이동' }
+          ],
+          sources: [
+            { label: 'Trafalgar 11일 공식', url: 'https://www.trafalgar.com/en-sg/tours/hawaiian-discovery' },
+            { label: 'Trafalgar 상세 일정표', url: 'https://travel.racq.com.au/trafalgar/hawaiian-discovery-first-class-11-jan-2026-to-11-dec-2026/overview' }
+          ]
+        },
+        {
+          id: 'gt-globus',
+          title: 'Globus — Best of the Hawaiian Islands (10일 중 오아후 3박)',
+          tag: '글로벌 멀티데이',
+          meta: 'CAD $7,235부터 (3개섬) · 이올라니 외관 통과 · 섬일주는 선택옵션',
+          summary: 'Day 1 도착 → Day 2 진주만·펀치볼·차이나타운·이올라니(외관) → Day 3 전일 자유(섬일주 유료) → Day 4 코나',
+          steps: [
+            { time: 'Day 1', zone: '남부·시내', place: '와이키키 도착 · 투어 디렉터 미팅 (Outrigger Reef 숙박)', badge: 'stop', desc: '15:00–18:00 로비 미팅' },
+            { time: 'Day 2', zone: '중서부·시내', place: '진주만(USS 애리조나) · 펀치볼 · 차이나타운 · 주청사 · 이올라니(외관)', badge: 'stop', desc: '카메하메하 동상 포함 다운타운 역사 투어 + 호텔 석식 (이올라니는 외관 통과)' },
+            { time: 'Day 3', zone: '자유·옵션', place: '호놀룰루 전일 자유일정 (PCC 기본 미포함)', badge: 'opt', desc: '유료 선택관광: Oahu Island Sightseeing / Sunset Dinner Cruise (각 CAD $150 초과)' },
+            { time: 'Day 4', zone: '이웃섬 이동', place: '오전 빅아일랜드(코나) 항공 이동', badge: 'drive', desc: '이웃섬 일정 이어서 진행' }
+          ],
+          sources: [
+            { label: 'Globus 공식 일정표', url: 'https://legacy.globusjourneys.ca/tour/best-of-the-hawaiian-islands/ew/' },
+            { label: 'Avoya Globus 상세', url: 'https://www.avoyatravel.com/tours/globus/best-of-the-hawaiian-islands-157409/' }
+          ]
+        },
+        {
+          id: 'gt-tauck',
+          title: 'Tauck — The Best of Hawaii (12일 중 오아후 3박)',
+          tag: '럭셔리 멀티데이',
+          meta: 'US$13,590부터 (4개섬) · 이올라니 개장 전 단독 내부 관람',
+          summary: 'Day 1 퀸 엠마 여름궁전 단독 만찬 → Day 2 이올라니 내부+동남해안 → Day 3 진주만(미주리)·펀치볼 → Day 4 빅아일랜드',
+          steps: [
+            { time: 'Day 1', zone: '남부·시내', place: 'The Royal Hawaiian 숙박 · 퀸 엠마 여름궁전 폐장 후 프라이빗 만찬', badge: 'stop', desc: '16:30 투어 시작, 일반 폐장 후 단독 투어·리셉션·디너' },
+            { time: 'Day 2', zone: '시내·동남', place: '이올라니 궁전 개장 전 단독 내부 관람 → 오아후 동남부 해안 드라이브', badge: 'stop', desc: '글로벌 3사 중 유일하게 이올라니 내부 입장 포함 · 오후 와이키키 자유' },
+            { time: 'Day 3', zone: '중서부·시내', place: '진주만 USS 미주리 전함 · 펀치볼 국립묘지 · 주청사 드라이브', badge: 'stop', desc: '오후 선택: 전통 아웃리거 카누 체험 또는 Royal Hawaiian 역사 워킹투어 (PCC 미포함)' },
+            { time: 'Day 4', zone: '이웃섬 이동', place: '빅아일랜드 항공 이동', badge: 'drive', desc: '이후 3개 이웃섬 순회' }
+          ],
+          sources: [
+            { label: 'Tauck 공식 일정', url: 'https://www.tauck.com/tours/best-of-hawaii-escorted-tour' },
+            { label: 'Global Journeys Tauck', url: 'https://www.globaljourneys.com/trip/tauck-hw' }
+          ]
+        },
+        {
+          id: 'gt-roberts',
+          title: 'Roberts Hawaii — Grand Circle Island (9시간, $139)',
+          tag: '현지 최대 버스투어',
+          meta: '매일 06:45–16:30 · 성인 $139 / 아동 $110.50',
+          summary: '하나우마베이 전망대(월·화 휴무) → 블로우홀 → 와이마날로 → 팔리 전망대 → 후킬라우 중식 → 돌(20분)',
+          steps: [
+            { time: '06:45–08:30', zone: '동남 72번', place: '와이키키 픽업 → 다이아몬드헤드·카할라(경유) → 하나우마베이 전망대(정차)', badge: 'stop', desc: '하나우마베이는 매주 월·화 휴무(전망대 정차만, 해변 입장은 별도 날짜 업그레이드)' },
+            { time: '09:00–11:30', zone: '동부·윈드워드', place: '할로나 블로우홀(정차) → 와이마날로(정차) → 누우아누 팔리 전망대(정차)', badge: 'stop', desc: '중국인 모자섬 · 쿠알로아 랜치 경유' },
+            { time: '12:00–14:30', zone: '북부 노스쇼어', place: '후킬라우 마켓플레이스 중식(별도) → 라이에·노스쇼어 해변(경유)', badge: 'stop', desc: '일요일은 쿠알로아 랜치 중식 · 참고: PCC는 기본 일·수 휴무(2026 공휴일 주간 수요일 11/25·12/23·12/30 예외 개장)' },
+            { time: '15:00–16:30', zone: '중부', place: '돌 플랜테이션 (약 20분 정차) → 와이키키 복귀', badge: 'stop', desc: '기차·미로 불포함, 방문자센터·돌휩 중심' }
+          ],
+          sources: [
+            { label: 'Roberts Hawaii 공식', url: 'https://www.robertshawaii.com/oahu-tours/grand-circle-island-tour' },
+            { label: 'PCC 공식 휴무 FAQ', url: 'https://www.polynesia.com/faq/hours-of-operation' }
+          ]
+        },
+        {
+          id: 'gt-viator',
+          title: 'Viator — 소그룹 서클 아일랜드 + 거북이 스노클링 ($149)',
+          tag: '글로벌 OTA 투어',
+          meta: '07:20 출발 · 24–28인 미니버스 · 스노클링 1시간 포함',
+          summary: '다이아몬드헤드(10m) → 블로우홀(15m) → 마카다미아(25m) → 모콜리이(15m) → 카후쿠(45m) → 거북이 스노클링(1h) → 돌(30m)',
+          steps: [
+            { time: '오전 초반', zone: '남부·동남', place: '다이아몬드헤드(10분) → 할로나 블로우홀(15분)', badge: 'stop', desc: '07:20 와이키키 픽업 후 동남부 해안 핵심 2곳 정차' },
+            { time: '오전 후반', zone: '동북부', place: '마카다미아 농장(25분) → 모콜리이 섬/쿠알로아 포인트(15분)', badge: 'stop', desc: '시식·포토스탑 후 북상' },
+            { time: '점심·오후', zone: '북부 노스쇼어', place: '카후쿠(45분) → 선셋비치(10분) → 노스쇼어 거북이 스노클링(1시간)', badge: 'stop', desc: '해양 스노클링 체험을 섬일주 일정에 직접 결합' },
+            { time: '마무리', zone: '중부', place: '돌 플랜테이션(30분) → 와이키키 복귀', badge: 'stop', desc: '파인애플 농장 경유 후 복귀' }
+          ],
+          sources: [
+            { label: 'Viator 소그룹 거북이 섬일주', url: 'https://www.viator.com/tours/Honolulu/Small-Group-Circle-Island-Tour-with-Snorkeling/d59070-12446SNORKEL' }
+          ]
+        },
+        {
+          id: 'gt-gyg',
+          title: 'GetYourGuide — 다이아몬드헤드 하이킹 + 섬일주 (10시간)',
+          tag: '글로벌 OTA 투어',
+          meta: '총 10시간 · 분화구 하이킹 105분 포함',
+          summary: '다이아몬드헤드 하이킹(105m) → 블로우홀(15m) → 마카다미아(20m) → 쿠알로아공원(15m) → 카후쿠(1h) → 할레이바(15m) → 돌(45m)',
+          steps: [
+            { time: '1구간', zone: '남부', place: '다이아몬드 헤드 분화구 하이킹 (105분)', badge: 'stop', desc: '전망대 포토스탑이 아닌 실제 정상 등반 포함' },
+            { time: '2구간', zone: '동남·동북', place: '할로나 블로우홀(15분) → 마카다미아 농장(20분) → 쿠알로아 공원(15분)', badge: 'stop', desc: '동부 해안 핵심 지점 압축 정차' },
+            { time: '3구간', zone: '북부·중부', place: '카후쿠 푸드트럭 중식(1시간) → 할레이바 비치(15분) → 돌 플랜테이션(45분)', badge: 'stop', desc: '노스쇼어 식사 후 돌 농장 거쳐 복귀' }
+          ],
+          note: 'Costco Travel은 고정 가이드 일정 대신 항공+리조트(40여 곳)+렌터카·크레딧 번들로 판매하며, 가이드 투어는 Trafalgar·Viator와 연동됩니다.',
+          sources: [
+            { label: 'GetYourGuide 10시간 투어', url: 'https://www.getyourguide.com/oahu-l4966/diamond-head-hiking-and-oahu-island-north-shore-experience-t401721/' },
+            { label: 'Costco Travel 오아후', url: 'https://www.costcotravel.com/vacation-packages/hawaii/oahu' }
+          ]
+        }
+      ],
+      compareTable: {
+        title: '조사 표본 기준: 글로벌 vs 국내 패키지 핵심 차이',
+        headers: ['구분', '조사된 글로벌 패키지·투어 표본', '조사된 국내 패키지·투어 표본'],
+        rows: [
+          ['전체 일정 구조', '10–12일 3–4개섬 순회 중 오아후 초반 2–3박', '4박 6일–5박 7일 오아후 단독 체류 + 자유일정'],
+          ['진주만 · 펀치볼', 'Trafalgar·Globus·Tauck 3사 모두 핵심 배정', '기본 세미팩에서는 선택·테마형으로 분리되는 경향'],
+          ['PCC (문화센터)', '글로벌 멀티데이 3사 기본 미포함 (개별 티켓·셔틀 판매)', '모두투어·하나투어 테마팩·옵션 등 비중 높음'],
+          ['일일투어 스타일', '거북이 스노클링(1h)·다이아몬드헤드 하이킹·팔리 전망대 결합', '카카아코 벽화·한국지도마을·새우트럭·와이켈레 아울렛 결합']
+        ]
+      }
+    },
+
+    /* ⑤ 교차 비교 (패키지·가이드북엔 많지만 우리 일정엔 없는 곳 vs 우리 일정엔 있지만 드문 곳) */
+    crossCompare: {
+      intro: '교차검증된 국내외 패키지·가이드북 표본과 우리 14일 일정을 대조해, "남들은 자주 가지만 우리가 뺀 곳"과 "우리는 가지만 남들은 덜 가는 곳"을 객관적 팩트 중심으로 정리했습니다.',
+      othersHaveWeSkip: [
+        {
+          place: '진주만 (USS 애리조나 · 미주리 · 보우핀)',
+          where: '해외 가이드북 3종(Fodor\'s·Frommer\'s·Moon) + 글로벌 멀티데이 3사(Trafalgar·Globus·Tauck) 모두 포함',
+          note: 'NPS 공식 규정상 약 3×6×14cm를 초과하는 모든 가방(백팩·핸드백 등) 반입 금지 및 유료 보관소 이용 필요. 역사·추모 테마라 만 5세·2세 동반 우선순위에서 제외.'
+        },
+        {
+          place: '호놀룰루 다운타운 역사 지구 (이올라니 · 카메하메하 · 차이나타운)',
+          where: '국내 대형사 1일차 시내관광 + 해외 가이드북 3종 + 글로벌 3사 공통 포함',
+          note: '단독 낮 일정은 뺐지만, 12/24 저녁 Honolulu City Lights(호놀룰루 시청) 바로 옆이 카메하메하 동상·이올라니 궁전이라 야경으로 자연스럽게 경유 가능.'
+        },
+        {
+          place: '72번 동부 해안 전망대 (할로나 블로우홀 · 샌디비치 · 한국지도마을)',
+          where: '국내 섬일주·동부투어 + Fodor\'s·Frommer\'s·Roberts Hawaii 공통 필수 구간',
+          note: '단독 블록은 안 잡았으나 12/23 씨라이프 · 12/24 하나우마베이 · 12/25 마카푸우 오갈 때 바로 지나는 도로라 기분 내키면 5–10분 차 세우고 감상 가능.'
+        },
+        {
+          place: '카카아코 벽화거리 (Kakaʻako)',
+          where: '하나투어·모두투어·노랑풍선·참좋은·팜투어·교원투어 등 국내 1일차 단골 하차지',
+          note: '도심 야외 벽화 포토스팟 위주라 4인 핵심 일정에서는 생략 (단, H마트 카카아코 방문 시 인근).'
+        },
+        {
+          place: '와이켈레 프리미엄 아울렛',
+          where: '국내 2일차 섬일주 다수에 1–2시간 자유쇼핑으로 포함',
+          note: '서부 내륙 왕복 1시간 소요 및 야외 소규모 아울렛 특성상, 숙소 차 10분 거리 평일(12/21) 알라모아나 센터 집중 쇼핑으로 대체.'
+        },
+        {
+          place: '누우아누 팔리 전망대 · 탄탈루스 전망대',
+          where: 'Roberts Hawaii · Frommer\'s · 북부 단독투어(팔리) · 참좋은여행(탄탈루스) 수록',
+          note: '바람이 매우 강한(팔리) 단기 전망대라 H-3 고속도로 직결 동선(쿠알로아→비숍) 선택으로 생략.'
+        },
+        {
+          place: '펀치볼 태평양 국립묘지',
+          where: 'Trafalgar · Globus · Tauck 글로벌 3사 오아후 일정 공통 포함',
+          note: '미국·연합국 참전 추모지 성격이 강해 영유아 가족 일정에서는 제외.'
+        }
+      ],
+      weHaveOthersRare: [
+        {
+          place: '비숍 박물관 (12/26 오후)',
+          where: '조사된 국내 기본 2일 패키지·글로벌 멀티데이 3사 미수록 / Fodor\'s Day 5 · Frommer\'s Day 5에는 정식 수록',
+          note: 'Aston Waikiki Sunset 룸키 제시 시 성인 1명 + 만 17세 미만 자녀 전원 무료 혜택 + 쿠알로아에서 H-3 타고 돌아오는 직결 길목.'
+        },
+        {
+          place: '호놀룰루 동물원 (12/24 오후)',
+          where: '조사된 국내 기본 패키지 미수록 / Moon Day 5 · Frommer\'s 어린이 15선 수록',
+          note: '만 5세·2세 취향에 맞고 숙소에서 도보 7분 초근접. 12/24 정상 운영(15:00 입장 마감) + 다음 날 12/25 휴식일이라 오후 배치 최적.'
+        },
+        {
+          place: '씨라이프 파크 (12/23 확정)',
+          where: '조사된 국내 기본 2일 패키지 미수록 / Fodor\'s Day 2 선택지 · Frommer\'s 어린이 15선 수록',
+          note: '영유아·어린이 특화 돌고래(돌핀 알로하)·펭귄·몽크물범 체험을 위해 단독 확정.'
+        },
+        {
+          place: '호오말루히아 식물원 (12/26 경유)',
+          where: '조사된 국내 기본 패키지·해외 3종 표준 일정 미수록 (공식 규정: 목요일 휴무 · 도로변 정차 금지 · 시속 15마일)',
+          note: '자차 렌터카로 쿠알로아→비숍 이동 길목에서 5분만 우회하면 20–30분 무료 드라이브스루로 코올라우 산맥 절경 감상 가능.'
+        },
+        {
+          place: '와이메아 밸리 유료 폭포 (12/19 경유)',
+          where: '국내 기본 패키지는 인근 와이메아 비치 차창 위주 / 일부 단독·종일투어(줌줌·NOL)만 선택 포함',
+          note: '완전 포장길이라 유모차로 폭포까지 편안하게 산책할 수 있어 영유아 가족 노스쇼어 코스에 적합.'
+        }
+      ]
+    }
+  };
+})();
