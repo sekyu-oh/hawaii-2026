@@ -794,11 +794,18 @@
     { place: '비숍 박물관 (Bishop Museum)', fee: '$10 / 일', note: '선착순 · 주차장 내 QR 코드 모바일 결제', url: M + 'Bishop+Museum+Honolulu' },
     { place: '호놀룰루 미술관 (HoMA)', fee: '$3/시간 (최대 $8)', note: '1111 Victoria St 아트스쿨 주차장 · 카드 전용 (발리데이션 확인)', url: M + 'Honolulu+Museum+of+Art+Parking+1111+Victoria+St' },
     { place: '로열 하와이안 센터', fee: '1시간 무료(조건부)', note: '$25 이상 구매 밸리데이션 시 1시간 무료 + 2·3시간째 각 $3 (카드 전용)', url: M + 'Royal+Hawaiian+Center+Parking+Garage' },
-    { place: '힐튼 하와이안 빌리지', fee: '셀프 $72.25 / 일', note: '매우 비쌈 · 우버 이용 또는 포트 드루시/할레 코아 주차장 권장', url: M + 'Hilton+Hawaiian+Village+Honolulu' },
-    { place: '하나우마 베이 자연보호구역', fee: '$3 / 대', note: '15분 내 출차 시 환불 · 09시 이후 만차 잦아 이른 오전 예약 추천', url: M + 'Hanauma+Bay+Nature+Preserve+Honolulu' },
+    { place: '힐튼 하와이안 빌리지', fee: '셀프 $72.25 / 일 (행사 $15 확인)', note: '매우 비쌈 · 우버 이용 또는 포트 드루시/할레 코아 주차장 권장', url: M + 'Hilton+Hawaiian+Village+Honolulu' },
+    { place: '하나우마 베이 자연보호구역', fee: '$3 / 대 (현금 전용)', note: '15분 내 출차 시 환불 · 09시 이후 만차 잦아 이른 오전 예약 추천', url: M + 'Hanauma+Bay+Nature+Preserve+Honolulu' },
     { place: '진주만 국립 기념관', fee: '$7 / 일', note: '당일 주차장 내 QR 코드 결제 (사전 결제 불가)', url: M + 'Pearl+Harbor+National+Memorial+Honolulu' },
     { place: '씨라이프 파크 (12/23 확정)', fee: '$18 + 세금', note: '신용카드 전용 (현금 불가)', url: M + 'Sea+Life+Park+Hawaii+Waimanalo' },
-    { place: '뵤도인 사원 (Byodo-In)', fee: '$6 / 대', note: '신용카드 전용 (현금 불가) · 묘지 공원 끝까지 진입', url: M + 'Byodo-In+Temple+Kaneohe+Hawaii' }
+    { place: '뵤도인 사원 (Byodo-In)', fee: '$6 / 대', note: '신용카드 전용 (현금 불가) · 묘지 공원 끝까지 진입', url: M + 'Byodo-In+Temple+Kaneohe+Hawaii' },
+      {"place": "다이아몬드 헤드 (12/21 확정)", "fee": "$10 / 대 (사전예약)", "note": "예약 시간 30분 전–후 진입 필수 · 비거주자 입장료 $5/인 별도(만 3세 이하 무료)", "url": "https://maps.google.com/?q=Diamond+Head+State+Monument+Honolulu"},
+      {"place": "쿠알로아 랜치 (12/26 예정)", "fee": "무료", "note": "넓은 전용 주차장 · 투어 체크인 45분 전 도착 권장", "url": "https://maps.google.com/?q=Kualoa+Ranch+Kaneohe+HI"},
+      {"place": "폴리네시안 문화센터 (12/22 확정)", "fee": "무료", "note": "전용 무료 주차 · HĀ 쇼 종료(20:45) 후 출차 정체 15–20분 감안", "url": "https://maps.google.com/?q=Polynesian+Cultural+Center+Laie+HI"},
+      {"place": "돌 플랜테이션 (12/19 예정)", "fee": "무료", "note": "09:30 개장 직후 주차 여유 · 오전 11시 이후 혼잡", "url": "https://maps.google.com/?q=Dole+Plantation+Wahiawa+HI"},
+      {"place": "할레이바 타운 (12/19 경유)", "fee": "무료 (공영·상가)", "note": "Haleiwa Store Lots·마츠모토 앞 무료 주차 · 주말 정오 만차 주의", "url": "https://maps.google.com/?q=Haleiwa+Store+Lots+HI"},
+      {"place": "카일루아 비치 파크 (12/25 선택)", "fee": "무료", "note": "무료 주차·샤워·화장실 완비 · 성탄절 오전 일찍 방문 시 여유", "url": "https://maps.google.com/?q=Kailua+Beach+Park+HI"},
+      {"place": "Honolulu City Lights (시청)", "fee": "무료 (야간 공영)", "note": "Frank F. Fasi 공영주차장(Beretania St 진입) 무료 개방 · 이브 혼잡 시 우버 권장", "url": "https://maps.google.com/?q=Frank+F+Fasi+Municipal+Building+Parking+Honolulu"}
   ];
 
   // =========================================================================
@@ -1105,7 +1112,7 @@
 
     // 물놀이
     { id: 'p8', cat: '물놀이', text: '가족 4인 수영복 + 긴팔 래시가드 (각 2벌)', note: '자외선 차단 및 매일 세탁 교대 착용' },
-    { id: 'p9', cat: '물놀이', text: '아쿠아슈즈 4인분 + 방수 기저귀(연아용)', note: '힐튼 라군·산호 해변·와이메아 폭포 바닥 보호' },
+    { id: 'p9', cat: '물놀이', text: '아쿠아슈즈 4인분 + 방수 파우치(젖은 옷용)', note: '힐튼 라군·산호 해변·와이메아 폭포 바닥 보호' },
     { id: 'p10', cat: '물놀이', text: '리프 세이프 미네랄 선크림 (징크/티타늄 기반)', note: 'Act 104 규정 준수 · 선스틱 함께 챙기면 아이 얼굴 바르기 편함' },
     { id: 'p11', cat: '물놀이', text: '유아용 암링·튜브 + 만 5세 어린이 수경/스노클 마스크', note: '와이메아 폭포는 무료 구명조끼 대여, 해변 물놀이용 별도 지참' },
     { id: 'p12', cat: '물놀이', text: '방수팩(스마트폰용) + 방수 돗자리 + 모래놀이 세트', note: '12/20 거북이 스노클링 & 해변 모래놀이 (현지 ABC 구매도 가능)' },
@@ -1116,8 +1123,8 @@
     { id: 'p15', cat: '날씨·아이·기내', text: '얇은 긴팔 가디건·바람막이 4인분 + 접이식 우산', note: '12월 스콜 소나기 및 박물관·식당 강한 냉방 대비' },
     { id: 'p16', cat: '날씨·아이·기내', text: '어린이 상비약 파우치 + 체온계', note: '해열제 2종(교차복용)·항히스타민·지사제·연고·방수밴드·모기기피제' },
     { id: 'p17', cat: '날씨·아이·기내', text: '기내 아이 놀이 키트 + 유아용 헤드셋/귀마개', note: '스티커북·색칠놀이·태블릿 영상 저장 · 불꽃놀이 소음 대비 귀마개' },
-    { id: 'p18', cat: '날씨·아이·기내', text: '아이 턱받이·식판 가위·물티슈 대용량·지퍼백(투명)', note: '진주만 가방 반입 금지 시 기저귀를 투명 지퍼백에 담아 반입' },
-    { id: 'p19', cat: '날씨·아이·기내', text: '기저귀(연아용 2–3일분) + 휴대용 변기커버/배변 패드', note: '나머지 기저귀는 현지 코스트코·타깃·돈키호테 구매 추천' },
+    { id: 'p18', cat: '날씨·아이·기내', text: '아이 턱받이·식판 가위·물티슈 대용량·지퍼백(투명)', note: '진주만 가방 반입 금지 시 여벌 옷·물티슈를 투명 지퍼백에 담아 반입' },
+    { id: 'p19', cat: '날씨·아이·기내', text: '연아 여벌 팬티·하의(하루 2세트) + 접이식 유아 변기 시트/일회용 커버', note: '만 2세(30개월) 외출 배변 대비 — 외출 시 지퍼백에 여벌 팬티·물티슈 상시 휴대' },
     { id: 'p20', cat: '날씨·아이·기내', text: '야광 팔찌(만 5세용) + 미아방지 팔찌', note: '12/18·12/25 힐튼 야간 불꽃놀이 및 시티 라이츠 야경 안전용' },
 
     // 숙소·바베큐
@@ -1132,7 +1139,7 @@
     { id: 'p27', cat: '현지 마트 구매', text: '하와이 과일 (파파야·파인애플·바나나·딸기)', note: '2510호 풀키친에서 매일 아침 간식으로 활용' },
     { id: 'p28', cat: '현지 마트 구매', text: '6층 BBQ용 스테이크·소시지·옥수수·쿠킹호일', note: '코스트코/돈키호테/푸드랜드 구매 (6층 무료 가스 그릴 활용)' },
     { id: 'p29', cat: '현지 마트 구매', text: '아침용 식빵·계란·베이컨·시리얼·스팸', note: '전기밥솥·토스터·오븐 활용해 외식비 절감' },
-    { id: 'p30', cat: '현지 마트 구매', text: '추가 기저귀·물티슈·키친타월', note: '타깃(Target)·돈키호테·세이프웨이 구매 (12/25엔 돈키호테만 영업)' },
+    { id: 'p30', cat: '현지 마트 구매', text: '추가 물티슈·키친타월·지퍼백', note: '타깃(Target)·돈키호테·세이프웨이 구매 (12/25엔 돈키호테만 영업)' },
     { id: 'p31', cat: '현지 마트 구매', text: '하와이안 호스트/마우나 로아 마카다미아·코나 커피 선물', note: '코스트코·돈키호테가 와이키키보다 훨씬 저렴' },
     { id: 'p32', cat: '현지 마트 구매', text: '모래놀이 장난감·비치 우산/그늘막 (필요 시)', note: '와이키키 ABC 스토어 또는 타깃에서 저렴하게 구입 후 사용' }
   ];
