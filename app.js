@@ -12,6 +12,8 @@
     shopSub: 'instant',
     shopInstantCat: '전체',
     shopGrocCat: '전체',
+    shopGiftCat: '전체',
+    shopDealCat: '전체',
     diningArea: '전체',
     packCat: '전체',
     diningChipScroll: 0,
@@ -116,7 +118,7 @@
         <h3 style="margin:0;font-size:17px;">전체 통합 검색</h3>
         <button class="btn" id="sheet-close">닫기</button>
       </div>
-      <input type="search" id="modal-search-inp" class="inp" placeholder="코스트코, 아지노모토, 람부탄, 샤윌, 왕자님카레, 쿠키, 바베큐..." autocomplete="off">
+      <input type="search" id="modal-search-inp" class="inp" placeholder="어린이집, 코스트코, 람부탄, 딘앤델루카, 올루카이, 세포라, 스왑밋..." autocomplete="off">
       <div id="modal-search-res" style="margin-top:10px;"></div>
     `);
     document.getElementById('sheet-close').addEventListener('click', closeSheet);
@@ -671,6 +673,8 @@
 
     const instantCats = ['전체', '코스트코', '로컬·유기농 마트', '한·일식·도보권'];
     const grocCats = ['전체', '하와이 과일', 'BBQ·풀키친·마트'];
+    const giftCats = ['전체', '대상별', '과자·초콜릿', '커피·주류·소스', '검역·면세'];
+    const dealCats = ['전체', '가족 추억 기념', '하와이 한정', '아울렛·뷰티·마트'];
 
     const instantList = state.shopInstantCat === '전체'
       ? instantAll
@@ -678,6 +682,12 @@
     const grocList = state.shopGrocCat === '전체'
       ? groceriesAll
       : groceriesAll.filter((x) => x.group === state.shopGrocCat);
+    const giftList = state.shopGiftCat === '전체'
+      ? gifts
+      : gifts.filter((x) => x.group === state.shopGiftCat);
+    const dealList = state.shopDealCat === '전체'
+      ? mustBuys
+      : mustBuys.filter((x) => x.group === state.shopDealCat);
 
     let body = '';
     if (state.shopSub === 'instant') {
@@ -698,13 +708,19 @@
       `;
     } else if (state.shopSub === 'gifts') {
       body = `
-        <div class="notice-strip"><strong>한국 귀국 선물 & 검역:</strong> 생과일·육포·소시지는 반입 금지, 밀봉 쿠키·커피·마카다미아·꿀은 가능(스팸 캔은 돼지고기 100% 5kg 이하 신고 필수).</div>
-        ${renderCards(gifts, 'gifts')}
+        <div class="notice-strip"><strong>처치 곤란 0% 실용·미식 선물:</strong> 받는 사람이 100% 소비·활용하는 선물만 엄선했습니다. <strong>Everything Bagel(양귀비 씨)·생과일·육포 반입 금지!</strong></div>
+        <div class="chip-strip">
+          ${giftCats.map((c) => `<button class="chip-btn ${state.shopGiftCat === c ? 'active' : ''}" data-sgiftcat="${c}">${c}</button>`).join('')}
+        </div>
+        ${renderCards(giftList, 'gifts')}
       `;
     } else {
       body = `
-        <div class="notice-strip"><strong>오아후 현지 득템:</strong> 방수 파우치·파탈로하·리프세이프 유아 선크림·어린이 비타민 구미·하와이 한정 텀블러 모음입니다.</div>
-        ${renderCards(mustBuys, 'mustBuys')}
+        <div class="notice-strip"><strong>우리 가족 추억 기념 + 저세율(4.712%) 실속 득템:</strong> 2026 각인 오너먼트·그림책부터 와이켈레·세포라·올루카이·폐점 7대 주의까지 총정리했습니다.</div>
+        <div class="chip-strip">
+          ${dealCats.map((c) => `<button class="chip-btn ${state.shopDealCat === c ? 'active' : ''}" data-sdealcat="${c}">${c}</button>`).join('')}
+        </div>
+        ${renderCards(dealList, 'mustBuys')}
       `;
     }
 
@@ -726,7 +742,13 @@
     shell.querySelectorAll('[data-sgcat]').forEach((b) => b.addEventListener('click', () => {
       state.shopGrocCat = b.dataset.sgcat; render();
     }));
-    bindCards({ instant: instantList, groceries: grocList, gifts, mustBuys });
+    shell.querySelectorAll('[data-sgiftcat]').forEach((b) => b.addEventListener('click', () => {
+      state.shopGiftCat = b.dataset.sgiftcat; render();
+    }));
+    shell.querySelectorAll('[data-sdealcat]').forEach((b) => b.addEventListener('click', () => {
+      state.shopDealCat = b.dataset.sdealcat; render();
+    }));
+    bindCards({ instant: instantList, groceries: grocList, gifts: giftList, mustBuys: dealList });
   }
 
   function render() {
