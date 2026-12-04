@@ -1748,29 +1748,33 @@ tr.shop-done td {
         </div>
 
         <div class="sec-box warn" style="margin-top:0;">
-          <div class="sec-head">🚨 위급 시 긴급 연락처 (원탭 전화)</div>
-          <div class="help-emg-row">
-            <div><strong>미국 긴급 신고 (경찰·구급·소방)</strong><div class="e-sub">한국어 통역: "Korean interpreter, please"</div></div>
-            <a class="help-call-btn" href="tel:911">📞 911</a>
+          <div class="sec-head">🚨 위급 시 긴급 연락처 (데이터 전용 eSIM 기준)</div>
+          <div style="font-size:11.8px;line-height:1.45;color:#7f231c;margin-bottom:6px;background:rgba(255,255,255,0.65);padding:6px 8px;border-radius:7px;">
+            <strong>💡 전화 안 될 때:</strong> <strong>911</strong>은 로밍·유심 없이도 바로 연결됩니다. 일반 번호는 <strong>2510호 객실 전화기</strong>, 호텔 프런트 대리 통화, 또는 번호 복사 후 인터넷전화(Skype·영사콜 카톡)로 이용하세요.
           </div>
           <div class="help-emg-row">
-            <div><strong>24시간 소아 응급실 (Kapiʻolani)</strong><div class="e-sub">1319 Punahou St · 숙소 차 12분</div></div>
-            <a class="help-call-btn" href="tel:8089836000">📞 전화</a>
+            <div><strong>미국 긴급 신고 (로밍 없이 가능)</strong><div class="e-sub">한국어 통역: "Korean interpreter, please"</div></div>
+            <a class="help-call-btn" href="tel:911">🚨 911</a>
           </div>
           <div class="help-emg-row">
-            <div><strong>Aston Sunset 프런트 (24시간)</strong><div class="e-sub">229 Paoakalani Ave · 2510호</div></div>
-            <a class="help-call-btn" href="tel:8089220511">📞 전화</a>
+            <div><strong>24시간 소아 응급실 (Kapiʻolani)</strong><div class="e-sub">808-983-6000 · 예약 없이 바로 이동 가능</div></div>
+            <button type="button" class="help-call-btn" data-hnum="808-983-6000">📋 번호 복사</button>
           </div>
           <div class="help-emg-row">
-            <div><strong>Hertz 긴급출동 (고장·타이어)</strong><div class="e-sub">24시간 Roadside Assistance</div></div>
-            <a class="help-call-btn" href="tel:18006545060">📞 전화</a>
+            <div><strong>Aston Sunset 프런트 (24시간)</strong><div class="e-sub">808-922-0511 · 객실 전화 0번</div></div>
+            <button type="button" class="help-call-btn" data-hnum="808-922-0511">📋 번호 복사</button>
           </div>
           <div class="help-emg-row">
-            <div><strong>주호놀룰루 대한민국 총영사관</strong><div class="e-sub">여권 분실 · 사건사고</div></div>
-            <a class="help-call-btn" href="tel:8085956109">📞 전화</a>
+            <div><strong>Hertz 긴급출동 (고장·타이어)</strong><div class="e-sub">1-800-654-5060 · 객실/프런트 대리 통화</div></div>
+            <button type="button" class="help-call-btn" data-hnum="1-800-654-5060">📋 번호 복사</button>
+          </div>
+          <div class="help-emg-row">
+            <div><strong>주호놀룰루 대한민국 총영사관</strong><div class="e-sub">808-595-6109 · 영사콜 카톡 무료 상담</div></div>
+            <button type="button" class="help-call-btn" data-hnum="808-595-6109">📋 번호 복사</button>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;">
             <button type="button" class="btn ocean" id="help-copy-addr">📍 2510호 영문 주소 복사</button>
+            <button type="button" class="btn soft" id="help-ask-call">🗣️ 대리 전화 부탁 영어</button>
             <a class="btn soft" href="https://maps.google.com/?q=Kapiolani+Medical+Center+for+Women+%26+Children+Honolulu" target="_blank" rel="noopener noreferrer">🏥 소아응급실 지도 ↗</a>
           </div>
         </div>
@@ -1798,6 +1802,12 @@ tr.shop-done td {
       document.getElementById('sheet-close').addEventListener('click', closeSheet);
       const ca = document.getElementById('help-copy-addr');
       if (ca) ca.addEventListener('click', () => copyText('229 Paoakalani Ave, Honolulu, HI 96815', '2510호 영문 주소를 복사했습니다'));
+      sheetBody.querySelectorAll('[data-hnum]').forEach((b) => b.addEventListener('click', () => copyText(b.dataset.hnum, b.dataset.hnum + ' 번호를 복사했습니다')));
+      const ac = document.getElementById('help-ask-call');
+      if (ac) ac.addEventListener('click', () => openPhraseBig({
+        ko: '제 폰이 데이터 전용이라 전화가 안 됩니다. 이 번호로 대신 전화 좀 걸어주실 수 있나요?',
+        en: 'My phone is data-only and cannot make voice calls. Could you please help me call this number?'
+      }));
       sheetBody.querySelectorAll('[data-hcat]').forEach((b) => b.addEventListener('click', () => {
         pCat = b.dataset.hcat;
         renderHelpSheet();
