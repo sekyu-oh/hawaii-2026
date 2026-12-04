@@ -639,3 +639,19 @@ tr:last-child td { border-bottom: none; }
   line-height: 1.45;
   padding: 8px 4px 4px;
 }
+
+/* v25: 쇼핑 모달 품목 시세표 */
+.sheet .tbl-wrap {
+  border-radius: 10px;
+  box-shadow: none;
+  margin-top: 4px;
+}
+.sheet .tbl-wrap table {
+  font-size: 12px;
+  min-width: 440px;
+}
+.sheet .tbl-wrap th,
+.sheet .tbl-wrap td {
+  padding: 7px 8px;
+  line-height: 1.4;
+}
