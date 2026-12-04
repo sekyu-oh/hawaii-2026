@@ -1418,18 +1418,55 @@ tr.shop-done td {
 .calc-krw { font-size: 13.5px; font-weight: 800; color: #0e7a4d; margin-top: 2px; }
 .cov-tbl td:nth-child(2) { white-space: nowrap; font-weight: 800; }
 
+
+/* v35.1: 상단 헤더 1줄 완벽 고정 + HELP 모달 (긴급연락처 + 상황별 영어문장) */
+.topbar { gap: 8px; }
+.topbar-brand { min-width: 0; flex: 1; }
+.topbar-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar-actions { flex-shrink: 0; gap: 5px; }
+.topbar-actions .icon-pill {
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 6px 9px;
+  font-size: 12px;
+  gap: 4px;
+}
+.topbar-actions .icon-pill svg { width: 13px; height: 13px; flex-shrink: 0; }
+.help-emg-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(185, 28, 28, 0.12);
+  font-size: 12.8px;
+}
+.help-emg-row:last-child { border-bottom: none; padding-bottom: 0; }
+.help-call-btn {
+  flex-shrink: 0;
+  padding: 4px 9px;
+  border-radius: 7px;
+  background: #fff;
+  border: 1px solid rgba(185, 28, 28, 0.3);
+  color: #b91c1c;
+  font-size: 11.8px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
 </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-brand">
       <span class="topbar-title">Aloha 2026</span>
-      <span class="topbar-sub">12.14–12.27 · Aston Sunset 2510호</span>
+      <span class="topbar-sub">12.14–27 · 2510호</span>
     </div>
     <div class="topbar-actions">
-      <button type="button" id="btn-pass" class="icon-pill primary" aria-label="패스 및 긴급 SOS">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-        패스·SOS
+      <button type="button" id="btn-pass" class="icon-pill primary" aria-label="HELP 긴급정보 및 영어문장">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        HELP
       </button>
       <button type="button" id="btn-calc" class="icon-pill" aria-label="세금 팁 환율 단위 계산기">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="8" y2="12.01"/><line x1="12" y1="12" x2="12" y2="12.01"/><line x1="16" y1="12" x2="16" y2="12.01"/><line x1="8" y1="16" x2="8" y2="16.01"/><line x1="12" y1="16" x2="12" y2="16.01"/><line x1="16" y1="16" x2="16" y2="16.01"/></svg>
@@ -1689,42 +1726,90 @@ tr.shop-done td {
   }
 
   function openPassWallet() {
-    openSheet(`
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <div>
-          <span class="tag palm">확정 예약 & 퀵 주소</span>
-          <h3 style="margin:4px 0 0;font-size:18px;">예약 패스 지갑</h3>
+    let pCat = '전체';
+    const cats = ['전체', '식당', '숙소', '운전·주차', '긴급·병원'];
+    function classifyPhrase(p) {
+      const s = (p.ko || '') + ' ' + (p.en || '');
+      if (/열이|진료|통역|911|병원|견과류|알레르기/.test(s)) return '긴급·병원';
+      if (/주유|주차|6피트|SUV|밸리데이션/.test(s)) return '운전·주차';
+      if (/유아침대|전기포트|객실 키|비치타월|2510호/.test(s)) return '숙소';
+      return '식당';
+    }
+    function renderHelpSheet() {
+      const list = (T.phrases || []).map((p, idx) => ({ p, idx, cat: classifyPhrase(p) }))
+        .filter((x) => pCat === '전체' || x.cat === pCat);
+      openSheet(`
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <div>
+            <span class="tag coral">현장 긴급 도우미</span>
+            <h3 style="margin:4px 0 0;font-size:18px;">HELP · 긴급 연락 & 상황별 영어</h3>
+          </div>
+          <button class="btn" id="sheet-close">닫기</button>
         </div>
-        <button class="btn" id="sheet-close">닫기</button>
-      </div>
-      ${S.quickPass.map((p, i) => `
-        <div class="e-card" style="padding:11px 12px;margin-bottom:8px;">
-          <div style="font-size:11.5px;font-weight:800;color:var(--ocean);">${esc(p.label)}</div>
-          <div style="font-size:14px;font-weight:700;margin-top:2px;">${esc(p.value)}</div>
-          ${p.sub ? `<div class="e-sub">${esc(p.sub)}</div>` : ''}
-          ${p.copy ? `<button class="btn soft" data-pcopy="${i}" style="margin-top:7px;">영문 주소 복사: ${esc(p.copy)}</button>` : ''}
+
+        <div class="sec-box warn" style="margin-top:0;">
+          <div class="sec-head">🚨 위급 시 긴급 연락처 (원탭 전화)</div>
+          <div class="help-emg-row">
+            <div><strong>미국 긴급 신고 (경찰·구급·소방)</strong><div class="e-sub">한국어 통역: "Korean interpreter, please"</div></div>
+            <a class="help-call-btn" href="tel:911">📞 911</a>
+          </div>
+          <div class="help-emg-row">
+            <div><strong>24시간 소아 응급실 (Kapiʻolani)</strong><div class="e-sub">1319 Punahou St · 숙소 차 12분</div></div>
+            <a class="help-call-btn" href="tel:8089836000">📞 전화</a>
+          </div>
+          <div class="help-emg-row">
+            <div><strong>Aston Sunset 프런트 (24시간)</strong><div class="e-sub">229 Paoakalani Ave · 2510호</div></div>
+            <a class="help-call-btn" href="tel:8089220511">📞 전화</a>
+          </div>
+          <div class="help-emg-row">
+            <div><strong>Hertz 긴급출동 (고장·타이어)</strong><div class="e-sub">24시간 Roadside Assistance</div></div>
+            <a class="help-call-btn" href="tel:18006545060">📞 전화</a>
+          </div>
+          <div class="help-emg-row">
+            <div><strong>주호놀룰루 대한민국 총영사관</strong><div class="e-sub">여권 분실 · 사건사고</div></div>
+            <a class="help-call-btn" href="tel:8085956109">📞 전화</a>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;">
+            <button type="button" class="btn ocean" id="help-copy-addr">📍 2510호 영문 주소 복사</button>
+            <a class="btn soft" href="https://maps.google.com/?q=Kapiolani+Medical+Center+for+Women+%26+Children+Honolulu" target="_blank" rel="noopener noreferrer">🏥 소아응급실 지도 ↗</a>
+          </div>
         </div>
-      `).join('')}
-      <div class="sec-box warn">
-        <div class="sec-head">🚨 긴급 SOS · 의료 · 영어카드</div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
-          <button type="button" class="btn ocean" id="pass-go-phrases">🗣️ 영어카드 바로가기</button>
-          <button type="button" class="btn soft" id="pass-copy-addr">📍 2510호 주소 복사</button>
+
+        <div class="sec-box">
+          <div class="sec-head">🗣️ 상황별 유용한 영어 문장 (${list.length}개)</div>
+          <div class="qfilter-strip" style="margin-bottom:8px;">
+            ${cats.map((c) => `<button type="button" class="qfilter-btn ${pCat === c ? 'active' : ''}" data-hcat="${c}">${c === '식당' ? '🍽️ 식당' : c === '숙소' ? '🏨 숙소' : c === '운전·주차' ? '🚗 운전·주차' : c === '긴급·병원' ? '🏥 긴급·병원' : '전체'}</button>`).join('')}
+          </div>
+          ${list.map((x) => `
+            <div class="e-card" style="padding:10px 11px;margin-bottom:8px;box-shadow:none;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <span style="font-size:12.5px;font-weight:800;color:var(--ocean);">${esc(x.p.ko)}</span>
+                <span class="tag sand" style="flex-shrink:0;">${esc(x.cat)}</span>
+              </div>
+              <div class="phrase-box" style="margin:6px 0 8px;padding:8px 10px;font-size:13.5px;">${esc(x.p.en)}</div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn ocean" data-hpcopy="${x.idx}">복사</button>
+                <button type="button" class="btn" data-hpbig="${x.idx}">크게 보기</button>
+              </div>
+            </div>
+          `).join('')}
         </div>
-        <ul class="sec-list">
-          <li>미국 긴급 신고 (경찰·구급·소방): <strong>911</strong></li>
-          <li>Aston Waikiki Sunset 프런트: <strong>(808) 922-0511</strong></li>
-        </ul>
-      </div>
-    `);
-    document.getElementById('sheet-close').addEventListener('click', closeSheet);
-    const gp = document.getElementById('pass-go-phrases');
-    if (gp) gp.addEventListener('click', () => { closeSheet(); state.tab = 'hotel'; state.hotelSub = 'phrases'; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
-    const ca = document.getElementById('pass-copy-addr');
-    if (ca) ca.addEventListener('click', () => copyText('229 Paoakalani Ave, Honolulu, HI 96815', '2510호 영문 주소를 복사했습니다'));
-    sheetBody.querySelectorAll('[data-pcopy]').forEach((b) => b.addEventListener('click', () => {
-      copyText(S.quickPass[Number(b.dataset.pcopy)].copy, '영문 주소를 복사했습니다');
-    }));
+      `);
+      document.getElementById('sheet-close').addEventListener('click', closeSheet);
+      const ca = document.getElementById('help-copy-addr');
+      if (ca) ca.addEventListener('click', () => copyText('229 Paoakalani Ave, Honolulu, HI 96815', '2510호 영문 주소를 복사했습니다'));
+      sheetBody.querySelectorAll('[data-hcat]').forEach((b) => b.addEventListener('click', () => {
+        pCat = b.dataset.hcat;
+        renderHelpSheet();
+      }));
+      sheetBody.querySelectorAll('[data-hpcopy]').forEach((b) => b.addEventListener('click', () => {
+        copyText(T.phrases[Number(b.dataset.hpcopy)].en, '영어 문장을 복사했습니다');
+      }));
+      sheetBody.querySelectorAll('[data-hpbig]').forEach((b) => b.addEventListener('click', () => {
+        openPhraseBig(T.phrases[Number(b.dataset.hpbig)]);
+      }));
+    }
+    renderHelpSheet();
   }
 
   function openCalcModal(defaultTab) {
