@@ -1152,6 +1152,97 @@ tr:last-child td { border-bottom: none; }
 .sec-box.warn .sr-dot { background: var(--coral); }
 .sec-box.warn .sr-label { background: var(--coral-soft); color: var(--coral); border-color: var(--coral-border); }
 
+
+/* v34: 2차 정밀 가독성 개편 (1줄 1품목 영수증/메뉴판 정렬 + 쇼핑 표 기본 펼침 + 연령·카테고리 색상 배지) */
+.sr-sublist {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 4px;
+}
+.sr-subitem {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 5px 8px;
+  background: #fff;
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  border-radius: 8px;
+  font-size: 12.8px;
+  line-height: 1.45;
+}
+.sr-row:nth-child(even) .sr-subitem {
+  background: #f8fafc;
+}
+.sr-sub-name {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink);
+}
+.sr-sub-price {
+  flex-shrink: 0;
+  background: #fef3c7;
+  color: #92400e;
+  font-weight: 800;
+  font-size: 11.8px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  white-space: nowrap;
+  margin-top: 1px;
+}
+.hl-price {
+  padding: 0 3px !important;
+  font-size: 0.9em !important;
+  border-radius: 4px !important;
+}
+
+/* 연령·혜택·주의 라벨 색상 구분 */
+.sr-label.age5 { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
+.sr-label.age2 { background: #fdf2f8; color: #be185d; border-color: #fbcfe8; }
+.sr-label.free { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+.sr-label.warn { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+
+/* 쇼핑 표 헤더 버튼 1줄 고정 (2줄 깨짐 방지) */
+.e-tbl-toggle {
+  gap: 8px;
+  text-align: left;
+  padding: 9px 11px;
+}
+.e-tbl-title {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.35;
+}
+.e-tbl-act {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 11.5px;
+  background: #fff;
+  color: #075963;
+  border: 1px solid rgba(10, 127, 138, 0.25);
+  border-radius: 6px;
+  padding: 2px 7px;
+}
+
+/* 일정 목록 모드 날짜 헤더 강조 */
+.list-day-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1.5px solid var(--ocean-border);
+}
+
+/* 준비물 카테고리별 색상 배지 */
+.chk-card { padding: 11px 12px; line-height: 1.48; }
+.tag.pcat-doc { background: #eff6ff; color: #1d4ed8; }
+.tag.pcat-water { background: #ecfeff; color: #0e7490; }
+.tag.pcat-kid { background: #fdf2f8; color: #be185d; }
+.tag.pcat-bbq { background: #fff7ed; color: #c2410c; }
+.tag.pcat-mart { background: #ecfdf5; color: #047857; }
+
 </style>
 </head>
 <body>
@@ -1205,12 +1296,12 @@ tr:last-child td { border-bottom: none; }
     <div id="sheet-body" class="sheet"></div>
   </div>
   <div id="toast" class="toast"></div>
-<script src="schedule-data.js?v=33"></script>
-<script src="tips-data.js?v=33"></script>
-<script src="explore-data.js?v=33"></script>
-<script src="dining-tips-data.js?v=33"></script>
-<script src="shopping-data.js?v=33"></script>
-<script src="guidebook-data.js?v=33"></script>
+<script src="schedule-data.js?v=34"></script>
+<script src="tips-data.js?v=34"></script>
+<script src="explore-data.js?v=34"></script>
+<script src="dining-tips-data.js?v=34"></script>
+<script src="shopping-data.js?v=34"></script>
+<script src="guidebook-data.js?v=34"></script>
 <script>
 (function () {
   const S = window.SCHEDULE_DATA;
@@ -1223,7 +1314,7 @@ tr:last-child td { border-bottom: none; }
     exploreSub: 'familyCourses',
     guideSub: 'domesticPkg',
     guideOpen: { 'dp-hana': true, 'gb-lp': true, 'db-carmore4': true, 'gt-trafalgar': true },
-    cardTblOpen: {},
+    cardTblClosed: {},
     driveSub: 'hertz',
     hotelSub: 'hotel',
     shopSub: 'instant',
@@ -1282,6 +1373,44 @@ tr:last-child td { border-bottom: none; }
     return s;
   }
 
+  function splitTopLevel(str, sep) {
+    const out = [];
+    let cur = '';
+    let depth = 0;
+    for (let i = 0; i < str.length; i++) {
+      const ch = str[i];
+      if (ch === '(') depth++;
+      else if (ch === ')' && depth > 0) depth--;
+      if (depth === 0 && str.slice(i, i + sep.length) === sep) {
+        if (cur.trim()) out.push(cur.trim());
+        cur = '';
+        i += sep.length - 1;
+      } else {
+        cur += ch;
+      }
+    }
+    if (cur.trim()) out.push(cur.trim());
+    return out;
+  }
+
+  function renderSubItem(part) {
+    // Extract trailing simple price parens like "품목명($11.99)" or "품목명($7.49–$9.99/lb)"
+    const pm = part.match(/^([\s\S]+?)\s*\(\s*(\$\d+(?:,\d{3})*(?:\.\d+)?(?:\s*[–\-/]\s*\$?\d+(?:,\d{3})*(?:\.\d+)?)?(?:\+|\/(?:lb|oz|개|통|팩|봉|병|박스|인|명|시간|일|회))?)\s*\)$/);
+    if (pm) {
+      return `<div class="sr-subitem"><span class="sr-sub-name">${fmt(pm[1].trim())}</span><span class="sr-sub-price">${esc(pm[2].trim())}</span></div>`;
+    }
+    return `<div class="sr-subitem"><span class="sr-sub-name">${fmt(part)}</span></div>`;
+  }
+
+  function getLabelClass(label) {
+    if (!label) return '';
+    if (/만\s*5세/.test(label)) return ' age5';
+    if (/만\s*2세|유아|영유아/.test(label)) return ' age2';
+    if (/무료|혜택|할인|증정/.test(label)) return ' free';
+    if (/주의|필독|금지|휴무|위험/.test(label)) return ' warn';
+    return '';
+  }
+
   function renderStructList(items) {
     if (!items || !items.length) return '';
     return `<div class="sr-list">${items.map((raw) => {
@@ -1306,12 +1435,27 @@ tr:last-child td { border-bottom: none; }
         mainText = tm[1].trim();
         tipText = tm[2].trim();
       }
+
+      // 1-line = 1-item decomposition for " · " lists, menu lists, or multi-place comma lists
+      let parts = splitTopLevel(mainText, ' · ');
+      if (parts.length === 1 && label && /메뉴|해변|쇼핑몰|명소|코스|추천/.test(label)) {
+        const commaParts = splitTopLevel(mainText, ', ');
+        if (commaParts.length >= 2) parts = commaParts;
+      }
+
+      let contentHtml = '';
+      if (parts.length >= 2) {
+        contentHtml = `<div class="sr-sublist">${parts.map(renderSubItem).join('')}</div>`;
+      } else {
+        contentHtml = `<span class="sr-text${label ? '' : ' inline-txt'}">${fmt(mainText)}</span>`;
+      }
+
       return `
         <div class="sr-row">
           ${ico ? `<span class="sr-ico">${esc(ico)}</span>` : '<span class="sr-dot"></span>'}
           <div class="sr-main">
-            ${label ? `<span class="sr-label">${fmt(label)}</span>` : ''}
-            <span class="sr-text${label ? '' : ' inline-txt'}">${fmt(mainText)}</span>
+            ${label ? `<span class="sr-label${getLabelClass(label)}">${fmt(label)}</span>` : ''}
+            ${contentHtml}
             ${tipText ? `<div class="sr-tip">↳ ${fmt(tipText)}</div>` : ''}
           </div>
         </div>
@@ -1649,7 +1793,7 @@ tr:last-child td { border-bottom: none; }
         const dayEvs = S.events.filter((e) => e.date === day.date);
         return `
           <div class="e-card" id="list-day-${day.short}">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div class="list-day-head">
               <h3 class="e-title">${esc(day.label)} <span style="font-weight:500;color:var(--ink-2);font-size:13px;">· ${esc(day.sub)}</span></h3>
               ${day.isOpenDay ? '<span class="tag muted">추천 구성일</span>' : ''}
             </div>
@@ -1767,7 +1911,7 @@ tr:last-child td { border-bottom: none; }
     return list.map((item, idx) => {
       const tid = `${key}-${idx}`;
       const hasTbl = !!(item.table && item.table.rows && item.table.rows.length);
-      const isTblOpen = !!(hasTbl && state.cardTblOpen[tid]);
+      const isTblOpen = !!(hasTbl && !state.cardTblClosed[tid]);
       return `
       <div class="e-card clickable" data-ckey="${key}" data-cidx="${idx}">
         <div class="e-head">
@@ -1788,8 +1932,8 @@ tr:last-child td { border-bottom: none; }
         ${renderStructList(item.bullets || [])}
         ${hasTbl ? `
           <button type="button" class="e-tbl-toggle" data-tbl-toggle="${tid}">
-            <span>📊 ${esc(item.table.title || '품목별 상세 가격표')} (${item.table.rows.length}종)</span>
-            <span>${isTblOpen ? '접기 ▲' : '표 펼치기 ▼'}</span>
+            <span class="e-tbl-title">📊 ${esc(item.table.title || '품목별 상세 가격표')}${/\d+종/.test(item.table.title || '') ? '' : ` (${item.table.rows.length}종)`}</span>
+            <span class="e-tbl-act">${isTblOpen ? '접기 ▲' : '펼치기 ▼'}</span>
           </button>
           ${isTblOpen ? `
             <div class="e-inline-tbl" onclick="event.stopPropagation()">
@@ -1814,7 +1958,7 @@ tr:last-child td { border-bottom: none; }
     shell.querySelectorAll('[data-tbl-toggle]').forEach((btn) => btn.addEventListener('click', (e) => {
       e.stopPropagation();
       const tid = btn.dataset.tblToggle;
-      state.cardTblOpen[tid] = !state.cardTblOpen[tid];
+      state.cardTblClosed[tid] = !state.cardTblClosed[tid];
       const y = window.scrollY;
       render();
       window.scrollTo(0, y);
@@ -1858,7 +2002,7 @@ tr:last-child td { border-bottom: none; }
                         ${st.badge ? `<span class="gb-sbadge ${st.badge}">${badgeLabel[st.badge] || st.badge}</span>` : ''}
                       </div>
                       <div class="gb-step-place">${esc(st.place)}</div>
-                      ${st.desc ? `<div class="gb-step-desc">${esc(st.desc)}</div>` : ''}
+                      ${st.desc ? `<div class="gb-step-desc">${fmt(st.desc)}</div>` : ''}
                     </div>
                   `).join('')}
                 </div>
@@ -2267,7 +2411,7 @@ tr:last-child td { border-bottom: none; }
             <label class="chk-card ${isDone ? 'done' : ''}">
               <input type="checkbox" data-chk="${item.id}" ${isDone ? 'checked' : ''}>
               <div style="flex:1;">
-                <div class="chk-title" style="font-size:13.5px;font-weight:700;"><span class="tag" style="margin-right:5px;">${esc(item.cat)}</span>${esc(item.text)}</div>
+                <div class="chk-title" style="font-size:13.5px;font-weight:700;"><span class="tag ${item.cat === '서류·차량' ? 'pcat-doc' : item.cat === '물놀이' ? 'pcat-water' : item.cat === '날씨·아이·기내' ? 'pcat-kid' : item.cat === '숙소·바베큐' ? 'pcat-bbq' : 'pcat-mart'}" style="margin-right:5px;">${esc(item.cat)}</span>${fmt(item.text)}</div>
                 <div class="e-sub" style="margin-top:3px;">${esc(item.note)}</div>
               </div>
             </label>
