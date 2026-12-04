@@ -242,12 +242,47 @@
       ${(ev.bring && ev.bring.length) ? `<div class="sec-box"><div class="sec-head">챙길 것</div><ul class="sec-list">${ev.bring.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
       ${(ev.tips && ev.tips.length) ? `<div class="sec-box"><div class="sec-head">동선 · 실전 팁</div><ul class="sec-list">${ev.tips.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
       ${(ev.warn && ev.warn.length) ? `<div class="sec-box warn"><div class="sec-head">꼭 주의할 점</div><ul class="sec-list">${ev.warn.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+      ${(() => {
+        const refs = (ev.exploreRefs || []).map((r) => {
+          const list = (window.TIPS_DATA && window.TIPS_DATA[r.sub]) || [];
+          const found = list.find((it) => (it.title || it.name) === r.title);
+          return found ? { ref: r, item: found } : null;
+        }).filter(Boolean);
+        if (!refs.length) return '';
+        return `
+          <div class="sec-box exp-link-box">
+            <div class="sec-head">탐험 상세 가이드 바로가기</div>
+            <div class="exp-link-list">
+              ${refs.map((x, ri) => `
+                <button type="button" class="exp-link-btn" data-exp-ref="${ri}">
+                  <span class="exp-link-main">
+                    <strong>${esc(x.ref.label || x.item.title)}</strong>
+                    <small>${esc(x.item.badge || '')}${x.item.gallery && x.item.gallery.length ? ' · 사진 ' + x.item.gallery.length + '장' : ''}</small>
+                  </span>
+                  <span class="exp-link-arr">보기 →</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      })()}
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
         ${ev.mapUrl ? `<a class="btn ocean" href="${esc(ev.mapUrl)}" target="_blank" rel="noopener noreferrer">Google 지도 길찾기 ↗</a>` : ''}
         ${ev.jumpTab ? `<button class="btn soft" id="sheet-jump">${esc(ev.jumpTab.label)} →</button>` : ''}
       </div>
     `);
     document.getElementById('sheet-close').addEventListener('click', closeSheet);
+    document.querySelectorAll('[data-exp-ref]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const refs = (ev.exploreRefs || []).map((r) => {
+          const list = (window.TIPS_DATA && window.TIPS_DATA[r.sub]) || [];
+          const found = list.find((it) => (it.title || it.name) === r.title);
+          return found ? { ref: r, item: found } : null;
+        }).filter(Boolean);
+        const picked = refs[Number(btn.dataset.expRef)];
+        if (picked) renderInfoModal(picked.item, { fromEvent: ev, sub: picked.ref.sub });
+      });
+    });
     const jmp = document.getElementById('sheet-jump');
     if (jmp && ev.jumpTab) {
       jmp.addEventListener('click', () => {
@@ -264,14 +299,19 @@
     }
   }
 
-  function renderInfoModal(item) {
+  function renderInfoModal(item, opts) {
+    const fromEvent = opts && opts.fromEvent;
+    const fromSub = opts && opts.sub;
     openSheet(`
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
         <div>
           ${item.badge ? `<span class="tag ${item.warn ? 'coral' : ''}">${esc(item.badge)}</span>` : ''}
           <h3 style="margin:5px 0 0;font-size:18px;letter-spacing:-0.02em;">${esc(item.title || item.name)}</h3>
         </div>
-        <button class="btn" id="sheet-close">닫기</button>
+        <div style="display:flex;gap:6px;flex-shrink:0;">
+          ${fromEvent ? '<button class="btn soft" id="sheet-back-ev">← 일정</button>' : ''}
+          <button class="btn" id="sheet-close">닫기</button>
+        </div>
       </div>
       ${item.img ? `<img class="sheet-img" src="${esc(item.img)}" alt="${esc(item.title || item.name)}" onerror="this.style.display='none'">` : ''}
       ${(item.hours || item.when || item.fee) ? `
@@ -286,9 +326,24 @@
       ${item.review ? `<div class="sec-box" style="background:rgba(13,148,136,0.06);border-left:3px solid var(--ocean,#0d9488);"><div class="sec-head">추천 이유 · 한줄 후기</div><div style="font-size:13px;line-height:1.55;">${esc(item.review)}</div></div>` : ''}${(item.gallery && item.gallery.length) ? `<div class="sec-box"><div class="sec-head">참고 사진 (${item.gallery.length}장 · 좌우 스와이프)</div><div style="display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:6px;">${item.gallery.map((g, idx) => `<div style="flex:0 0 86%;scroll-snap-align:start;border-radius:10px;overflow:hidden;border:1px solid rgba(0,0,0,0.08);background:#fff;"><img src="${esc(g.src)}" alt="${esc(g.cap || item.title || item.name)}" style="width:100%;height:190px;object-fit:cover;display:block;" onerror="this.style.display='none'"><div style="padding:8px 10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:12px;line-height:1.4;color:#334155;"><span>${esc(g.cap || '')}</span><span style="flex-shrink:0;color:#64748b;font-weight:600;">${idx + 1} / ${item.gallery.length}</span></div></div>`).join('')}</div></div>` : ''}
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
         ${item.mapUrl ? `<a class="btn ocean" href="${esc(item.mapUrl)}" target="_blank" rel="noopener noreferrer">Google 지도 열기 ↗</a>` : ''}
+        ${fromSub ? `<button class="btn soft" id="sheet-go-explore">탐험 탭에서 보기 →</button>` : ''}
       </div>
     `);
     document.getElementById('sheet-close').addEventListener('click', closeSheet);
+    const backBtn = document.getElementById('sheet-back-ev');
+    if (backBtn && fromEvent) {
+      backBtn.addEventListener('click', () => renderEventModal(fromEvent));
+    }
+    const goExpBtn = document.getElementById('sheet-go-explore');
+    if (goExpBtn && fromSub) {
+      goExpBtn.addEventListener('click', () => {
+        closeSheet();
+        state.tab = 'explore';
+        state.exploreSub = fromSub;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
   }
 
   function renderSchedule() {
@@ -373,14 +428,12 @@
                     : 'left:calc(50% + 1px);width:calc(50% - 4px);';
                 }
                 const topPx = ((item.s - startMinBase) / 60) * pxPerHour + 1;
-                const heightPx = Math.max(36, ((item.en - item.s) / 60) * pxPerHour - 2);
+                const heightPx = Math.max(41, ((item.en - item.s) / 60) * pxPerHour - 2);
                 const st = EV_STATUS[item.ev.type] || EV_STATUS.open;
                 return `
                   <button class="ev-box ${item.ev.type}" data-ev-id="${item.ev.id}" style="top:${topPx.toFixed(1)}px;height:${heightPx.toFixed(1)}px;${leftCss}">
-                    <span class="ev-meta-row">
-                      <span class="ev-badge ${item.ev.type}">${st.icon} ${st.label}</span>
-                      <span class="ev-time">${esc(item.ev.time)}</span>
-                    </span>
+                    <span class="ev-badge ${item.ev.type}">${st.icon} ${st.label}</span>
+                    <span class="ev-time">${esc(item.ev.time)}</span>
                     <span class="ev-title">${esc(item.ev.title)}</span>
                   </button>
                 `;
