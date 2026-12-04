@@ -1455,6 +1455,150 @@ tr.shop-done td {
   white-space: nowrap;
 }
 
+
+/* v36: 도우미 모달(시계·숙소복귀·날씨·515문장 실전 영어 검색 DB + ★ 복습 찜) */
+.helper-clock {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: #07474d;
+  color: #fff;
+  border-radius: 11px;
+  padding: 9px 12px;
+  font-size: 12.2px;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+.helper-clock span strong { color: #fde68a; font-size: 13px; }
+.helper-qgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-bottom: 11px;
+}
+.helper-qbtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--ocean-border);
+  background: var(--ocean-soft);
+  color: #07474d;
+  font-size: 12.3px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.helper-qbtn.solid {
+  background: var(--ocean);
+  border-color: var(--ocean);
+  color: #fff;
+}
+.helper-qbtn:active { opacity: 0.85; }
+
+.ph-search-wrap {
+  position: relative;
+  margin-bottom: 8px;
+}
+.ph-search-inp {
+  width: 100%;
+  padding: 10px 34px 10px 12px;
+  border: 1.5px solid var(--ocean-border);
+  border-radius: 11px;
+  font-size: 13.5px;
+  background: #fff;
+  color: var(--ink);
+}
+.ph-search-inp:focus { outline: none; border-color: var(--ocean); }
+.ph-search-clr {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: #e2e8f0;
+  color: #475569;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.ph-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.8px;
+  color: var(--ink-2);
+  font-weight: 700;
+  margin: 4px 2px 7px;
+}
+.ph-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+.ph-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.ph-ko {
+  font-size: 12.8px;
+  font-weight: 800;
+  color: #075963;
+  line-height: 1.4;
+  flex: 1;
+}
+.ph-star {
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  font-size: 18px;
+  line-height: 1;
+  padding: 0 2px;
+  cursor: pointer;
+  color: #cbd5e1;
+}
+.ph-star.on { color: #f59e0b; }
+.ph-en {
+  margin-top: 5px;
+  padding: 7px 10px;
+  background: #f8fafc;
+  border-left: 3px solid var(--ocean);
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.42;
+}
+.ph-tip {
+  margin-top: 5px;
+  font-size: 11.8px;
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+.ph-more-btn {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--ocean-border);
+  background: var(--ocean-soft);
+  color: #075963;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-top: 4px;
+}
+
 </style>
 </head>
 <body>
@@ -1464,9 +1608,9 @@ tr.shop-done td {
       <span class="topbar-sub">12.14–27 · 2510호</span>
     </div>
     <div class="topbar-actions">
-      <button type="button" id="btn-pass" class="icon-pill primary" aria-label="HELP 긴급정보 및 영어문장">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        HELP
+      <button type="button" id="btn-pass" class="icon-pill primary" aria-label="현장 도우미 및 실전 영어">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        도우미
       </button>
       <button type="button" id="btn-calc" class="icon-pill" aria-label="세금 팁 환율 단위 계산기">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="8" y2="12.01"/><line x1="12" y1="12" x2="12" y2="12.01"/><line x1="16" y1="12" x2="16" y2="12.01"/><line x1="8" y1="16" x2="8" y2="16.01"/><line x1="12" y1="16" x2="12" y2="16.01"/><line x1="16" y1="16" x2="16" y2="16.01"/></svg>
@@ -1513,12 +1657,13 @@ tr.shop-done td {
     <div id="sheet-body" class="sheet"></div>
   </div>
   <div id="toast" class="toast"></div>
-<script src="schedule-data.js?v=35"></script>
-<script src="tips-data.js?v=35"></script>
-<script src="explore-data.js?v=35"></script>
-<script src="dining-tips-data.js?v=35"></script>
-<script src="shopping-data.js?v=35"></script>
-<script src="guidebook-data.js?v=35"></script>
+<script src="schedule-data.js?v=36"></script>
+<script src="tips-data.js?v=36"></script>
+<script src="explore-data.js?v=36"></script>
+<script src="dining-tips-data.js?v=36"></script>
+<script src="shopping-data.js?v=36"></script>
+<script src="guidebook-data.js?v=36"></script>
+<script src="phrases-data.js?v=36"></script>
 <script>
 (function () {
   const S = window.SCHEDULE_DATA;
@@ -1538,6 +1683,10 @@ tr.shop-done td {
     expFilter: '전체',
     dinFilter: '전체',
     krwRate: 1400,
+    phraseStars: {},
+    phraseCat: '전체',
+    phraseQuery: '',
+    phraseLimit: 40,
     driveSub: 'hertz',
     hotelSub: 'hotel',
     shopSub: 'instant',
@@ -1725,101 +1874,146 @@ tr.shop-done td {
     return h * 60 + (m || 0);
   }
 
-  function openPassWallet() {
-    let pCat = '전체';
-    const cats = ['전체', '식당', '숙소', '운전·주차', '긴급·병원'];
-    function classifyPhrase(p) {
-      const s = (p.ko || '') + ' ' + (p.en || '');
-      if (/열이|진료|통역|911|병원|견과류|알레르기/.test(s)) return '긴급·병원';
-      if (/주유|주차|6피트|SUV|밸리데이션/.test(s)) return '운전·주차';
-      if (/유아침대|전기포트|객실 키|비치타월|2510호/.test(s)) return '숙소';
-      return '식당';
+  function getHawaiiKoreaClock() {
+    try {
+      const now = new Date();
+      const hi = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Pacific/Honolulu', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }).format(now);
+      const kr = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }).format(now);
+      return { hi, kr };
+    } catch (e) {
+      return { hi: '시차 -19시간', kr: '' };
     }
-    function renderHelpSheet() {
-      const list = (T.phrases || []).map((p, idx) => ({ p, idx, cat: classifyPhrase(p) }))
-        .filter((x) => pCat === '전체' || x.cat === pCat);
+  }
+
+  function filterPhrases(query, cat) {
+    const db = window.PHRASES_DB || [];
+    const tokens = String(query || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+    return db.filter((item) => {
+      if (cat === '★ 복습 찜') {
+        if (!state.phraseStars[item.id]) return false;
+      } else if (cat && cat !== '전체') {
+        if (item.cat !== cat) return false;
+      }
+      if (!tokens.length) return true;
+      const hay = (item.ko + ' ' + item.en + ' ' + item.tip + ' ' + item.tags + ' ' + item.cat).toLowerCase();
+      return tokens.every((tk) => hay.includes(tk));
+    });
+  }
+
+  function renderPhraseExplorerHtml(prefix) {
+    const db = window.PHRASES_DB || [];
+    const cats = window.PHRASES_CATEGORIES || [];
+    const starCount = Object.keys(state.phraseStars || {}).length;
+    const matched = filterPhrases(state.phraseQuery, state.phraseCat);
+    const isSearching = !!String(state.phraseQuery || '').trim();
+    const limit = (isSearching || state.phraseCat !== '전체') ? matched.length : state.phraseLimit;
+    const shown = matched.slice(0, limit);
+    const chipList = [
+      { id: '전체', label: `전체 (${db.length})` },
+      { id: '★ 복습 찜', label: `★ 찜 (${starCount})` },
+      ...cats.map((c) => ({ id: c, label: `${c} (${db.filter((x) => x.cat === c).length})` }))
+    ];
+    return `
+      <div class="ph-search-wrap">
+        <input type="search" id="${prefix}-ph-inp" class="ph-search-inp" value="${esc(state.phraseQuery)}" placeholder="키워드 검색 (예: 주유소, 하나우마, 포장, 화장실, 유모차)">
+        ${state.phraseQuery ? `<button type="button" class="ph-search-clr" id="${prefix}-ph-clr" aria-label="지우기">✕</button>` : ''}
+      </div>
+      <div class="chip-strip" id="${prefix}-ph-chips" style="margin-bottom:6px;">
+        ${chipList.map((c) => `<button type="button" class="chip-btn ${state.phraseCat === c.id ? 'active' : ''}" data-phcat="${esc(c.id)}">${esc(c.label)}</button>`).join('')}
+      </div>
+      <div class="ph-meta-row">
+        <span>${isSearching ? `검색 결과 ${matched.length}문장` : `${esc(state.phraseCat)} · ${matched.length}문장`}</span>
+        <span>★ 누르면 복습 찜 저장</span>
+      </div>
+      <div id="${prefix}-ph-list">
+        ${shown.length ? shown.map((p) => {
+          const starred = !!state.phraseStars[p.id];
+          return `
+            <div class="ph-card">
+              <div class="ph-card-top">
+                <div class="ph-ko">${esc(p.ko)}</div>
+                <button type="button" class="ph-star ${starred ? 'on' : ''}" data-phstar="${esc(p.id)}" aria-label="복습 찜">${starred ? '★' : '☆'}</button>
+              </div>
+              <div class="ph-en">${esc(p.en)}</div>
+              ${p.tip ? `<div class="ph-tip">💡 ${esc(p.tip)}</div>` : ''}
+            </div>
+          `;
+        }).join('') : `<div class="e-card" style="text-align:center;color:var(--ink-2);padding:20px;">일치하는 문장이 없습니다. 다른 키워드(예: 주유, 포장, 예약)로 검색해 보세요.</div>`}
+        ${shown.length < matched.length ? `<button type="button" class="ph-more-btn" id="${prefix}-ph-more">문장 더 보기 (${shown.length} / ${matched.length}) ▼</button>` : ''}
+      </div>
+    `;
+  }
+
+  function bindPhraseExplorer(rootEl, prefix, rerenderFn) {
+    const inp = rootEl.querySelector(`#${prefix}-ph-inp`);
+    if (inp) {
+      inp.addEventListener('input', () => {
+        const pos = inp.selectionStart;
+        state.phraseQuery = inp.value;
+        rerenderFn();
+        const nextInp = rootEl.querySelector(`#${prefix}-ph-inp`);
+        if (nextInp) { nextInp.focus(); try { nextInp.setSelectionRange(pos, pos); } catch (e) {} }
+      });
+    }
+    const clr = rootEl.querySelector(`#${prefix}-ph-clr`);
+    if (clr) clr.addEventListener('click', () => { state.phraseQuery = ''; rerenderFn(); });
+    const strip = rootEl.querySelector(`#${prefix}-ph-chips`);
+    if (strip) bindStripScroll(strip, `${prefix}-ph-chips`);
+    rootEl.querySelectorAll('[data-phcat]').forEach((b) => b.addEventListener('click', () => {
+      if (strip) state.stripScrolls[`${prefix}-ph-chips`] = strip.scrollLeft;
+      state.phraseCat = b.dataset.phcat;
+      state.phraseLimit = 40;
+      rerenderFn();
+    }));
+    rootEl.querySelectorAll('[data-phstar]').forEach((b) => b.addEventListener('click', () => {
+      const id = b.dataset.phstar;
+      if (state.phraseStars[id]) delete state.phraseStars[id];
+      else state.phraseStars[id] = true;
+      try { localStorage.setItem('hawaii2026_phrase_stars', JSON.stringify(state.phraseStars)); } catch (e) {}
+      rerenderFn();
+    }));
+    const more = rootEl.querySelector(`#${prefix}-ph-more`);
+    if (more) more.addEventListener('click', () => { state.phraseLimit += 60; rerenderFn(); });
+  }
+
+  function openPassWallet() {
+    function renderHelperSheet() {
+      const clk = getHawaiiKoreaClock();
       openSheet(`
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
           <div>
-            <span class="tag coral">현장 긴급 도우미</span>
-            <h3 style="margin:4px 0 0;font-size:18px;">HELP · 긴급 연락 & 상황별 영어</h3>
+            <span class="tag palm">매일 쓰는 현장 도구</span>
+            <h3 style="margin:4px 0 0;font-size:18px;">하와이 현장 도우미</h3>
           </div>
           <button class="btn" id="sheet-close">닫기</button>
         </div>
 
-        <div class="sec-box warn" style="margin-top:0;">
-          <div class="sec-head">🚨 위급 시 긴급 연락처 (데이터 전용 eSIM 기준)</div>
-          <div style="font-size:11.8px;line-height:1.45;color:#7f231c;margin-bottom:6px;background:rgba(255,255,255,0.65);padding:6px 8px;border-radius:7px;">
-            <strong>💡 전화 안 될 때:</strong> <strong>911</strong>은 로밍·유심 없이도 바로 연결됩니다. 일반 번호는 <strong>2510호 객실 전화기</strong>, 호텔 프런트 대리 통화, 또는 번호 복사 후 인터넷전화(Skype·영사콜 카톡)로 이용하세요.
-          </div>
-          <div class="help-emg-row">
-            <div><strong>미국 긴급 신고 (로밍 없이 가능)</strong><div class="e-sub">한국어 통역: "Korean interpreter, please"</div></div>
-            <a class="help-call-btn" href="tel:911">🚨 911</a>
-          </div>
-          <div class="help-emg-row">
-            <div><strong>24시간 소아 응급실 (Kapiʻolani)</strong><div class="e-sub">808-983-6000 · 예약 없이 바로 이동 가능</div></div>
-            <button type="button" class="help-call-btn" data-hnum="808-983-6000">📋 번호 복사</button>
-          </div>
-          <div class="help-emg-row">
-            <div><strong>Aston Sunset 프런트 (24시간)</strong><div class="e-sub">808-922-0511 · 객실 전화 0번</div></div>
-            <button type="button" class="help-call-btn" data-hnum="808-922-0511">📋 번호 복사</button>
-          </div>
-          <div class="help-emg-row">
-            <div><strong>Hertz 긴급출동 (고장·타이어)</strong><div class="e-sub">1-800-654-5060 · 객실/프런트 대리 통화</div></div>
-            <button type="button" class="help-call-btn" data-hnum="1-800-654-5060">📋 번호 복사</button>
-          </div>
-          <div class="help-emg-row">
-            <div><strong>주호놀룰루 대한민국 총영사관</strong><div class="e-sub">808-595-6109 · 영사콜 카톡 무료 상담</div></div>
-            <button type="button" class="help-call-btn" data-hnum="808-595-6109">📋 번호 복사</button>
-          </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;">
-            <button type="button" class="btn ocean" id="help-copy-addr">📍 2510호 영문 주소 복사</button>
-            <button type="button" class="btn soft" id="help-ask-call">🗣️ 대리 전화 부탁 영어</button>
-            <a class="btn soft" href="https://maps.google.com/?q=Kapiolani+Medical+Center+for+Women+%26+Children+Honolulu" target="_blank" rel="noopener noreferrer">🏥 소아응급실 지도 ↗</a>
-          </div>
+        <div class="helper-clock">
+          <span>🌴 호놀룰루 <strong>${esc(clk.hi)}</strong></span>
+          <span>🇰🇷 한국 <strong>${esc(clk.kr)}</strong></span>
         </div>
 
-        <div class="sec-box">
-          <div class="sec-head">🗣️ 상황별 유용한 영어 문장 (${list.length}개)</div>
-          <div class="qfilter-strip" style="margin-bottom:8px;">
-            ${cats.map((c) => `<button type="button" class="qfilter-btn ${pCat === c ? 'active' : ''}" data-hcat="${c}">${c === '식당' ? '🍽️ 식당' : c === '숙소' ? '🏨 숙소' : c === '운전·주차' ? '🚗 운전·주차' : c === '긴급·병원' ? '🏥 긴급·병원' : '전체'}</button>`).join('')}
-          </div>
-          ${list.map((x) => `
-            <div class="e-card" style="padding:10px 11px;margin-bottom:8px;box-shadow:none;">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-                <span style="font-size:12.5px;font-weight:800;color:var(--ocean);">${esc(x.p.ko)}</span>
-                <span class="tag sand" style="flex-shrink:0;">${esc(x.cat)}</span>
-              </div>
-              <div class="phrase-box" style="margin:6px 0 8px;padding:8px 10px;font-size:13.5px;">${esc(x.p.en)}</div>
-              <div style="display:flex;gap:6px;">
-                <button type="button" class="btn ocean" data-hpcopy="${x.idx}">복사</button>
-                <button type="button" class="btn" data-hpbig="${x.idx}">크게 보기</button>
-              </div>
-            </div>
-          `).join('')}
+        <div class="helper-qgrid">
+          <a class="helper-qbtn solid" href="https://maps.google.com/?q=Aston+Waikiki+Sunset+229+Paoakalani+Ave+Honolulu+HI" target="_blank" rel="noopener noreferrer">🏠 숙소로 길안내 ↗</a>
+          <button type="button" class="helper-qbtn" id="helper-copy-addr">📋 2510호 주소 복사</button>
+          <a class="helper-qbtn" href="https://www.google.com/search?q=Honolulu+weather" target="_blank" rel="noopener noreferrer">☁️ 호놀룰루 날씨 ↗</a>
+          <a class="helper-qbtn" href="https://hawaiibeachsafety.com/oahu" target="_blank" rel="noopener noreferrer">🌊 오아후 파도·안전 ↗</a>
         </div>
+
+        <div style="font-size:13px;font-weight:800;color:var(--ink);margin:6px 0 6px;">🗣️ 실전 여행 영어 검색 (${(window.PHRASES_DB || []).length}문장)</div>
+        <div id="modal-ph-wrap">${renderPhraseExplorerHtml('modal')}</div>
       `);
       document.getElementById('sheet-close').addEventListener('click', closeSheet);
-      const ca = document.getElementById('help-copy-addr');
+      const ca = document.getElementById('helper-copy-addr');
       if (ca) ca.addEventListener('click', () => copyText('229 Paoakalani Ave, Honolulu, HI 96815', '2510호 영문 주소를 복사했습니다'));
-      sheetBody.querySelectorAll('[data-hnum]').forEach((b) => b.addEventListener('click', () => copyText(b.dataset.hnum, b.dataset.hnum + ' 번호를 복사했습니다')));
-      const ac = document.getElementById('help-ask-call');
-      if (ac) ac.addEventListener('click', () => openPhraseBig({
-        ko: '제 폰이 데이터 전용이라 전화가 안 됩니다. 이 번호로 대신 전화 좀 걸어주실 수 있나요?',
-        en: 'My phone is data-only and cannot make voice calls. Could you please help me call this number?'
-      }));
-      sheetBody.querySelectorAll('[data-hcat]').forEach((b) => b.addEventListener('click', () => {
-        pCat = b.dataset.hcat;
-        renderHelpSheet();
-      }));
-      sheetBody.querySelectorAll('[data-hpcopy]').forEach((b) => b.addEventListener('click', () => {
-        copyText(T.phrases[Number(b.dataset.hpcopy)].en, '영어 문장을 복사했습니다');
-      }));
-      sheetBody.querySelectorAll('[data-hpbig]').forEach((b) => b.addEventListener('click', () => {
-        openPhraseBig(T.phrases[Number(b.dataset.hpbig)]);
-      }));
+      const wrap = document.getElementById('modal-ph-wrap');
+      const rerenderPhrasesOnly = () => {
+        wrap.innerHTML = renderPhraseExplorerHtml('modal');
+        bindPhraseExplorer(wrap, 'modal', rerenderPhrasesOnly);
+      };
+      bindPhraseExplorer(wrap, 'modal', rerenderPhrasesOnly);
     }
-    renderHelpSheet();
+    renderHelperSheet();
   }
 
   function openCalcModal(defaultTab) {
@@ -2858,17 +3052,8 @@ tr.shop-done td {
       `;
     } else if (state.hotelSub === 'phrases') {
       body = `
-        <div class="notice-strip">프런트·직원에게 직접 말하기 부담스러울 때 <strong>크게 보기</strong>를 눌러 화면을 그대로 보여주세요.</div>
-        ${T.phrases.map((p, i) => `
-          <div class="e-card">
-            <div style="font-size:12.5px;font-weight:800;color:var(--ocean);">${esc(p.ko)}</div>
-            <div class="phrase-box">${esc(p.en)}</div>
-            <div style="display:flex;gap:8px;">
-              <button class="btn ocean" data-pcopy="${i}">복사하기</button>
-              <button class="btn" data-pbig="${i}">크게 보기</button>
-            </div>
-          </div>
-        `).join('')}
+        <div class="notice-strip"><strong>실전 여행 영어 (${(window.PHRASES_DB || []).length}문장):</strong> 이동 전 키워드(예: 주유소, 하나우마, 포장)를 검색해 입에 익히고, 외울 문장은 <strong>★</strong>로 찜해 복습하세요.</div>
+        <div id="hotel-ph-wrap">${renderPhraseExplorerHtml('hotel')}</div>
       `;
     } else {
       const cats = ['전체', '서류·차량', '물놀이', '날씨·아이·기내', '숙소·바베큐', '현지 마트 구매'];
@@ -2907,7 +3092,7 @@ tr.shop-done td {
     shell.innerHTML = `
       <div class="seg-bar">
         <button class="seg-item ${state.hotelSub === 'hotel' ? 'active' : ''}" data-hsub="hotel">2510호 가이드</button>
-        <button class="seg-item ${state.hotelSub === 'phrases' ? 'active' : ''}" data-hsub="phrases">영어 카드 (${T.phrases.length})</button>
+        <button class="seg-item ${state.hotelSub === 'phrases' ? 'active' : ''}" data-hsub="phrases">실전 영어 (${(window.PHRASES_DB || []).length})</button>
         <button class="seg-item ${state.hotelSub === 'packing' ? 'active' : ''}" data-hsub="packing">준비물 (${T.packing.length})</button>
       </div>
       ${body}
@@ -2919,8 +3104,14 @@ tr.shop-done td {
     const cAddr = document.getElementById('copy-hotel-addr');
     if (cAddr) cAddr.addEventListener('click', () => copyText('229 Paoakalani Ave, Honolulu, HI 96815', '숙소 영문 주소를 복사했습니다'));
     bindCards({ hotelInfo: T.hotelInfo });
-    shell.querySelectorAll('[data-pcopy]').forEach((b) => b.addEventListener('click', () => copyText(T.phrases[Number(b.dataset.pcopy)].en, '영어 문장을 복사했습니다')));
-    shell.querySelectorAll('[data-pbig]').forEach((b) => b.addEventListener('click', () => openPhraseBig(T.phrases[Number(b.dataset.pbig)])));
+    const hPhWrap = document.getElementById('hotel-ph-wrap');
+    if (hPhWrap) {
+      const rerenderHPh = () => {
+        hPhWrap.innerHTML = renderPhraseExplorerHtml('hotel');
+        bindPhraseExplorer(hPhWrap, 'hotel', rerenderHPh);
+      };
+      bindPhraseExplorer(hPhWrap, 'hotel', rerenderHPh);
+    }
 
     const pStrip = document.getElementById('pack-chips');
     if (pStrip) {
