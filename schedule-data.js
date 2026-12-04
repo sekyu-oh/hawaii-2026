@@ -8,13 +8,13 @@
       { date: '12/16', short: '16', dow: '수', label: '12/16(수)', sub: '학회 2일', isOpenDay: false },
       { date: '12/17', short: '17', dow: '목', label: '12/17(목)', sub: '학회 3일', isOpenDay: false },
       { date: '12/18', short: '18', dow: '금', label: '12/18(금)', sub: '학회·불꽃', isOpenDay: false },
-      { date: '12/19', short: '19', dow: '토', label: '12/19(토)', sub: '노스쇼어', isOpenDay: true },
+      { date: '12/19', short: '19', dow: '토', label: '12/19(토)', sub: '돌·노스쇼어', isOpenDay: true },
       { date: '12/20', short: '20', dow: '일', label: '12/20(일)', sub: '스노클링', isOpenDay: false },
       { date: '12/21', short: '21', dow: '월', label: '12/21(월)', sub: '다이아몬드', isOpenDay: false },
       { date: '12/22', short: '22', dow: '화', label: '12/22(화)', sub: 'PCC·하쇼', isOpenDay: false },
       { date: '12/23', short: '23', dow: '수', label: '12/23(수)', sub: '씨라이프', isOpenDay: false },
-      { date: '12/24', short: '24', dow: '목', label: '12/24(목)', sub: '하나우마·이브', isOpenDay: true },
-      { date: '12/25', short: '25', dow: '금', label: '12/25(금)', sub: '성탄·불꽃', isOpenDay: true },
+      { date: '12/24', short: '24', dow: '목', label: '12/24(목)', sub: '하나우마·동물원', isOpenDay: true },
+      { date: '12/25', short: '25', dow: '금', label: '12/25(금)', sub: '성탄·BBQ', isOpenDay: true },
       { date: '12/26', short: '26', dow: '토', label: '12/26(토)', sub: '쿠알로아·비숍', isOpenDay: true },
       { date: '12/27', short: '27', dow: '일', label: '12/27(일)', sub: '귀국·반납', isOpenDay: false }
     ],
@@ -103,6 +103,7 @@
         if (d === '12/18') {
           list.push({
             id: 'd18-fw', date: '12/18', start: '19:00', end: '20:30', time: '19:45',
+        exploreRefs: [{"sub": "events", "title": "힐튼 금요일 밤 불꽃놀이 (12/18 · 12/25)", "label": "힐튼 불꽃놀이 명당·팁 보기"}],
             title: '힐튼 불꽃놀이', type: 'event', whoLabel: '온 가족 4인',
             place: 'Hilton Hawaiian Village 비치', booking: '무료 관람 (금요일)',
             img: W + 'Duke_Kahanamoku_Lagoon_in_Waikiki_%2821987935366%29.jpg?width=640',
@@ -113,13 +114,14 @@
         } else {
           list.push({
             id: `${d}-eve`, date: d, start: '18:30', end: '20:30', time: '18:30–20:30',
-            title: '가족 저녁·야경 산책', type: 'open', whoLabel: '온 가족 4인',
-            place: '숙소 6층 BBQ / 시청 야경', booking: '자유 일정',
+            exploreRefs: [{"sub": "events", "title": "Honolulu City Lights (호놀룰루 시청)", "label": "Honolulu City Lights 상세·사진"}],
+            title: '가족 저녁·산책', type: 'open', whoLabel: '온 가족 4인',
+            place: '와이키키 / 시청 야경(선택)', booking: '자유 일정',
             mapUrl: M + 'Honolulu+Hale+Honolulu+HI',
             jumpTab: { tab: 'dining', area: '와이키키·카파훌루', label: '저녁 추천 식당 보기' },
             points: [
-              '숙소 6층 무료 가스 바베큐 그릴에서 코스트코 스테이크 조리',
-              '12/15–17 중 하루 저녁 산책으로 Honolulu City Lights(호놀룰루 시청, 18:00 점등, 차 12분) 방문 추천'
+              '12/15–17 중 하루 저녁 산책으로 Honolulu City Lights(호놀룰루 시청, 18:00 점등, 차 12분) 방문 추천',
+              '숙소 6층 무료 BBQ 그릴 또는 와이키키·알라모아나 저녁 식사'
             ]
           });
         }
@@ -127,11 +129,12 @@
       }),
       {
         id: 'd19-1', date: '12/19', start: '09:00', end: '11:15', time: '09:00–11:15',
-        title: '돌 플랜테이션 (기차)', type: 'recommended', whoLabel: '온 가족 4인',
-        place: '64-1550 Kamehameha Hwy (차 35–40분)', booking: '추천 일정 · 현장 발권',
+        exploreRefs: [{"sub": "familyCourses", "title": "돌 플랜테이션 (파인애플 기차)", "label": "돌 플랜테이션 상세·사진"}],
+        title: '돌 플랜테이션', type: 'recommended', whoLabel: '온 가족 4인',
+        place: '64-1550 Kamehameha Hwy (차 35–40분)', booking: '추천 필수 · 현장 발권',
         img: W + 'Dole_Pineapple_Plantation%2C_Oahu%2C_Hawaii%2C_USA1.jpg?width=640',
         mapUrl: M + 'Dole+Plantation+Wahiawa+HI',
-        jumpTab: { tab: 'explore', sub: 'familyCourses', label: '가족 코스 상세 보기' },
+        jumpTab: { tab: 'explore', sub: 'familyCourses', label: '돌 플랜테이션 상세 보기' },
         points: [
           '09:00 숙소 출발 → 09:30 개장 맞춰 입장 (사전 예약 없음, 현장 선착순 발권)',
           '파인애플 익스프레스 기차 20분(성인 $15 / 만 4–12세 $12.85 / 만 3세 이하 무료) + 돌휩 아이스크림'
@@ -139,27 +142,30 @@
         tips: ['방문자 센터 입장 무료 · 4인 완전체 첫날 체력 최상일 때 노스쇼어 길목으로 묶기 최적']
       },
       {
-        id: 'd19-2', date: '12/19', start: '11:30', end: '13:30', time: '11:30–13:30',
-        title: '와이메아 밸리 폭포', type: 'recommended', whoLabel: '온 가족 4인',
-        place: '59-864 Kamehameha Hwy (차 20분)', booking: '추천 일정 · 현장 발권',
+        id: 'd19-2', date: '12/19', start: '11:30', end: '13:15', time: '11:30–13:15',
+        exploreRefs: [{"sub": "familyCourses", "title": "와이메아 밸리 (식물원+폭포)", "label": "와이메아 밸리 상세·사진"}],
+        title: '와이메아 밸리 (경유)', type: 'recommended', whoLabel: '온 가족 4인',
+        place: '59-864 Kamehameha Hwy (돌에서 20분)', booking: '경유 추천 · 현장 발권',
         img: W + 'Waimea_Falls,_Oahu.jpg?width=640',
         mapUrl: M + 'Waimea+Valley+Haleiwa+HI',
+        jumpTab: { tab: 'explore', sub: 'familyCourses', label: '와이메아 밸리 상세 보기' },
         points: [
           '12/1–30 매일 09:00–16:00 운영 (성인 $26 / 만 5세 $18 / 만 2세 무료)',
           '완전 포장길이라 유모차로 폭포까지 편안하게 산책 가능 (셔틀 별도 유료)'
         ],
-        tips: ['체력이 부족하면 와이메아 밸리는 생략하고 바로 할레이바 타운 점심·여유 산책으로 전환 가능']
+        tips: ['체력이 부족하면 생략하고 바로 할레이바 타운 점심·산책으로 전환 가능']
       },
       {
-        id: 'd19-3', date: '12/19', start: '13:45', end: '16:15', time: '13:45–16:15',
-        title: '할레이바 점심·복귀', type: 'recommended', whoLabel: '온 가족 4인',
-        place: '할레이바 타운 → 숙소', booking: '추천 일정',
+        id: 'd19-3', date: '12/19', start: '13:30', end: '15:30', time: '13:30–15:30',
+        exploreRefs: [{"sub": "familyCourses", "title": "할레이바 타운 (Haleiwa Town)", "label": "할레이바 타운 상세·사진"}],
+        title: '할레이바 타운 (경유)', type: 'recommended', whoLabel: '온 가족 4인',
+        place: '할레이바 타운 → 숙소 복귀', booking: '경유 추천',
         img: W + 'Matsumoto_Shave_Ice_(4571070822).jpg?width=640',
         mapUrl: M + 'Haleiwa+Town+Oahu+HI',
-        jumpTab: { tab: 'dining', area: '노스쇼어·PCC 방면', label: '노스쇼어 맛집 보기' },
+        jumpTab: { tab: 'explore', sub: 'familyCourses', label: '할레이바 타운 가이드 보기' },
         points: [
-          '지오바니 새우트럭·마츠모토 쉐이브아이스·쿠아아이나 버거 중 선택',
-          '15:00 전후 출발해 16:00–16:30 숙소 복귀 (내일 07:25 거북이 스노클링 대비 일찍 취침!)'
+          '할레이바 스토어 로츠(마츠모토 쉐이브아이스), 지오바니 새우트럭, 레인보우 브릿지 구경',
+          '15:00 전후 출발해 16:00 전 숙소 복귀 (내일 07:25 거북이 스노클링 대비 일찍 취침!)'
         ],
         warn: ['12월 노스쇼어 해변은 겨울 큰 파도 시즌 → 아이들 입수 금지, 먼 거리에서 구경만!']
       },
@@ -176,25 +182,15 @@
         bring: ['수영복 미리 착용 + 여벌 옷', 'Reef-Safe 선크림, 비치타월, 방수팩, 판초 타월(보트 바람 대비)']
       },
       {
-        id: 'd20-2', date: '12/20', start: '12:30', end: '14:30', time: '12:30–14:30',
-        title: '점심·낮잠 회복', type: 'open', whoLabel: '온 가족 4인',
-        place: '숙소 2510호 / 카파훌루', booking: '자유 휴식',
+        id: 'd20-2', date: '12/20', start: '12:30', end: '19:30', time: '12:30–19:30',
+        title: '낮잠 휴식·카파훌루 맛집', type: 'open', whoLabel: '온 가족 4인',
+        place: '숙소 2510호 / 카파훌루 거리', booking: '자유 휴식',
         img: W + 'Leonard%27s_malasadas.jpg?width=640',
         mapUrl: M + '933+Kapahulu+Ave+Honolulu+HI+96816',
         jumpTab: { tab: 'dining', area: '와이키키·카파훌루', label: '카파훌루 맛집 보기' },
-        points: ['오전 물놀이·이른 기상 피로 회복 (숙소 낮잠 + 카파훌루 레오나즈 말라사다·레인보우 드라이브인)']
-      },
-      {
-        id: 'd20-3', date: '12/20', start: '14:45', end: '16:45', time: '14:45–16:45',
-        title: '동물원 또는 아쿠아리움', type: 'recommended', whoLabel: '온 가족 4인',
-        place: '숙소 도보 7분 / 16분', booking: '추천 (체력 여유 시)',
-        img: W + 'Honolulu_Zoo.jpg?width=640',
-        mapUrl: M + 'Honolulu+Zoo+Waikiki',
-        jumpTab: { tab: 'explore', sub: 'familyCourses', label: '동물원·아쿠아리움 상세 보기' },
         points: [
-          '컨디션 좋을 때만 도보권 1곳 선택 (피곤하면 숙소 수영장으로 완전 휴식)',
-          '호놀룰루 동물원: 도보 7분, 최종 입장 15:00(16:00 마감), 성인 $21 / 만 3–12세 $13 / 만 2세 무료',
-          '와이키키 아쿠아리움: 도보 16분(차 5분), 최종 입장 16:30(17:00 마감), 성인 $12 / 만 4–12세 $5 / 만 3세 이하 무료'
+          '오전 물놀이·이른 기상 피로 완전 회복 (숙소 낮잠 + 6층 수영장)',
+          '오후 간식으로 카파훌루 거리 레오나즈 말라사다·레인보우 드라이브인 추천'
         ]
       },
       {
@@ -208,40 +204,30 @@
         warn: ['예약 시작 30분 경과 시 입장 거절 — 08:00 전 도착 필수', '주차장 차 안에 가방·귀중품 절대 방치 금지']
       },
       {
-        id: 'd21-2', date: '12/21', start: '10:30', end: '12:30', time: '10:30–12:30',
-        title: '몬사라트 브런치·이동', type: 'recommended', whoLabel: '온 가족 4인',
-        place: '몬사라트 거리 → 카네오헤', booking: '추천 일정',
+        id: 'd21-2', date: '12/21', start: '10:30', end: '11:45', time: '10:30–11:45',
+        title: '몬사라트 브런치 (경유)', type: 'recommended', whoLabel: '온 가족 4인',
+        place: '몬사라트 거리 (하산 길목 3분)', booking: '경유 추천',
         mapUrl: M + 'Monsarrat+Ave+Honolulu+HI',
-        jumpTab: { tab: 'dining', area: '다이아몬드헤드·동부', label: '몬사라트·동부 맛집 보기' },
-        points: ['하산 직후 몬사라트 거리(파이오니어 살룬, 다이아몬드 헤드 마켓 스콘) 브런치 후 동부로 이동']
+        jumpTab: { tab: 'dining', area: '다이아몬드헤드·동부', label: '몬사라트 맛집 보기' },
+        points: ['하산 직후 파이오니어 살룬 플레이트·다이아몬드 헤드 마켓 블루베리 스콘 브런치', '식사 후 숙소 잠깐 들러 등산 땀 씻고 알라모아나 이동']
       },
       {
-        id: 'd21-3', date: '12/21', start: '13:00', end: '14:20', time: '13:00–14:20',
-        title: '호오말루히아 식물원', type: 'recommended', whoLabel: '온 가족 4인',
-        place: '45-680 Luluku Rd, Kaneohe (차 30분)', booking: '추천 일정 · 무료',
-        img: W + 'Ho%27omaluhia_Botanical_Garden.jpg?width=640',
-        mapUrl: M + 'Hoomaluhia+Botanical+Garden+Kaneohe+HI',
+        id: 'd21-3', date: '12/21', start: '13:30', end: '17:30', time: '13:30–17:30',
+        exploreRefs: [{"sub": "events", "title": "알라모아나 센터 산타 포토 & 홀리데이 쇼", "label": "알라모아나 산타·홀리데이 쇼"}],
+        title: '알라모아나 센터 쇼핑', type: 'recommended', whoLabel: '온 가족 4인',
+        place: '1450 Ala Moana Blvd (차 10분)', booking: '추천 · 평일 쾌적 쇼핑',
+        mapUrl: M + 'Ala+Moana+Center+Honolulu',
+        jumpTab: { tab: 'shopping', label: '쇼핑·선물 가이드 보기' },
         points: [
-          '09:00–16:00 운영 (차량 최종 진입 15:30 · 매주 목요일·12/25 휴무라 월요일 방문 최적!)',
-          '무료 드라이브스루 코스라 등산 직후 아이들 다리 부담 없이 코올라우 산맥 절경 감상'
+          '4인 기간 중 가장 한적한 월요일 평일 + 크리스마스 전이라 인기 사이즈·선물 재고 여유',
+          '세계 최대 오픈에어 몰: 레고·디즈니 스토어, 타깃, 빅아일랜드 캔디즈, 호놀룰루 쿠키, 의류 쇼핑 한 번에 해결'
         ]
       },
       {
-        id: 'd21-4', date: '12/21', start: '14:30', end: '16:15', time: '14:30–16:15',
-        title: '뵤도인 사원 (잉어)', type: 'recommended', whoLabel: '온 가족 4인',
-        place: '47-200 Kahekili Hwy (식물원서 10분)', booking: '추천 일정 · 카드 전용',
-        img: W + 'Byodo-In_Temple_Oahu_Hawaii.jpg?width=640',
-        mapUrl: M + 'Byodo-In+Temple+Kaneohe+HI',
-        points: [
-          '매일 08:30–16:30 운영 (최종 입장 16:15 · 12/24은 12:00 조기 마감)',
-          '평지 연못 산책 + 잉어 먹이주기 + 타종 체험으로 만 5세·2세 모두 만족'
-        ],
-        warn: ['성인 $10 / 만 2–12세 $6 / 주차 $6 — 현장 카드 결제만 가능(현금 불가)']
-      },
-      {
-        id: 'd22-0', date: '12/22', start: '07:00', end: '07:50', time: '07:00 땡!',
-        title: '★ 하나우마 베이 예약', type: 'recommended', whoLabel: '아빠·엄마 (휴대폰 2대)',
-        place: '숙소 2510호 (온라인 예약)', booking: '12/24 방문분 2일 전 오픈',
+        id: 'd22-0', date: '12/22', start: '07:00', end: '07:50', time: '07:00',
+        exploreRefs: [{"sub": "familyCourses", "title": "하나우마 베이 스노클링", "label": "하나우마 베이 상세·사진"}],
+        title: '하나우마 베이 예약', type: 'recommended', whoLabel: '아빠·엄마 (휴대폰 2대)',
+        place: '숙소 2510호 (온라인 예약)', booking: '12/24분 2일 전 07:00 오픈',
         mapUrl: M + 'Hanauma+Bay+Nature+Preserve+HI',
         points: [
           '12/24(목) 오전 08:00–08:30 슬롯 목표! 07:00 HST 정각 공식 사이트(web5.hnl.info) 접속',
@@ -250,7 +236,7 @@
         warn: ['실패 시 12/24(목) 07:00에 12/26(토) 오전으로 2차 재도전 (일정 맞교환 가능)']
       },
       {
-        id: 'd22-1', date: '12/22', start: '08:15', end: '10:35', time: '10:45 출발',
+        id: 'd22-1', date: '12/22', start: '08:15', end: '10:35', time: '08:15–10:35',
         title: '아침·PCC 출발 준비', type: 'open', whoLabel: '온 가족 4인',
         place: '숙소 2510호', booking: '10:45 자차 출발',
         mapUrl: M + '229+Paoakalani+Ave+Honolulu+HI+96815',
@@ -282,77 +268,85 @@
         warn: ['주차비 $18+세금(카드 결제만 가능)', '예약 확인 메일의 체크인 마감 시각 사전 재확인']
       },
       {
-        id: 'd23-2', date: '12/23', start: '14:30', end: '18:30', time: '14:30–18:30',
+        id: 'd23-2', date: '12/23', start: '14:30', end: '17:30', time: '14:30–17:30',
+        exploreRefs: [{"sub": "events", "title": "12/24–25 크리스마스 마트·명소 휴무 총정리", "label": "12/24–25 마트·명소 휴무 총정리"}],
         title: '성탄 장보기 (필수)', type: 'recommended', whoLabel: '온 가족 4인',
-        place: '코스트코 / 월마트 / 타겟', booking: '12/24–25 대비 필수',
+        place: '코스트코 / 월마트 / 타깃', booking: '12/25 휴무 대비 필수',
         mapUrl: M + 'Walmart+Honolulu+Keeauamoku',
         points: [
-          '12/25(금) 코스트코·월마트·타겟·푸드랜드 전면 휴무, 12/24 조기 마감(코스트코 17시·월마트 18시)',
-          '24–25일 이틀 치 BBQ 스테이크·카일루아 피크닉 도시락·아침 식재료·생수 오늘 반드시 확보'
+          '12/25(금) 코스트코·월마트·타깃·푸드랜드 전면 휴무, 12/24 조기 마감',
+          '25일 Aston 6층 성탄 BBQ 스테이크·아침 식재료·생수·간식 오늘 반드시 확보 후 조기 휴식'
         ]
       },
       {
-        id: 'd24-1', date: '12/24', start: '08:00', end: '12:15', time: '08:00–12:15',
-        title: '★ 하나우마 베이', type: 'recommended', whoLabel: '온 가족 4인 (와이프 위시)',
-        place: '100 Hanauma Bay Rd (차 25분)', booking: '추천 핵심 · 12/22 07:00 예약',
+        id: 'd24-1', date: '12/24', start: '08:00', end: '11:45', time: '08:00–11:45',
+        exploreRefs: [{"sub": "familyCourses", "title": "하나우마 베이 스노클링", "label": "하나우마 베이 상세·사진"}],
+        title: '하나우마 베이', type: 'recommended', whoLabel: '온 가족 4인 (와이프 위시)',
+        place: '100 Hanauma Bay Rd (차 25분)', booking: '추천 필수 · 12/22 07:00 예약',
         img: W + 'Hanauma_Bay_Oahu_Hawaii.jpg?width=640',
         mapUrl: M + 'Hanauma+Bay+Nature+Preserve+HI',
         jumpTab: { tab: 'explore', sub: 'familyCourses', label: '하나우마 베이 상세 보기' },
         points: [
           '12/24(목) 정상 운영! 12/20 거북이 스노클링과 4일 간격이라 물놀이 피로 분산 최적',
           '상부–해변 왕복 무료 트램 포함(유모차 접어 탑승), 얕은 해변 열대어 관찰 + 부부 교대 스노클링',
-          '만약 12/24 예약 실패 시: 이날은 도보권 동물원+아쿠아리움으로 쉬고, 07:00에 12/26(토) 재도전!'
+          '만약 12/24 예약 실패 시: 07:00에 12/26(토) 오전으로 재도전(쿠알로아와 맞교환 가능)'
         ],
         bring: ['주차비 $3 현금(카드 불가!)', '수영복·래쉬가드·Reef-Safe 선크림·비치타월·소형 쿨러 간식'],
         warn: ['주차장 약 300대 한정(09:00 전후 만차) → 08:00–08:30 입장 슬롯 권장', '9분 해양보호 교육 영상 시청 필수']
       },
       {
-        id: 'd24-2', date: '12/24', start: '12:30', end: '16:30', time: '12:30–16:30',
-        title: '낮잠 회복 · 아쿠아리움', type: 'open', whoLabel: '온 가족 4인',
-        place: '숙소 2510호 / 도보권', booking: '자유 휴식 (선택)',
-        mapUrl: M + '229+Paoakalani+Ave+Honolulu+HI+96815',
+        id: 'd24-2', date: '12/24', start: '13:45', end: '15:45', time: '13:45–15:45',
+        exploreRefs: [{"sub": "familyCourses", "title": "호놀룰루 동물원 (Honolulu Zoo)", "label": "호놀룰루 동물원 상세·사진"}],
+        title: '호놀룰루 동물원', type: 'recommended', whoLabel: '온 가족 4인',
+        place: '151 Kapahulu Ave (숙소 도보 7분)', booking: '추천 필수 · 15:00 입장 마감',
+        img: W + 'Honolulu_Zoo.jpg?width=640',
+        mapUrl: M + 'Honolulu+Zoo+Waikiki',
+        jumpTab: { tab: 'explore', sub: 'familyCourses', label: '호놀룰루 동물원 상세 보기' },
         points: [
-          '오전 물놀이 후 숙소 샤워·점심·충분한 낮잠 (PCC·씨라이프 누적 피로 해소)',
-          '컨디션 남으면 도보 16분 와이키키 아쿠아리움(12/24 정상 운영, 최종 입장 16:30) 가볍게 방문'
+          '12/24(목) 정상 운영 (10:00–15:00 입장, 16:00 마감) · 내일 12/25은 푹 쉬는 날이라 오후 활용 최적',
+          '성인 $21 / 만 3–12세 $13 / 만 2세 무료 · 외부 음식·간식 반입 가능, 유모차 최적 평지'
         ],
-        warn: ['12/24 휴관: 비숍 박물관 · 칠드런스 디스커버리 · 호오말루히아 식물원(목 휴무)']
+        tips: ['하나우마 베이 후 숙소에서 샤워·점심(12:15–13:30)하고 도보 7분 산책하며 입장']
       },
       {
-        id: 'd24-3', date: '12/24', start: '17:30', end: '20:30', time: '17:30–20:30',
-        title: '이브 BBQ · City Lights', type: 'recommended', whoLabel: '온 가족 4인',
-        place: 'Aston 6층 BBQ / 호놀룰루 시청', booking: '추천 · 성탄 이브',
+        id: 'd24-3', date: '12/24', start: '18:00', end: '20:30', time: '18:00–20:30',
+        exploreRefs: [{"sub": "events", "title": "Honolulu City Lights (호놀룰루 시청)", "label": "Honolulu City Lights 상세·사진"}],
+        title: '이브 저녁·City Lights', type: 'recommended', whoLabel: '온 가족 4인',
+        place: '와이키키 / 호놀룰루 시청', booking: '추천 · 성탄 이브',
         mapUrl: M + 'Honolulu+Hale+Honolulu+HI',
+        jumpTab: { tab: 'explore', sub: 'events', label: 'City Lights 안내 보기' },
         points: [
-          '전날 코스트코에서 장본 스테이크로 Aston 6층 무료 BBQ 그릴 성탄 이브 만찬',
-          '식사 후 차 12분 거리 Honolulu City Lights 야외 조명·트리 구경 (22:00까지)'
+          '와이키키 성탄 이브 외식(또는 포장 식사) 후 차 12분 거리 Honolulu City Lights 야경 구경(22:00까지)',
+          '시청 앞 대형 크리스마스 트리와 샤카 산타 포토스팟'
         ]
       },
       {
-        id: 'd25-1', date: '12/25', start: '08:30', end: '10:45', time: '08:30–10:45',
-        title: '마카푸우 등대 트레일', type: 'recommended', whoLabel: '온 가족 4인',
-        place: 'Makapu\'u Point (차 25–30분)', booking: '추천 · 365일 무료',
+        id: 'd25-1', date: '12/25', start: '09:00', end: '16:00', time: '09:00–16:00',
+        exploreRefs: [{"sub": "familyCourses", "title": "마카푸우 등대 트레일", "label": "마카푸우 등대 상세·사진"}, {"sub": "familyCourses", "title": "카일루아 비치 파크", "label": "카일루아 비치 상세·사진"}, {"sub": "events", "title": "12/24–25 크리스마스 마트·명소 휴무 총정리", "label": "12/25 휴무 총정리"}],
+        title: '늦잠·수영장·해변 휴식', type: 'open', whoLabel: '온 가족 4인',
+        place: '숙소 / 마카푸우·카일루아(선택)', booking: '자유 휴식 (명소 휴무일)',
         img: W + 'Makapu%27u_Lighthouse_from_hiking_trail.JPG?width=640',
-        mapUrl: M + 'Makapuu+Point+Lighthouse+Trail+HI',
+        mapUrl: M + 'Kailua+Beach+Park+HI',
+        jumpTab: { tab: 'explore', sub: 'familyCourses', label: '마카푸우·카일루아 보기' },
         points: [
-          '크리스마스 정상 개방 무료 코스! 완전 포장길이라 유모차로 왕복 가능',
-          '12월은 혹등고래 관찰 시즌 — 전망대 망원경으로 고래와 동남부 해안 절경 감상'
+          '크리스마스 유료 명소·마트 전면 휴무 → 오전 늦잠과 숙소 6층 수영장·와이키키 해변에서 여유롭게 휴식',
+          '드라이브 기분이 내키면 연중무휴인 마카푸우 등대(고래 관찰, 유모차 OK) 또는 카일루아 비치 중 1곳만 가볍게 경유'
         ],
-        tips: ['그늘이 거의 없고 햇볕·바람이 강하므로 반드시 오전에 방문 · 모자·물 필수']
+        tips: ['카일루아 비치 방문 시 성탄 연휴 노상 주차 단속(10–15시) 주의 → 11시 전 공원 공식 주차장 진입']
       },
       {
-        id: 'd25-2', date: '12/25', start: '11:00', end: '15:30', time: '11:00–15:30',
-        title: '카일루아 비치 피크닉', type: 'recommended', whoLabel: '온 가족 4인',
-        place: 'Kailua Beach Park (마카푸우서 25분)', booking: '추천 · 365일 무료',
-        img: W + 'Kailua_Beach_lifeguard_tower_at_sunset.jpg?width=640',
-        mapUrl: M + 'Kailua+Beach+Park+HI',
+        id: 'd25-2', date: '12/25', start: '17:00', end: '18:45', time: '17:00–18:45',
+        title: 'Aston 6층 성탄 BBQ', type: 'recommended', whoLabel: '온 가족 4인',
+        place: 'Aston Sunset 6층 레크리에이션 덱', booking: '추천 · 무료 가스 그릴',
+        mapUrl: M + '229+Paoakalani+Ave+Honolulu+HI+96815',
         points: [
-          '마카푸우에서 동부 해안 도로로 25분 직결, 파도 잔잔한 에메랄드 백사장 + 무료 샤워',
-          '전날 장본 음식·과일로 크리스마스 해변 피크닉 후 16시 전 숙소 복귀·샤워'
-        ],
-        warn: ['성탄 연휴(10:00–15:00) 인근 주택가·라니카이 노상 주차 단속 주의 → 공원 공식 주차장 11시 전 진입!']
+          '식당 대부분이 쉬는 크리스마스 당일 저녁을 가장 완벽하게 해결하는 6층 무료 바베큐 파티',
+          '23일 코스트코에서 장본 스테이크·소시지·과일로 만찬 후 19:15 힐튼 불꽃놀이 이동'
+        ]
       },
       {
         id: 'd25-fw', date: '12/25', start: '19:00', end: '20:30', time: '19:45',
+        exploreRefs: [{"sub": "events", "title": "힐튼 금요일 밤 불꽃놀이 (12/18 · 12/25)", "label": "힐튼 불꽃놀이 명당·팁 보기"}],
         title: '성탄 힐튼 불꽃놀이', type: 'event', whoLabel: '온 가족 4인',
         place: 'Hilton Hawaiian Village 비치', booking: '무료 관람 (크리스마스)',
         img: W + 'Duke_Kahanamoku_Lagoon_in_Waikiki_%2821987935366%29.jpg?width=640',
@@ -361,9 +355,10 @@
         tips: ['성탄절 밤이라 인파가 많으므로 19:15경 미리 해변 자리 잡기 추천']
       },
       {
-        id: 'd26-1', date: '12/26', start: '09:00', end: '11:45', time: '09:00–11:45',
-        title: '쿠알로아 랜치 (버스)', type: 'recommended', whoLabel: '온 가족 4인',
-        place: '49-560 Kamehameha Hwy (차 45–50분)', booking: '추천 · 사전 예약 필수!',
+        id: 'd26-1', date: '12/26', start: '09:00', end: '11:30', time: '09:00–11:30',
+        exploreRefs: [{"sub": "familyCourses", "title": "쿠알로아 랜치 (Movie Sites)", "label": "쿠알로아 랜치 상세·사진"}],
+        title: '쿠알로아 랜치', type: 'recommended', whoLabel: '온 가족 4인',
+        place: '49-560 Kamehameha Hwy (차 45–50분)', booking: '추천 필수 · 사전 예약!',
         img: W + '2021-10-06_10_27_00_The_Kualoa_Ranch_main_entrance_on_Oahu%2C_Hawaii.jpg?width=640',
         mapUrl: M + 'Kualoa+Ranch+Kaneohe+HI',
         jumpTab: { tab: 'explore', sub: 'familyCourses', label: '쿠알로아 랜치 상세 보기' },
@@ -374,25 +369,39 @@
         warn: ['12월 성수기 매진이 빠르므로 출발 전 사전 예약 필수! (48시간 전 취소 전액 환불)']
       },
       {
-        id: 'd26-2', date: '12/26', start: '12:30', end: '15:30', time: '12:30–15:30',
-        title: '비숍 박물관 (룸키 무료)', type: 'recommended', whoLabel: '온 가족 4인',
-        place: '1525 Bernice St (H-3 경유 30분)', booking: '추천 · 숙소 룸키 지참',
+        id: 'd26-2', date: '12/26', start: '11:45', end: '12:25', time: '11:45–12:25',
+        exploreRefs: [{"sub": "familyCourses", "title": "호오말루히아 식물원", "label": "호오말루히아 식물원 상세·사진"}, {"sub": "familyCourses", "title": "뵤도인 사원 (Byodo-In)", "label": "뵤도인 사원(선택) 상세·사진"}],
+        title: '호오말루히아 (경유)', type: 'recommended', whoLabel: '온 가족 4인',
+        place: '45-680 Luluku Rd (H-3 진입 직전)', booking: '경유 추천 · 무료 드라이브스루',
+        img: W + 'Ho%27omaluhia_Botanical_Garden.jpg?width=640',
+        mapUrl: M + 'Hoomaluhia+Botanical+Garden+Kaneohe+HI',
+        jumpTab: { tab: 'explore', sub: 'familyCourses', label: '호오말루히아 상세 보기' },
+        points: [
+          '쿠알로아에서 H-3 고속도로로 비숍 박물관 가는 길목(우회 5분)에 바로 위치',
+          '무료 드라이브스루 20–30분으로 코올라우 산맥 절경 감상 (여유 시 인근 뵤도인 사원 선택 경유)'
+        ]
+      },
+      {
+        id: 'd26-3', date: '12/26', start: '12:45', end: '15:30', time: '12:45–15:30',
+        exploreRefs: [{"sub": "familyCourses", "title": "비숍 박물관 (Bishop Museum)", "label": "비숍 박물관 상세·사진"}],
+        title: '비숍 박물관', type: 'recommended', whoLabel: '온 가족 4인',
+        place: '1525 Bernice St (H-3 경유 20분)', booking: '추천 필수 · 숙소 룸키 무료',
         img: W + 'Bishop_Museum_Hawaiian_Hall.jpg?width=640',
         mapUrl: M + 'Bishop+Museum+Honolulu+HI',
+        jumpTab: { tab: 'explore', sub: 'familyCourses', label: '비숍 박물관 상세 보기' },
         points: [
-          '쿠알로아에서 H-3 고속도로로 와이키키 돌아오는 길목(칼리히)에 바로 위치 (최적 동선!)',
           'Aston 룸키 제시 시 성인 1명 + 만 17세 미만 자녀 전원 무료 → 아빠 입장권 1장($33.95–38.95)만 카드 결제',
           '화산·공룡·천문관 등 실내 비중 높아 귀국 전날 체력 부담 최소'
         ],
         bring: ['Aston Waikiki Sunset 룸키 필수 지참', '신용카드 (현금 불가)']
       },
       {
-        id: 'd26-3', date: '12/26', start: '16:00', end: '19:30', time: '16:00–19:30',
-        title: '박싱데이 쇼핑·짐 정리', type: 'open', whoLabel: '온 가족 4인',
-        place: '알라모아나 센터 / 숙소 2510호', booking: '자유 일정',
-        mapUrl: M + 'Ala+Moana+Center+Honolulu',
+        id: 'd26-4', date: '12/26', start: '16:00', end: '19:30', time: '16:00–19:30',
+        title: '숙소 복귀·귀국 짐 정리', type: 'open', whoLabel: '온 가족 4인',
+        place: '숙소 2510호 / 와이키키', booking: '자유 일정',
+        mapUrl: M + '229+Paoakalani+Ave+Honolulu+HI+96815',
         jumpTab: { tab: 'shopping', label: '쇼핑·선물 체크리스트 보기' },
-        points: ['12/26 애프터 크리스마스 세일 마무리 쇼핑 (알라모아나 10:00–20:00)', '내일 09:30 체크아웃·반납 대비 캐리어 패킹 완료']
+        points: ['빠뜨린 기념품만 와이키키 도보권에서 간단히 마무리', '내일 09:30 체크아웃·반납 대비 캐리어 패킹 완료']
       },
       {
         id: 'd27-1', date: '12/27', start: '09:30', end: '11:15', time: '09:30–11:00',
