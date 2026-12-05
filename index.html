@@ -1542,7 +1542,7 @@ body.modal-open { overflow: hidden; overscroll-behavior-y: none; }
   overflow-y: auto;
   overscroll-behavior-y: contain;
   touch-action: pan-x pan-y;
-  padding: 4px 16px max(28px, env(safe-area-inset-bottom, 28px));
+  padding: 0 16px max(28px, env(safe-area-inset-bottom, 28px));
   word-break: keep-all;
   overflow-wrap: break-word;
 }
@@ -2105,8 +2105,8 @@ body.sun-mode .sticky-filter-dock { background: #ffffff; }
   top: 0;
   z-index: 10;
   background: var(--surface);
-  padding: 4px 0 10px;
-  margin-bottom: 8px;
+  padding: 6px 16px 10px;
+  margin: 0 -16px 8px;
   border-bottom: 1px solid rgba(27,36,44,0.07);
 }
 .sheet-shell.sheet-compact { height: auto !important; max-height: 76dvh !important; }
@@ -2278,8 +2278,7 @@ mark.search-hl {
 .shell { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
 .e-card[id^="list-day-"] { scroll-margin-top: calc(68px + env(safe-area-inset-top)); }
 .sticky-filter-dock { top: calc(53.5px + env(safe-area-inset-top)); contain: layout style; }
-.h-cal-wrap { scroll-snap-type: x proximity; overscroll-behavior-x: contain; }
-.h-day-col-wrap { scroll-snap-align: start; }
+.h-cal-wrap { overscroll-behavior-x: contain; }
 .chip-strip, .date-jump-strip, .qfilter-strip, .gb-subbar, .gal-strip {
   touch-action: pan-x pan-y;
   overscroll-behavior-x: contain;
