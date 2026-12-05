@@ -1933,7 +1933,7 @@ body.modal-open {
   --ink-3: #52606d;
   --sand: #855308;
   --coral: #b42318;
-  --cal-hour-h: 48px;
+  --cal-hour-h: 38px;
 }
 
 /* Global typography & outdoor readability */
@@ -4455,7 +4455,7 @@ mark.search-hl {
     } else {
       const hours = [];
       for (let h = 7; h <= 20; h++) hours.push(h);
-      const pxPerHour = 48;
+      const pxPerHour = 38;
       const startMinBase = 7 * 60;
       const endMinMax = 21 * 60;
       const totalHeight = hours.length * pxPerHour;
@@ -4486,7 +4486,7 @@ mark.search-hl {
                     : 'left:calc(50% + 1px);width:calc(50% - 4px);';
                 }
                 const topPx = ((item.s - startMinBase) / 60) * pxPerHour + 1;
-                const heightPx = Math.max(46, ((item.en - item.s) / 60) * pxPerHour - 2);
+                const heightPx = Math.max(36, ((item.en - item.s) / 60) * pxPerHour - 2);
                 const st = EV_STATUS[item.ev.type] || EV_STATUS.open;
                 return `
                   <button class="ev-box ${item.ev.type}" data-ev-id="${item.ev.id}" style="top:${topPx.toFixed(1)}px;height:${heightPx.toFixed(1)}px;${leftCss}">
