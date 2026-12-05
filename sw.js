@@ -1,7 +1,10 @@
-const CACHE_NAME = 'aloha-2026-v36';
+const CACHE_NAME = 'aloha-2026-v36-3';
 const ASSETS = [
   './',
   './index.html',
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png',
   './schedule-data.js?v=36',
   './explore-data.js?v=36',
   './dining-tips-data.js?v=36',
