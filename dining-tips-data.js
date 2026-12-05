@@ -178,7 +178,7 @@
     },
     {
       area: '와이키키·카파훌루',
-      name: '듀크스 와이키키 (Duke\'s)', genre: '씨푸드·새우', highchair: true, takeout: false, parking: false,
+      title: '듀크스 와이키키 (Duke\'s)', genre: '씨푸드·새우', highchair: true, takeout: false, parking: false,
       badge: '비치프론트 명소 · 12/25 영업 · 훌라 파이',
       hours: '매일 07:00–24:00 (12/25 영업 · 사전 예약 필수)',
       fee: '1인 $25–$45 (케이키 $11–$17 · 훌라 파이 $15)',
@@ -344,7 +344,7 @@
       title: '하이웨이 인 카카아코', genre: '고기·플레이트', highchair: true, takeout: true, parking: true,
       badge: '1947년 전통 하와이안 · 화요일 키즈 무료',
       hours: '월–목 09:30–20:00 / 금–토 –20:30 / 일 –15:00 (12/25 휴무)',
-      fee: '1인 $20–$35 (화 15시~ 키즈 밀 무료!)',
+      fee: '1인 $20–$35 (화 15시 이후 키즈 밀 무료!)',
       img: 'https://www.myhighwayinn.com/wp-content/uploads/GB-webbanner-luau.jpg',
       imgQuery: 'Highway Inn Kakaako Honolulu Hawaiian food lau lau kalua pig',
       officialUrl: 'https://www.myhighwayinn.com/location-kakaako/',
@@ -374,7 +374,7 @@
     },
     {
       area: '알라모아나·카카아코',
-      name: '니코스 피어 38 (Nico\'s)', genre: '씨푸드·새우', highchair: true, takeout: true, parking: true,
+      title: '니코스 피어 38 (Nico\'s)', genre: '씨푸드·새우', highchair: true, takeout: true, parking: true,
       badge: '항구 직송 씨푸드 · 넓은 무료 주차',
       hours: '월–토 06:30–21:00 / 일 10:00–21:00 (12/25 휴무)',
       fee: '1인 $20–$35 (키즈 메뉴 $15.04)',
@@ -571,7 +571,7 @@
       title: '마츠모토 쉐이브 아이스', genre: '베이커리·디저트', highchair: false, takeout: true, parking: true,
       badge: '할레이바 명물 · 12/25 휴무',
       hours: '매일 10:00–18:00 (12/25·1/1 휴무)',
-      fee: '1인 $5–$8 (스몰 ~$4 · 아이스크림·연유 추가)',
+      fee: '1인 $5–$8 (스몰 약 $4 · 아이스크림·연유 추가)',
       img: wf('Matsumoto Shave Ice (4571070822).jpg'),
       imgQuery: 'Matsumoto Shave Ice Haleiwa Oahu Hawaii rainbow',
       officialUrl: 'https://matsumotoshaveice.com/',
@@ -602,7 +602,7 @@
     },
     {
       area: '노스쇼어·PCC 방면',
-      name: '테즈 베이커리 (Ted\'s Bakery)', genre: '베이커리·디저트', highchair: false, takeout: true, parking: true,
+      title: '테즈 베이커리 (Ted\'s Bakery)', genre: '베이커리·디저트', highchair: false, takeout: true, parking: true,
       badge: '초콜릿 하우피아 파이 본점 · 무료 주차',
       hours: '매일 08:00–18:30 (12/25 전화 확인)',
       fee: '1인 $12–$22 (스페셜 런치 시 파이 1조각 무료!)',
@@ -877,7 +877,7 @@
       review: '만 5세·만 2세 동반 여행에서 밤중 고열이나 배탈에 대비해 와이키키 한국어 가능 클리닉과 하와이 대표 소아 전문 응급실(Kapiʻolani) 연락처를 저장해 두세요.',
       bullets: [
         '🩺 Doctors of Waikiki (한국어 지원·도보): 120 Kaʻiulani Ave · 매일 08:00–22:00 · 808-922-2112',
-        '🌙 Aloha Urgent Care (와이키키 심야): 2330 Kalākaua Ave #202 · ~23:00(일 휴무) · 808-342-6305',
+        '🌙 Aloha Urgent Care (와이키키 심야): 2330 Kalākaua Ave #202 · –23:00(일 휴무) · 808-342-6305',
         '🎄 Straub Ward Village Urgent Care (12/25 10–18시 영업!): 1001 Queen St #102 · 808-462-5200',
         '🚑 Kapiʻolani 소아 전문 응급실(24시간): 1319 Punahou St · 고열·호흡곤란 최우선 · ER 808-983-8633'
       ],
@@ -913,6 +913,7 @@
       fee: '야생동물 접촉·근접 시 연방법 고액 벌금',
       img: wf('Hanauma_Bay.JPG'),
       imgQuery: 'Hanauma Bay Oahu Hawaiian green sea turtle monk seal distance',
+      mapUrl: M + 'Hanauma+Bay+Nature+Preserve+Honolulu',
       officialUrl: 'https://www.honolulu.gov/dpr/hanauma-bay-nature-preserve/',
       review: '하와이 바다거북(호누)과 몽크실은 연방 보호종입니다. 아이들과 함께 안전한 거리에서 관찰하는 매너와 하나우마 베이 예약 성공 공략법을 정리했습니다.',
       bullets: [
@@ -930,147 +931,6 @@
         { src: wf('Hanauma_Bay.JPG'), cap: '화산 분화구 해양 보호구역 하나우마 베이 전경' },
         { src: wf('Hanauma_Bay_(wide_1).jpg'), cap: '에메랄드빛 산호초가 펼쳐진 하나우마 베이 파노라마' },
         { src: wf('2023-04-24,_Aerial_view_of_Hanauma_Bay,_Koko_Crater_and_Hawaii_Kai,_Honolulu,_Hawaii,_01.jpg'), cap: '하나우마 베이와 코코 크레이터 항공 전경' }
-      ]
-    }
-  ];
-
-  // =========================================================================
-  // 5. 숙소 탭 — Aston Waikiki Sunset 2510호 완벽 가이드 (실제 숙소 사진 10장)
-  // =========================================================================
-  window.TIPS_DATA.hotelInfo = [
-    {
-      title: '🏨 2510호 체크인 · 무료 셀프 주차 & 기본 규정',
-      badge: '13박 동일 · 프런트 808-922-0511',
-      emblem: '2510',
-      hours: '체크인 16:00 / 체크아웃 11:00 (24시간 프런트)',
-      fee: '무료 셀프 주차(2026.09.01~) · 높이 제한 6ft(183cm)',
-      img: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_limit,q_75,w_1200/v1/crm/hawaii/Aston-Waikiki-Sunset_Exterior_Horz_6720x4480-large_CECE9802-2E13-4484-859DDA5C88182219_d8125f95-0274-44ca-80d2c26109d269ad.jpg',
-      imgQuery: 'Aston Waikiki Sunset Honolulu exterior lobby room',
-      officialUrl: 'https://www.hvcb.org/company-information/aston-waikiki-sunset/81458/',
-      mapUrl: M + 'Aston+Waikiki+Sunset+229+Paoakalani+Ave+Honolulu',
-      review: '쿠히오 비치 도보 5분, 호놀룰루 동물원 도보 7분, 무료 셀프 주차와 1-Bedroom 풀키친까지 갖춘 4인 가족 13박 장기 투숙에 최적인 콘도형 리조트입니다.',
-      bullets: [
-        '📍 주소: 229 Paoakalani Ave, Honolulu, HI 96815 (프런트 24시간: 808-922-0511)',
-        '🅿️ 무료 셀프 주차(2026.09.01~): 선착순 이용 · 차고 높이 제한 6ft(183cm) · 게이트 카드 보증금 퇴실 시 환불',
-        '💳 체크인 준비: 예약자 본인 신용카드(객실당 $100 보증금)·여권 제시 · 정숙 시간 22:00–09:00',
-        '❄️ 에어컨 주의: 라나이(발코니) 문이나 창문이 열려 있으면 중앙 에어컨이 자동 차단됨!'
-      ],
-      details: [
-        '주차장 이용 팁: 건물 주차장 통로와 구획이 다소 좁으므로 중형 SUV 이하가 진입하기 편하며, 대형 SUV·루프랙 장착 차량(183cm 초과)은 진입 불가합니다.',
-        '중간 객실 정비: 호텔 운영 객실 기준 7박 이상 투숙 시 중간 정비(Mid-stay housekeeping)가 제공되며, 추가 타월·휴지·쓰레기봉투는 프런트에 요청하면 바로 보충해 줍니다.',
-        '엘리베이터 팁: 38층 건물에 엘리베이터 4대가 운행되어 오전 8–10시·체크아웃 시간대에 혼잡하므로 유모차 이동 시 5분 여유를 두고 출발하세요.'
-      ],
-      gallery: [
-        { src: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_limit,q_75,w_1200/v1/crm/hawaii/Aston-Waikiki-Sunset_Exterior_Horz_6720x4480-large_CECE9802-2E13-4484-859DDA5C88182219_d8125f95-0274-44ca-80d2c26109d269ad.jpg', cap: '파오아칼라니 애비뉴의 38층 Aston Waikiki Sunset 외관' },
-        { src: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiVoxco5J0KvLmpc3IHNx4t7u469lZhM2DkaV-MbeCjhiqmrG0PHT0Ek0aSPZJZXs8IXblmIFiC28iEcu5C0xSALhD8uQigbVtb1r1_BsV88aoQGf7EmzaS8P1ipw6obqXAm4-Fgdx9XTQ/s640/blogger-image-2125491966.jpg', cap: '열대 식물이 배치된 1층 오픈에어 로비와 24시간 프런트' },
-        { src: 'https://images.trvl-media.com/lodging/96000000/96000000/95993700/95993699/386a6132.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill', cap: '소파베드와 식탁이 있는 1-Bedroom 스위트 거실' },
-        { src: 'https://www.nz.kayak.com/rimg/himg/bc/30/d0/ice-35536-0fd056-839033.jpg?width=836&height=607&crop=true', cap: '테이블과 의자가 놓인 프라이빗 라나이 전망' },
-        { src: 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/903261274.jpg?k=ec2e29196e668a3c62eb6ecf281a5ed94c175cd2d804f12c2c1b0397f6cda320&o=', cap: '모던 스타일로 리노베이션된 스위트 거실' }
-      ]
-    },
-    {
-      title: '🍳 1-Bedroom 풀키친 비품 & 아이(만 5·2세) 생활 팁',
-      badge: '전기밥솥 완비 · Pack \'n Play 요청 가능',
-      emblem: '키친',
-      hours: '객실 내 풀키친 상시 이용',
-      fee: '만 17세 이하 자녀 기존 침대 무료 · 전기포트 요청 무료',
-      img: 'https://images.trvl-media.com/lodging/96000000/96000000/95993700/95993699/f178d2ad.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill',
-      imgQuery: 'Aston Waikiki Sunset 1 bedroom kitchen suite',
-      review: '풀사이즈 냉장고·오븐·전자레인지·전기밥솥이 모두 있어 돈키호테·코스트코에서 장을 봐서 아침 밥·국·과일과 저녁 바비큐를 해결하기 완벽합니다.',
-      bullets: [
-        '🍚 기본 주방 비품: 풀사이즈 냉장고(제빙기)·오븐 레인지·전자레인지·전기밥솥·커피메이커·토스터·냄비/식기',
-        '⚠️ 없는 것: 식기세척기 없음(수세미·주방세제 소량 챙기면 편리), 전기포트는 프런트 요청 시 제공',
-        '🛏️ 만 2세 유아침대: 고정식 Crib 대신 접이식 Pack \'n Play 요청 가능 (체크인 전 프런트 사전 요청 추천)',
-        '🏐 체크인 시 어린이 투숙객에게 비치볼 증정 + 침실/거실 분리 구조로 아이 재운 뒤 어른 휴식 가능'
-      ],
-      details: [
-        '아침·간식 활용: 현지 마트에서 우유·시리얼·파파야·파인애플·계란·김·햇반/쌀을 사두면 매일 아침 외식비와 대기 시간을 크게 줄일 수 있습니다.',
-        '음식물 분쇄기(디스포저): 싱크대에 음식물 분쇄기가 있으나 단단한 뼈·과일 껍질은 넣지 말고 일반 쓰레기봉투에 버리세요.',
-        '아이 안전: 25층 고층 객실이므로 라나이(발코니) 문 잠금장치를 항상 확인하고, 아이들이 혼자 라나이에 나가지 않도록 주의하세요.'
-      ],
-      gallery: [
-        { src: 'https://images.trvl-media.com/lodging/96000000/96000000/95993700/95993699/f178d2ad.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill', cap: '전자레인지·오븐·싱크대·커피메이커가 구비된 풀키친' },
-        { src: 'https://images.trvl-media.com/lodging/96000000/96000000/95993700/95993699/386a6132.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill', cap: '가족 식사와 휴식에 넉넉한 1-Bedroom 거실·식탁' },
-        { src: 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/903261274.jpg?k=ec2e29196e668a3c62eb6ecf281a5ed94c175cd2d804f12c2c1b0397f6cda320&o=', cap: '아일랜드 바와 넓은 주방·거실 동선' },
-        { src: 'https://www.nz.kayak.com/rimg/himg/bc/30/d0/ice-35536-0fd056-839033.jpg?width=836&height=607&crop=true', cap: '아침 커피와 간식을 즐기기 좋은 프라이빗 라나이' }
-      ]
-    },
-    {
-      title: '🏖️ 4층 비치타월 · 5층 미니마트 · 각 층 세탁실',
-      badge: '타월 분실 $25 주의 · 6–37층 세탁실',
-      emblem: '편의',
-      hours: '4층 타월 08–16시 · 5층 마트 08–20시 · 세탁실 07–21시',
-      fee: '비치타월 무료 대여(분실 $25) · 세탁/건조 약 $1.75–$2.25',
-      img: wf('Kuhio_Beach_Park.jpg'),
-      imgQuery: 'Kuhio Beach Park Waikiki Sunset Honolulu',
-      review: '4층 무료 비치타월과 각 층 복도 끝 세탁실 덕분에 13박 장기 일정에도 짐을 절반으로 줄일 수 있습니다.',
-      bullets: [
-        '🏖️ 4층 Aston Housekeeping: 비치/풀 타월 매일 08:00–16:00 서명 후 수령 (16시 이후 반납은 1층 프런트, 분실 장당 $25)',
-        '🏪 5층 Sunset Mini Mart: 08:00–20:00 운영 (음료·스낵·샌드위치·세탁세제·간단한 해변용품)',
-        '🧺 6–37층 각 층 세탁실: 25층에도 바로 있음! 1회 약 $1.75–$2.25 (쿼터 동전 또는 앱 결제, 캡슐 세제 지참 추천)',
-        '🚶 도보 5분 쿠히오 비치, 도보 7분 호놀룰루 동물원·카피올라니 공원으로 유모차 동선 최상'
-      ],
-      details: [
-        '비치타월 팁: 4층에서 수령 시 객실 번호와 수량을 서명하므로, 반납할 때도 반드시 반납 기록을 확인해 분실 요금($25/장)이 청구되지 않도록 하세요.',
-        '세탁실 팁: 25층 복도 끝 세탁실을 저녁마다 돌리면 아이들 수영복·래시가드·여벌 옷을 매일 뽀송하게 입힐 수 있습니다. 1층 프런트나 5층 마트에서 쿼터 동전 교환 가능 여부를 체크인 시 확인해 두세요.',
-        '도보권 마트: ABC 스토어는 도보 3분 거리에 여러 곳 있으며, 대량 장보기는 차량 5분 카파훌루 세이프웨이 또는 차량 10분 돈키호테·코스트코가 유리합니다.'
-      ],
-      gallery: [
-        { src: wf('Kuhio_Beach_Park.jpg'), cap: '숙소에서 도보 5분 거리, 방파제로 잔잔한 쿠히오 비치' },
-        { src: wf('Waikiki_Beach_sunset.jpg'), cap: '와이키키 해변과 다이아몬드 헤드 방면 석양' },
-        { src: wf('Honolulu_Zoo.jpg'), cap: '숙소에서 유모차로 도보 7분 거리의 호놀룰루 동물원' }
-      ]
-    },
-    {
-      title: '🏊 6층 수영장 · 무료 가스 BBQ · 라운지(공사 안내)',
-      badge: '6층 레크리에이션 데크 · 정상 개방',
-      emblem: '6F',
-      hours: '수영장·BBQ 09:00–21:00 / 피트니스 07:00–21:00',
-      fee: '전 시설 투숙객 무료 (가스 BBQ 선착순)',
-      img: 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/911224788.jpg?k=eed73b1f5f5314ca869c40815eac60f78454e9a6fd13cb2e1fb187e162a9cc89&o=',
-      imgQuery: 'Aston Waikiki Sunset 6th floor pool deck BBQ',
-      review: '6층 온수 수영장에서 아이들과 놀고, 마트에서 사 온 스테이크·소시지를 무료 가스 BBQ 그릴에 구워 먹는 저녁이 13박 여행 중 가장 만족도 높은 시간 중 하나입니다.',
-      bullets: [
-        '🏊 6층 야외 온수 수영장(09:00–21:00) & 선베드, 피트니스(07:00–21:00), 사우나·테니스코트',
-        '🔥 무료 가스 BBQ 그릴(09:00–21:00) & 야외 피크닉 테이블 — 코스트코/돈키호테 고기 구워 먹기 최고!',
-        '🛠️ 6층 공사 안내: 2026년 12월 말까지 평일 08:00–17:00 일부 리노베이션 진행(주말 미시공) — 수영장·BBQ 정상 개방',
-        '🚻 공사 기간 중 6층 화장실/라커룸은 한 곳씩 순차 개보수(나머지 1곳 임시 남녀공용 운영)'
-      ],
-      details: [
-        'BBQ 실전 팁: 17:30–19:00 저녁 피크에는 그릴 자리가 찰 수 있으므로 17:00경 먼저 내려가 굽기 시작하면 쾌적합니다. 쿠킹 호일, 집게·가위(또는 2510호 주방 도구), 소금·후추·쌈장을 챙겨 내려가세요.',
-        '수영장 아이 팁: 온수 수영장이지만 12월 해 진 뒤에는 바람이 선선할 수 있으므로 오후 2–5시 사이 이용하고 4층 비치타월을 꼭 챙기세요.',
-        '호스피탈리티 라운지: 12/27 체크아웃(11:00) 전후 짐 보관이나 잠시 쉬어갈 때 6층 라운지(Wi-Fi·TV)를 활용할 수 있습니다.'
-      ],
-      gallery: [
-        { src: 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/911224788.jpg?k=eed73b1f5f5314ca869c40815eac60f78454e9a6fd13cb2e1fb187e162a9cc89&o=', cap: '6층 레크리에이션 데크의 야외 온수 수영장과 선베드' },
-        { src: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_limit,q_75,w_1200/v1/crm/hawaii/Aston-Waikiki-Sunset_Exterior_Horz_6720x4480-large_CECE9802-2E13-4484-859DDA5C88182219_d8125f95-0274-44ca-80d2c26109d269ad.jpg', cap: 'Aston Waikiki Sunset 외관과 6층 데크 위치' },
-        { src: wf('Waikiki_Beach_sunset.jpg'), cap: '6층 수영·BBQ 후 감상하는 와이키키 석양' }
-      ]
-    },
-    {
-      title: '🎟️ 어메니티 피($35+세금) 무료 입장 혜택 활용법',
-      badge: '비숍 박물관·호놀룰루 미술관 무료!',
-      emblem: '혜택',
-      hours: '투숙 기간 중 객실 키 제시 시 적용',
-      fee: '어메니티 피 $35+세금(약 $41.55/박) 포함 혜택',
-      img: wf('Bishop_Museum_exterior.jpg'),
-      imgQuery: 'Bishop Museum Honolulu Museum of Art Aston Waikiki Sunset',
-      review: '어메니티 피에 포함된 비숍 박물관과 호놀룰루 미술관 무료 입장 혜택만 챙겨도 4인 가족 기준 $90 이상을 바로 아낄 수 있습니다!',
-      bullets: [
-        '🏛️ 비숍 박물관(Bishop Museum): 객실 키 제시 시 성인 1인 + 만 17세 미만 자녀 전원 무료 (성인 1명분만 결제!)',
-        '🎨 호놀룰루 미술관(HoMA): 객실 키 제시 시 성인 1인 + 만 18세 미만 자녀 전원 무료 (성인 1명분만 결제!)',
-        '📶 기타 포함 혜택: 객실 Wi-Fi, 4층 비치/풀 타월, 객실 금고, 커피·티 패킷 보충, 시내 전화, 체크인 쉘 레이',
-        '🔑 방문 전 체크인 시 프런트에서 박물관/미술관 무료 입장 바우처 또는 키 제시 방식을 꼭 확인하세요'
-      ],
-      details: [
-        '절약 금액 계산: 비숍 박물관(성인 ~$34–39 + 만 5세 ~$26–31 = 약 $60–$70 절약) + 호놀룰루 미술관(성인 $25 절약, 자녀 기본 무료) = 총 $85–$95 이상 절약 효과!',
-        '휴관일 체크: 비숍 박물관은 12/24–25 휴관, 호놀룰루 미술관은 매주 월·화요일 및 12/25 휴관이므로 수–일요일에 배치하세요.',
-        '지참물: 매표소에서 Aston Waikiki Sunset 객실 키(또는 프런트 확인 바우처)와 신분증을 함께 제시하세요.'
-      ],
-      gallery: [
-        { src: wf('Bishop_Museum_exterior.jpg'), cap: '숙소 키로 무료 혜택 받는 비숍 박물관 본관' },
-        { src: wf('Bishop_Museum_-_Hawaiian_Hall_(22471241648).jpg'), cap: '비숍 박물관 하와이안 홀 거대 향유고래 전시' },
-        { src: wf('Honolulu_Museum_of_Art_-_entrance_veranda.JPG'), cap: '숙소 키로 무료 혜택 받는 호놀룰루 미술관' }
       ]
     }
   ];
@@ -1126,212 +986,6 @@
     { id: 'p32', cat: '현지 마트 구매', text: '모래놀이 장난감·비치 우산/그늘막 (필요 시)', note: '와이키키 ABC 스토어 또는 타깃에서 저렴하게 구입 후 사용' }
   ];
 
-  // =========================================================================
-  // 8. 맛집·운전·꿀팁·숙소 모달에도 라이트박스·자동 숨김·더보기 버튼 자동 적용
-  // =========================================================================
-  function openLightboxV23(photos, startIdx) {
-    if (!photos || !photos.length) return;
-    let cur = Math.max(0, Math.min(startIdx || 0, photos.length - 1));
-    let lb = document.getElementById('lb-overlay');
-    if (!lb) {
-      lb = document.createElement('div');
-      lb.id = 'lb-overlay';
-      lb.className = 'lb-overlay';
-
-      const top = document.createElement('div');
-      top.className = 'lb-top';
-      const counter = document.createElement('span');
-      counter.id = 'lb-counter';
-      counter.className = 'lb-counter';
-      const closeBtn = document.createElement('button');
-      closeBtn.type = 'button';
-      closeBtn.id = 'lb-close';
-      closeBtn.className = 'lb-close';
-      closeBtn.textContent = '✕';
-      closeBtn.setAttribute('aria-label', '닫기');
-      top.appendChild(counter);
-      top.appendChild(closeBtn);
-
-      const stage = document.createElement('div');
-      stage.className = 'lb-stage';
-      const prevBtn = document.createElement('button');
-      prevBtn.type = 'button';
-      prevBtn.id = 'lb-prev';
-      prevBtn.className = 'lb-nav';
-      prevBtn.textContent = '‹';
-      const imgEl = document.createElement('img');
-      imgEl.id = 'lb-img';
-      imgEl.className = 'lb-img';
-      const nextBtn = document.createElement('button');
-      nextBtn.type = 'button';
-      nextBtn.id = 'lb-next';
-      nextBtn.className = 'lb-nav';
-      nextBtn.textContent = '›';
-      stage.appendChild(prevBtn);
-      stage.appendChild(imgEl);
-      stage.appendChild(nextBtn);
-
-      const capEl = document.createElement('div');
-      capEl.id = 'lb-cap';
-      capEl.className = 'lb-cap';
-
-      lb.appendChild(top);
-      lb.appendChild(stage);
-      lb.appendChild(capEl);
-      document.body.appendChild(lb);
-
-      lb.addEventListener('click', (e) => {
-        if (e.target === lb) lb.classList.remove('open');
-      });
-      closeBtn.addEventListener('click', () => lb.classList.remove('open'));
-    }
-
-    const imgEl = lb.querySelector('#lb-img');
-    const capEl = lb.querySelector('#lb-cap');
-    const cntEl = lb.querySelector('#lb-counter');
-    const prevBtn = lb.querySelector('#lb-prev');
-    const nextBtn = lb.querySelector('#lb-next');
-
-    function show(i) {
-      cur = (i + photos.length) % photos.length;
-      imgEl.src = photos[cur].src;
-      imgEl.alt = photos[cur].cap || '';
-      capEl.textContent = photos[cur].cap || '';
-      cntEl.textContent = (cur + 1) + ' / ' + photos.length;
-      prevBtn.style.display = photos.length > 1 ? '' : 'none';
-      nextBtn.style.display = photos.length > 1 ? '' : 'none';
-    }
-    prevBtn.onclick = (e) => { e.stopPropagation(); show(cur - 1); };
-    nextBtn.onclick = (e) => { e.stopPropagation(); show(cur + 1); };
-    show(cur);
-    lb.classList.add('open');
-  }
-
-  function findV23ItemByTitle(titleText) {
-    if (!titleText || !window.TIPS_DATA) return null;
-    const all = []
-      .concat(window.TIPS_DATA.restaurants || [])
-      .concat(window.TIPS_DATA.drivingCards || [])
-      .concat(window.TIPS_DATA.safetyTips || [])
-      .concat(window.TIPS_DATA.hotelInfo || []);
-    return all.find((x) => (x.title || x.name) === titleText) || null;
-  }
-
-  function enhanceV23Sheet(sheet) {
-    if (!sheet || sheet.dataset.v23Done === '1') return;
-    const h3 = sheet.querySelector('h3');
-    if (!h3) return;
-    const item = findV23ItemByTitle(h3.textContent.trim());
-    if (!item) return;
-    sheet.dataset.v23Done = '1';
-
-    const hasGallery = Array.isArray(item.gallery) && item.gallery.length > 0;
-    let getVisiblePhotos = () => (hasGallery ? item.gallery.slice() : (item.img ? [{ src: item.img, cap: item.title || item.name }] : []));
-
-    if (hasGallery) {
-      const secBoxes = Array.from(sheet.querySelectorAll('.sec-box'));
-      const galBox = secBoxes.find((b) => {
-        const hd = b.querySelector('.sec-head');
-        return hd && hd.textContent.indexOf('참고 사진') !== -1;
-      });
-      if (galBox) {
-        const head = galBox.querySelector('.sec-head');
-        const strip = galBox.querySelector('div[style*="overflow-x"]');
-        if (strip) {
-          const cards = Array.from(strip.children);
-          const refreshCount = () => {
-            const vis = cards.filter((c) => c.style.display !== 'none');
-            if (head) head.textContent = '참고 사진 (' + vis.length + '장 · 좌우 스와이프 · 탭하여 확대)';
-            vis.forEach((c, idx) => {
-              const spans = c.querySelectorAll('span');
-              if (spans.length >= 2) spans[spans.length - 1].textContent = (idx + 1) + ' / ' + vis.length;
-            });
-            if (vis.length === 0) galBox.style.display = 'none';
-          };
-          getVisiblePhotos = () =>
-            cards
-              .map((c, idx) => ({ card: c, photo: item.gallery[idx] }))
-              .filter((x) => x.card.style.display !== 'none' && x.photo)
-              .map((x) => x.photo);
-
-          cards.forEach((card) => {
-            card.style.cursor = 'zoom-in';
-            const img = card.querySelector('img');
-            if (img) {
-              img.loading = 'lazy';
-              img.onerror = () => {
-                card.style.display = 'none';
-                refreshCount();
-              };
-            }
-            card.addEventListener('click', () => {
-              const vis = cards.filter((c) => c.style.display !== 'none');
-              const pos = vis.indexOf(card);
-              openLightboxV23(getVisiblePhotos(), pos >= 0 ? pos : 0);
-            });
-          });
-          refreshCount();
-        }
-      }
-    }
-
-    const hero = sheet.querySelector('.sheet-img');
-    if (hero) {
-      hero.style.cursor = 'zoom-in';
-      hero.addEventListener('click', () => openLightboxV23(getVisiblePhotos(), 0));
-    }
-
-    // 하단 버튼 영역 찾기 (mapUrl 없는 카드도 버튼 영역 생성/활용)
-    let btnRow = null;
-    const mapLink = sheet.querySelector('a.btn.ocean');
-    if (mapLink && mapLink.parentElement) {
-      btnRow = mapLink.parentElement;
-    } else {
-      const divs = Array.from(sheet.children).filter((el) => el.tagName === 'DIV');
-      btnRow = divs[divs.length - 1];
-    }
-
-    if (btnRow) {
-      if (item.imgQuery && !btnRow.querySelector('[data-v23-imgbtn]')) {
-        const imgBtn = document.createElement('a');
-        imgBtn.className = 'btn';
-        imgBtn.setAttribute('data-v23-imgbtn', '1');
-        imgBtn.href = 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(item.imgQuery);
-        imgBtn.target = '_blank';
-        imgBtn.rel = 'noopener noreferrer';
-        imgBtn.textContent = '구글 이미지 더보기 ↗';
-        btnRow.appendChild(imgBtn);
-      }
-      if (item.officialUrl && !btnRow.querySelector('[data-v23-offbtn]')) {
-        const offBtn = document.createElement('a');
-        offBtn.className = 'btn';
-        offBtn.setAttribute('data-v23-offbtn', '1');
-        offBtn.href = item.officialUrl;
-        offBtn.target = '_blank';
-        offBtn.rel = 'noopener noreferrer';
-        offBtn.textContent = '공식 사이트 ↗';
-        btnRow.appendChild(offBtn);
-      }
-    }
-  }
-
-  if (typeof document !== 'undefined' && typeof MutationObserver !== 'undefined') {
-    const startObs = () => {
-      const sheet = document.querySelector('.sheet');
-      if (!sheet) return;
-      const obs = new MutationObserver(() => {
-        delete sheet.dataset.v23Done;
-        enhanceV23Sheet(sheet);
-      });
-      obs.observe(sheet, { childList: true, subtree: false });
-    };
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', startObs);
-    } else {
-      startObs();
-    }
-  }
-
 // === V43_PATCH_START ===
 
   function v43MergeGallery(arr, mapObj) {
@@ -1355,11 +1009,11 @@
   v43MergeGallery(window.TIPS_DATA.restaurants, v43Din.restaurants);
   v43MergeGallery(window.TIPS_DATA.drivingCards, v43Din.drivingCards);
   v43MergeGallery(window.TIPS_DATA.safetyTips, v43Din.safetyTips);
-  window.TIPS_DATA.hotelInfo = [{"cat":"checkin","title":"🏨 2510호 체크인 · 층별 구조(1–6층) · 엘리베이터 키카드","badge":"3중 교차검증 · 24시간 프런트 808-922-0511","emblem":"체크인","hours":"체크인 16:00 / 체크아웃 11:00 (24시간 프런트)","fee":"객실 보증금 $100(신용카드 가승인) · 어메니티 피 $35+세금($41.55/박)","img":"https://assets.simpleviewinc.com/simpleview/image/upload/c_limit,q_75,w_1200/v1/crm/hawaii/Aston-Waikiki-Sunset_Exterior_Horz_6720x4480-large_CECE9802-2E13-4484-859DDA5C88182219_d8125f95-0274-44ca-80d2c26109d269ad.jpg","imgQuery":"Aston Waikiki Sunset Honolulu exterior lobby room","officialUrl":"https://www.hvcb.org/company-information/aston-waikiki-sunset/81458/","mapUrl":"https://www.google.com/maps/search/?api=1&query=Aston+Waikiki+Sunset+229+Paoakalani+Ave+Honolulu","review":"1층부터 5층까지 주차장과 건물 시설(로비·관리사무소·타월·미니마트)이 엘리베이터 홀을 중심으로 공존하는 복합 포디엄 구조입니다. 아래 층별 배치표와 체크인 순서만 보면 초보도 5분 만에 적응합니다!","bullets":["🏢 1–6층 실제 층별 구조(AOAO 공식 확인): 1층 로비·프런트·주차장1층 / 2층 주차장 / 3층 주차장·AOAO 관리사무소 / 4층 주차장·하우스키핑(타월 교환) / 5층 주차장·Sunset Mini Mart / 6층 수영장·BBQ·피트니스·라운지","🔑 키 2종류: ① 객실·엘리베이터·공용문용 키카드(또는 Fob) ② 주차장 게이트 카드(체크인 시 보증금 $100 별도 발급)","🛎️ 16시 전 도착 시: 1층 벨데스크에 캐리어 보관 후 쿠히오 비치·점심 식사 가능 (로비는 오픈에어·에어컨 없음)","🧹 중간 청소(공식 규정): 7박 이상 투숙 시 중간 청소 1회 제공 · 수건/휴지/커피는 프런트에 언제든 무료 요청"],"table":{"title":"호텔 초보용 체크인 · 엘리베이터 · 체크아웃 1→5단계","checkable":false,"headers":["단계","따라하기 순서","영어를 모를 때 보여줄 문장 / 주의"],"rows":[["1. 체크인 도착","차량은 먼저 1층 정문 앞 잠시 정차 → 1층 프런트(Front Desk)에서 여권 + 예약자 Visa 카드 + 예약확인서 제시","\"Check-in please. Room 2510.\" (※ 주차 게이트 카드 받기 전 주차장 먼저 진입 금지!)"],["2. 키·카드 수령","서명 후 ① 객실 키카드 ② 주차 게이트 카드(보증금 $100 환불 가능) ③ Wi-Fi·타월 안내 확인","\"Where do we get beach towels? 1st floor or 4th floor?\" (체크인 시 타월 데스크 꼭 확인!)"],["3. 엘리베이터 탑승","엘리베이터 안 버튼 옆 검은 센서(TAP)에 객실 키카드를 대고 → 숫자 [25] 누르기","※ 2–5층 주차장에서 엘리베이터 홀로 들어갈 때도 보안문에 키카드/Fob 태그 필요"],["4. 객실 문 열기","2510호 손잡이 위 센서에 키카드 대기 → 초록불+\"딸깍\" 소리 나면 3초 안에 손잡이 내리기","※ 문이 닫히면 자동 잠금! 잠깐 복도(쓰레기·세탁) 나갈 때도 키카드 필수 지참"],["5. 체크아웃(12/27)","11:00 전까지 방 정리·쓰레기 비우기 → 객실 키 + 주차 게이트 카드 + 비치타월 모두 프런트 반납","\"Check-out please, Room 2510. Here are the keys and parking card.\" (보증금 해제 확인)"]]},"details":["🛎️ [짐 보관 영어 한마디] 12/14 조기 도착·12/27 퇴실 후: \"Can you store our luggage for a few hours?\" (보관표 Claim Ticket 챙기기, 찾을 때 캐리어당 $1–$2 팁).","🧻 [수건·휴지·유아침대 요청] 객실 전화 [0]번 또는 프런트 제시: \"Room 2510. Could we get extra towels and toilet paper, please?\" / \"Could we request a Pack 'n Play and an electric kettle?\"","🔇 [정숙·금연 규정] 야간 정숙시간 22:00–09:00 · 전 객실 및 라나이 완전 금연(위반 시 $500+ 벌금).","🪟 [2026년 12월 건물 공식 공지] AOAO 일정상 **12/16–18 및 12/21–22 외벽 창문 청소(Window Cleaning)**가 예정되어 있으니 해당 날 외출 시 라나이 창문·커튼을 꼭 닫아두세요!"],"gallery":[{"src":"https://assets.simpleviewinc.com/simpleview/image/upload/c_limit,q_75,w_1200/v1/crm/hawaii/Aston-Waikiki-Sunset_Exterior_Horz_6720x4480-large_CECE9802-2E13-4484-859DDA5C88182219_d8125f95-0274-44ca-80d2c26109d269ad.jpg","cap":"파오아칼라니 애비뉴의 Aston Waikiki Sunset 외관"},{"src":"https://www.captaincookresorts.com/media/upload/buildings/WU/wu_aerialview2.webp","cap":"애스턴 와이키키 선셋 건물 전경 (항공 뷰)"},{"src":"https://astonwaikikisunset.honolulucityhotels.com/data/Images/OriginalPhoto/17749/1774907/1774907814/honolulu-aston-waikiki-sunset-image-2.JPEG","cap":"애스턴 와이키키 선셋 호텔 대표 전경"},{"src":"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiVoxco5J0KvLmpc3IHNx4t7u469lZhM2DkaV-MbeCjhiqmrG0PHT0Ek0aSPZJZXs8IXblmIFiC28iEcu5C0xSALhD8uQigbVtb1r1_BsV88aoQGf7EmzaS8P1ipw6obqXAm4-Fgdx9XTQ/s640/blogger-image-2125491966.jpg","cap":"1층 오픈에어 로비와 24시간 프런트 데스크"},{"src":"https://images.getaroom-cdn.com/image/upload/s--abFrwn5L--/c_limit,e_improve,fl_lossy.immutable_cache,h_940,q_auto:good,w_940/v1789411731/97147a9b2acad0449de48622707fdac86b6def56?_a=BACAEuEv&atc=e7cd1cfa","cap":"애스턴 와이키키 선셋 공식 외관 및 리조트 시설"},{"src":"https://images.trvl-media.com/lodging/1000000/10000/3500/3413/9994e5d0.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill","cap":"와이키키 중심가와 가까운 애스턴 와이키키 선셋"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Kalakaua_Avenue_(15625051226).jpg?width=800","cap":"도보 5분 거리 와이키키 메인 칼라카우아 애비뉴"}]},{"cat":"checkin","title":"🅿️ 무료 셀프 주차장(1–5층) 진입 · 주차 · 출차 초보 매뉴얼","badge":"2026.09~ 무료 · 높이 6ft · 전면 주차 필수!","emblem":"주차","hours":"24시간 입출차 가능 (1층–5층 총 5개 층 주차장)","fee":"공식 투숙객 1대 무료 (게이트 카드 보증금 $100 환불 · 미반납 시 차감)","img":"https://upload.wikimedia.org/wikipedia/commons/3/36/Mickey_Friends_Parking_Structure_Entrance_2014.JPG","imgQuery":"Aston Waikiki Sunset parking garage entrance Honolulu","mapUrl":"https://www.google.com/maps/search/?api=1&query=229+Paoakalani+Ave+Honolulu+HI+96815","review":"AOAO 공식 확인 결과 1층(Ground)–5층이 모두 주차장이며 각 층 엘리베이터 홀 쪽에 로비(1F)·관리사무소(3F)·하우스키핑(4F)·미니마트(5F)가 공존합니다. 첫 도착 시 종이 티켓을 뽑지 말고 반드시 프런트에서 게이트 카드부터 받으세요!","bullets":["🏢 주차장 정확한 층수: **1층(Ground)–5층 총 5개 층** (2026.09.01부터 공식 Aston 투숙객 1대 무료 · 선착순/만차 시 미보장)","🚨 [최중요 #1] 체크인 전 주차장에 먼저 들어가 **종이 티켓 뽑으면 무료 적용 불가!** → 반드시 1층 정문 잠시 정차 후 프런트에서 게이트 카드($100 보증금) 먼저 수령!","🚨 [최중요 #2] **전면 주차 필수(\"DO NOT BACK IN\")**: 2026년 10월 실제 투숙 후기에서도 후면 주차 시 벌금 티켓 발부·견인 경고 확인!","📏 높이 제한 **6ft (약 183cm)**: Hertz 중형 SUV(RAV4 등) 진입 가능 · 대형 SUV(Suburban/Tahoe 등)·미니밴 초과 차량 불가"],"table":{"title":"첫 도착부터 출차까지 1–5층 주차장 1→5단계","checkable":false,"headers":["단계","위치 / 행동","초보 실수 방지 팁 (교차검증)"],"rows":[["1. 첫 도착(정문 정차)","주차장 입구로 바로 들어가지 말고, 1층 정문 앞 하차 구역에 비상등 켜고 정차 → 1층 프런트에서 체크인하며 [주차 게이트 카드] 수령","※ 종이 티켓 뽑고 입차하면 무료 혜택이 적용되지 않고 요금이 청구됩니다(Aqua-Aston 공식 주의)!"],["2. 주차장 진입","주차장 입구 차단기 옆 리더기에 [주차 게이트 카드] 태그 → 차단바 열리면 진입 (1–5층 중 빈자리 탐색)","※ 경사로 커브가 좁으므로 10km/h 이하 서행!"],["3. 전면 주차(1–5층)","빈칸 찾아 **반드시 앞머리부터(전면 주차)** 흰 선 안에 똑바로 주차 (\"RESERVED\" 지정석·장애인 칸 금지)","🚨 \"No Backing-in / Do Not Back In\" 위반 시 실제 벌금 티켓 발부 사례 다수 확인!"],["4. 엘리베이터 이동","• 1층 주차: 키 없이 바로 엘리베이터 홀 이동 가능\n• 2–5층 주차: 엘리베이터 홀 보안문에 [객실 키카드/Fob] 태그 후 입장","※ 최초 도착 시 키 없이 2–5층에 대면 문이 안 열려 경사로로 1층까지 걸어 내려와야 합니다!"],["5. 출차(외출 시)","EXIT 표지 따라 1층 출구 차단기 정차 → 리더기에 [주차 게이트 카드] 태그 후 출차","※ 게이트 카드는 체크아웃 때 프런트 반납하면 보증금 $100 전액 환불!"]]},"details":["🗺️ [4층·5층 주차장과 시설 공존 이해] 4층에는 주차장 외에 엘리베이터 홀 쪽에 하우스키핑 오피스, 5층에는 주차장 외에 Sunset Mini Mart가 함께 배치되어 있습니다. 각 시설 방문은 2510호에서 엘리베이터를 타고 해당 층 버튼만 누르면 바로 연결됩니다.","🔒 [차량 내부 비우기] 실내 주차장이라도 가방·쇼핑백·귀중품은 차 안에 두지 말고 2510호로 모두 올려두세요."],"gallery":[{"src":"https://upload.wikimedia.org/wikipedia/commons/3/36/Mickey_Friends_Parking_Structure_Entrance_2014.JPG","cap":"미국 실내 주차타워 진입구 예시(6ft 높이 제한 확인)"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Hawaii_Waikiki_Building_(Waikiki_Galleria_Tower),_Kalakaua_Avenue,_Waikiki,_Honolulu,_HI_-_52273406064.jpg?width=800","cap":"와이키키 도심 콘도·주차 포디엄 건물 구조 참고"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/2021-10-11_17_06_00_View_east-southeast_from_the_Hyatt_Regency_Waikiki_parking_garage_in_Waikiki,_Honolulu,_Oahu,_Hawaii.jpg?width=800","cap":"와이키키 인근 호텔 주차타워 전경"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_Rav4_2020_Advance_Plus_4x4.jpg?width=800","cap":"6ft(183cm) 제한을 통과하는 중형 SUV 대표 차종"},{"src":"https://assets.simpleviewinc.com/simpleview/image/upload/c_limit,q_75,w_1200/v1/crm/hawaii/Aston-Waikiki-Sunset_Exterior_Horz_6720x4480-large_CECE9802-2E13-4484-859DDA5C88182219_d8125f95-0274-44ca-80d2c26109d269ad.jpg","cap":"Aston Waikiki Sunset 건물(1–5층이 복합 주차 포디엄)"}]},{"cat":"room","title":"🍳 2510호 풀키친 취사도구 · 가전 · 생활(3중 교차검증)","badge":"밥솥 O · 식기세척기 X · 전기포트 요청","emblem":"풀키친","hours":"2510호 객실 내 상시 이용","fee":"비품 무료 · 전기포트·믹서기·Pack 'n Play 프런트 요청","img":"https://images.trvl-media.com/lodging/96000000/96000000/95993700/95993699/f178d2ad.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill","imgQuery":"Aston Waikiki Sunset 1 bedroom full kitchen condo","review":"3명의 독립 검증으로 Aston 공식 1-Bedroom 스위트의 실제 구비 품목과 미구비·요청 품목을 정확히 구분했습니다. 밥솥·냉장고(제빙기)·오븐·전자레인지가 완비되어 장기 투숙 가족에게 최고입니다.","bullets":["✅ [확실히 기본 구비] 풀사이즈 냉장·냉동고(제빙기), 4구 전기레인지+오븐, 전자레인지, **전기밥솥(Rice Cooker)**, 커피메이커, 토스터, 냄비·프라이팬·접시·커틀러리·식칼·키친타월","❌ [확실히 없음] **식기세척기(Dishwasher) 없음** · 일반 아기침대(Crib) 없음 → 접이식 **Pack 'n Play만 요청 시 제공**","📞 [프런트 요청 / 호실별 상이] **전기포트(Electric Kettle)** & **믹서기(Blender)**는 요청 시 제공 · 주방세제/스펀지·음식물분쇄기(Disposal)·라나이 AC 센서는 호실별 상이(수세미·소용량 세제 지참 추천)","🗑️ [쓰레기 슈트] 25층 복도 끝 세탁실 옆 [TRASH] 문 열어 묶은 봉투만 투입 (유리병·피자박스 금지) · 중앙냉방(거실+침실 온도조절기 1개)"],"table":{"title":"미국 콘도 주방 가전 · 분쇄기 · 쓰레기 · 금고 사용법","checkable":false,"headers":["기기 / 항목","실제 유무 & 사용 순서","초보 주의사항"],"rows":[["전기레인지 · 오븐\n(Stove / Oven)","✅ 기본 구비 (상판 코일/글래스는 호실별 상이)\n• 오븐: [BAKE] → 화씨(℉) → [START]\n  (350℉=175℃ / 400℉=205℃ / 425℉=220℃)","• 요리 시 환풍기(FAN) 켜기(화재경보기 예방)\n• 끄고도 상판이 뜨거우니 아이 손 주의"],["전기밥솥\n(Rice Cooker)","✅ 기본 구비 (공식 확인)\n• 쌀+물 맞추고 레버를 [COOK]으로 내리면 취사 → 완료 시 [WARM] 자동 전환","• 10분 뜸 들인 뒤 코드 뽑기"],["싱크대 분쇄기\n(Garbage Disposal)","⚠️ 호실별 상이(설치 시 사용법)\n① **찬물** 틀기 → ② 벽 스위치 켜기 → ③ 작은 찌꺼기만 흘려보내기 → ④ 끄고 물 5초 더 틀기","🚨 뼈·과일 껍질(망고/바나나/파인애플)·달걀 껍데기·기름 절대 투입 금지! (일반 쓰레기로)"],["에어컨 & 라나이\n(Central AC)","✅ 중앙냉방(객실 전체 온도조절기 1개)\n• 라나이 문 열림 감지 센서가 있는 호실은 문이 열리면 에어컨 자동 차단됨","• 냉방 안 되면 라나이 문이 끝까지 잠겼는지 확인!\n• 25층 고층이므로 라나이 보조 잠금 필수(아이 안전)"],["복도 쓰레기 슈트\n& 객실 금고","• 쓰레기: 25층 복도 끝 [TRASH] 금속 슈트에 묶은 봉투만 투입\n• 객실 금고: 어메니티 피 포함(비밀번호/열쇠 방식은 객실 내 안내 확인)","• 유리병·큰 박스는 슈트 옆 바닥/분리수거함 이용\n• 체크아웃 전 금고 안 여권·지갑 꼭 확인!"]]},"details":["🧴 [한국에서 챙기면 편한 주방 소품] 식기세척기가 없고 주방세제·스펀지 보충 여부는 호실별 상이하므로, 일회용 수세미 몇 장·소용량 주방세제·지퍼백·주방가위를 챙겨가면 매일 과일·아침 준비가 훨씬 수월합니다.","🔌 [110V 전압] 스마트폰·노트북 충전기(100–240V 프리볼트)는 11자 변환 어댑터만 끼워 사용 가능. 한국 고출력 드라이기/고데기는 사용 불가(객실 드라이기 비치)."],"gallery":[{"src":"https://images.trvl-media.com/lodging/96000000/96000000/95993700/95993699/f178d2ad.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill","cap":"전자레인지·오븐·싱크대·커피메이커가 구비된 풀키친"},{"src":"https://pictures.escapia.com/CaptCook/259300/5695270424.jpg","cap":"와이키키 선셋 25층(2514호) 실제 라나이·다이아몬드 헤드 전망"},{"src":"https://a0.muscache.com/im/pictures/09f2b1e7-24d2-440d-b887-925bfee79e7d.jpg?im_w=720","cap":"와이키키 선셋 1-Bedroom 콘도 거실·식탁 실내"},{"src":"https://a0.muscache.com/im/pictures/ae6fad98-6c13-4f2d-9c49-50789a395440.jpg?im_w=720","cap":"와이키키 선셋 고층 리모델링 콘도 실내 및 전망"},{"src":"https://images.trvl-media.com/lodging/96000000/96000000/95993700/95993699/386a6132.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill","cap":"소파베드와 식탁이 있는 1-Bedroom 거실"},{"src":"https://upload.wikimedia.org/wikipedia/commons/6/62/Apartment_Kitchen_with_Sink_and_Oven.jpg","cap":"미국식 콘도 풀키친(싱크대·오븐·스토브·전자레인지) 구조"},{"src":"https://www.nz.kayak.com/rimg/himg/bc/30/d0/ice-35536-0fd056-839033.jpg?width=836&height=607&crop=true","cap":"아침 커피와 간식을 즐기기 좋은 프라이빗 라나이"},{"src":"https://cf.bstatic.com/xdata/images/hotel/max1024x768/903261274.jpg?k=ec2e29196e668a3c62eb6ecf281a5ed94c175cd2d804f12c2c1b0397f6cda320&o=","cap":"아일랜드 바와 넓은 주방·거실 동선"}]},{"cat":"room","title":"🎟️ 어메니티 피($35+세금) 무료 입장 혜택 (비숍·HoMA)","badge":"4인 가족 약 $85–$95 절약 · 2026 검증","emblem":"무료혜택","hours":"투숙 기간 중 객실 키카드 제시 시 적용","fee":"어메니티 피 $35+세금($41.55/박) 포함 혜택","img":"https://commons.wikimedia.org/wiki/Special:FilePath/Bishop_Museum_exterior.jpg?width=800","imgQuery":"Bishop Museum Honolulu Museum of Art Aston Waikiki Sunset","review":"하와이 관광청(HVCB) 2026–2027 공식 오퍼와 예약 사이트 3중 검증 완료! 매표소에서 Aston Waikiki Sunset 객실 키카드만 보여주면 성인 1명 + 자녀 2명이 무료라 바로 $85–$95를 아낄 수 있습니다.","bullets":["🏛️ 비숍 박물관(Bishop Museum): 객실 키 제시 시 **성인 1인 + 만 17세 미만 자녀 무료** (성인 1명분만 결제!)","🎨 호놀룰루 미술관(HoMA): 객실 키 제시 시 **성인 1인 + 만 18세 미만 자녀 무료** (성인 1명분만 결제!)","📶 기타 포함 혜택: 객실 Wi-Fi, 수영장·비치타월, 객실 금고, 커피·티 패킷 보충, 시내 전화, 무료 셀프 주차(2026.09~)","📅 휴관일 주의: 비숍 박물관 12/24–25 휴관 / 호놀룰루 미술관 매주 월·화요일 및 12/25 휴관"],"table":{"title":"박물관·미술관 무료 입장 1→4단계 현장 사용법","checkable":false,"headers":["단계","어떻게 쓰나요?","영어를 모를 때 보여줄 문장"],"rows":[["1. 체크인 시 확인","1층 프런트에서 객실 키카드 제시 방식 및 성인 1인 무료 규정 재확인","\"Do we just show our room key for free admission to Bishop Museum and HoMA?\""],["2. 출발 시 지참","Aston Waikiki Sunset 객실 키카드(호텔명 적힌 키 홀더 포함) + 여권/신분증 지참","※ 공식 규정은 객실당 성인 1명+자녀 무료(나머지 성인 1명분만 결제)"],["3. 매표소 제시","매표소(Ticket Counter)에서 키카드 보여주며 성인 2명 + 아이 2명(5·2세)이라고 안내","\"We are staying at Aston Waikiki Sunset. Free admission for 1 adult and kids, please.\""],["4. 절약 확인","성인 1인 + 자녀 2인 무료 적용 → 성인 1인분만 카드 결제!","비숍(약 $60–$70 절약) + HoMA($25 절약) = 총 $85–$95 절약!"]]},"details":["🦕 [비숍 박물관] 하와이안 홀(거대 향유고래) + 사이언스 어드벤처 센터(화산 체험) + 플라네타리움까지 만 5세 연석이가 정말 좋아하는 실내 명소입니다.","🌿 [호놀룰루 미술관] 야외 중정(Courtyard) 정원과 분수대가 한적해 유모차 산책에 좋습니다."],"gallery":[{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Bishop_Museum_exterior.jpg?width=800","cap":"숙소 키로 무료 혜택 받는 비숍 박물관 본관"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Bishop_Museum_-_Hawaiian_Hall_(22471241648).jpg?width=800","cap":"비숍 박물관 하와이안 홀 거대 향유고래 전시"},{"src":"https://live.staticflickr.com/5628/22268425673_bb373f0b11_o.jpg","cap":"비숍 박물관 하와이안 홀 3층 목조 갤러리 전경"},{"src":"https://upload.wikimedia.org/wikipedia/commons/9/91/Hawaiian_Hall_-_heiau_recreation_in_miniature.jpg","cap":"비숍 박물관 하와이안 홀 헤이아우 미니어처 전시"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Bishop_Museum_Planetarium_(22701536840).jpg?width=800","cap":"비숍 박물관 플라네타리움 지구 영상 구체"},{"src":"https://upload.wikimedia.org/wikipedia/commons/4/47/Richard_T._Mamiya_Science_Adventure_Center_interior.jpg","cap":"비숍 박물관 사이언스 어드벤처 센터(어린이 체험관)"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Honolulu_Museum_of_Art_-_entrance_veranda.JPG?width=800","cap":"숙소 키로 무료 혜택 받는 호놀룰루 미술관 입구"},{"src":"https://upload.wikimedia.org/wikipedia/commons/1/12/Rain_at_the_Honolulu_Museum_of_Art.jpg","cap":"호놀룰루 미술관 고요한 중정(Courtyard) 풍경"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Fountain_in_Honolulu_Museum_of_Art_designed_by_John_Hara,_c._1973.JPG?width=800","cap":"호놀룰루 미술관 중정 분수대"}]},{"cat":"amenity","title":"🧺 각 층 세탁실(25층) · WASH 앱 & 동전 버튼별 설명서","badge":"복도 끝 세탁기1·건조기1 · WASH앱/동전","emblem":"세탁실","hours":"07:00–21:00 (아침 개방 직후 혼잡 · 22시 이후 금지)","fee":"최근 후기 기준 회당 $1.75–$4 (기기 표시 금액 현장 확인)","img":"https://upload.wikimedia.org/wikipedia/commons/a/a5/Laundry_room_in_apartment_building.png","imgQuery":"coin operated hotel laundry room washer dryer USA","review":"전 객실 층 복도 끝에 세탁기 1대·건조기 1대가 있어 25층에서 바로 빨래할 수 있습니다! 최근 WASH-Connect 앱과 25센트 쿼터 동전이 병행(또는 층별 혼재)되므로 첫날 25층 세탁실 결제 방식을 눈으로 한 번 확인해 두세요.","bullets":["📍 위치: 2510호 나와서 25층 복도 끝 [LAUNDRY] 문 (전 객실 층마다 세탁기 1대 · 건조기 1대 선착순)","💰 결제 방식(3중 검증): **WASH-Connect 앱(신용카드, Visa OK / JCB 불가 후기)** 또는 **25센트 쿼터(Quarter) 동전** 병행","💵 최근 요금(출처별 상이): 2024–2026년 5월 동전 후기는 회당 $1.75, 최근 WASH 앱 호스트 안내는 $3–$4까지 상이 → **기기 화면 표시 금액 확인!**","🫧 세제 & 동전 교환: 객실에 세제 없음(캡슐 세제 지참 또는 **5층 Sunset Mini Mart** 구매) · 동전 교환은 **1층 프런트 데스크**"],"table":{"title":"영어 몰라도 바로 누르는 세탁기·건조기 버튼 대조표","checkable":false,"headers":["영어 버튼 / 표시","한글 뜻","추천 선택 (가족 여행 기준)"],"rows":[["COLD / WARM / HOT","찬물 / 미지근 / 뜨거운물","기본 [COLD] 또는 [WARM] (수영복·아이 옷 수축 방지!)"],["NORMAL / COLORS","일반 세탁 / 색깔 옷","평상복·수건·수영복 대부분 [NORMAL] 선택"],["DELICATES / GENTLE","섬세·약한 세탁","래시가드·얇은 유아 면옷·기능성 의류 추천"],["WASH-Connect / QR","모바일 앱 결제","앱 설치 후 Visa 카드 충전 → 기기 번호/QR 선택 → 앱에서 남은 시간·완료 알림 확인!"],["INSERT COINS","25센트 동전 투입","25센트(Quarter)를 화면 금액이 $0.00 될 때까지 넣기 (1층 프런트에서 지폐→쿼터 교환)"],["START / PUSH TO START","시작 버튼","문 꼭 닫고 결제 완료 후 [START] 꾹 누르기"],["CLEAN LINT FILTER","먼지 거름망 청소","★ 건조기 쓰기 전 문 안쪽 망을 빼서 이전 먼지 손으로 떼어내기(화재 예방·건조력↑)"],["HIGH / MEDIUM / LOW HEAT","건조 온도(고온/중온/저온)","수건·면티 [MEDIUM], 아이 옷·수영복 [LOW] (HIGH는 옷 줄어듦 주의!)"]]},"details":["🫧 [세탁기 1→6단계] ① 옷은 통의 70%만 넣기 ② 캡슐 세제는 옷 맨 아래 넣기(액체/가루는 위칸 `DETERGENT`) ③ 문 \"딸깍\" 닫기 ④ 코스(`COLD/WARM` + `NORMAL`) 선택 ⑤ WASH 앱 결제 또는 25센트 동전 투입 ⑥ `START` 누르고 물 들어오는 소리 확인 → 폰 타이머 설정!","🔥 [건조기 1→6단계] ① 문 열고 **먼지망(Lint Filter)** 꺼내 먼지 털고 다시 끼우기 ② 젖은 빨래 넣기 ③ 문 꽉 닫기 ④ 온도(`MEDIUM` 또는 아이옷 `LOW`) 선택 ⑤ 결제 ⑥ `START` 누르고 통 회전 확인!","🪙 [동전 교환 영어 한마디] 1층 프런트에 지폐($5/$10) 보여주며: \"Could I change this into quarters for the laundry room, please?\"","⚠️ [25층 기계가 사용 중이면?] 24층·26층 복도 끝 세탁실도 똑같이 이용 가능합니다(객실 키카드 꼭 챙겨서 이동!)."],"gallery":[{"src":"https://upload.wikimedia.org/wikipedia/commons/a/a5/Laundry_room_in_apartment_building.png","cap":"미국 콘도 각 층 공용 세탁실(세탁기·건조기) 구조"},{"src":"https://upload.wikimedia.org/wikipedia/commons/0/0f/Dexter_C-Series_T-600_coin-op_washing_machine.jpg","cap":"미국식 코인·앱 겸용 공용 세탁기"},{"src":"https://upload.wikimedia.org/wikipedia/commons/5/5a/Coin-operated_washing_machines_in_Seven_Dials_Launderette_%26_Dry_Cleaners%2C_Brighton.jpg","cap":"셀프 세탁실 세탁기 조작 패널 참고"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/American_Dryer_Corp._laundromat_dryer.JPG?width=800","cap":"미국식 대형 공용 건조기(사용 전 먼지망 청소 필수)"}]},{"cat":"amenity","title":"🏖️ 비치타월 대여(1F/4F 확인) & 5층 Sunset Mini Mart","badge":"타월 어메니티 포함 · 5층 마트 08–20시","emblem":"타월·마트","hours":"5층 Sunset Mini Mart 매일 08:00–20:00 (구글맵·Waze 확인)","fee":"비치타월 어메니티 피 포함 무료 대여 (체크아웃 전 반드시 반납)","img":"https://upload.wikimedia.org/wikipedia/commons/6/69/Beach_Towels_%2822797900078%29.jpg","imgQuery":"hotel beach towels Waikiki mini mart ABC store","review":"비치타월은 어메니티 피에 포함되어 무료로 빌려 쓸 수 있습니다(2025년 후기상 1층 프런트 수령과 4층 하우스키핑 교환 사례가 모두 있어 체크인 시 위치 확인 필수!). 5층 Sunset Mini Mart는 25층에서 엘리베이터로 1분 컷입니다.","bullets":["🏖️ 비치타월 수령·교환(교차검증): 어메니티 피 포함 무료! **2025년 후기상 1층 프런트 수령(12월)과 4층 하우스키핑 교환(8월)이 혼재** → 체크인 시 프런트에서 정확한 층·시간·반납 규정 확인!","🏪 **5층 Sunset Mini Mart Inc** (`Apt 5`, 808-922-8806): **매일 08:00–20:00** (구글맵·Waze·하와이 주 보건부 5층 등록 확인!)","🛒 5층 마트 판매 품목: 음료, 스낵, 라면, **세탁 세제**, 일용잡화, 모자, 기념품, 비치 용품 대여 · 신용/체크카드 결제 가능 · 인근 복도 ATM 있음","🚶 대량 장보기: 5층 마트는 비상·소량용으로 쓰고, 생수 묶음·과일은 도보 3분 ABC 스토어나 차로 5–10분 세이프웨이·돈키호테·코스트코가 저렴"],"table":{"title":"비치타월 대여·교환 & 5층 미니마트 1→4단계","checkable":false,"headers":["단계","어디서 · 어떻게 하나요?","영어를 모를 때 보여줄 문장 / 팁"],"rows":[["1. 타월 위치 확인","체크인할 때 1층 프런트에서 \"비치타월은 1층에서 받나요, 4층인가요? 반납 마감 시간은요?\" 확인","\"Where do we get and return beach towels? 1st floor or 4th floor?\""],["2. 타월 수령·교환","안내받은 데스크(1층 또는 4층)에 객실 키카드 제시 → 4장 수령 · 모래 묻은 타월은 털어서 새 타월로 교환","\"Room 2510. May I get 4 fresh beach towels, please?\" (객실 흰 욕실 수건 해변 반출 금지!)"],["3. 타월 반납","12/27 체크아웃 전날 저녁까지 모두 반납하고 반납 기록 확인(미반납 분실 청구 예방)","\"Returning 4 beach towels for Room 2510.\""],["4. 5층 미니마트","엘리베이터 [5]층 하차 → Sunset Mini Mart(08:00–20:00)에서 물건 고르고 Visa 카드 탭(Tap) 결제","※ 하와이 주 봉투 유료($0.15)이므로 에코백 챙겨 내려가면 편리!"]]},"details":["🏖️ [모래 씻고 들어오기] 쿠히오 비치에서 돌아올 때 건물 밖/6층 임시 야외 샤워기에서 발과 장난감 모래를 털고 들어오면 2510호 바닥과 세탁기가 훨씬 쾌적합니다."],"gallery":[{"src":"https://upload.wikimedia.org/wikipedia/commons/6/69/Beach_Towels_%2822797900078%29.jpg","cap":"해변·수영장용 대형 비치타월(어메니티 피 포함 무료)"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/HSY-_Folded_Towels.jpg?width=800","cap":"깨끗하게 접혀 제공되는 호텔 대여 타월"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Kuhio_Beach_Park.jpg?width=800","cap":"비치타월 챙겨 도보 5분이면 닿는 쿠히오 비치"},{"src":"https://live.staticflickr.com/7272/7448634238_0872e3f244_o.jpg","cap":"도보 3분 거리의 와이키키 ABC 스토어"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Abc_stores_hawaii_honolulu_2012.jpg?width=800","cap":"와이키키 인근 편의점·미니마트 입구 참고"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Honolulu_Zoo.jpg?width=800","cap":"숙소에서 유모차 도보 7분 거리의 호놀룰루 동물원"}]},{"cat":"deck6","title":"🔥 6층 무료 가스 BBQ 그릴 1→7단계 안전 점화·굽기 매뉴얼","badge":"6층 레크리에이션 데크 · 무료 · 매일 청소","emblem":"BBQ","hours":"09:00–21:00 (2026년 12월 공사 중에도 정상 개방!)","fee":"투숙객 무료 (※ 일부 안내 예약 언급 → 첫날 프런트 선착순 여부 확인)","img":"https://upload.wikimedia.org/wikipedia/commons/c/c4/Propane_Gas_Grill.jpg","imgQuery":"Aston Waikiki Sunset 6th floor BBQ grill picnic area","review":"AOAO 공식 개편으로 옛 테니스장 자리가 인조잔디 라운지·신규 BBQ 구역으로 업그레이드되었습니다! 미국식 가스 그릴을 처음 써봐도 \"뚜껑 활짝 열기 → 가스 열기 → 돌리고 점화\" 3원칙만 지키면 안전하고 맛있게 구워 드실 수 있어요.","bullets":["📍 위치: 엘리베이터 [6]층 레크리에이션 데크 야외 피크닉 테이블 & 가스 BBQ 구역 (매일 직원 청소 · 12월 공사 중 정상 개방)","📋 예약 여부(교차검증): 대다수 투숙객 후기는 무료 선착순이나 일부 여행사 안내에 예약 언급 있음 → 체크인 시 프런트에 선착순/예약 여부 10초 확인!","🎒 2510호에서 챙길 준비물: 고기·채소 + 집게·가위(주방) + 쿠킹호일(마트 구매) + 키친타월 + 접시 + 쓰레기봉투","🔥 핵심 안전 규칙 #1: **불 붙이기 전 반드시 그릴 뚜껑(LID)을 끝까지 활짝 열기!** (닫고 가스 열면 가스 고임 위험)"],"table":{"title":"처음 해보는 미국 가스 BBQ 그릴 1→7단계 안전 순서표","checkable":false,"headers":["단계","따라하기 행동","안전 주의 / 영어 표시"],"rows":[["1단계: 뚜껑 활짝 열기","가장 먼저 그릴 금속 뚜껑(LID)을 끝까지 활짝 열어 고정하기","🚨 뚜껑 닫힌 상태에서 가스 밸브/노브 열기 절대 금지!"],["2단계: 가스 밸브·타이머","그릴 옆 기둥/하단에 가스 타이머(0–60분)나 메인 밸브가 있으면 시계 방향으로 열어두기","※ 기기별 방식이 다르므로 옆 표지판 그림 한 번 확인!"],["3단계: 불 켜기(점화)","버너 다이얼(Knob)을 꾹 누른 채 [HIGH / LITE]로 돌리고, 옆 [IGNITE / SPARK] 버튼을 \"딸깍\" 3–5번 눌러 점화","※ 5초 안에 불 안 붙으면 [OFF]로 돌리고 1분 기다렸다(가스 빠진 뒤) 재시도!"],["4단계: 예열 & 호일 깔기","파란 불꽃 확인 → 3–5분 예열 후 중불([MED]). 두꺼운 쿠킹호일을 석쇠 위에 깔고 구멍 몇 개 뚫으면 청소 0!","※ 양념 고기·삼겹살 기름이 불에 떨어지면 불길이 커지니 호일 위에서 굽기"],["5단계: 굽기 & 식사","뚜껑을 살짝 닫아두면 두꺼운 스테이크·옥수수 속까지 촉촉! 옆 피크닉 테이블에서 바로 식사","👶 만 5·2세 아이는 뜨거운 그릴 본체에서 최소 1.5m 떨어져 테이블 착석"],["6단계: 불 끄기(필수!)","끝나면 ① 모든 버너 다이얼을 [OFF]로 딱 맞게 잠그기 ② 불꽃 완전 소등 확인 ③ 가스 타이머/밸브도 [OFF]","🚨 다이얼이 살짝 덜 닫히면 가스가 샙니다! 손으로 한 번 더 꽉 잠겼는지 확인"],["7단계: 정리 & 수칙","식은 호일은 접어 쓰레기통에 버리고 테이블 정리 (투숙객 전용 · 무단 파티 금지 벌금 $500+ · 21시 전 마감)","※ 정숙시간 22:00–09:00 준수"]]},"details":["🥩 [최고 가성비 조합] 코스트코/돈키호테 립아이 스테이크 + 새우 + 소시지(아이용) + 옥수수 + 파인애플 + 2510호 밥솥에 지은 흰쌀밥을 냄비째 들고 내려가면 $40–$50로 4인 가족 최고의 만찬 완성!","🔥 [기름 불이 갑자기 커졌을 때] 절대 물 붓지 말고, 고기를 불 없는 쪽으로 옮긴 뒤 버너를 `LOW`/`OFF`로 줄이고 뚜껑을 닫으면 산소가 차단되어 10초 안에 꺼집니다.","🗣️ [프런트 확인 영어 한마디] \"Do we need a reservation for the 6th floor BBQ grills, or is it first-come, first-served?\""],"gallery":[{"src":"https://upload.wikimedia.org/wikipedia/commons/c/c4/Propane_Gas_Grill.jpg","cap":"미국 야외 가스 BBQ 그릴 구조 참고"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Outdoor_cooking_area_with_a_barbecue_grill_and_tables_for_gathering_in_a_backyard_setting.jpg?width=800","cap":"야외 BBQ 그릴과 가족 피크닉 테이블 공간"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Roy_Wilkins_Park_td_(2019-06-21)_049_-_Picnic_Area.jpg?width=800","cap":"여럿이 둘러앉아 식사하는 야외 피크닉 테이블"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Rib-Eye-Steak_auf_Grillplatte.jpg?width=800","cap":"그릴 위에서 구워지는 립아이 스테이크"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Grilled_Shrimp_Skewers.jpg?width=800","cap":"바비큐 그릴에 구운 마늘 새우 꼬치"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Grilled_Corn_(Unsplash).jpg?width=800","cap":"아이들이 좋아하는 달콤한 구운 통옥수수"}]},{"cat":"deck6","title":"🏊 6층 온수 수영장 · 피트니스 · 라운지 (+ 12월 공사 필독)","badge":"수영장 정상 개방 · 6층 화장실/사우나 폐쇄 주의!","emblem":"6층데크","hours":"수영장·라운지 09:00–21:00 / 피트니스(키카드·Fob 입장)","fee":"전 시설 투숙객 무료 (※ 옛 테니스장→인조잔디 라운지 전환)","img":"https://lqezfwqppkvnkrkdmtyi.supabase.co/storage/v1/object/public/photos/SUN/pool-overview.jpg","imgQuery":"Aston Waikiki Sunset 6th floor pool deck hospitality lounge","review":"2026년 12월 말까지 6층 리노베이션이 진행 중이지만 **수영장·BBQ·피트니스·호스피탈리티 라운지·임시 야외 샤워기는 모두 정상 개방**됩니다! 단, 6층 화장실·사우나 폐쇄와 12월 외벽 창문 청소 일정만 꼭 챙겨두세요.","bullets":["🏊 **6층 야외 온수 수영장(09:00–21:00)**: 무료 선베드·임시 야외 샤워기 정상 운영 · 인명구조원 없으므로 부모 상시 동반 필수!","🚧 **[2026년 12월 리노베이션 — 3중 검증]**: 12월 말까지 평일(월–금) 08:00–17:00 공사 진행 → **6층 남·여 화장실 및 내부 부속 사우나 폐쇄!**","🚻 **[대체 화장실 공식 안내]**: 6층 이용 중 화장실은 **1층 프런트 데스크 뒤편 로비 화장실** 또는 **2510호 객실 화장실** 이용! (물놀이 전 꼭 다녀오기)","🌿 **6층 기타 시설**: 인조잔디 라운지(옛 테니스장 개편, AOAO 공식 확인) · 피트니스 센터(키카드/Fob 또는 프런트 보증금 키) · **호스피탈리티 라운지(09:00–21:00, Wi-Fi·TV)**"],"table":{"title":"6층 레크리에이션 데크 2026년 12월 최신 운영 현황표","checkable":false,"headers":["시설 (전부 6층)","2026년 12월 운영 현황","이용 규칙 & 아이(5·2세) 팁"],"rows":[["야외 온수 수영장\n& 임시 야외 샤워","✅ 정상 개방 (09:00–21:00)","• 인명구조원 없음 → 만 5·2세 암링/구명조끼 착용 & 어른 밀착 동반\n• 유리병·음식물 입수 금지, 다이빙 금지"],["6층 남·여 화장실\n& 부속 사우나","❌ 공사 폐쇄 (10/26–12월 말)","• 만 5·2세 아이들은 6층 내려오기 직전 2510호 화장실 먼저!\n• 급할 땐 엘리베이터로 **1층 프런트 뒤 로비 화장실** 이용"],["피트니스 센터","✅ 정상 개방 (키/Fob 입장)","• 운동화 착용 필수 · 안전상 어린이 출입 제한\n• 문이 안 열리면 프런트에 피트니스 출입 키 문의"],["인조잔디 라운지\n(구 테니스장)","✅ AOAO 공식 개편 완료","• 기존 테니스장은 인조잔디(Turf) 라운지·신규 BBQ 구역으로 전환됨\n• 아이들이 가볍게 쉬거나 석양 보기 좋음"],["호스피탈리티 라운지","✅ 정상 개방 (09:00–21:00)","• 12/27 체크아웃(11:00) 후 공항 출발 전까지 에어컨 아래 소파·TV·Wi-Fi 휴식"]]},"details":["☀️ [12월 수영장 베스트 시간대] 오후 13:30–16:30이 햇살이 가장 따뜻합니다. 해 진 뒤(17:45 이후)에는 바람이 서늘하니 비치타월로 바로 감싸주세요.","🚿 [물놀이 후 복귀 규칙] 젖은 수영복 그대로 엘리베이터를 타면 바닥이 미끄러워 위험합니다. 물기를 닦고 겉옷과 슬리퍼를 신은 뒤 엘리베이터를 타세요.","🪟 [12월 건물 일정 추가] 평일 6층 공사 소음은 25층 고층 객실에는 영향이 거의 없으며, 주말(토·일)은 미시공입니다. 단, **12/16–18 및 12/21–22 외벽 창문 청소** 예정일을 참고하세요."],"gallery":[{"src":"https://lqezfwqppkvnkrkdmtyi.supabase.co/storage/v1/object/public/photos/SUN/pool-overview.jpg","cap":"애스턴 와이키키 선셋 6층 야외 온수 수영장 실제 전경"},{"src":"https://cf.bstatic.com/xdata/images/hotel/max1024x768/911224788.jpg?k=eed73b1f5f5314ca869c40815eac60f78454e9a6fd13cb2e1fb187e162a9cc89&o=","cap":"6층 레크리에이션 데크 수영장과 선베드"},{"src":"https://upload.wikimedia.org/wikipedia/commons/8/80/Swimming_pool_at_Sematan_Palm_Beach_Resort.jpg","cap":"야자수와 야외 리조트 수영장 분위기 참고"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Waikiki_Beach_sunset.jpg?width=800","cap":"6층 수영·BBQ 후 감상하는 와이키키 석양"}]}];
+  window.TIPS_DATA.hotelInfo = [{"cat":"checkin","title":"🏨 2510호 체크인 · 층별 구조(1–6층) · 엘리베이터 키카드","badge":"3중 교차검증 · 24시간 프런트 808-922-0511","emblem":"체크인","hours":"체크인 16:00 / 체크아웃 11:00 (24시간 프런트)","fee":"객실 보증금 $100(신용카드 가승인) · 어메니티 피 $35+세금($41.55/박)","img":"https://assets.simpleviewinc.com/simpleview/image/upload/c_limit,q_75,w_1200/v1/crm/hawaii/Aston-Waikiki-Sunset_Exterior_Horz_6720x4480-large_CECE9802-2E13-4484-859DDA5C88182219_d8125f95-0274-44ca-80d2c26109d269ad.jpg","imgQuery":"Aston Waikiki Sunset Honolulu exterior lobby room","officialUrl":"https://www.hvcb.org/company-information/aston-waikiki-sunset/81458/","mapUrl":"https://www.google.com/maps/search/?api=1&query=Aston+Waikiki+Sunset+229+Paoakalani+Ave+Honolulu","review":"1층부터 5층까지 주차장과 건물 시설(로비·관리사무소·타월·미니마트)이 엘리베이터 홀을 중심으로 공존하는 복합 포디엄 구조입니다. 아래 층별 배치표와 체크인 순서만 보면 초보도 5분 만에 적응합니다!","bullets":["🏢 1–6층 실제 층별 구조(AOAO 공식 확인): 1층 로비·프런트·주차장1층 / 2층 주차장 / 3층 주차장·AOAO 관리사무소 / 4층 주차장·하우스키핑(타월 교환) / 5층 주차장·Sunset Mini Mart / 6층 수영장·BBQ·피트니스·라운지","🔑 키 2종류: ① 객실·엘리베이터·공용문용 키카드(또는 Fob) ② 주차장 게이트 카드(체크인 시 보증금 $100 별도 발급)","🛎️ 16시 전 도착 시: 1층 벨데스크에 캐리어 보관 후 쿠히오 비치·점심 식사 가능 (로비는 오픈에어·에어컨 없음)","🧹 중간 청소(공식 규정): 7박 이상 투숙 시 중간 청소 1회 제공 · 수건/휴지/커피는 프런트에 언제든 무료 요청"],"table":{"title":"호텔 초보용 체크인 · 엘리베이터 · 체크아웃 1→5단계","checkable":false,"headers":["단계","따라하기 순서","영어를 모를 때 보여줄 문장 / 주의"],"rows":[["1. 체크인 도착","차량은 먼저 1층 정문 앞 잠시 정차 → 1층 프런트(Front Desk)에서 여권 + 예약자 Visa 카드 + 예약확인서 제시","\"Check-in please. Room 2510.\" (※ 주차 게이트 카드 받기 전 주차장 먼저 진입 금지!)"],["2. 키·카드 수령","서명 후 ① 객실 키카드 ② 주차 게이트 카드(보증금 $100 환불 가능) ③ Wi-Fi·타월 안내 확인","\"Where do we get beach towels? 1st floor or 4th floor?\" (체크인 시 타월 데스크 꼭 확인!)"],["3. 엘리베이터 탑승","엘리베이터 안 버튼 옆 검은 센서(TAP)에 객실 키카드를 대고 → 숫자 [25] 누르기","※ 2–5층 주차장에서 엘리베이터 홀로 들어갈 때도 보안문에 키카드/Fob 태그 필요"],["4. 객실 문 열기","2510호 손잡이 위 센서에 키카드 대기 → 초록불+\"딸깍\" 소리 나면 3초 안에 손잡이 내리기","※ 문이 닫히면 자동 잠금! 잠깐 복도(쓰레기·세탁) 나갈 때도 키카드 필수 지참"],["5. 체크아웃(12/27)","11:00 전까지 방 정리·쓰레기 비우기 → 객실 키 + 주차 게이트 카드 + 비치타월 모두 프런트 반납","\"Check-out please, Room 2510. Here are the keys and parking card.\" (보증금 해제 확인)"]]},"details":["🛎️ [짐 보관 영어 한마디] 12/14 조기 도착·12/27 퇴실 후: \"Can you store our luggage for a few hours?\" (보관표 Claim Ticket 챙기기, 찾을 때 캐리어당 $1–$2 팁).","🧻 [수건·휴지·유아침대 요청] 객실 전화 [0]번 또는 프런트 제시: \"Room 2510. Could we get extra towels and toilet paper, please?\" / \"Could we request a Pack 'n Play and an electric kettle?\"","🔇 [정숙·금연 규정] 야간 정숙시간 22:00–09:00 · 전 객실 및 라나이 완전 금연(위반 시 $500+ 벌금).","🪟 [2026년 12월 건물 공식 공지] AOAO 일정상 **12/16–18 및 12/21–22 외벽 창문 청소(Window Cleaning)**가 예정되어 있으니 해당 날 외출 시 라나이 창문·커튼을 꼭 닫아두세요!"],"gallery":[{"src":"https://assets.simpleviewinc.com/simpleview/image/upload/c_limit,q_75,w_1200/v1/crm/hawaii/Aston-Waikiki-Sunset_Exterior_Horz_6720x4480-large_CECE9802-2E13-4484-859DDA5C88182219_d8125f95-0274-44ca-80d2c26109d269ad.jpg","cap":"파오아칼라니 애비뉴의 Aston Waikiki Sunset 외관"},{"src":"https://www.captaincookresorts.com/media/upload/buildings/WU/wu_aerialview2.webp","cap":"애스턴 와이키키 선셋 건물 전경 (항공 뷰)"},{"src":"https://astonwaikikisunset.honolulucityhotels.com/data/Images/OriginalPhoto/17749/1774907/1774907814/honolulu-aston-waikiki-sunset-image-2.JPEG","cap":"애스턴 와이키키 선셋 호텔 대표 전경"},{"src":"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiVoxco5J0KvLmpc3IHNx4t7u469lZhM2DkaV-MbeCjhiqmrG0PHT0Ek0aSPZJZXs8IXblmIFiC28iEcu5C0xSALhD8uQigbVtb1r1_BsV88aoQGf7EmzaS8P1ipw6obqXAm4-Fgdx9XTQ/s640/blogger-image-2125491966.jpg","cap":"1층 오픈에어 로비와 24시간 프런트 데스크"},{"src":"https://images.getaroom-cdn.com/image/upload/s--abFrwn5L--/c_limit,e_improve,fl_lossy.immutable_cache,h_940,q_auto:good,w_940/v1789411731/97147a9b2acad0449de48622707fdac86b6def56?_a=BACAEuEv&atc=e7cd1cfa","cap":"애스턴 와이키키 선셋 공식 외관 및 리조트 시설"},{"src":"https://images.trvl-media.com/lodging/1000000/10000/3500/3413/9994e5d0.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill","cap":"와이키키 중심가와 가까운 애스턴 와이키키 선셋"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Kalakaua_Avenue_(15625051226).jpg?width=800","cap":"도보 5분 거리 와이키키 메인 칼라카우아 애비뉴"}]},{"cat":"checkin","title":"🅿️ 무료 셀프 주차장(1–5층) 진입 · 주차 · 출차 초보 매뉴얼","badge":"2026.09부터 무료 · 높이 6ft · 전면 주차 필수!","emblem":"주차","hours":"24시간 입출차 가능 (1층–5층 총 5개 층 주차장)","fee":"공식 투숙객 1대 무료 (게이트 카드 보증금 $100 환불 · 미반납 시 차감)","img":"https://upload.wikimedia.org/wikipedia/commons/3/36/Mickey_Friends_Parking_Structure_Entrance_2014.JPG","imgQuery":"Aston Waikiki Sunset parking garage entrance Honolulu","mapUrl":"https://www.google.com/maps/search/?api=1&query=229+Paoakalani+Ave+Honolulu+HI+96815","review":"AOAO 공식 확인 결과 1층(Ground)–5층이 모두 주차장이며 각 층 엘리베이터 홀 쪽에 로비(1F)·관리사무소(3F)·하우스키핑(4F)·미니마트(5F)가 공존합니다. 첫 도착 시 종이 티켓을 뽑지 말고 반드시 프런트에서 게이트 카드부터 받으세요!","bullets":["🏢 주차장 정확한 층수: **1층(Ground)–5층 총 5개 층** (2026.09.01부터 공식 Aston 투숙객 1대 무료 · 선착순/만차 시 미보장)","🚨 [최중요 #1] 체크인 전 주차장에 먼저 들어가 **종이 티켓 뽑으면 무료 적용 불가!** → 반드시 1층 정문 잠시 정차 후 프런트에서 게이트 카드($100 보증금) 먼저 수령!","🚨 [최중요 #2] **전면 주차 필수(\"DO NOT BACK IN\")**: 2026년 10월 실제 투숙 후기에서도 후면 주차 시 벌금 티켓 발부·견인 경고 확인!","📏 높이 제한 **6ft (약 183cm)**: Hertz 중형 SUV(RAV4 등) 진입 가능 · 대형 SUV(Suburban/Tahoe 등)·미니밴 초과 차량 불가"],"table":{"title":"첫 도착부터 출차까지 1–5층 주차장 1→5단계","checkable":false,"headers":["단계","위치 / 행동","초보 실수 방지 팁 (교차검증)"],"rows":[["1. 첫 도착(정문 정차)","주차장 입구로 바로 들어가지 말고, 1층 정문 앞 하차 구역에 비상등 켜고 정차 → 1층 프런트에서 체크인하며 [주차 게이트 카드] 수령","※ 종이 티켓 뽑고 입차하면 무료 혜택이 적용되지 않고 요금이 청구됩니다(Aqua-Aston 공식 주의)!"],["2. 주차장 진입","주차장 입구 차단기 옆 리더기에 [주차 게이트 카드] 태그 → 차단바 열리면 진입 (1–5층 중 빈자리 탐색)","※ 경사로 커브가 좁으므로 10km/h 이하 서행!"],["3. 전면 주차(1–5층)","빈칸 찾아 **반드시 앞머리부터(전면 주차)** 흰 선 안에 똑바로 주차 (\"RESERVED\" 지정석·장애인 칸 금지)","🚨 \"No Backing-in / Do Not Back In\" 위반 시 실제 벌금 티켓 발부 사례 다수 확인!"],["4. 엘리베이터 이동","• 1층 주차: 키 없이 바로 엘리베이터 홀 이동 가능\n• 2–5층 주차: 엘리베이터 홀 보안문에 [객실 키카드/Fob] 태그 후 입장","※ 최초 도착 시 키 없이 2–5층에 대면 문이 안 열려 경사로로 1층까지 걸어 내려와야 합니다!"],["5. 출차(외출 시)","EXIT 표지 따라 1층 출구 차단기 정차 → 리더기에 [주차 게이트 카드] 태그 후 출차","※ 게이트 카드는 체크아웃 때 프런트 반납하면 보증금 $100 전액 환불!"]]},"details":["🗺️ [4층·5층 주차장과 시설 공존 이해] 4층에는 주차장 외에 엘리베이터 홀 쪽에 하우스키핑 오피스, 5층에는 주차장 외에 Sunset Mini Mart가 함께 배치되어 있습니다. 각 시설 방문은 2510호에서 엘리베이터를 타고 해당 층 버튼만 누르면 바로 연결됩니다.","🔒 [차량 내부 비우기] 실내 주차장이라도 가방·쇼핑백·귀중품은 차 안에 두지 말고 2510호로 모두 올려두세요."],"gallery":[{"src":"https://upload.wikimedia.org/wikipedia/commons/3/36/Mickey_Friends_Parking_Structure_Entrance_2014.JPG","cap":"미국 실내 주차타워 진입구 예시(6ft 높이 제한 확인)"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Bank_of_Hawaii_Waikiki_Building_(Waikiki_Galleria_Tower),_Kalakaua_Avenue,_Waikiki,_Honolulu,_HI_-_52273406064.jpg?width=800","cap":"와이키키 도심 콘도·주차 포디엄 건물 구조 참고"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/2021-10-11_17_06_00_View_east-southeast_from_the_Hyatt_Regency_Waikiki_parking_garage_in_Waikiki,_Honolulu,_Oahu,_Hawaii.jpg?width=800","cap":"와이키키 인근 호텔 주차타워 전경"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_Rav4_2020_Advance_Plus_4x4.jpg?width=800","cap":"6ft(183cm) 제한을 통과하는 중형 SUV 대표 차종"},{"src":"https://assets.simpleviewinc.com/simpleview/image/upload/c_limit,q_75,w_1200/v1/crm/hawaii/Aston-Waikiki-Sunset_Exterior_Horz_6720x4480-large_CECE9802-2E13-4484-859DDA5C88182219_d8125f95-0274-44ca-80d2c26109d269ad.jpg","cap":"Aston Waikiki Sunset 건물(1–5층이 복합 주차 포디엄)"}],"officialUrl":"https://www.hvcb.org/company-information/aston-waikiki-sunset/81458/"},{"cat":"room","title":"🍳 2510호 풀키친 취사도구 · 가전 · 생활(3중 교차검증)","badge":"밥솥 O · 식기세척기 X · 전기포트 요청","emblem":"풀키친","hours":"2510호 객실 내 상시 이용","fee":"비품 무료 · 전기포트·믹서기·Pack 'n Play 프런트 요청","img":"https://images.trvl-media.com/lodging/96000000/96000000/95993700/95993699/f178d2ad.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill","imgQuery":"Aston Waikiki Sunset 1 bedroom full kitchen condo","review":"3명의 독립 검증으로 Aston 공식 1-Bedroom 스위트의 실제 구비 품목과 미구비·요청 품목을 정확히 구분했습니다. 밥솥·냉장고(제빙기)·오븐·전자레인지가 완비되어 장기 투숙 가족에게 최고입니다.","bullets":["✅ [확실히 기본 구비] 풀사이즈 냉장·냉동고(제빙기), 4구 전기레인지+오븐, 전자레인지, **전기밥솥(Rice Cooker)**, 커피메이커, 토스터, 냄비·프라이팬·접시·커틀러리·식칼·키친타월","❌ [확실히 없음] **식기세척기(Dishwasher) 없음** · 일반 아기침대(Crib) 없음 → 접이식 **Pack 'n Play만 요청 시 제공**","📞 [프런트 요청 / 호실별 상이] **전기포트(Electric Kettle)** & **믹서기(Blender)**는 요청 시 제공 · 주방세제/스펀지·음식물분쇄기(Disposal)·라나이 AC 센서는 호실별 상이(수세미·소용량 세제 지참 추천)","🗑️ [쓰레기 슈트] 25층 복도 끝 세탁실 옆 [TRASH] 문 열어 묶은 봉투만 투입 (유리병·피자박스 금지) · 중앙냉방(거실+침실 온도조절기 1개)"],"table":{"title":"미국 콘도 주방 가전 · 분쇄기 · 쓰레기 · 금고 사용법","checkable":false,"headers":["기기 / 항목","실제 유무 & 사용 순서","초보 주의사항"],"rows":[["전기레인지 · 오븐\n(Stove / Oven)","✅ 기본 구비 (상판 코일/글래스는 호실별 상이)\n• 오븐: [BAKE] → 화씨(℉) → [START]\n  (350℉=175℃ / 400℉=205℃ / 425℉=220℃)","• 요리 시 환풍기(FAN) 켜기(화재경보기 예방)\n• 끄고도 상판이 뜨거우니 아이 손 주의"],["전기밥솥\n(Rice Cooker)","✅ 기본 구비 (공식 확인)\n• 쌀+물 맞추고 레버를 [COOK]으로 내리면 취사 → 완료 시 [WARM] 자동 전환","• 10분 뜸 들인 뒤 코드 뽑기"],["싱크대 분쇄기\n(Garbage Disposal)","⚠️ 호실별 상이(설치 시 사용법)\n① **찬물** 틀기 → ② 벽 스위치 켜기 → ③ 작은 찌꺼기만 흘려보내기 → ④ 끄고 물 5초 더 틀기","🚨 뼈·과일 껍질(망고/바나나/파인애플)·달걀 껍데기·기름 절대 투입 금지! (일반 쓰레기로)"],["에어컨 & 라나이\n(Central AC)","✅ 중앙냉방(객실 전체 온도조절기 1개)\n• 라나이 문 열림 감지 센서가 있는 호실은 문이 열리면 에어컨 자동 차단됨","• 냉방 안 되면 라나이 문이 끝까지 잠겼는지 확인!\n• 25층 고층이므로 라나이 보조 잠금 필수(아이 안전)"],["복도 쓰레기 슈트\n& 객실 금고","• 쓰레기: 25층 복도 끝 [TRASH] 금속 슈트에 묶은 봉투만 투입\n• 객실 금고: 어메니티 피 포함(비밀번호/열쇠 방식은 객실 내 안내 확인)","• 유리병·큰 박스는 슈트 옆 바닥/분리수거함 이용\n• 체크아웃 전 금고 안 여권·지갑 꼭 확인!"]]},"details":["🧴 [한국에서 챙기면 편한 주방 소품] 식기세척기가 없고 주방세제·스펀지 보충 여부는 호실별 상이하므로, 일회용 수세미 몇 장·소용량 주방세제·지퍼백·주방가위를 챙겨가면 매일 과일·아침 준비가 훨씬 수월합니다.","🔌 [110V 전압] 스마트폰·노트북 충전기(100–240V 프리볼트)는 11자 변환 어댑터만 끼워 사용 가능. 한국 고출력 드라이기/고데기는 사용 불가(객실 드라이기 비치)."],"gallery":[{"src":"https://images.trvl-media.com/lodging/96000000/96000000/95993700/95993699/f178d2ad.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill","cap":"전자레인지·오븐·싱크대·커피메이커가 구비된 풀키친"},{"src":"https://pictures.escapia.com/CaptCook/259300/5695270424.jpg","cap":"와이키키 선셋 25층(2514호) 실제 라나이·다이아몬드 헤드 전망"},{"src":"https://a0.muscache.com/im/pictures/09f2b1e7-24d2-440d-b887-925bfee79e7d.jpg?im_w=720","cap":"와이키키 선셋 1-Bedroom 콘도 거실·식탁 실내"},{"src":"https://a0.muscache.com/im/pictures/ae6fad98-6c13-4f2d-9c49-50789a395440.jpg?im_w=720","cap":"와이키키 선셋 고층 리모델링 콘도 실내 및 전망"},{"src":"https://images.trvl-media.com/lodging/96000000/96000000/95993700/95993699/386a6132.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill","cap":"소파베드와 식탁이 있는 1-Bedroom 거실"},{"src":"https://upload.wikimedia.org/wikipedia/commons/6/62/Apartment_Kitchen_with_Sink_and_Oven.jpg","cap":"미국식 콘도 풀키친(싱크대·오븐·스토브·전자레인지) 구조"},{"src":"https://www.nz.kayak.com/rimg/himg/bc/30/d0/ice-35536-0fd056-839033.jpg?width=836&height=607&crop=true","cap":"아침 커피와 간식을 즐기기 좋은 프라이빗 라나이"},{"src":"https://cf.bstatic.com/xdata/images/hotel/max1024x768/903261274.jpg?k=ec2e29196e668a3c62eb6ecf281a5ed94c175cd2d804f12c2c1b0397f6cda320&o=","cap":"아일랜드 바와 넓은 주방·거실 동선"}],"officialUrl":"https://www.hvcb.org/company-information/aston-waikiki-sunset/81458/","mapUrl":"https://www.google.com/maps/search/?api=1&query=Aston+Waikiki+Sunset+229+Paoakalani+Ave+Honolulu"},{"cat":"room","title":"🎟️ 어메니티 피($35+세금) 무료 입장 혜택 (비숍·HoMA)","badge":"4인 가족 약 $85–$95 절약 · 2026 검증","emblem":"무료혜택","hours":"투숙 기간 중 객실 키카드 제시 시 적용","fee":"어메니티 피 $35+세금($41.55/박) 포함 혜택","img":"https://commons.wikimedia.org/wiki/Special:FilePath/Bishop_Museum_exterior.jpg?width=800","imgQuery":"Bishop Museum Honolulu Museum of Art Aston Waikiki Sunset","review":"하와이 관광청(HVCB) 2026–2027 공식 오퍼와 예약 사이트 3중 검증 완료! 매표소에서 Aston Waikiki Sunset 객실 키카드만 보여주면 성인 1명 + 자녀 2명이 무료라 바로 $85–$95를 아낄 수 있습니다.","bullets":["🏛️ 비숍 박물관(Bishop Museum): 객실 키 제시 시 **성인 1인 + 만 17세 미만 자녀 무료** (성인 1명분만 결제!)","🎨 호놀룰루 미술관(HoMA): 객실 키 제시 시 **성인 1인 + 만 18세 미만 자녀 무료** (성인 1명분만 결제!)","📶 기타 포함 혜택: 객실 Wi-Fi, 수영장·비치타월, 객실 금고, 커피·티 패킷 보충, 시내 전화, 무료 셀프 주차(2026.09부터)","📅 휴관일 주의: 비숍 박물관 12/24–25 휴관 / 호놀룰루 미술관 매주 월·화요일 및 12/25 휴관"],"table":{"title":"박물관·미술관 무료 입장 1→4단계 현장 사용법","checkable":false,"headers":["단계","어떻게 쓰나요?","영어를 모를 때 보여줄 문장"],"rows":[["1. 체크인 시 확인","1층 프런트에서 객실 키카드 제시 방식 및 성인 1인 무료 규정 재확인","\"Do we just show our room key for free admission to Bishop Museum and HoMA?\""],["2. 출발 시 지참","Aston Waikiki Sunset 객실 키카드(호텔명 적힌 키 홀더 포함) + 여권/신분증 지참","※ 공식 규정은 객실당 성인 1명+자녀 무료(나머지 성인 1명분만 결제)"],["3. 매표소 제시","매표소(Ticket Counter)에서 키카드 보여주며 성인 2명 + 아이 2명(5·2세)이라고 안내","\"We are staying at Aston Waikiki Sunset. Free admission for 1 adult and kids, please.\""],["4. 절약 확인","성인 1인 + 자녀 2인 무료 적용 → 성인 1인분만 카드 결제!","비숍(약 $60–$70 절약) + HoMA($25 절약) = 총 $85–$95 절약!"]]},"details":["🦕 [비숍 박물관] 하와이안 홀(거대 향유고래) + 사이언스 어드벤처 센터(화산 체험) + 플라네타리움까지 만 5세 연석이가 정말 좋아하는 실내 명소입니다.","🌿 [호놀룰루 미술관] 야외 중정(Courtyard) 정원과 분수대가 한적해 유모차 산책에 좋습니다."],"gallery":[{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Bishop_Museum_exterior.jpg?width=800","cap":"숙소 키로 무료 혜택 받는 비숍 박물관 본관"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Bishop_Museum_-_Hawaiian_Hall_(22471241648).jpg?width=800","cap":"비숍 박물관 하와이안 홀 거대 향유고래 전시"},{"src":"https://live.staticflickr.com/5628/22268425673_bb373f0b11_o.jpg","cap":"비숍 박물관 하와이안 홀 3층 목조 갤러리 전경"},{"src":"https://upload.wikimedia.org/wikipedia/commons/9/91/Hawaiian_Hall_-_heiau_recreation_in_miniature.jpg","cap":"비숍 박물관 하와이안 홀 헤이아우 미니어처 전시"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Bishop_Museum_Planetarium_(22701536840).jpg?width=800","cap":"비숍 박물관 플라네타리움 지구 영상 구체"},{"src":"https://upload.wikimedia.org/wikipedia/commons/4/47/Richard_T._Mamiya_Science_Adventure_Center_interior.jpg","cap":"비숍 박물관 사이언스 어드벤처 센터(어린이 체험관)"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Honolulu_Museum_of_Art_-_entrance_veranda.JPG?width=800","cap":"숙소 키로 무료 혜택 받는 호놀룰루 미술관 입구"},{"src":"https://upload.wikimedia.org/wikipedia/commons/1/12/Rain_at_the_Honolulu_Museum_of_Art.jpg","cap":"호놀룰루 미술관 고요한 중정(Courtyard) 풍경"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Fountain_in_Honolulu_Museum_of_Art_designed_by_John_Hara,_c._1973.JPG?width=800","cap":"호놀룰루 미술관 중정 분수대"}],"officialUrl":"https://www.hvcb.org/company-information/aston-waikiki-sunset/81458/","mapUrl":"https://www.google.com/maps/search/?api=1&query=Aston+Waikiki+Sunset+229+Paoakalani+Ave+Honolulu"},{"cat":"amenity","title":"🧺 각 층 세탁실(25층) · WASH 앱 & 동전 버튼별 설명서","badge":"복도 끝 세탁기1·건조기1 · WASH앱/동전","emblem":"세탁실","hours":"07:00–21:00 (아침 개방 직후 혼잡 · 22시 이후 금지)","fee":"최근 후기 기준 회당 $1.75–$4 (기기 표시 금액 현장 확인)","img":"https://upload.wikimedia.org/wikipedia/commons/a/a5/Laundry_room_in_apartment_building.png","imgQuery":"coin operated hotel laundry room washer dryer USA","review":"전 객실 층 복도 끝에 세탁기 1대·건조기 1대가 있어 25층에서 바로 빨래할 수 있습니다! 최근 WASH-Connect 앱과 25센트 쿼터 동전이 병행(또는 층별 혼재)되므로 첫날 25층 세탁실 결제 방식을 눈으로 한 번 확인해 두세요.","bullets":["📍 위치: 2510호 나와서 25층 복도 끝 [LAUNDRY] 문 (전 객실 층마다 세탁기 1대 · 건조기 1대 선착순)","💰 결제 방식(3중 검증): **WASH-Connect 앱(신용카드, Visa OK / JCB 불가 후기)** 또는 **25센트 쿼터(Quarter) 동전** 병행","💵 최근 요금(출처별 상이): 2024–2026년 5월 동전 후기는 회당 $1.75, 최근 WASH 앱 호스트 안내는 $3–$4까지 상이 → **기기 화면 표시 금액 확인!**","🫧 세제 & 동전 교환: 객실에 세제 없음(캡슐 세제 지참 또는 **5층 Sunset Mini Mart** 구매) · 동전 교환은 **1층 프런트 데스크**"],"table":{"title":"영어 몰라도 바로 누르는 세탁기·건조기 버튼 대조표","checkable":false,"headers":["영어 버튼 / 표시","한글 뜻","추천 선택 (가족 여행 기준)"],"rows":[["COLD / WARM / HOT","찬물 / 미지근 / 뜨거운물","기본 [COLD] 또는 [WARM] (수영복·아이 옷 수축 방지!)"],["NORMAL / COLORS","일반 세탁 / 색깔 옷","평상복·수건·수영복 대부분 [NORMAL] 선택"],["DELICATES / GENTLE","섬세·약한 세탁","래시가드·얇은 유아 면옷·기능성 의류 추천"],["WASH-Connect / QR","모바일 앱 결제","앱 설치 후 Visa 카드 충전 → 기기 번호/QR 선택 → 앱에서 남은 시간·완료 알림 확인!"],["INSERT COINS","25센트 동전 투입","25센트(Quarter)를 화면 금액이 $0.00 될 때까지 넣기 (1층 프런트에서 지폐→쿼터 교환)"],["START / PUSH TO START","시작 버튼","문 꼭 닫고 결제 완료 후 [START] 꾹 누르기"],["CLEAN LINT FILTER","먼지 거름망 청소","★ 건조기 쓰기 전 문 안쪽 망을 빼서 이전 먼지 손으로 떼어내기(화재 예방·건조력↑)"],["HIGH / MEDIUM / LOW HEAT","건조 온도(고온/중온/저온)","수건·면티 [MEDIUM], 아이 옷·수영복 [LOW] (HIGH는 옷 줄어듦 주의!)"]]},"details":["🫧 [세탁기 1→6단계] ① 옷은 통의 70%만 넣기 ② 캡슐 세제는 옷 맨 아래 넣기(액체/가루는 위칸 `DETERGENT`) ③ 문 \"딸깍\" 닫기 ④ 코스(`COLD/WARM` + `NORMAL`) 선택 ⑤ WASH 앱 결제 또는 25센트 동전 투입 ⑥ `START` 누르고 물 들어오는 소리 확인 → 폰 타이머 설정!","🔥 [건조기 1→6단계] ① 문 열고 **먼지망(Lint Filter)** 꺼내 먼지 털고 다시 끼우기 ② 젖은 빨래 넣기 ③ 문 꽉 닫기 ④ 온도(`MEDIUM` 또는 아이옷 `LOW`) 선택 ⑤ 결제 ⑥ `START` 누르고 통 회전 확인!","🪙 [동전 교환 영어 한마디] 1층 프런트에 지폐($5/$10) 보여주며: \"Could I change this into quarters for the laundry room, please?\"","⚠️ [25층 기계가 사용 중이면?] 24층·26층 복도 끝 세탁실도 똑같이 이용 가능합니다(객실 키카드 꼭 챙겨서 이동!)."],"gallery":[{"src":"https://upload.wikimedia.org/wikipedia/commons/a/a5/Laundry_room_in_apartment_building.png","cap":"미국 콘도 각 층 공용 세탁실(세탁기·건조기) 구조"},{"src":"https://upload.wikimedia.org/wikipedia/commons/0/0f/Dexter_C-Series_T-600_coin-op_washing_machine.jpg","cap":"미국식 코인·앱 겸용 공용 세탁기"},{"src":"https://upload.wikimedia.org/wikipedia/commons/5/5a/Coin-operated_washing_machines_in_Seven_Dials_Launderette_%26_Dry_Cleaners%2C_Brighton.jpg","cap":"셀프 세탁실 세탁기 조작 패널 참고"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/American_Dryer_Corp._laundromat_dryer.JPG?width=800","cap":"미국식 대형 공용 건조기(사용 전 먼지망 청소 필수)"}],"officialUrl":"https://www.hvcb.org/company-information/aston-waikiki-sunset/81458/","mapUrl":"https://www.google.com/maps/search/?api=1&query=Aston+Waikiki+Sunset+229+Paoakalani+Ave+Honolulu"},{"cat":"amenity","title":"🏖️ 비치타월 대여(1F/4F 확인) & 5층 Sunset Mini Mart","badge":"타월 어메니티 포함 · 5층 마트 08–20시","emblem":"타월·마트","hours":"5층 Sunset Mini Mart 매일 08:00–20:00 (구글맵·Waze 확인)","fee":"비치타월 어메니티 피 포함 무료 대여 (체크아웃 전 반드시 반납)","img":"https://upload.wikimedia.org/wikipedia/commons/6/69/Beach_Towels_%2822797900078%29.jpg","imgQuery":"hotel beach towels Waikiki mini mart ABC store","review":"비치타월은 어메니티 피에 포함되어 무료로 빌려 쓸 수 있습니다(2025년 후기상 1층 프런트 수령과 4층 하우스키핑 교환 사례가 모두 있어 체크인 시 위치 확인 필수!). 5층 Sunset Mini Mart는 25층에서 엘리베이터로 1분 컷입니다.","bullets":["🏖️ 비치타월 수령·교환(교차검증): 어메니티 피 포함 무료! **2025년 후기상 1층 프런트 수령(12월)과 4층 하우스키핑 교환(8월)이 혼재** → 체크인 시 프런트에서 정확한 층·시간·반납 규정 확인!","🏪 **5층 Sunset Mini Mart Inc** (`Apt 5`, 808-922-8806): **매일 08:00–20:00** (구글맵·Waze·하와이 주 보건부 5층 등록 확인!)","🛒 5층 마트 판매 품목: 음료, 스낵, 라면, **세탁 세제**, 일용잡화, 모자, 기념품, 비치 용품 대여 · 신용/체크카드 결제 가능 · 인근 복도 ATM 있음","🚶 대량 장보기: 5층 마트는 비상·소량용으로 쓰고, 생수 묶음·과일은 도보 3분 ABC 스토어나 차로 5–10분 세이프웨이·돈키호테·코스트코가 저렴"],"table":{"title":"비치타월 대여·교환 & 5층 미니마트 1→4단계","checkable":false,"headers":["단계","어디서 · 어떻게 하나요?","영어를 모를 때 보여줄 문장 / 팁"],"rows":[["1. 타월 위치 확인","체크인할 때 1층 프런트에서 \"비치타월은 1층에서 받나요, 4층인가요? 반납 마감 시간은요?\" 확인","\"Where do we get and return beach towels? 1st floor or 4th floor?\""],["2. 타월 수령·교환","안내받은 데스크(1층 또는 4층)에 객실 키카드 제시 → 4장 수령 · 모래 묻은 타월은 털어서 새 타월로 교환","\"Room 2510. May I get 4 fresh beach towels, please?\" (객실 흰 욕실 수건 해변 반출 금지!)"],["3. 타월 반납","12/27 체크아웃 전날 저녁까지 모두 반납하고 반납 기록 확인(미반납 분실 청구 예방)","\"Returning 4 beach towels for Room 2510.\""],["4. 5층 미니마트","엘리베이터 [5]층 하차 → Sunset Mini Mart(08:00–20:00)에서 물건 고르고 Visa 카드 탭(Tap) 결제","※ 하와이 주 봉투 유료($0.15)이므로 에코백 챙겨 내려가면 편리!"]]},"details":["🏖️ [모래 씻고 들어오기] 쿠히오 비치에서 돌아올 때 건물 밖/6층 임시 야외 샤워기에서 발과 장난감 모래를 털고 들어오면 2510호 바닥과 세탁기가 훨씬 쾌적합니다."],"gallery":[{"src":"https://upload.wikimedia.org/wikipedia/commons/6/69/Beach_Towels_%2822797900078%29.jpg","cap":"해변·수영장용 대형 비치타월(어메니티 피 포함 무료)"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/HSY-_Folded_Towels.jpg?width=800","cap":"깨끗하게 접혀 제공되는 호텔 대여 타월"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Kuhio_Beach_Park.jpg?width=800","cap":"비치타월 챙겨 도보 5분이면 닿는 쿠히오 비치"},{"src":"https://live.staticflickr.com/7272/7448634238_0872e3f244_o.jpg","cap":"도보 3분 거리의 와이키키 ABC 스토어"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Abc_stores_hawaii_honolulu_2012.jpg?width=800","cap":"와이키키 인근 편의점·미니마트 입구 참고"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Honolulu_Zoo.jpg?width=800","cap":"숙소에서 유모차 도보 7분 거리의 호놀룰루 동물원"}],"officialUrl":"https://www.hvcb.org/company-information/aston-waikiki-sunset/81458/","mapUrl":"https://www.google.com/maps/search/?api=1&query=Aston+Waikiki+Sunset+229+Paoakalani+Ave+Honolulu"},{"cat":"deck6","title":"🔥 6층 무료 가스 BBQ 그릴 1→7단계 안전 점화·굽기 매뉴얼","badge":"6층 레크리에이션 데크 · 무료 · 매일 청소","emblem":"BBQ","hours":"09:00–21:00 (2026년 12월 공사 중에도 정상 개방!)","fee":"투숙객 무료 (※ 일부 안내 예약 언급 → 첫날 프런트 선착순 여부 확인)","img":"https://upload.wikimedia.org/wikipedia/commons/c/c4/Propane_Gas_Grill.jpg","imgQuery":"Aston Waikiki Sunset 6th floor BBQ grill picnic area","review":"AOAO 공식 개편으로 옛 테니스장 자리가 인조잔디 라운지·신규 BBQ 구역으로 업그레이드되었습니다! 미국식 가스 그릴을 처음 써봐도 \"뚜껑 활짝 열기 → 가스 열기 → 돌리고 점화\" 3원칙만 지키면 안전하고 맛있게 구워 드실 수 있어요.","bullets":["📍 위치: 엘리베이터 [6]층 레크리에이션 데크 야외 피크닉 테이블 & 가스 BBQ 구역 (매일 직원 청소 · 12월 공사 중 정상 개방)","📋 예약 여부(교차검증): 대다수 투숙객 후기는 무료 선착순이나 일부 여행사 안내에 예약 언급 있음 → 체크인 시 프런트에 선착순/예약 여부 10초 확인!","🎒 2510호에서 챙길 준비물: 고기·채소 + 집게·가위(주방) + 쿠킹호일(마트 구매) + 키친타월 + 접시 + 쓰레기봉투","🔥 핵심 안전 규칙 #1: **불 붙이기 전 반드시 그릴 뚜껑(LID)을 끝까지 활짝 열기!** (닫고 가스 열면 가스 고임 위험)"],"table":{"title":"처음 해보는 미국 가스 BBQ 그릴 1→7단계 안전 순서표","checkable":false,"headers":["단계","따라하기 행동","안전 주의 / 영어 표시"],"rows":[["1단계: 뚜껑 활짝 열기","가장 먼저 그릴 금속 뚜껑(LID)을 끝까지 활짝 열어 고정하기","🚨 뚜껑 닫힌 상태에서 가스 밸브/노브 열기 절대 금지!"],["2단계: 가스 밸브·타이머","그릴 옆 기둥/하단에 가스 타이머(0–60분)나 메인 밸브가 있으면 시계 방향으로 열어두기","※ 기기별 방식이 다르므로 옆 표지판 그림 한 번 확인!"],["3단계: 불 켜기(점화)","버너 다이얼(Knob)을 꾹 누른 채 [HIGH / LITE]로 돌리고, 옆 [IGNITE / SPARK] 버튼을 \"딸깍\" 3–5번 눌러 점화","※ 5초 안에 불 안 붙으면 [OFF]로 돌리고 1분 기다렸다(가스 빠진 뒤) 재시도!"],["4단계: 예열 & 호일 깔기","파란 불꽃 확인 → 3–5분 예열 후 중불([MED]). 두꺼운 쿠킹호일을 석쇠 위에 깔고 구멍 몇 개 뚫으면 청소 0!","※ 양념 고기·삼겹살 기름이 불에 떨어지면 불길이 커지니 호일 위에서 굽기"],["5단계: 굽기 & 식사","뚜껑을 살짝 닫아두면 두꺼운 스테이크·옥수수 속까지 촉촉! 옆 피크닉 테이블에서 바로 식사","👶 만 5·2세 아이는 뜨거운 그릴 본체에서 최소 1.5m 떨어져 테이블 착석"],["6단계: 불 끄기(필수!)","끝나면 ① 모든 버너 다이얼을 [OFF]로 딱 맞게 잠그기 ② 불꽃 완전 소등 확인 ③ 가스 타이머/밸브도 [OFF]","🚨 다이얼이 살짝 덜 닫히면 가스가 샙니다! 손으로 한 번 더 꽉 잠겼는지 확인"],["7단계: 정리 & 수칙","식은 호일은 접어 쓰레기통에 버리고 테이블 정리 (투숙객 전용 · 무단 파티 금지 벌금 $500+ · 21시 전 마감)","※ 정숙시간 22:00–09:00 준수"]]},"details":["🥩 [최고 가성비 조합] 코스트코/돈키호테 립아이 스테이크 + 새우 + 소시지(아이용) + 옥수수 + 파인애플 + 2510호 밥솥에 지은 흰쌀밥을 냄비째 들고 내려가면 $40–$50로 4인 가족 최고의 만찬 완성!","🔥 [기름 불이 갑자기 커졌을 때] 절대 물 붓지 말고, 고기를 불 없는 쪽으로 옮긴 뒤 버너를 `LOW`/`OFF`로 줄이고 뚜껑을 닫으면 산소가 차단되어 10초 안에 꺼집니다.","🗣️ [프런트 확인 영어 한마디] \"Do we need a reservation for the 6th floor BBQ grills, or is it first-come, first-served?\""],"gallery":[{"src":"https://upload.wikimedia.org/wikipedia/commons/c/c4/Propane_Gas_Grill.jpg","cap":"미국 야외 가스 BBQ 그릴 구조 참고"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Outdoor_cooking_area_with_a_barbecue_grill_and_tables_for_gathering_in_a_backyard_setting.jpg?width=800","cap":"야외 BBQ 그릴과 가족 피크닉 테이블 공간"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Roy_Wilkins_Park_td_(2019-06-21)_049_-_Picnic_Area.jpg?width=800","cap":"여럿이 둘러앉아 식사하는 야외 피크닉 테이블"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Rib-Eye-Steak_auf_Grillplatte.jpg?width=800","cap":"그릴 위에서 구워지는 립아이 스테이크"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Grilled_Shrimp_Skewers.jpg?width=800","cap":"바비큐 그릴에 구운 마늘 새우 꼬치"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Grilled_Corn_(Unsplash).jpg?width=800","cap":"아이들이 좋아하는 달콤한 구운 통옥수수"}],"officialUrl":"https://www.hvcb.org/company-information/aston-waikiki-sunset/81458/","mapUrl":"https://www.google.com/maps/search/?api=1&query=Aston+Waikiki+Sunset+229+Paoakalani+Ave+Honolulu"},{"cat":"deck6","title":"🏊 6층 온수 수영장 · 피트니스 · 라운지 (+ 12월 공사 필독)","badge":"수영장 정상 개방 · 6층 화장실/사우나 폐쇄 주의!","emblem":"6층데크","hours":"수영장·라운지 09:00–21:00 / 피트니스(키카드·Fob 입장)","fee":"전 시설 투숙객 무료 (※ 옛 테니스장→인조잔디 라운지 전환)","img":"https://lqezfwqppkvnkrkdmtyi.supabase.co/storage/v1/object/public/photos/SUN/pool-overview.jpg","imgQuery":"Aston Waikiki Sunset 6th floor pool deck hospitality lounge","review":"2026년 12월 말까지 6층 리노베이션이 진행 중이지만 **수영장·BBQ·피트니스·호스피탈리티 라운지·임시 야외 샤워기는 모두 정상 개방**됩니다! 단, 6층 화장실·사우나 폐쇄와 12월 외벽 창문 청소 일정만 꼭 챙겨두세요.","bullets":["🏊 **6층 야외 온수 수영장(09:00–21:00)**: 무료 선베드·임시 야외 샤워기 정상 운영 · 인명구조원 없으므로 부모 상시 동반 필수!","🚧 **[2026년 12월 리노베이션 — 3중 검증]**: 12월 말까지 평일(월–금) 08:00–17:00 공사 진행 → **6층 남·여 화장실 및 내부 부속 사우나 폐쇄!**","🚻 **[대체 화장실 공식 안내]**: 6층 이용 중 화장실은 **1층 프런트 데스크 뒤편 로비 화장실** 또는 **2510호 객실 화장실** 이용! (물놀이 전 꼭 다녀오기)","🌿 **6층 기타 시설**: 인조잔디 라운지(옛 테니스장 개편, AOAO 공식 확인) · 피트니스 센터(키카드/Fob 또는 프런트 보증금 키) · **호스피탈리티 라운지(09:00–21:00, Wi-Fi·TV)**"],"table":{"title":"6층 레크리에이션 데크 2026년 12월 최신 운영 현황표","checkable":false,"headers":["시설 (전부 6층)","2026년 12월 운영 현황","이용 규칙 & 아이(5·2세) 팁"],"rows":[["야외 온수 수영장\n& 임시 야외 샤워","✅ 정상 개방 (09:00–21:00)","• 인명구조원 없음 → 만 5·2세 암링/구명조끼 착용 & 어른 밀착 동반\n• 유리병·음식물 입수 금지, 다이빙 금지"],["6층 남·여 화장실\n& 부속 사우나","❌ 공사 폐쇄 (10/26–12월 말)","• 만 5·2세 아이들은 6층 내려오기 직전 2510호 화장실 먼저!\n• 급할 땐 엘리베이터로 **1층 프런트 뒤 로비 화장실** 이용"],["피트니스 센터","✅ 정상 개방 (키/Fob 입장)","• 운동화 착용 필수 · 안전상 어린이 출입 제한\n• 문이 안 열리면 프런트에 피트니스 출입 키 문의"],["인조잔디 라운지\n(구 테니스장)","✅ AOAO 공식 개편 완료","• 기존 테니스장은 인조잔디(Turf) 라운지·신규 BBQ 구역으로 전환됨\n• 아이들이 가볍게 쉬거나 석양 보기 좋음"],["호스피탈리티 라운지","✅ 정상 개방 (09:00–21:00)","• 12/27 체크아웃(11:00) 후 공항 출발 전까지 에어컨 아래 소파·TV·Wi-Fi 휴식"]]},"details":["☀️ [12월 수영장 베스트 시간대] 오후 13:30–16:30이 햇살이 가장 따뜻합니다. 해 진 뒤(17:45 이후)에는 바람이 서늘하니 비치타월로 바로 감싸주세요.","🚿 [물놀이 후 복귀 규칙] 젖은 수영복 그대로 엘리베이터를 타면 바닥이 미끄러워 위험합니다. 물기를 닦고 겉옷과 슬리퍼를 신은 뒤 엘리베이터를 타세요.","🪟 [12월 건물 일정 추가] 평일 6층 공사 소음은 25층 고층 객실에는 영향이 거의 없으며, 주말(토·일)은 미시공입니다. 단, **12/16–18 및 12/21–22 외벽 창문 청소** 예정일을 참고하세요."],"gallery":[{"src":"https://lqezfwqppkvnkrkdmtyi.supabase.co/storage/v1/object/public/photos/SUN/pool-overview.jpg","cap":"애스턴 와이키키 선셋 6층 야외 온수 수영장 실제 전경"},{"src":"https://cf.bstatic.com/xdata/images/hotel/max1024x768/911224788.jpg?k=eed73b1f5f5314ca869c40815eac60f78454e9a6fd13cb2e1fb187e162a9cc89&o=","cap":"6층 레크리에이션 데크 수영장과 선베드"},{"src":"https://upload.wikimedia.org/wikipedia/commons/8/80/Swimming_pool_at_Sematan_Palm_Beach_Resort.jpg","cap":"야자수와 야외 리조트 수영장 분위기 참고"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Waikiki_Beach_sunset.jpg?width=800","cap":"6층 수영·BBQ 후 감상하는 와이키키 석양"}],"officialUrl":"https://www.hvcb.org/company-information/aston-waikiki-sunset/81458/","mapUrl":"https://www.google.com/maps/search/?api=1&query=Aston+Waikiki+Sunset+229+Paoakalani+Ave+Honolulu"}];
 // === V43_PATCH_END ===
 
 // === V46_FAMILY_COST_START ===
-  var v46RestCost = {"0":"4인 한끼 예상: $35–$50 (우동 3그릇+튀김·무수비 · 세금 포함 · 팁 없음)","1":"4인 한끼 예상: $40–$55 (플레이트 2–3개 공유 · 세금 포함 · 테이크아웃)","2":"4인 한끼 예상: $38–$52 (플레이트 2–3개+음료 · 세금 포함 · 팁 없음)","3":"4인 한끼 예상: $80–$110 (우동 2+키즈밀 1+사이드 · 세금·팁 포함)","4":"4인 간식 예상: $12–$22 (말라사다 6–10개 · 세금 포함 · 팁 없음)","5":"4인 한끼 예상: $95–$145 (메인 2+케이키 1+훌라파이 · 세금·팁 포함)","6":"4인 브런치 예상: $45–$65 (아사이볼·포케볼·커피 2잔 · 세금 포함)","7":"4인 한끼 예상: $65–$95 (식사·세금·팁 포함 / 베이커리 포장만 $15–$25)","8":"4인 한끼 예상: $45–$60 (풀 2+하프/핫도그 · 세금 포함 · 푸드홀)","9":"4인 한끼 예상: $35–$55 (메뉴 3개+음료 · 세금 포함 · 팁 없음)","10":"4인 한끼 예상: $75–$105 (화 15시~ 키즈밀 무료 적용 시 절약 · 세금·팁 포함)","11":"4인 한끼 예상: $75–$105 (메인 2+키즈 메뉴 1 · 세금·팁 포함)","12":"4인 한끼 예상: $55–$75 (플레이트 2–3개 · 세금 포함 · 카운터 주문)","13":"4인 한끼 예상: $40–$60 (그릴 2개+스콘 2–3개 · 세금 포함)","14":"4인 브런치 예상: $60–$85 (팬케이크+오믈렛+메인 · 세금·팁 포함)","15":"4인 피크닉 예상: $38–$55 (샌드위치·피자·쿠키·커피 · 세금 포함)","16":"4인 한끼 예상: $45–$60 (풀 2+하프/사이드 · 세금 포함 · 팁 자율)","17":"4인 간식 예상: $15–$24 (빙수 2–3개+아이스크림·연유 토핑)","18":"4인 한끼 예상: $40–$58 (플레이트 2–3개+하우피아 파이 · 세금 포함)","19":"4인 한끼 예상: $48–$68 (버거 2+키디버거 1+감자튀김 · 세금 포함)"};
+  var v46RestCost = {"0":"4인 한끼 예상: $35–$50 (우동 3그릇+튀김·무수비 · 세금 포함 · 팁 없음)","1":"4인 한끼 예상: $40–$55 (플레이트 2–3개 공유 · 세금 포함 · 테이크아웃)","2":"4인 한끼 예상: $38–$52 (플레이트 2–3개+음료 · 세금 포함 · 팁 없음)","3":"4인 한끼 예상: $80–$110 (우동 2+키즈밀 1+사이드 · 세금·팁 포함)","4":"4인 간식 예상: $12–$22 (말라사다 6–10개 · 세금 포함 · 팁 없음)","5":"4인 한끼 예상: $95–$145 (메인 2+케이키 1+훌라파이 · 세금·팁 포함)","6":"4인 브런치 예상: $45–$65 (아사이볼·포케볼·커피 2잔 · 세금 포함)","7":"4인 한끼 예상: $65–$95 (식사·세금·팁 포함 / 베이커리 포장만 $15–$25)","8":"4인 한끼 예상: $45–$60 (풀 2+하프/핫도그 · 세금 포함 · 푸드홀)","9":"4인 한끼 예상: $35–$55 (메뉴 3개+음료 · 세금 포함 · 팁 없음)","10":"4인 한끼 예상: $75–$105 (화 15시 이후 키즈밀 무료 적용 시 절약 · 세금·팁 포함)","11":"4인 한끼 예상: $75–$105 (메인 2+키즈 메뉴 1 · 세금·팁 포함)","12":"4인 한끼 예상: $55–$75 (플레이트 2–3개 · 세금 포함 · 카운터 주문)","13":"4인 한끼 예상: $40–$60 (그릴 2개+스콘 2–3개 · 세금 포함)","14":"4인 브런치 예상: $60–$85 (팬케이크+오믈렛+메인 · 세금·팁 포함)","15":"4인 피크닉 예상: $38–$55 (샌드위치·피자·쿠키·커피 · 세금 포함)","16":"4인 한끼 예상: $45–$60 (풀 2+하프/사이드 · 세금 포함 · 팁 자율)","17":"4인 간식 예상: $15–$24 (빙수 2–3개+아이스크림·연유 토핑)","18":"4인 한끼 예상: $40–$58 (플레이트 2–3개+하우피아 파이 · 세금 포함)","19":"4인 한끼 예상: $48–$68 (버거 2+키디버거 1+감자튀김 · 세금 포함)"};
   Object.keys(v46RestCost).forEach(function (k) {
     if (window.TIPS_DATA.restaurants[Number(k)]) window.TIPS_DATA.restaurants[Number(k)].familyCost = v46RestCost[k];
   });
