@@ -58,7 +58,7 @@
             { time: 'Day 3–4', zone: '자유·옵션', place: '전일 자유일정', badge: 'opt', desc: '터틀 스노클링($130) · 이웃섬($450) 등 선택관광 가능' }
           ],
           sources: [
-            { label: '노랑풍선 NHP1038 일정표', url: 'http://mall.ybtour.co.kr/m/schedule.do?evCd=NHP1038-270528KE03' },
+            { label: '노랑풍선 NHP1038 일정표', url: 'https://mall.ybtour.co.kr/m/schedule.do?evCd=NHP1038-270528KE03' },
             { label: '노랑풍선 옵션 참고', url: 'https://bongtour.com/products/pkg-yb-0055' }
           ]
         },
