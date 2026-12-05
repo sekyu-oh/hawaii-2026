@@ -2448,12 +2448,12 @@ body.sun-mode .wx-box { background: #ffffff; border-width: 1.5px; border-color: 
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v43"></script>
+<script src="schedule-data.js?v=v44"></script>
 <script>
 (function () {
-  const DATA_VER = 'v43';
-  const APP_VER = 'v43';
-  const APP_UPDATED = '2026.12.05 15:10';
+  const DATA_VER = 'v44';
+  const APP_VER = 'v44';
+  const APP_UPDATED = '2026.12.05 16:05';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
   const S = window.SCHEDULE_DATA;
@@ -2615,6 +2615,7 @@ body.sun-mode .wx-box { background: #ffffff; border-width: 1.5px; border-color: 
     tabScrolls: {},
     driveSub: 'hertz',
     hotelSub: 'hotel',
+    hotelCat: 'all',
     shopSub: 'instant',
     shopInstantCat: '전체',
     shopGrocCat: '전체',
@@ -4140,6 +4141,7 @@ body.sun-mode .wx-box { background: #ffffff; border-width: 1.5px; border-color: 
     closeSheet(false, 200, { skipScrollRestore: true });
     state.tab = tab;
     if (subKey && subVal) state[subKey] = subVal;
+      if (tab === 'hotel') state.hotelCat = 'all';
     if (tab === 'dining') { state.diningArea = '전체'; state.dinGenre = '전체'; state.dinFilter = '전체'; }
     if (tab === 'explore') { state.expFilter = '전체'; }
     render();
@@ -4211,7 +4213,8 @@ body.sun-mode .wx-box { background: #ffffff; border-width: 1.5px; border-color: 
         ['가족 코스', T.familyCourses || [], 'explore', 'exploreSub', 'familyCourses'],
         ['12월 행사', T.events || [], 'explore', 'exploreSub', 'events'],
         ['맛집', T.restaurants || [], 'dining', null, null],
-        ['Hertz·운전', T.drivingCards || [], 'driving', 'driveSub', 'hertz'],
+        ['렌터카·주유', (T.drivingCards || []).slice(0, 2), 'driving', 'driveSub', 'hertz'],
+        ['교통·도난예방', (T.drivingCards || []).slice(2), 'driving', 'driveSub', 'rules'],
         ['안전·꿀팁', T.safetyTips || [], 'driving', 'driveSub', 'safety'],
         ['숙소 2510호', T.hotelInfo || [], 'hotel', 'hotelSub', 'hotel'],
         ['쇼핑 · 간편식', shop.instant || [], 'shopping', 'shopSub', 'instant'],
@@ -5214,8 +5217,13 @@ body.sun-mode .wx-box { background: #ffffff; border-width: 1.5px; border-color: 
 
   function renderDriving() {
     let body = '';
+    const dAll = T.drivingCards || [];
+    const dHertz = dAll.slice(0, 2);
+    const dRules = dAll.slice(2);
     if (state.driveSub === 'hertz') {
-      body = renderCards(T.drivingCards, 'drivingCards');
+      body = renderCards(dHertz, 'drivingHertz');
+    } else if (state.driveSub === 'rules') {
+      body = renderCards(dRules, 'drivingRules');
     } else if (state.driveSub === 'parking') {
       body = `
         <div class="tbl-wrap">
@@ -5239,21 +5247,33 @@ body.sun-mode .wx-box { background: #ffffff; border-width: 1.5px; border-color: 
 
     shell.innerHTML = `
       <div class="seg-bar">
-        <button class="seg-item ${state.driveSub === 'hertz' ? 'active' : ''}" data-dsub="hertz">Hertz·주유·법규</button>
+        <button class="seg-item ${state.driveSub === 'hertz' ? 'active' : ''}" data-dsub="hertz">렌터카·주유</button>
+        <button class="seg-item ${state.driveSub === 'rules' ? 'active' : ''}" data-dsub="rules">교통·도난</button>
         <button class="seg-item ${state.driveSub === 'parking' ? 'active' : ''}" data-dsub="parking">주차 요금표</button>
-        <button class="seg-item ${state.driveSub === 'safety' ? 'active' : ''}" data-dsub="safety">안전·12월 꿀팁</button>
+        <button class="seg-item ${state.driveSub === 'safety' ? 'active' : ''}" data-dsub="safety">안전·의료·팁</button>
       </div>
       ${body}
     `;
     shell.querySelectorAll('[data-dsub]').forEach((b) => b.addEventListener('click', () => {
       state.driveSub = b.dataset.dsub; render();
     }));
-    bindCards({ drivingCards: T.drivingCards, safetyTips: T.safetyTips });
+    bindCards({ drivingHertz: dHertz, drivingRules: dRules, safetyTips: T.safetyTips });
   }
 
   function renderHotel() {
     let body = '';
+    let filteredHotelInfo = T.hotelInfo || [];
     if (state.hotelSub === 'hotel') {
+      const hCats = [
+        { id: 'all', label: '전체 (' + (T.hotelInfo || []).length + ')' },
+        { id: 'checkin', label: '체크인·주차' },
+        { id: 'room', label: '객실·풀키친·혜택' },
+        { id: 'amenity', label: '세탁·타월·마트' },
+        { id: 'deck6', label: '6층 수영·BBQ·공사' }
+      ];
+      filteredHotelInfo = state.hotelCat === 'all'
+        ? (T.hotelInfo || [])
+        : (T.hotelInfo || []).filter((x) => x.cat === state.hotelCat);
       body = `
         <div class="e-card" style="background:var(--ocean-soft);border-color:var(--ocean-border);">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
@@ -5264,7 +5284,10 @@ body.sun-mode .wx-box { background: #ffffff; border-width: 1.5px; border-color: 
             <button class="btn ocean" id="copy-hotel-addr">주소 복사</button>
           </div>
         </div>
-        ${renderCards(T.hotelInfo, 'hotelInfo')}
+        <div class="chip-strip" id="hotel-cat-chips">
+          ${hCats.map((c) => `<button class="chip-btn ${state.hotelCat === c.id ? 'active' : ''}" data-hcat="${c.id}">${c.label}</button>`).join('')}
+        </div>
+        ${renderCards(filteredHotelInfo, 'hotelInfo')}
       `;
     } else if (state.hotelSub === 'phrases') {
       body = `
@@ -5324,7 +5347,10 @@ body.sun-mode .wx-box { background: #ffffff; border-width: 1.5px; border-color: 
     }));
     const cAddr = document.getElementById('copy-hotel-addr');
     if (cAddr) cAddr.addEventListener('click', () => copyText('229 Paoakalani Ave, Honolulu, HI 96815', '숙소 영문 주소를 복사했습니다'));
-    bindCards({ hotelInfo: T.hotelInfo });
+    bindCards({ hotelInfo: filteredHotelInfo });
+    shell.querySelectorAll('[data-hcat]').forEach((b) => b.addEventListener('click', () => {
+      state.hotelCat = b.dataset.hcat; render();
+    }));
     const hPhWrap = document.getElementById('hotel-ph-wrap');
     if (hPhWrap) bindPhraseExplorer(hPhWrap, 'hotel');
 
