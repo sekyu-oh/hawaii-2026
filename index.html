@@ -551,6 +551,74 @@ tr:last-child td { border-bottom: none; }
   color: #334155;
 }
 .gal-idx { flex-shrink: 0; color: #64748b; font-weight: 600; }
+.gal-head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.gal-head-row .sec-head { margin-bottom: 0; }
+.gal-mode-btn {
+  border: 1px solid var(--ocean-border, #99f6e4);
+  background: var(--ocean-soft, #f0fdfa);
+  color: var(--ocean, #0f766e);
+  font-size: 12px; font-weight: 700;
+  padding: 4px 10px; border-radius: 999px;
+  cursor: pointer; flex-shrink: 0;
+}
+.gal-strip.is-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  overflow-x: visible;
+  scroll-snap-type: none;
+  padding-bottom: 2px;
+}
+.gal-strip.is-grid .gal-card { flex: none; width: 100%; }
+.gal-strip.is-grid .gal-img { height: 118px; }
+.gal-strip.is-grid .gal-meta { padding: 6px 8px; font-size: 11px; }
+.gal-strip.is-grid .gal-meta span:first-child {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.album-search {
+  width: 100%; padding: 10px 12px; border-radius: 10px;
+  border: 1px solid var(--line, #e2e8f0); background: var(--surface, #fff);
+  font-size: 16px; color: var(--ink, #0f172a); margin-bottom: 8px;
+}
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+.album-tile {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #e2e8f0;
+  cursor: pointer;
+  border: 1px solid rgba(0,0,0,0.06);
+}
+.album-tile img {
+  width: 100%; height: 100%;
+  object-fit: cover; display: block;
+}
+.album-tile-lbl {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 14px 5px 4px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.72));
+  color: #fff; font-size: 10px; font-weight: 700; line-height: 1.2;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.album-more-btn {
+  width: 100%; margin-top: 12px; padding: 11px;
+  border-radius: 12px; border: 1px solid var(--ocean-border, #99f6e4);
+  background: var(--ocean-soft, #f0fdfa); color: var(--ocean, #0f766e);
+  font-size: 13.5px; font-weight: 800; cursor: pointer;
+}
+.lb-jump-btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  margin-top: 6px; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.35);
+  background: rgba(15,118,110,0.92); color: #fff;
+  font-size: 12px; font-weight: 700; cursor: pointer;
+}
 .exp-link-box { background: #f0f9fa; border: 1px solid #bae6ec; }
 .exp-link-list {
   display: flex;
@@ -2452,8 +2520,8 @@ body.sun-mode .wx-box { background: #ffffff; border-width: 1.5px; border-color: 
 <script>
 (function () {
   const DATA_VER = 'v44';
-  const APP_VER = 'v44.1';
-  const APP_UPDATED = '2026.12.05 16:22';
+  const APP_VER = 'v45';
+  const APP_UPDATED = '2026.12.05 16:33';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
   const S = window.SCHEDULE_DATA;
@@ -2616,6 +2684,7 @@ body.sun-mode .wx-box { background: #ffffff; border-width: 1.5px; border-color: 
     driveSub: 'hertz',
     hotelSub: 'hotel',
     hotelCat: 'all',
+    galGridMode: false,
     shopSub: 'instant',
     shopInstantCat: '전체',
     shopGrocCat: '전체',
@@ -2863,7 +2932,18 @@ body.sun-mode .wx-box { background: #ffffff; border-width: 1.5px; border-color: 
       decodeSrc(lbImgNext, null);
     }
 
-    lbCap.textContent = cur.cap || '';
+    if (cur.jump) {
+      lbCap.innerHTML = '<div>' + (cur.place ? '<strong style="color:#5eead4;margin-right:6px;">[' + esc(cur.place) + ']</strong>' : '') + esc(cur.cap || '') + '</div><button type="button" class="lb-jump-btn" id="lb-jump-card">📍 이 장소 자세히 보기 →</button>';
+      const jBtn = document.getElementById('lb-jump-card');
+      if (jBtn) jBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const j = cur.jump;
+        closeLightbox(false);
+        jumpToCard(j.tab, j.subKey, j.subVal, j.title);
+      });
+    } else {
+      lbCap.textContent = cur.cap || '';
+    }
     lbCounter.textContent = `${lbIdx + 1} / ${lbItems.length}`;
     lbPrev.classList.toggle('hide', !multi);
     lbNext.classList.toggle('hide', !multi);
@@ -3724,6 +3804,137 @@ body.sun-mode .wx-box { background: #ffffff; border-width: 1.5px; border-color: 
     }
   }
 
+  async function openPhotoAlbum(initCat) {
+    openSheet('<div class="sheet-sticky-head" style="display:flex;justify-content:space-between;align-items:center;"><h3 style="margin:0;font-size:17px;">📷 하와이 사진 앨범 불러오는 중...</h3><button class="btn" id="sheet-close">닫기</button></div><div style="padding:28px 0;text-align:center;color:var(--ink-2);font-size:13.5px;">전 메뉴의 검증된 사진을 모으고 있습니다...</div>');
+    const c0 = document.getElementById('sheet-close');
+    if (c0) c0.addEventListener('click', () => closeSheet(false));
+    try { await ensureData(['explore-data.js', 'dining-tips-data.js', 'shopping-data.js']); } catch (e) {}
+
+    const allPhotos = [];
+    const globalSeen = new Set();
+    const shop = T.shopping || {};
+    const sources = [
+      ['explore', T.familyCourses || [], 'explore', 'exploreSub', 'familyCourses'],
+      ['explore', T.momKids || [], 'explore', 'exploreSub', 'momKids'],
+      ['explore', T.events || [], 'explore', 'exploreSub', 'events'],
+      ['dining', T.restaurants || [], 'dining', null, null],
+      ['driving', (T.drivingCards || []).slice(0, 2), 'driving', 'driveSub', 'hertz'],
+      ['driving', (T.drivingCards || []).slice(2), 'driving', 'driveSub', 'rules'],
+      ['driving', T.safetyTips || [], 'driving', 'driveSub', 'safety'],
+      ['hotel', T.hotelInfo || [], 'hotel', 'hotelSub', 'hotel'],
+      ['shopping', shop.instant || [], 'shopping', 'shopSub', 'instant'],
+      ['shopping', shop.groceries || [], 'shopping', 'shopSub', 'groceries'],
+      ['shopping', shop.gifts || [], 'shopping', 'shopSub', 'gifts'],
+      ['shopping', shop.mustBuys || [], 'shopping', 'shopSub', 'mustBuys']
+    ];
+    sources.forEach(([cat, arr, tab, subKey, subVal]) => {
+      arr.forEach((it) => {
+        const place = (it.title || it.name || '').replace(/^[\p{Emoji}\uFE0F\s]+/u, '').trim() || (it.title || it.name || '');
+        const gal = (it.gallery && it.gallery.length) ? it.gallery : (it.img ? [{ src: it.img, cap: place }] : []);
+        gal.forEach((g) => {
+          if (!g || !g.src) return;
+          const uniqKey = cat + '::' + g.src;
+          if (globalSeen.has(uniqKey)) return;
+          globalSeen.add(uniqKey);
+          allPhotos.push({
+            src: g.src,
+            cap: g.cap || place,
+            place,
+            cat,
+            jump: { tab, subKey, subVal, title: it.title || it.name || '' }
+          });
+        });
+      });
+    });
+
+    const catDefs = [
+      { id: 'all', label: '전체' },
+      { id: 'explore', label: '탐험' },
+      { id: 'dining', label: '맛집' },
+      { id: 'driving', label: '운전·안전' },
+      { id: 'hotel', label: '숙소' },
+      { id: 'shopping', label: '쇼핑' }
+    ];
+    const counts = { all: allPhotos.length };
+    catDefs.slice(1).forEach((c) => { counts[c.id] = allPhotos.filter((p) => p.cat === c.id).length; });
+
+    let activeCat = initCat || 'all';
+    let query = '';
+    let pageLimit = 36;
+    let stripScroll = 0;
+
+    openSheet(`
+      <div class="sheet-sticky-head" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <div>
+          <span class="tag palm">사진 모아보기 · 총 ${allPhotos.length}장</span>
+          <h3 style="margin:4px 0 0;font-size:17.5px;">📷 하와이 사진 앨범</h3>
+        </div>
+        <button class="btn" id="sheet-close">닫기</button>
+      </div>
+      <input type="search" class="album-search" id="album-kw" placeholder="장소·음식·시설 검색 (예: 거북이, 스테이크, 세탁실, 파인애플)" autocomplete="off">
+      <div class="chip-strip" id="album-cat-chips" style="margin-bottom:4px;"></div>
+      <div id="album-meta" style="font-size:12px;color:var(--ink-2);margin:4px 0 2px;"></div>
+      <div id="album-grid-wrap"></div>
+    `);
+    document.getElementById('sheet-close').addEventListener('click', () => closeSheet(false));
+
+    const kwEl = document.getElementById('album-kw');
+    const chipsEl = document.getElementById('album-cat-chips');
+    const metaEl = document.getElementById('album-meta');
+    const gridWrap = document.getElementById('album-grid-wrap');
+
+    function renderAlbumBody() {
+      const q = query.trim().toLowerCase();
+      const list = allPhotos.filter((p) => {
+        if (activeCat !== 'all' && p.cat !== activeCat) return false;
+        if (q && !(p.place.toLowerCase().includes(q) || p.cap.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      stripScroll = chipsEl.scrollLeft;
+      chipsEl.innerHTML = catDefs.map((c) =>
+        `<button type="button" class="chip-btn ${activeCat === c.id ? 'active' : ''}" data-acat="${c.id}">${c.label} (${counts[c.id] || 0})</button>`
+      ).join('');
+      chipsEl.scrollLeft = stripScroll;
+      chipsEl.querySelectorAll('[data-acat]').forEach((b) => b.addEventListener('click', () => {
+        stripScroll = chipsEl.scrollLeft;
+        activeCat = b.dataset.acat;
+        pageLimit = 36;
+        renderAlbumBody();
+      }));
+
+      const shown = list.slice(0, pageLimit);
+      metaEl.textContent = list.length ? `${list.length}장 중 ${shown.length}장 표시 · 사진을 누르면 크게 보기 & 장소 이동` : '검색 결과가 없습니다.';
+
+      if (!shown.length) {
+        gridWrap.innerHTML = '<div style="padding:28px 0;text-align:center;color:var(--ink-2);font-size:13.5px;">조건에 맞는 사진이 없습니다.</div>';
+        return;
+      }
+      gridWrap.innerHTML =
+        '<div class="album-grid">' +
+          shown.map((p, idx) =>
+            `<div class="album-tile" data-aidx="${idx}"><img src="${esc(p.src)}" alt="${esc(p.cap)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fb="album"><div class="album-tile-lbl">${esc(p.place)}</div></div>`
+          ).join('') +
+        '</div>' +
+        (list.length > pageLimit ? `<button type="button" class="album-more-btn" id="album-more">사진 더 보기 (+${Math.min(36, list.length - pageLimit)}장 / 남은 ${list.length - pageLimit}장)</button>` : '');
+
+      gridWrap.querySelectorAll('[data-aidx]').forEach((t) => t.addEventListener('click', () => {
+        openLightbox(list, Number(t.dataset.aidx));
+      }));
+      const moreBtn = document.getElementById('album-more');
+      if (moreBtn) moreBtn.addEventListener('click', () => {
+        pageLimit += 36;
+        renderAlbumBody();
+      });
+    }
+
+    let albumComposing = false;
+    kwEl.addEventListener('compositionstart', () => { albumComposing = true; });
+    kwEl.addEventListener('compositionend', () => { albumComposing = false; query = kwEl.value; pageLimit = 36; renderAlbumBody(); });
+    kwEl.addEventListener('input', () => { if (!albumComposing) { query = kwEl.value; pageLimit = 36; renderAlbumBody(); } });
+    renderAlbumBody();
+  }
+
   async function openPassWallet() {
     if (!window.PHRASES_DB) { try { await ensureData(['phrases-data.js']); } catch (e) {} }
     function renderHelperSheet() {
@@ -3748,7 +3959,10 @@ body.sun-mode .wx-box { background: #ffffff; border-width: 1.5px; border-color: 
         <div id="helper-wx-wrap"></div>
 
         <div class="helper-util-row" style="margin-top:0;">
-          <a class="helper-qbtn solid" style="flex:1.2;" href="https://www.google.com/maps/dir/?api=1&destination=Aston+Waikiki+Sunset+229+Paoakalani+Ave+Honolulu+HI" target="_blank" rel="noopener noreferrer">🏠 숙소 길안내 ↗</a>
+          <a class="helper-qbtn solid" style="flex:1;" href="https://www.google.com/maps/dir/?api=1&destination=Aston+Waikiki+Sunset+229+Paoakalani+Ave+Honolulu+HI" target="_blank" rel="noopener noreferrer">🏠 숙소 길안내 ↗</a>
+          <button type="button" class="helper-qbtn" style="flex:1;" id="btn-open-album">📷 사진 앨범</button>
+        </div>
+        <div class="helper-util-row" style="margin-top:6px;">
           <button type="button" class="helper-util-btn ${state.sunMode ? 'on' : ''}" id="btn-sun-mode">${state.sunMode ? '☀️ 고대비 ON' : '☀️ 야외 고대비'}</button>
           <button type="button" class="helper-util-btn" id="btn-app-refresh">🔄 앱 최신화</button>
         </div>
@@ -3766,6 +3980,8 @@ body.sun-mode .wx-box { background: #ffffff; border-width: 1.5px; border-color: 
         showToast(state.sunMode ? '야외 직사광선 고대비 모드 켜짐' : '기본 화면 모드 복원');
       });
       document.getElementById('btn-app-refresh').addEventListener('click', manualAppRefresh);
+      const albumBtn = document.getElementById('btn-open-album');
+      if (albumBtn) albumBtn.addEventListener('click', () => openPhotoAlbum('all'));
       loadWaikikiWeather(false);
       const wrap = document.getElementById('modal-ph-wrap');
       bindPhraseExplorer(wrap, 'modal');
@@ -4456,7 +4672,7 @@ body.sun-mode .wx-box { background: #ffffff; border-width: 1.5px; border-color: 
       ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-head">핵심 포인트</div>${renderStructList(item.bullets)}</div>` : ''}
       ${(item.table && item.table.rows && item.table.rows.length) ? `<div class="sec-box"><div class="sec-head">${esc(item.table.title || '품목별 상세 가격 & 가이드')}</div><div class="tbl-wrap"><table><thead><tr>${item.table.headers.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${item.table.rows.map((r) => `<tr>${r.map((c, ci) => `<td>${ci === 0 ? `<strong>${fmt(c)}</strong>` : fmt(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>` : ''}
       ${(item.details && item.details.length) ? `<div class="sec-box ${item.warn ? 'warn' : ''}"><div class="sec-head">${item.warn ? '상세 주의사항' : '상세 가이드'}</div>${renderStructList(item.details)}</div>` : ''}
-      ${item.review ? `<div class="sec-box" style="background:rgba(13,148,136,0.06);border-left:3px solid var(--ocean,#0d9488);"><div class="sec-head">추천 이유 · 한줄 후기</div><div style="font-size:13px;line-height:1.55;">${fmt(item.review)}</div></div>` : ''}${(item.gallery && item.gallery.length) ? `<div class="sec-box"><div class="sec-head">참고 사진 (${item.gallery.length}장 · 좌우 스와이프)</div><div class="gal-strip">${item.gallery.map((g, idx) => `<div class="gal-card" data-gal-idx="${idx}"><img class="gal-img" src="${esc(g.src)}" alt="${esc(g.cap || item.title || item.name)}" loading="${idx === 0 ? 'eager' : 'lazy'}" ${idx === 0 ? 'fetchpriority="high"' : ''} decoding="async" referrerpolicy="no-referrer" data-fb="gal"><div class="gal-meta"><span>${esc(g.cap || '')}</span><span class="gal-idx">${idx + 1} / ${item.gallery.length}</span></div></div>`).join('')}</div></div>` : ''}
+      ${item.review ? `<div class="sec-box" style="background:rgba(13,148,136,0.06);border-left:3px solid var(--ocean,#0d9488);"><div class="sec-head">추천 이유 · 한줄 후기</div><div style="font-size:13px;line-height:1.55;">${fmt(item.review)}</div></div>` : ''}${(item.gallery && item.gallery.length) ? `<div class="sec-box"><div class="gal-head-row"><div class="sec-head" id="gal-head-lbl">참고 사진 (${item.gallery.length}장 · ${state.galGridMode ? '모아보기' : '좌우 스와이프'})</div>${item.gallery.length >= 2 ? `<button type="button" class="gal-mode-btn" id="gal-mode-toggle">${state.galGridMode ? '↔ 스와이프' : '⊞ 모아보기'}</button>` : ''}</div><div class="gal-strip ${state.galGridMode ? 'is-grid' : ''}" id="detail-gal-strip">${item.gallery.map((g, idx) => `<div class="gal-card" data-gal-idx="${idx}"><img class="gal-img" src="${esc(g.src)}" alt="${esc(g.cap || item.title || item.name)}" loading="${idx === 0 ? 'eager' : 'lazy'}" ${idx === 0 ? 'fetchpriority="high"' : ''} decoding="async" referrerpolicy="no-referrer" data-fb="gal"><div class="gal-meta"><span>${esc(g.cap || '')}</span><span class="gal-idx">${idx + 1} / ${item.gallery.length}</span></div></div>`).join('')}</div></div>` : ''}
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
         ${item.mapUrl ? `<a class="btn ocean" href="${esc(item.mapUrl)}" target="_blank" rel="noopener noreferrer">Google 지도 열기 ↗</a>` : ''}
         ${fromSub ? `<button class="btn soft" id="sheet-go-explore">탐험 탭에서 보기 →</button>` : ''}
@@ -4467,6 +4683,17 @@ body.sun-mode .wx-box { background: #ffffff; border-width: 1.5px; border-color: 
     sheetBody.querySelectorAll('[data-gal-idx]').forEach((el) => el.addEventListener('click', () => {
       openLightbox(galList, Number(el.dataset.galIdx));
     }));
+    const galToggle = document.getElementById('gal-mode-toggle');
+    const galStripEl = document.getElementById('detail-gal-strip');
+    const galHeadLbl = document.getElementById('gal-head-lbl');
+    if (galToggle && galStripEl) {
+      galToggle.addEventListener('click', () => {
+        state.galGridMode = !state.galGridMode;
+        galStripEl.classList.toggle('is-grid', state.galGridMode);
+        galToggle.textContent = state.galGridMode ? '↔ 스와이프' : '⊞ 모아보기';
+        if (galHeadLbl) galHeadLbl.textContent = `참고 사진 (${galList.length}장 · ${state.galGridMode ? '모아보기' : '좌우 스와이프'})`;
+      });
+    }
     const heroImg = sheetBody.querySelector('.sheet-img');
     if (heroImg && galList.length) {
       heroImg.addEventListener('click', () => openLightbox(galList, 0));
