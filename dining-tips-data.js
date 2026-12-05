@@ -2,7 +2,7 @@
 // 기존 tips-data.js 및 app.js를 수정하지 않고 window.TIPS_DATA의 해당 섹션을 풍부하게 확장하며,
 // 맛집·운전·꿀팁·숙소 모달에도 전체화면 라이트박스·깨진 이미지 자동 숨김·구글 이미지 더보기·공식 사이트 버튼을 자동 적용합니다.
 (function () {
-  const M = 'https://maps.google.com/?q=';
+  const M = 'https://www.google.com/maps/search/?api=1&query=';
   const W = 'https://commons.wikimedia.org/wiki/Special:FilePath/';
   const wf = (file) => W + encodeURIComponent(file.replace(/ /g, '_')) + '?width=800';
 
@@ -14,7 +14,7 @@
   window.TIPS_DATA.restaurants = [
     {
       area: '와이키키·카파훌루',
-      name: '마루가메 우동 와이키키',
+      title: '마루가메 우동 와이키키', genre: '우동·면', highchair: true, takeout: true, parking: false,
       badge: '숙소 도보 12분 · 가성비 최강',
       hours: '매일 10:00–23:00',
       fee: '1인 $11–$18 (카케 $6.49 · 니쿠타마 $12.99)',
@@ -48,7 +48,7 @@
     },
     {
       area: '와이키키·카파훌루',
-      name: '스테이크 섁 (Steak Shack)',
+      title: '스테이크 섁 (Steak Shack)', genre: '고기·플레이트', highchair: false, takeout: true, parking: false,
       badge: '와이키키 비치 바로 앞 · 가성비 스테이크',
       hours: '일–목 10:30–19:00 / 금–토 10:30–19:30',
       fee: '1인 $15–$23 (6oz $16.85 · 콤보 $19.85)',
@@ -80,7 +80,7 @@
     },
     {
       area: '와이키키·카파훌루',
-      name: '레인보우 드라이브인',
+      title: '레인보우 드라이브인', genre: '고기·플레이트', highchair: false, takeout: true, parking: true,
       badge: '숙소 차 4분 · 하와이 원조 로코모코',
       hours: '매일 07:00–21:00 (12/24 –18시 · 12/25 휴무)',
       fee: '1인 $13–$18 (로코모코 $15.50 · 믹스 $16.75)',
@@ -113,7 +113,7 @@
     },
     {
       area: '와이키키·카파훌루',
-      name: '츠루톤탄 와이키키',
+      title: '츠루톤탄 와이키키', genre: '우동·면', highchair: true, takeout: false, parking: false,
       badge: '키즈 밀 완비 · 쾌적한 실내 풀서비스',
       hours: '매일 11:30–21:30 (해피아워 11:30–17:30)',
       fee: '1인 $24–$35 (키즈 밀 $12.95)',
@@ -145,7 +145,7 @@
     },
     {
       area: '와이키키·카파훌루',
-      name: '레오나즈 베이커리 본점',
+      title: '레오나즈 베이커리 본점', genre: '베이커리·디저트', highchair: false, takeout: true, parking: true,
       badge: '숙소 차 6분 · 갓 튀긴 말라사다',
       hours: '매일 05:30–19:00 (12/25 방문 전 확인)',
       fee: '가족 간식 $10–$20 (개당 $1.50–$2.25)',
@@ -178,7 +178,7 @@
     },
     {
       area: '와이키키·카파훌루',
-      name: '듀크스 와이키키 (Duke\'s)',
+      name: '듀크스 와이키키 (Duke\'s)', genre: '씨푸드·새우', highchair: true, takeout: false, parking: false,
       badge: '비치프론트 명소 · 12/25 영업 · 훌라 파이',
       hours: '매일 07:00–24:00 (12/25 영업 · 사전 예약 필수)',
       fee: '1인 $25–$45 (케이키 $11–$17 · 훌라 파이 $15)',
@@ -210,7 +210,7 @@
     },
     {
       area: '와이키키·카파훌루',
-      name: '아일랜드 빈티지 커피',
+      title: '아일랜드 빈티지 커피', genre: '브런치·카페', highchair: false, takeout: true, parking: false,
       badge: '새벽 5시 오픈 · 원조 아사이볼·코나 커피',
       hours: '매일 05:00–22:00 (키친 –21:30)',
       fee: '1인 $15–$25 (아사이볼 $15.95 · 라떼 $8.35+)',
@@ -243,7 +243,7 @@
     },
     {
       area: '알라모아나·카카아코',
-      name: '릴리하 베이커리 알라모아나',
+      title: '릴리하 베이커리 알라모아나', genre: '베이커리·디저트', highchair: true, takeout: true, parking: true,
       badge: '코코 퍼프 원조 · 알라모아나 메이시스 3층',
       hours: '일–목 07:00–20:00 / 금–토 07:00–21:00 (12/25 휴무)',
       fee: '베이커리 $10–$15 · 식사 1인 $20–$30',
@@ -275,7 +275,7 @@
     },
     {
       area: '알라모아나·카카아코',
-      name: '지오바니 새우트럭 카카아코',
+      title: '지오바니 새우트럭 카카아코', genre: '씨푸드·새우', highchair: false, takeout: true, parking: true,
       badge: '에어컨 실내 H마트 2층 · 1시간 무료 주차',
       hours: '일–목 11:00–20:00 / 금–토 11:00–21:00',
       fee: '1인 $15–$22 (풀 $18.50 · 하프 $9.50)',
@@ -308,7 +308,7 @@
     },
     {
       area: '알라모아나·카카아코',
-      name: '알라모아나 마카이 마켓 푸드코트',
+      title: '알라모아나 마카이 마켓 푸드코트', genre: '고기·플레이트', highchair: true, takeout: true, parking: true,
       badge: '30여 개 매장 · 수유실·놀이터 원스톱',
       hours: '매일 10:00–20:00/21:00 (12/24 –18시 · 12/25 휴무)',
       fee: '1인 $10–$18 (무료 주차 · 팁 부담 없음)',
@@ -341,7 +341,7 @@
     },
     {
       area: '알라모아나·카카아코',
-      name: '하이웨이 인 카카아코',
+      title: '하이웨이 인 카카아코', genre: '고기·플레이트', highchair: true, takeout: true, parking: true,
       badge: '1947년 전통 하와이안 · 화요일 키즈 무료',
       hours: '월–목 09:30–20:00 / 금–토 –20:30 / 일 –15:00 (12/25 휴무)',
       fee: '1인 $20–$35 (화 15시~ 키즈 밀 무료!)',
@@ -374,7 +374,7 @@
     },
     {
       area: '알라모아나·카카아코',
-      name: '니코스 피어 38 (Nico\'s)',
+      name: '니코스 피어 38 (Nico\'s)', genre: '씨푸드·새우', highchair: true, takeout: true, parking: true,
       badge: '항구 직송 씨푸드 · 넓은 무료 주차',
       hours: '월–토 06:30–21:00 / 일 10:00–21:00 (12/25 휴무)',
       fee: '1인 $20–$35 (키즈 메뉴 $15.04)',
@@ -407,7 +407,7 @@
     },
     {
       area: '다이아몬드헤드·동부',
-      name: '파이오니어 살룬 몬사라트',
+      title: '파이오니어 살룬 몬사라트', genre: '고기·플레이트', highchair: false, takeout: true, parking: true,
       badge: '숙소 차 5분 · 다이아몬드헤드 필수 맛집',
       hours: '매일 11:00–20:00 (12/25 전화 확인)',
       fee: '1인 $18–$28 (치킨 $18–$19 · 스테이크 $27)',
@@ -439,13 +439,13 @@
     },
     {
       area: '다이아몬드헤드·동부',
-      name: '다이아몬드 헤드 마켓 & 그릴',
+      title: '다이아몬드 헤드 마켓 & 그릴', genre: '베이커리·디저트', highchair: false, takeout: true, parking: true,
       badge: '전설의 블루베리 크림치즈 스콘 · 테이크아웃',
       hours: '마켓 07:30–20:30 / 그릴 11:00–20:00 (조식 목–일)',
       fee: '1인 $12–$22 (신용카드 3% 수수료)',
       img: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj9BnQemtjELImeEouN-6hHnX6gshLn7qzirdxhgKGghk8h2j0LFYW0b1zdP9jfcFZMftXP3keRvElqhSGHWAR75n23x3KwoSxQwAlwT1rxHj41THjlaZ9z87vt3Dx0QUjOL41EK4JdSkg/s640/blogger-image-1292937938.jpg',
       imgQuery: 'Diamond Head Market and Grill blueberry cream cheese scone Honolulu',
-      officialUrl: 'http://www.diamondheadmarket.com/',
+      officialUrl: 'https://www.diamondheadmarket.com/',
       mapUrl: M + 'Diamond+Head+Market+and+Grill+3158+Monsarrat+Ave',
       review: '하와이 최고의 블루베리 크림치즈 스콘으로 유명한 몬사라트 명소! 12/21 다이아몬드 헤드 등반 전후로 스콘·무수비·팬케이크를 포장하기 완벽합니다.',
       bullets: [
@@ -471,7 +471,7 @@
     },
     {
       area: '다이아몬드헤드·동부',
-      name: '부츠 앤 키모스 (카일루아)',
+      title: '부츠 앤 키모스 (카일루아)', genre: '브런치·카페', highchair: true, takeout: true, parking: true,
       badge: '마카다미아넛 팬케이크 · 화·수 휴무',
       hours: '월·목·금 08:00–13:00 / 토·일 08:00–14:00 (화·수 휴무)',
       fee: '1인 $18–$28 (팬케이크 $16.99)',
@@ -503,7 +503,7 @@
     },
     {
       area: '다이아몬드헤드·동부',
-      name: '칼라파와이 마켓 (카일루아/와이마날로)',
+      title: '칼라파와이 마켓 (카일루아/와이마날로)', genre: '브런치·카페', highchair: false, takeout: true, parking: true,
       badge: '카일루아 비치 입구 · 감성 델리·피크닉',
       hours: '매일 06:00–20:00 (델리 –18:00)',
       fee: '1인 $12–$22 (쿠키 $3.82 · 샌드위치·피자)',
@@ -535,7 +535,7 @@
     },
     {
       area: '노스쇼어·PCC 방면',
-      name: '지오바니 새우트럭 (카후쿠/할레이바)',
+      title: '지오바니 새우트럭 (카후쿠/할레이바)', genre: '씨푸드·새우', highchair: false, takeout: true, parking: true,
       badge: '노스쇼어 원조 트럭 · 현금 권장',
       hours: '카후쿠 10:30–18:30 / 할레이바 10:30–17:00',
       fee: '1인 $18–$22 (새우 12마리+밥 $18.50)',
@@ -568,7 +568,7 @@
     },
     {
       area: '노스쇼어·PCC 방면',
-      name: '마츠모토 쉐이브 아이스',
+      title: '마츠모토 쉐이브 아이스', genre: '베이커리·디저트', highchair: false, takeout: true, parking: true,
       badge: '할레이바 명물 · 12/25 휴무',
       hours: '매일 10:00–18:00 (12/25·1/1 휴무)',
       fee: '1인 $5–$8 (스몰 ~$4 · 아이스크림·연유 추가)',
@@ -602,7 +602,7 @@
     },
     {
       area: '노스쇼어·PCC 방면',
-      name: '테즈 베이커리 (Ted\'s Bakery)',
+      name: '테즈 베이커리 (Ted\'s Bakery)', genre: '베이커리·디저트', highchair: false, takeout: true, parking: true,
       badge: '초콜릿 하우피아 파이 본점 · 무료 주차',
       hours: '매일 08:00–18:30 (12/25 전화 확인)',
       fee: '1인 $12–$22 (스페셜 런치 시 파이 1조각 무료!)',
@@ -635,7 +635,7 @@
     },
     {
       area: '노스쇼어·PCC 방면',
-      name: '쿠아 아이나 버거 (할레이바)',
+      title: '쿠아 아이나 버거 (할레이바)', genre: '고기·플레이트', highchair: false, takeout: true, parking: false,
       badge: '1975년 할레이바 본점 · 용암석 그릴 버거',
       hours: '월–금 11:00–17:00 / 토–일 11:00–20:00 (12/25 휴무)',
       fee: '1인 $15–$22 (단품 주문 · 키디 버거 완비)',
@@ -799,13 +799,13 @@
     { place: '진주만 국립 기념관', fee: '$7 / 일', note: '당일 주차장 내 QR 코드 결제 (사전 결제 불가)', url: M + 'Pearl+Harbor+National+Memorial+Honolulu' },
     { place: '씨라이프 파크 (12/23 확정)', fee: '$18 + 세금', note: '신용카드 전용 (현금 불가)', url: M + 'Sea+Life+Park+Hawaii+Waimanalo' },
     { place: '뵤도인 사원 (Byodo-In)', fee: '$6 / 대', note: '신용카드 전용 (현금 불가) · 묘지 공원 끝까지 진입', url: M + 'Byodo-In+Temple+Kaneohe+Hawaii' },
-      {"place": "다이아몬드 헤드 (12/21 확정)", "fee": "$10 / 대 (사전예약)", "note": "예약 시간 30분 전–후 진입 필수 · 비거주자 입장료 $5/인 별도(만 3세 이하 무료)", "url": "https://maps.google.com/?q=Diamond+Head+State+Monument+Honolulu"},
-      {"place": "쿠알로아 랜치 (12/26 예정)", "fee": "무료", "note": "넓은 전용 주차장 · 투어 체크인 45분 전 도착 권장", "url": "https://maps.google.com/?q=Kualoa+Ranch+Kaneohe+HI"},
-      {"place": "폴리네시안 문화센터 (12/22 확정)", "fee": "무료", "note": "전용 무료 주차 · HĀ 쇼 종료(20:45) 후 출차 정체 15–20분 감안", "url": "https://maps.google.com/?q=Polynesian+Cultural+Center+Laie+HI"},
-      {"place": "돌 플랜테이션 (12/19 예정)", "fee": "무료", "note": "09:30 개장 직후 주차 여유 · 오전 11시 이후 혼잡", "url": "https://maps.google.com/?q=Dole+Plantation+Wahiawa+HI"},
-      {"place": "할레이바 타운 (12/19 경유)", "fee": "무료 (공영·상가)", "note": "Haleiwa Store Lots·마츠모토 앞 무료 주차 · 주말 정오 만차 주의", "url": "https://maps.google.com/?q=Haleiwa+Store+Lots+HI"},
-      {"place": "카일루아 비치 파크 (12/25 선택)", "fee": "무료", "note": "무료 주차·샤워·화장실 완비 · 성탄절 오전 일찍 방문 시 여유", "url": "https://maps.google.com/?q=Kailua+Beach+Park+HI"},
-      {"place": "Honolulu City Lights (시청)", "fee": "무료 (야간 공영)", "note": "Frank F. Fasi 공영주차장(Beretania St 진입) 무료 개방 · 이브 혼잡 시 우버 권장", "url": "https://maps.google.com/?q=Frank+F+Fasi+Municipal+Building+Parking+Honolulu"}
+      {"place": "다이아몬드 헤드 (12/21 확정)", "fee": "$10 / 대 (사전예약)", "note": "예약 시간 30분 전–후 진입 필수 · 비거주자 입장료 $5/인 별도(만 3세 이하 무료)", "url": "https://www.google.com/maps/search/?api=1&query=Diamond+Head+State+Monument+Honolulu"},
+      {"place": "쿠알로아 랜치 (12/26 예정)", "fee": "무료", "note": "넓은 전용 주차장 · 투어 체크인 45분 전 도착 권장", "url": "https://www.google.com/maps/search/?api=1&query=Kualoa+Ranch+Kaneohe+HI"},
+      {"place": "폴리네시안 문화센터 (12/22 확정)", "fee": "무료", "note": "전용 무료 주차 · HĀ 쇼 종료(20:45) 후 출차 정체 15–20분 감안", "url": "https://www.google.com/maps/search/?api=1&query=Polynesian+Cultural+Center+Laie+HI"},
+      {"place": "돌 플랜테이션 (12/19 예정)", "fee": "무료", "note": "09:30 개장 직후 주차 여유 · 오전 11시 이후 혼잡", "url": "https://www.google.com/maps/search/?api=1&query=Dole+Plantation+Wahiawa+HI"},
+      {"place": "할레이바 타운 (12/19 경유)", "fee": "무료 (공영·상가)", "note": "Haleiwa Store Lots·마츠모토 앞 무료 주차 · 주말 정오 만차 주의", "url": "https://www.google.com/maps/search/?api=1&query=Haleiwa+Store+Lots+HI"},
+      {"place": "카일루아 비치 파크 (12/25 선택)", "fee": "무료", "note": "무료 주차·샤워·화장실 완비 · 성탄절 오전 일찍 방문 시 여유", "url": "https://www.google.com/maps/search/?api=1&query=Kailua+Beach+Park+HI"},
+      {"place": "Honolulu City Lights (시청)", "fee": "무료 (야간 공영)", "note": "Frank F. Fasi 공영주차장(Beretania St 진입) 무료 개방 · 이브 혼잡 시 우버 권장", "url": "https://www.google.com/maps/search/?api=1&query=Frank+F+Fasi+Municipal+Building+Parking+Honolulu"}
   ];
 
   // =========================================================================
@@ -1078,24 +1078,6 @@
   // =========================================================================
   // 6. 실전 영어 카드 (16장 — 숙소·식당·렌터카·아이/응급 상황 완비)
   // =========================================================================
-  window.TIPS_DATA.phrases = [
-    { ko: '아기 의자 하나 부탁드려요. (만 2세용)', en: 'Could we get a high chair for our toddler, please?' },
-    { ko: '맵지 않게 해주세요. 아이들이 먹을 거예요.', en: 'Not spicy, please. It is for our young kids.' },
-    { ko: '소스는 따로 담아주세요.', en: 'Could we have the sauce on the side, please?' },
-    { ko: '아이들이 나눠 먹을 앞접시와 작은 숟가락·포크 주실 수 있나요?', en: 'Could we have some extra small plates and kid utensils, please?' },
-    { ko: '포장 용기 하나 부탁드려요.', en: 'Could we get a to-go box, please?' },
-    { ko: '계산서 부탁드려요. 팁이 포함되어 있나요?', en: 'Check, please. Is gratuity already included?' },
-    { ko: '유모차 놓을 수 있는 자리로 부탁드려요.', en: 'Could we have a table with space for a stroller, please?' },
-    { ko: '접이식 유아침대(Pack \'n Play)와 전기포트 요청하고 싶습니다.', en: 'Could we request a Pack \'n Play and an electric kettle for room 2510?' },
-    { ko: '객실 키로 비숍 박물관·호놀룰루 미술관 무료 입장 혜택을 어떻게 쓰나요?', en: 'How do we use the complimentary admission to Bishop Museum and HoMA with our room key?' },
-    { ko: '비치타월 4장 빌리고 싶습니다. (2510호)', en: 'We would like to borrow four beach towels for room 2510, please.' },
-    { ko: '주유기 3번, 50달러 선결제 부탁드려요.', en: 'Fifty dollars on pump number three, please.' },
-    { ko: '주차장 높이 제한이 6피트(183cm)라 일반 중형 SUV로 배정 부탁드려요.', en: 'Our hotel garage has a 6-foot height limit, so we need a standard midsize SUV, please.' },
-    { ko: '주차 인증(밸리데이션) 부탁드려요.', en: 'Could you validate our parking ticket, please?' },
-    { ko: '만 2세 아이가 열이 나는데 오늘 소아 진료 가능한가요?', en: 'Our two-year-old has a fever. Can we see a doctor today as a walk-in?' },
-    { ko: '한국어 통역 연결 부탁드립니다. (911/병원)', en: 'Korean translator, please.' },
-    { ko: '견과류(땅콩/마카다미아)가 들어있나요?', en: 'Does this dish contain any nuts or peanuts?' }
-  ];
 
   // =========================================================================
   // 7. 준비물 체크리스트 (32개 — 5개 기존 카테고리 필터 100% 호환)
