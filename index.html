@@ -2294,6 +2294,74 @@ mark.search-hl {
 .u-row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .u-empty-state { text-align: center; padding: 22px 14px; color: var(--ink-2); }
 
+
+/* v42.3: Waikiki Live Weather, Sunrise/Sunset, UV & 5-Day Mini Forecast */
+.wx-box {
+  background: linear-gradient(135deg, #f0f9fa 0%, #f8fafc 100%);
+  border: 1px solid var(--ocean-border);
+  border-radius: 13px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+body.sun-mode .wx-box { background: #ffffff; border-width: 1.5px; border-color: #94a3b8; }
+.wx-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.wx-cur { display: flex; align-items: center; gap: 8px; }
+.wx-ico { font-size: 26px; line-height: 1; }
+.wx-temp { font-size: 20px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.wx-desc { font-size: 12px; font-weight: 700; color: var(--ink-2); margin-top: 2px; }
+.wx-ref-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-2);
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 32px;
+}
+.wx-grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  margin-bottom: 8px;
+}
+.wx-stat {
+  background: var(--surface);
+  border: 1px solid rgba(27,36,44,0.07);
+  border-radius: 9px;
+  padding: 6px 4px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.wx-stat small { display: block; font-size: 10.5px; color: var(--ink-3); font-weight: 700; }
+.wx-stat strong { display: block; font-size: 12.5px; color: var(--ink); font-weight: 800; margin-top: 2px; }
+.wx-stat.sun strong { color: #b45309; }
+.wx-5d {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+.wx-day {
+  background: var(--surface);
+  border: 1px solid rgba(27,36,44,0.06);
+  border-radius: 8px;
+  padding: 5px 2px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.wx-day-d { font-size: 10.5px; font-weight: 700; color: var(--ink-2); }
+.wx-day-i { font-size: 16px; line-height: 1.25; margin: 1px 0; }
+.wx-day-t { font-size: 11px; font-weight: 800; color: var(--ink); }
+.wx-day-p { font-size: 10px; font-weight: 700; color: var(--ocean); }
+.wx-meta { font-size: 10.5px; color: var(--ink-3); margin-top: 6px; text-align: right; }
+
 </style>
 </head>
 <body>
@@ -2384,8 +2452,8 @@ mark.search-hl {
 <script>
 (function () {
   const DATA_VER = 'v42';
-  const APP_VER = 'v42.2';
-  const APP_UPDATED = '2026.12.05 14:15';
+  const APP_VER = 'v42.3';
+  const APP_UPDATED = '2026.12.05 14:45';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
   const S = window.SCHEDULE_DATA;
@@ -3548,6 +3616,113 @@ mark.search-hl {
     }
   }
 
+  const WX_CACHE_KEY = 'aloha2026_weather_v1';
+  const WX_API = 'https://api.open-meteo.com/v1/forecast?latitude=21.2766&longitude=-157.8235&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,sunrise,sunset&timezone=Pacific%2FHonolulu&forecast_days=5';
+
+  function wmoInfo(code) {
+    const c = Number(code);
+    if (c === 0) return { ico: '☀️', txt: '맑음' };
+    if (c === 1) return { ico: '🌤️', txt: '대체로 맑음' };
+    if (c === 2) return { ico: '⛅', txt: '구름 조금' };
+    if (c === 3) return { ico: '☁️', txt: '흐림' };
+    if (c === 45 || c === 48) return { ico: '🌫️', txt: '안개' };
+    if ((c >= 51 && c <= 57) || (c >= 80 && c <= 82)) return { ico: '🌦️', txt: '소나기' };
+    if (c >= 61 && c <= 67) return { ico: '🌧️', txt: '비' };
+    if (c >= 95) return { ico: '⛈️', txt: '천둥번개' };
+    return { ico: '🌤️', txt: '와이키키' };
+  }
+
+  function uvLabel(uv) {
+    const n = Number(uv) || 0;
+    if (n >= 11) return `${n.toFixed(0)} 위험`;
+    if (n >= 8) return `${n.toFixed(0)} 매우높음`;
+    if (n >= 6) return `${n.toFixed(0)} 높음`;
+    if (n >= 3) return `${n.toFixed(0)} 보통`;
+    return `${n.toFixed(0)} 낮음`;
+  }
+
+  function renderWeatherHtml(cache, loading) {
+    if (!cache || !cache.data || !cache.data.current || !cache.data.daily) {
+      return `<div class="wx-box"><div class="u-row-between"><span style="font-size:12.5px;font-weight:700;color:var(--ink-2);">${loading ? '🌤️ 와이키키 날씨 · 일몰 불러오는 중...' : '🌤️ 오프라인 · 날씨를 불러올 수 없습니다'}</span><button type="button" class="wx-ref-btn" id="btn-wx-ref">🔄</button></div></div>`;
+    }
+    const cur = cache.data.current;
+    const d = cache.data.daily;
+    const info = wmoInfo(cur.weather_code);
+    const sr = (d.sunrise && d.sunrise[0] || '').slice(11, 16) || '--:--';
+    const ss = (d.sunset && d.sunset[0] || '').slice(11, 16) || '--:--';
+    const pop0 = d.precipitation_probability_max ? d.precipitation_probability_max[0] : 0;
+    const uv0 = d.uv_index_max ? d.uv_index_max[0] : 0;
+    const dows = ['일', '월', '화', '수', '목', '금', '토'];
+    const daysHtml = (d.time || []).slice(0, 5).map((dt, i) => {
+      const [yy, mm, dd] = dt.split('-').map(Number);
+      const dow = dows[new Date(yy, mm - 1, dd).getDay()];
+      const wi = wmoInfo(d.weather_code[i]);
+      const hi = Math.round(d.temperature_2m_max[i]);
+      const lo = Math.round(d.temperature_2m_min[i]);
+      const pop = d.precipitation_probability_max[i] || 0;
+      return `
+        <div class="wx-day">
+          <div class="wx-day-d">${i === 0 ? '오늘' : `${mm}/${dd}(${dow})`}</div>
+          <div class="wx-day-i">${wi.ico}</div>
+          <div class="wx-day-t">${hi}°/${lo}°</div>
+          <div class="wx-day-p">☔${pop}%</div>
+        </div>
+      `;
+    }).join('');
+    const tStr = cache.fetchedAt ? new Intl.DateTimeFormat('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(cache.fetchedAt)) : '';
+    return `
+      <div class="wx-box">
+        <div class="wx-top">
+          <div class="wx-cur">
+            <span class="wx-ico">${info.ico}</span>
+            <div>
+              <div class="wx-temp">와이키키 ${Math.round(cur.temperature_2m)}°C <span style="font-size:12.5px;font-weight:700;color:var(--ink-2);">(체감 ${Math.round(cur.apparent_temperature)}°C)</span></div>
+              <div class="wx-desc">${info.txt} · 바람 ${Math.round(cur.wind_speed_10m)} km/h · 골든아워 17:20 전후</div>
+            </div>
+          </div>
+          <button type="button" class="wx-ref-btn" id="btn-wx-ref" aria-label="날씨 새로고침">${loading ? '...' : '🔄'}</button>
+        </div>
+        <div class="wx-grid4">
+          <div class="wx-stat sun"><small>🌅 일출</small><strong>${sr}</strong></div>
+          <div class="wx-stat sun"><small>🌇 일몰</small><strong>${ss}</strong></div>
+          <div class="wx-stat"><small>☔ 강수</small><strong>${pop0}%</strong></div>
+          <div class="wx-stat"><small>☀️ UV</small><strong>${uvLabel(uv0)}</strong></div>
+        </div>
+        <div class="wx-5d">${daysHtml}</div>
+        <div class="wx-meta">${navigator.onLine ? '' : '오프라인 캐시 · '}Open-Meteo 기준 ${tStr ? tStr + ' 갱신' : ''}</div>
+      </div>
+    `;
+  }
+
+  async function loadWaikikiWeather(force) {
+    let cache = null;
+    try { cache = JSON.parse(localStorage.getItem(WX_CACHE_KEY) || 'null'); } catch (e) {}
+    const box = document.getElementById('helper-wx-wrap');
+    const bindRef = () => {
+      const btn = document.getElementById('btn-wx-ref');
+      if (btn) btn.addEventListener('click', () => loadWaikikiWeather(true));
+    };
+    const isFresh = cache && cache.fetchedAt && (Date.now() - cache.fetchedAt < 1800000);
+    if (box) { box.innerHTML = renderWeatherHtml(cache, !isFresh || force); bindRef(); }
+    if (!force && isFresh) return;
+    if (!navigator.onLine) {
+      if (box) { box.innerHTML = renderWeatherHtml(cache, false); bindRef(); }
+      return;
+    }
+    try {
+      const res = await fetch(WX_API);
+      if (!res.ok) throw new Error('wx');
+      const data = await res.json();
+      cache = { fetchedAt: Date.now(), data };
+      try { localStorage.setItem(WX_CACHE_KEY, JSON.stringify(cache)); } catch (e) {}
+      const liveBox = document.getElementById('helper-wx-wrap');
+      if (liveBox) { liveBox.innerHTML = renderWeatherHtml(cache, false); bindRef(); }
+    } catch (e) {
+      const liveBox = document.getElementById('helper-wx-wrap');
+      if (liveBox) { liveBox.innerHTML = renderWeatherHtml(cache, false); bindRef(); }
+    }
+  }
+
   async function openPassWallet() {
     if (!window.PHRASES_DB) { try { await ensureData(['phrases-data.js']); } catch (e) {} }
     function renderHelperSheet() {
@@ -3569,6 +3744,8 @@ mark.search-hl {
           <span>🇰🇷 한국 <strong id="clk-kr">${esc(clk.kr)}</strong></span>
         </div>
 
+        <div id="helper-wx-wrap"></div>
+
         <div class="helper-util-row" style="margin-top:0;">
           <a class="helper-qbtn solid" style="flex:1.2;" href="https://www.google.com/maps/dir/?api=1&destination=Aston+Waikiki+Sunset+229+Paoakalani+Ave+Honolulu+HI" target="_blank" rel="noopener noreferrer">🏠 숙소 길안내 ↗</a>
           <button type="button" class="helper-util-btn ${state.sunMode ? 'on' : ''}" id="btn-sun-mode">${state.sunMode ? '☀️ 고대비 ON' : '☀️ 야외 고대비'}</button>
@@ -3588,6 +3765,7 @@ mark.search-hl {
         showToast(state.sunMode ? '야외 직사광선 고대비 모드 켜짐' : '기본 화면 모드 복원');
       });
       document.getElementById('btn-app-refresh').addEventListener('click', manualAppRefresh);
+      loadWaikikiWeather(false);
       const wrap = document.getElementById('modal-ph-wrap');
       bindPhraseExplorer(wrap, 'modal');
 
