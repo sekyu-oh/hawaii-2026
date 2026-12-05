@@ -275,7 +275,7 @@
       details: [
         "운영시간·요금: 파머스 마켓은 매주 월·수 16:00–20:00(입장 무료), 폭포 아트리움은 매일 상시 무료 개방됩니다.",
         "이동·주차: 숙소에서 도보 9분 거리라 도보·유모차 이동을 강력 권장합니다(호텔 주차장 투숙객 기준 셀프 $65+세금/박).",
-        "유모차·화장실: 1층 바닥이 평탄하고 아트리움 중앙 엘리베이터와 깔끔한 호텔 화장실이 바로 연결되어 2세 아이 기저귀 교체·휴식이 매우 편리합니다.",
+        "유모차·화장실: 1층 바닥이 평탄하고 아트리움 중앙 엘리베이터와 깔끔한 호텔 화장실이 바로 연결되어 만 2세 아이 화장실 이용·휴식이 매우 편리합니다.",
         "마켓 이용 팁: 인기 말라사다·컷 과일 부스는 저녁에 줄이 길어지므로 16:00–17:00 초반 방문을 추천합니다. 소규모 로컬 부스용으로 소액 현금($20–$40)을 챙기면 편합니다.",
         "아이 포인트: 폭포 물소리를 구경하며 파파야·바나나·말라사다 간식을 먹고 바로 앞 와이키키 해변 일몰 산책으로 이어가기 좋습니다.",
       ],
@@ -368,7 +368,7 @@
   window.TIPS_DATA.familyCourses = [
     {"title": "거북이 스노클링 (12/20 확정)", "stroller": false, "indoor": false, "badge": "12/20 확정 · 숙소 앞 픽업", "hours": "07:25 픽업 – 12:00 복귀 (와이키키 해상 보트 투어)", "fee": "예약 확정 완료 (4인 가족 · 장비·구명조끼 포함)", "img": "https://upload.wikimedia.org/wikipedia/commons/7/7d/A_Sea_Turtle_in_Hawaii.jpg", "gallery": [{"src": "https://upload.wikimedia.org/wikipedia/commons/7/7d/A_Sea_Turtle_in_Hawaii.jpg", "cap": "하와이 바다거북(호누) 스노클링"}, {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/Chelonia_mydas_green_sea_turtle_2.jpg?width=800", "cap": "하와이 푸른바다거북 (Chelonia mydas)"}], "bullets": ["🚐 픽업·복귀: 07:25 숙소(Aston Sunset) 앞 도로변 픽업 → 12:00경 복귀 (오후 낮잠·카파훌루 맛집 연계)", "👶 만 5세·만 2세 팁: 수영복 미리 착용 + 긴팔 래시가드·후드 판초 타월 지참 — 만 2세는 보트 위 거북이 관람 및 교대 입수", "🐢 야생동물 보호: 바다거북(호누)과 법정 최소 3m(10ft) 거리 유지 및 접촉 절대 금지", "🧴 준비물: 리프 세이프 선크림 · 멀미약(출발 30분 전) · 방수팩 · 마른 여벌 옷"], "details": ["보트 탑승 전 아침을 가볍게 먹고, 뱃멀미가 걱정되면 탑승 30분 전 멀미약을 복용하세요.", "투어 종료 후 12:30경 숙소 복귀해 샤워·낮잠 휴식을 취한 뒤 오후에 카파훌루 거리(레오나즈·레인보우 드라이브인)로 가볍게 나가는 일정입니다."], "review": "숙소 바로 앞 픽업으로 렌터카 운전 부담 없이 와이키키 바다거북을 만나는 확정 핵심 일정입니다.", "mapUrl": "https://www.google.com/maps/search/?api=1&query=Waikiki+Beach+Honolulu+HI"},
     {"title": "다이아몬드 헤드 (12/21 확정)", "stroller": false, "indoor": false, "badge": "12/21 확정 · 아기띠 필수", "hours": "07:35 예약 입장 – 10:15 하산 (개방 06:00–18:00)", "fee": "예약 확정 완료 (비거주자 입장 $5/인 · 주차 $10/대 · 만 3세 이하 무료)", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/DiamondHeadCrater.jpg?width=800", "gallery": [{"src": "https://commons.wikimedia.org/wiki/Special:FilePath/DiamondHeadCrater.jpg?width=800", "cap": "다이아몬드 헤드 분화구 파노라마"}, {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/Moon_over_Diamond_Head_crater_from_Waialae,_Oahu,_Hawaii_-_panoramio.jpg?width=800", "cap": "오아후 남부 다이아몬드 헤드 전경"}], "bullets": ["🚗 출발·주차: 숙소에서 차량 7분(사전예약 주차장 진입 · 예약 시간 30분 전–후 입장 필수)", "👶 유모차 불가: 중반 이후 가파른 74계단 + 어두운 터널 + 99계단 구간 — 만 2세는 아기띠/힙시트 필수, 만 5세는 운동화 착용", "💧 준비물: 1인당 생수 500ml+ · 모자 · 선크림 · 가벼운 간식 (정상 그늘 적음)", "🥞 하산 동선: 10:30 하산 직후 차량 3분 거리 몬사라트 애비뉴(파이오니어 살룬·다이아몬드 헤드 마켓) 브런치 최적"], "details": ["왕복 약 2.6km(1.6마일), 아이 동반 천천히 왕복 1시간 30분–2시간 소요됩니다.", "예약 확인 QR코드와 신분증을 입구에서 제시하므로 패스 지갑에 미리 확인해 두세요."], "review": "이른 아침 햇볕이 강해지기 전에 오르는 확정 하이라이트로, 하산 직후 몬사라트 브런치와 알라모아나 쇼핑까지 완벽히 이어집니다.", "mapUrl": "https://www.google.com/maps/search/?api=1&query=Diamond+Head+State+Monument+Honolulu+HI"},
-    {"title": "폴리네시안 문화센터 + HĀ 쇼 (12/22 확정)", "stroller": true, "indoor": false, "badge": "12/22 확정 · 무료 주차", "hours": "10:45 숙소 출발 · 후킬라우 마켓 11:00 · 빌리지 12:15–17:30 · HĀ 쇼 19:30–20:45", "fee": "예약 확정 완료 (전용 주차장 무료)", "img": "https://upload.wikimedia.org/wikipedia/commons/7/73/2023-04-20%2C_Polynesian_Cultural_Center%2C_Laie%2C_Hawaii%2C_164237.jpg", "gallery": [{"src": "https://upload.wikimedia.org/wikipedia/commons/7/73/2023-04-20%2C_Polynesian_Cultural_Center%2C_Laie%2C_Hawaii%2C_164237.jpg", "cap": "폴리네시안 문화센터(PCC) 전경"}, {"src": "https://upload.wikimedia.org/wikipedia/commons/b/bb/2018_Polynesian_Cultural_Center_01.jpg", "cap": "PCC 사모아 빌리지 전통 가옥"}], "bullets": ["🚗 이동 시간: 와이키키에서 편도 1시간 10분–1시간 20분 (10:45 출발 권장 · 무료 주차)", "🎭 필수 코스: 사모아 코코넛·불 피우기 쇼(아이 최애) · 카누 퍼레이드 · 6개 폴리네시아 섬 마을 체험", "🔥 HĀ 저녁 쇼(19:30–20:45): 불쇼·북소리 음향이 매우 크므로 만 2세용 귀마개·얇은 겉옷·담요 지참", "🌙 야간 귀가: 쇼 종료 후 출차 정체 + 야간 운전 1시간+ 감안 22:15–22:30 숙소 도착 예정"], "details": ["오전 07:00 숙소에서 12/24 하나우마 베이 온라인 예약을 먼저 마친 뒤 여유 있게 10:45에 출발하세요.", "단지 내 이동 거리가 넓고 평탄하므로 유모차 지참을 강력 추천합니다."], "review": "사모아 쇼부터 저녁 뷔페·HĀ 불쇼까지 하루를 꽉 채우는 확정 메인 일정으로, 유모차·귀마개·겉옷만 챙기면 만 5·2세도 끝까지 즐깁니다.", "mapUrl": "https://www.google.com/maps/search/?api=1&query=Polynesian+Cultural+Center+Laie+HI"},
+    {"title": "폴리네시안 문화센터 + HĀ 쇼 (12/22 확정)", "stroller": true, "indoor": false, "badge": "12/22 확정 · 무료 주차", "hours": "10:45 숙소 출발 · 후킬라우 마켓 11:00 · 빌리지 12:15–17:30 · HĀ 쇼 19:30–20:45", "fee": "예약 확정 완료 (전용 주차장 무료)", "img": "https://upload.wikimedia.org/wikipedia/commons/7/73/2023-04-20%2C_Polynesian_Cultural_Center%2C_Laie%2C_Hawaii%2C_164237.jpg", "gallery": [{"src": "https://upload.wikimedia.org/wikipedia/commons/7/73/2023-04-20%2C_Polynesian_Cultural_Center%2C_Laie%2C_Hawaii%2C_164237.jpg", "cap": "폴리네시안 문화센터(PCC) 전경"}, {"src": "https://upload.wikimedia.org/wikipedia/commons/b/bb/2018_Polynesian_Cultural_Center_01.jpg", "cap": "PCC 사모아 빌리지 전통 가옥"}], "bullets": ["🚗 이동 시간: 와이키키에서 편도 1시간 10분–1시간 20분 (10:45 출발 권장 · 무료 주차)", "🎭 필수 코스: 사모아 코코넛·불 피우기 쇼(아이 최애) · 카누 퍼레이드 · 6개 폴리네시아 섬 마을 체험", "🔥 HĀ 저녁 쇼(19:30–20:45): 불쇼·북소리 음향이 매우 크므로 만 2세용 귀마개·얇은 겉옷·담요 지참", "🌙 야간 귀가: 쇼 종료 후 출차 정체 + 야간 운전 1시간+ 감안 22:15–22:30 숙소 도착 예정"], "details": ["오전 07:00 숙소에서 12/24 하나우마 베이 온라인 예약을 먼저 마친 뒤 여유 있게 10:45에 출발하세요.", "단지 내 이동 거리가 넓고 평탄하므로 유모차 지참을 강력 추천합니다."], "review": "사모아 쇼부터 저녁 뷔페·HĀ 불쇼까지 하루를 꽉 채우는 확정 메인 일정으로, 유모차·귀마개·겉옷만 챙기면 만 5·2세도 끝까지 즐깁니다.", "mapUrl": "https://www.google.com/maps/search/?api=1&query=Polynesian+Cultural+Center+Laie+HI", "officialUrl": "https://www.polynesia.com/"},
     {"title": "씨라이프 파크 (12/23 확정)", "stroller": true, "indoor": false, "badge": "12/23 확정 · 동남부 해양", "hours": "매일 10:00–16:00 (09:15 숙소 출발 · 14:15 복귀)", "fee": "예약 확정 완료 (주차비 $18 + 세금 현장 결제)", "img": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Sea_Life_Park_Hawaii.jpg", "gallery": [{"src": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Sea_Life_Park_Hawaii.jpg", "cap": "마카푸우 절벽 아래 씨라이프 파크"}, {"src": "https://upload.wikimedia.org/wikipedia/commons/4/45/Dolphins_Sea_Life_Park_2009.JPG", "cap": "씨라이프 파크 돌고래 쇼"}], "bullets": ["🐬 아이 최애 포인트: 돌고래·바다사자 쇼 · 상어·가오리 대형 수조 · 바다거북 먹이주기 · 펭귄 관람", "🚗 이동·주차: 숙소에서 동남부 해안도로 차량 25–30분 · 주차비 $18+세금 · 유모차 이동 매우 편리", "📅 성탄 장보기 연계: 14:15 파크 종료 후 복귀 동선에서 12/25 휴무 대비 코스트코·타깃·월마트 장보기 완료 필수", "💨 날씨 팁: 마카푸우 절벽 바로 아래라 바람이 강하므로 아이 얇은 바람막이·모자 지참"], "details": ["전날 PCC 늦은 귀가(22:15+) 피로를 고려해 09:15 여유 출발로 잡혀 있습니다.", "입장 즉시 당일 돌고래·바다사자 쇼 시간표를 확인해 동선을 맞추면 만 5·2세 집중력이 최고조에 달합니다."], "review": "만 5세·만 2세 모두 가장 좋아할 돌고래·거북이·펭귄 해양 테마파크 확정 일정이며, 오후 성탄 장보기까지 깔끔하게 이어집니다.", "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sea+Life+Park+Hawaii+Waimanalo"},
     {
       title: "하와이 칠드런스 디스커버리 센터", stroller: true, indoor: true,
@@ -409,7 +409,7 @@
       title: "비숍 박물관 (Bishop Museum)", stroller: true, indoor: true,
       badge: "숙소 키 혜택(성인1+자녀 무료)",
       hours: "매일 09:00–17:00 (12/24–25·1/1 휴관)",
-      fee: "일반 성인 ~$34–39 · 숙소 키 제시 시 성인 1+자녀 전원 무료!",
+      fee: "일반 성인 약 $34–39 · 숙소 키 제시 시 성인 1+자녀 전원 무료!",
       img: W + "Bishop_Museum_exterior.jpg?width=800",
       imgQuery: "Bishop Museum Honolulu Hawaiian Hall Science Adventure Center",
       officialUrl: "https://www.bishopmuseum.org/visit/",
@@ -676,7 +676,7 @@
         "운영시간·휴무: 매일 09:30–17:30(어트랙션 티켓 17:00 마감), 크리스마스 당일(12/25) 휴무입니다.",
         "공식 요금: 기차 성인 $15 / 4–12세 $12.85 / 4세 미만 무료, 미로 성인 $10 / 어린이 $8, 콤보(기차+미로) 성인 $20.75 / 어린이 $16.25(현장 선착순 구매, 사전 예약 불가)입니다.",
         "유모차·미로 팁: 비지터 센터와 정원은 유모차 이동이 수월하나 기차 탑승 시 유모차는 승강장에 보관해야 합니다. 미로는 그늘이 없고 40–60분 걸려 만 2세 동반 시 기차+돌휩 위주 1.5–2시간 코스를 추천합니다.",
-        "편의시설: 남녀 화장실 모두 기저귀 교환대가 있으나 별도 수유실·유모차 대여는 없으므로 개인 장비를 챙기세요.",
+        "편의시설: 남녀 화장실이 잘 갖춰져 있으나 별도 유모차 대여는 없으므로 개인 유모차를 챙기세요.",
         "연계 코스: 와이메아 밸리·할레이바 타운 등 노스쇼어 일정 가는 길에 오전에 들르면 동선이 매끄럽습니다(주차장 옆 레인보우 유칼립투스 나무도 볼거리).",
       ],
       gallery: [
@@ -846,13 +846,13 @@
       bullets: [
         "비지터 센터·전시관 2곳·기록영화 전원 무료, USS 애리조나 보트 예약 수수료 $1/인",
         "구명조끼 정원 규정상 만 5세·만 2세도 반드시 1인 1티켓(Recreation.gov) 예약 필수",
-        "불투명 가방 반입 금지 — 기저귀·물티슈는 투명 지퍼백에 담아 유모차 하단 반입",
+        "불투명 가방 반입 금지 — 여벌 옷·물티슈는 투명 지퍼백에 담아 유모차 하단 반입",
         "해군 보트·기념관 내 유모차 반입 불가 (극장 앞 보관 + 아기띠 착용 필수)",
       ],
       details: [
         "운영시간·휴무: 매일 07:00–17:00(USS 애리조나 보트 08:00–15:30, 12:00–13:00 휴항), 추수감사절·크리스마스 당일(12/25)·신정(1/1) 휴무(12/24 정상 운영)입니다.",
         "이동·주차: 숙소에서 차량 약 21분(12.3마일, 출근 시간대 30–40분) 소요되며 주차비 1일 $7(주차장 내 QR 결제)입니다.",
-        "가방·유모차 규정: 백팩·기저귀 가방 등 불투명 가방 반입이 엄격히 금지됩니다(입구 유료 보관소 이용 가능). 기저귀·물티슈·여벌 옷은 투명 지퍼백에 담아 유모차 하단에 넣으면 반입 가능하며, 보트 탑승 시 유모차는 극장 앞에 세우고 아기띠를 사용하세요.",
+        "가방·유모차 규정: 백팩·토트백 등 불투명 가방 반입이 엄격히 금지됩니다(입구 유료 보관소 이용 가능). 여벌 옷·물티슈·간식은 투명 지퍼백에 담아 유모차 하단에 넣으면 반입 가능하며, 보트 탑승 시 유모차는 극장 앞에 세우고 아기띠를 사용하세요.",
         "추천 동선: 예약 1시간 전 도착 → 무료 전시관 2곳 관람 → 10분 전 극장 체크인 → 23분 기록영화 → 해군 보트·애리조나 기념관(약 45분) 순으로 총 2–2.5시간 소요됩니다.",
         "식음료·에티켓: 실내·보트·기념관에는 물만 반입 가능하며, 추모 공간이므로 정숙을 유지하고 Recreation.gov 예약 QR코드를 미리 캡처해 두세요.",
       ],
@@ -943,7 +943,7 @@
     {
       title: "Honolulu City Lights (호놀룰루 시청)", stroller: true, indoor: false,
       badge: "12월 필수 야경 · 전 구역 무료",
-      when: "12/5 개막 – 12/30 매일 · 야외 점등 18:00– / 시청 내부 07:45–22:00",
+      hours: "12/5 개막 – 12/30 매일 · 야외 점등 18:00– / 시청 내부 07:45–22:00",
       fee: "전 구역 무료 · 시영 주차장 무료",
       img: W + "Christmas_Tree_%40_Honolulu_City_Lights_(5272804675).jpg?width=800",
       imgQuery: "Honolulu City Lights Shaka Santa Christmas tree Honolulu Hale",
@@ -979,7 +979,7 @@
     {
       title: "힐튼 금요일 밤 불꽃놀이 (12/18 · 12/25)", stroller: true, indoor: false,
       badge: "확정 일정 · 매주 금 19:45 무료",
-      when: "12/18(금) & 12/25(금) 19:45 (약 5–10분간)",
+      hours: "12/18(금) & 12/25(금) 19:45 (약 5–10분간)",
       fee: "해변·라군 산책로 관람 전 연령 무료",
       img: "https://hiltonhawaiianvillage.com/wp-content/uploads/2025/05/fireworks-from-the-beach-1600x1000-r1.jpg",
       imgQuery: "Hilton Hawaiian Village Friday Night Fireworks Waikiki",
@@ -1015,7 +1015,7 @@
     {
       title: "알라모아나 센터 산타 포토 & 홀리데이 쇼", stroller: true, indoor: true,
       badge: "50피트 빅 산타 · 12/24까지",
-      when: "산타 포토 –12/24 · 홀리데이 훌라 매일 15:00 (12/25 휴무)",
+      hours: "산타 포토 –12/24 · 홀리데이 훌라 매일 15:00 (12/25 휴무)",
       fee: "빅 산타·훌라 쇼·편지쓰기 무료 (산타 포토 패키지 유료)",
       img: "https://aloha-state-daily-img.imgix.net/Articles/ala-moana-center-big-santa-2026.jpg?ixlib=js-3.8.0&q=75&auto=compress&fm=webp",
       imgQuery: "Ala Moana Center Big Santa Christmas holiday Honolulu",
@@ -1051,7 +1051,7 @@
       badge: "필독 · 크리스마스 운영 체크",
       emblem: "12/25",
       warn: true,
-      when: "12/24(목) 단축·조기마감 / 12/25(금) 주요 마트·명소 대거 휴무",
+      hours: "12/24(목) 단축·조기마감 / 12/25(금) 주요 마트·명소 대거 휴무",
       fee: "12/25 정상 개방: 해변·공원·돈키호테(08–22시)·힐튼 불꽃놀이",
       img: W + "Christmas_in_Waikiki_(5292085521).jpg?width=800",
       imgQuery: "Waikiki Honolulu Christmas decorations beach Santa",
@@ -1065,7 +1065,7 @@
         "12/25 휴무 명소: 동물원, 아쿠아리움, 돌 플랜테이션, 진주만, 하나우마베이, 다이아몬드헤드, 호놀룰루 미술관",
       ],
       details: [
-        "12/23(수)까지 장보기 완료: 코스트코(12/24 17시 마감·12/25 휴무), 타깃(12/24 20시 마감·12/25 휴무), 푸드랜드(12/25 휴무)가 모두 닫으므로 숙소용 우유·과일·간식·기저귀는 미리 확보하세요.",
+        "12/23(수)까지 장보기 완료: 코스트코(12/24 17시 마감·12/25 휴무), 타깃(12/24 20시 마감·12/25 휴무), 푸드랜드(12/25 휴무)가 모두 닫으므로 숙소용 우유·과일·간식은 미리 확보하세요.",
         "12/25 비상 장보기: 돈키호테 호놀룰루(801 Kaheka St, 숙소 차량 10분)가 12/25 08:00–22:00 정상 영업하며, 세이프웨이(일부 단축)와 와이키키 ABC 스토어도 이용 가능합니다.",
         "12/24(목) 단축 영업 체크: 알라모아나 센터 09:00–18:00, 돌 플랜테이션 09:30–16:00, 와이메아 밸리 09:00–15:00, 뵤도인 08:30–12:00, 호놀룰루 미술관 –16:00 마감입니다.",
         "12/25(금) 추천 무료 일정: 오전 카이마나 비치 또는 매직 아일랜드 물놀이 → 오후 와이키키 호텔 로비 크리스마스 트리·모래조각 산책(모아나 서프라이더·쉐라톤·로열 하와이안) → 저녁 19:45 힐튼 금요 불꽃놀이.",
@@ -1083,201 +1083,6 @@
       ],
     }
   ];
-
-  // v22: 전체화면 라이트박스 + 깨진 이미지 카드 자동 숨김 + 구글 이미지·공식 사이트 버튼
-  function openLightbox(photos, startIdx) {
-    if (!photos || !photos.length) return;
-    let cur = Math.max(0, Math.min(startIdx || 0, photos.length - 1));
-    let lb = document.getElementById('lb-overlay');
-    if (!lb) {
-      lb = document.createElement('div');
-      lb.id = 'lb-overlay';
-      lb.className = 'lb-overlay';
-
-      const top = document.createElement('div');
-      top.className = 'lb-top';
-      const counter = document.createElement('span');
-      counter.id = 'lb-counter';
-      counter.className = 'lb-counter';
-      const closeBtn = document.createElement('button');
-      closeBtn.type = 'button';
-      closeBtn.id = 'lb-close';
-      closeBtn.className = 'lb-close';
-      closeBtn.textContent = '✕';
-      closeBtn.setAttribute('aria-label', '닫기');
-      top.appendChild(counter);
-      top.appendChild(closeBtn);
-
-      const stage = document.createElement('div');
-      stage.className = 'lb-stage';
-      const prevBtn = document.createElement('button');
-      prevBtn.type = 'button';
-      prevBtn.id = 'lb-prev';
-      prevBtn.className = 'lb-nav';
-      prevBtn.textContent = '‹';
-      prevBtn.setAttribute('aria-label', '이전');
-      const imgEl = document.createElement('img');
-      imgEl.id = 'lb-img';
-      imgEl.className = 'lb-img';
-      const nextBtn = document.createElement('button');
-      nextBtn.type = 'button';
-      nextBtn.id = 'lb-next';
-      nextBtn.className = 'lb-nav';
-      nextBtn.textContent = '›';
-      nextBtn.setAttribute('aria-label', '다음');
-      stage.appendChild(prevBtn);
-      stage.appendChild(imgEl);
-      stage.appendChild(nextBtn);
-
-      const capEl = document.createElement('div');
-      capEl.id = 'lb-cap';
-      capEl.className = 'lb-cap';
-
-      lb.appendChild(top);
-      lb.appendChild(stage);
-      lb.appendChild(capEl);
-      document.body.appendChild(lb);
-
-      lb.addEventListener('click', (e) => {
-        if (e.target === lb) lb.classList.remove('open');
-      });
-      closeBtn.addEventListener('click', () => lb.classList.remove('open'));
-    }
-
-    const imgEl = lb.querySelector('#lb-img');
-    const capEl = lb.querySelector('#lb-cap');
-    const cntEl = lb.querySelector('#lb-counter');
-    const prevBtn = lb.querySelector('#lb-prev');
-    const nextBtn = lb.querySelector('#lb-next');
-
-    function show(i) {
-      cur = (i + photos.length) % photos.length;
-      imgEl.src = photos[cur].src;
-      imgEl.alt = photos[cur].cap || '';
-      capEl.textContent = photos[cur].cap || '';
-      cntEl.textContent = (cur + 1) + ' / ' + photos.length;
-      prevBtn.style.display = photos.length > 1 ? '' : 'none';
-      nextBtn.style.display = photos.length > 1 ? '' : 'none';
-    }
-    prevBtn.onclick = (e) => { e.stopPropagation(); show(cur - 1); };
-    nextBtn.onclick = (e) => { e.stopPropagation(); show(cur + 1); };
-    show(cur);
-    lb.classList.add('open');
-  }
-
-  function findExploreItemByTitle(titleText) {
-    if (!titleText || !window.TIPS_DATA) return null;
-    const all = []
-      .concat(window.TIPS_DATA.momKids || [])
-      .concat(window.TIPS_DATA.familyCourses || [])
-      .concat(window.TIPS_DATA.events || []);
-    return all.find((x) => (x.title || x.name) === titleText) || null;
-  }
-
-  function enhanceSheetModal(sheet) {
-    if (!sheet || sheet.dataset.v22Done === '1') return;
-    const h3 = sheet.querySelector('h3');
-    if (!h3) return;
-    const item = findExploreItemByTitle(h3.textContent.trim());
-    if (!item || !Array.isArray(item.gallery) || !item.gallery.length) return;
-    sheet.dataset.v22Done = '1';
-
-    const secBoxes = Array.from(sheet.querySelectorAll('.sec-box'));
-    const galBox = secBoxes.find((b) => {
-      const hd = b.querySelector('.sec-head');
-      return hd && hd.textContent.indexOf('참고 사진') !== -1;
-    });
-
-    let getVisiblePhotos = () => item.gallery.slice();
-
-    if (galBox) {
-      const head = galBox.querySelector('.sec-head');
-      const strip = galBox.querySelector('div[style*="overflow-x"]');
-      if (strip) {
-        const cards = Array.from(strip.children);
-        const refreshCount = () => {
-          const vis = cards.filter((c) => c.style.display !== 'none');
-          if (head) head.textContent = '참고 사진 (' + vis.length + '장 · 좌우 스와이프 · 탭하여 확대)';
-          vis.forEach((c, idx) => {
-            const spans = c.querySelectorAll('span');
-            if (spans.length >= 2) spans[spans.length - 1].textContent = (idx + 1) + ' / ' + vis.length;
-          });
-          if (vis.length === 0) galBox.style.display = 'none';
-        };
-        getVisiblePhotos = () =>
-          cards
-            .map((c, idx) => ({ card: c, photo: item.gallery[idx] }))
-            .filter((x) => x.card.style.display !== 'none' && x.photo)
-            .map((x) => x.photo);
-
-        cards.forEach((card) => {
-          card.style.cursor = 'zoom-in';
-          const img = card.querySelector('img');
-          if (img) {
-            img.loading = 'lazy';
-            img.onerror = () => {
-              card.style.display = 'none';
-              refreshCount();
-            };
-          }
-          card.addEventListener('click', () => {
-            const vis = cards.filter((c) => c.style.display !== 'none');
-            const pos = vis.indexOf(card);
-            openLightbox(getVisiblePhotos(), pos >= 0 ? pos : 0);
-          });
-        });
-        refreshCount();
-      }
-    }
-
-    const hero = sheet.querySelector('.sheet-img');
-    if (hero) {
-      hero.style.cursor = 'zoom-in';
-      hero.addEventListener('click', () => openLightbox(getVisiblePhotos(), 0));
-    }
-
-    const mapLink = sheet.querySelector('a.btn.ocean');
-    if (mapLink && mapLink.parentElement) {
-      const row = mapLink.parentElement;
-      const imgBtn = document.createElement('a');
-      imgBtn.className = 'btn';
-      imgBtn.href = 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(item.imgQuery || (item.title + ' Oahu Hawaii'));
-      imgBtn.target = '_blank';
-      imgBtn.rel = 'noopener noreferrer';
-      imgBtn.textContent = '구글 이미지 더보기 ↗';
-      row.appendChild(imgBtn);
-
-      if (item.officialUrl) {
-        const offBtn = document.createElement('a');
-        offBtn.className = 'btn';
-        offBtn.href = item.officialUrl;
-        offBtn.target = '_blank';
-        offBtn.rel = 'noopener noreferrer';
-        offBtn.textContent = '공식 사이트 ↗';
-        row.appendChild(offBtn);
-      }
-    }
-  }
-
-  if (typeof document !== 'undefined' && typeof MutationObserver !== 'undefined') {
-    const startObserver = () => {
-      const sheet = document.querySelector('.sheet');
-      if (!sheet) return;
-      const obs = new MutationObserver(() => {
-        delete sheet.dataset.v22Done;
-        enhanceSheetModal(sheet);
-      });
-      obs.observe(sheet, { childList: true, subtree: false });
-    };
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', startObserver);
-    } else {
-      startObserver();
-    }
-  }
-
-
-
 
 // === V43_PATCH_START ===
 
