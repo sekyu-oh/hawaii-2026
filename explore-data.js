@@ -2,13 +2,13 @@
 // 기존 tips-data.js의 맛집·운전·안전·숙소·영어카드·준비물 데이터를 그대로 유지하면서
 // 탐험 29곳(학회 10 + 가족 코스 15 + 12월 행사 4)의 공식 상세 정보와 검증된 사진 275장(항목당 8–10장)을 제공합니다.
 (function () {
-  const M = 'https://maps.google.com/?q=';
+  const M = 'https://www.google.com/maps/search/?api=1&query=';
   const W = 'https://commons.wikimedia.org/wiki/Special:FilePath/';
   if (!window.TIPS_DATA) window.TIPS_DATA = {};
 
   window.TIPS_DATA.momKids = [
     {
-      title: "쿠히오 비치 방파제 (Kuhio Beach)",
+      title: "쿠히오 비치 방파제 (Kuhio Beach)", stroller: true, indoor: false,
       badge: "숙소 도보 9분 · 무료",
       hours: "매일 05:00–24:00 (연중무휴 · 12/25 개방)",
       fee: "전 연령 무료 (비치체어·파라솔 대여 별도)",
@@ -44,7 +44,7 @@
       ],
     },
     {
-      title: "힐튼 듀크 카하나모쿠 라군",
+      title: "힐튼 듀크 카하나모쿠 라군", stroller: true, indoor: false,
       badge: "파도 없는 인공 라군 · 무료",
       hours: "연중무휴 상시 개방 (인접 비치 공원 05:00–22:00)",
       fee: "라군·해변 전 연령 무료 (비투숙객 개방)",
@@ -80,7 +80,7 @@
       ],
     },
     {
-      title: "카피올라니 공원 & 와이키키 센터",
+      title: "카피올라니 공원 & 와이키키 센터", stroller: true, indoor: false,
       badge: "숙소 도보 10–20분 · 무료",
       hours: "매일 05:00–24:00 (연중무휴 · 12/25 개방)",
       fee: "전 연령 무료 (일요 로열 하와이안 밴드 무료)",
@@ -115,7 +115,7 @@
       ],
     },
     {
-      title: "알로힐라니 리조트 오셔나리움 (Alohilani Oceanarium)",
+      title: "알로힐라니 리조트 오셔나리움 (Alohilani Oceanarium)", stroller: true, indoor: true,
       badge: "숙소 도보 5분 · 실내 무료",
       hours: "로비 24시간 개방 · 먹이주기 매일 10:30 / 14:30",
       fee: "로비 수족관·먹이주기 관람 전 연령 무료",
@@ -150,7 +150,7 @@
       ],
     },
     {
-      title: "와이키키-카파훌루 공공 도서관 (Waikiki-Kapahulu Library)",
+      title: "와이키키-카파훌루 공공 도서관 (Waikiki-Kapahulu Library)", stroller: true, indoor: true,
       badge: "숙소 도보 10분 · 실내 무료",
       hours: "화·수·토 09–16시 / 목 12–19시 / 금 11–16시 (일·월 휴관)",
       fee: "입장·열람·어린이 프로그램 전 연령 무료",
@@ -185,7 +185,7 @@
       ],
     },
     {
-      title: "로열 하와이안 센터 · 쉐라톤 모래조각 · 핑크 팰리스 산책",
+      title: "로열 하와이안 센터 · 쉐라톤 모래조각 · 핑크 팰리스 산책", stroller: true, indoor: false,
       badge: "와이키키 중심 산책 · 무료",
       hours: "센터 매일 10:00–21:00 (365일) · 호텔 로비 24시간",
       fee: "산책·모래조각·무료 문화강좌 전 연령 무료",
@@ -221,7 +221,7 @@
       ],
     },
     {
-      title: "하와이 미 육군 박물관 & 포트 드루시 비치 공원",
+      title: "하와이 미 육군 박물관 & 포트 드루시 비치 공원", stroller: true, indoor: true,
       badge: "실내 무료 박물관 + 넓은 해변",
       hours: "박물관 화–토 10:00–17:00 (일·월·공휴일 휴관)",
       fee: "박물관·비치 공원 전 연령 무료 (자율 기부)",
@@ -257,7 +257,7 @@
       ],
     },
     {
-      title: "하얏트 리젠시 와이키키 파머스 마켓 & 폭포 아트리움",
+      title: "하얏트 리젠시 와이키키 파머스 마켓 & 폭포 아트리움", stroller: true, indoor: false,
       badge: "숙소 도보 9분 · 월·수 마켓",
       hours: "파머스 마켓 월·수 16:00–20:00 · 아트리움 상시 개방",
       fee: "입장·관람 전 연령 무료",
@@ -293,7 +293,7 @@
       ],
     },
     {
-      title: "산스 수시 / 카이마나 비치 (Sans Souci Beach)",
+      title: "산스 수시 / 카이마나 비치 (Sans Souci Beach)", stroller: false, indoor: false,
       badge: "로컬 가족 해변 · 몽크실 출몰",
       hours: "연중무휴 24시간 개방 (라이프가드 상주)",
       fee: "전 연령 무료",
@@ -328,7 +328,7 @@
       ],
     },
     {
-      title: "알라모아나 센터 무료 훌라 쇼 & 매직 아일랜드 라군",
+      title: "알라모아나 센터 무료 훌라 쇼 & 매직 아일랜드 라군", stroller: true, indoor: true,
       badge: "차량 6분 · 무료 주차 · 매일 15시 훌라",
       hours: "훌라 쇼 매일 15:00 (20분) · 라군 04:00–22:00",
       fee: "훌라 쇼·라군·주차 모두 전 연령 무료",
@@ -366,12 +366,12 @@
   ];
 
   window.TIPS_DATA.familyCourses = [
-    {"title": "거북이 스노클링 (12/20 확정)", "badge": "12/20 확정 · 숙소 앞 픽업", "hours": "07:25 픽업 – 12:00 복귀 (와이키키 해상 보트 투어)", "fee": "예약 확정 완료 (4인 가족 · 장비·구명조끼 포함)", "img": "https://upload.wikimedia.org/wikipedia/commons/7/7d/A_Sea_Turtle_in_Hawaii.jpg", "gallery": [{"src": "https://upload.wikimedia.org/wikipedia/commons/7/7d/A_Sea_Turtle_in_Hawaii.jpg", "cap": "하와이 바다거북(호누) 스노클링"}, {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/Chelonia_mydas_green_sea_turtle_2.jpg", "cap": "하와이 푸른바다거북 (Chelonia mydas)"}], "bullets": ["🚐 픽업·복귀: 07:25 숙소(Aston Sunset) 앞 도로변 픽업 → 12:00경 복귀 (오후 낮잠·카파훌루 맛집 연계)", "👶 만 5세·만 2세 팁: 수영복 미리 착용 + 긴팔 래시가드·후드 판초 타월 지참 — 만 2세는 보트 위 거북이 관람 및 교대 입수", "🐢 야생동물 보호: 바다거북(호누)과 법정 최소 3m(10ft) 거리 유지 및 접촉 절대 금지", "🧴 준비물: 리프 세이프 선크림 · 멀미약(출발 30분 전) · 방수팩 · 마른 여벌 옷"], "details": ["보트 탑승 전 아침을 가볍게 먹고, 뱃멀미가 걱정되면 탑승 30분 전 멀미약을 복용하세요.", "투어 종료 후 12:30경 숙소 복귀해 샤워·낮잠 휴식을 취한 뒤 오후에 카파훌루 거리(레오나즈·레인보우 드라이브인)로 가볍게 나가는 일정입니다."], "review": "숙소 바로 앞 픽업으로 렌터카 운전 부담 없이 와이키키 바다거북을 만나는 확정 핵심 일정입니다.", "mapUrl": "https://maps.google.com/?q=Waikiki+Beach+Honolulu+HI"},
-    {"title": "다이아몬드 헤드 (12/21 확정)", "badge": "12/21 확정 · 아기띠 필수", "hours": "07:35 예약 입장 – 10:15 하산 (개방 06:00–18:00)", "fee": "예약 확정 완료 (비거주자 입장 $5/인 · 주차 $10/대 · 만 3세 이하 무료)", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/DiamondHeadCrater.jpg", "gallery": [{"src": "https://commons.wikimedia.org/wiki/Special:FilePath/DiamondHeadCrater.jpg", "cap": "다이아몬드 헤드 분화구 파노라마"}, {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/Moon_over_Diamond_Head_crater_from_Waialae,_Oahu,_Hawaii_-_panoramio.jpg", "cap": "오아후 남부 다이아몬드 헤드 전경"}], "bullets": ["🚗 출발·주차: 숙소에서 차량 7분(사전예약 주차장 진입 · 예약 시간 30분 전–후 입장 필수)", "👶 유모차 불가: 중반 이후 가파른 74계단 + 어두운 터널 + 99계단 구간 — 만 2세는 아기띠/힙시트 필수, 만 5세는 운동화 착용", "💧 준비물: 1인당 생수 500ml+ · 모자 · 선크림 · 가벼운 간식 (정상 그늘 적음)", "🥞 하산 동선: 10:30 하산 직후 차량 3분 거리 몬사라트 애비뉴(파이오니어 살룬·다이아몬드 헤드 마켓) 브런치 최적"], "details": ["왕복 약 2.6km(1.6마일), 아이 동반 천천히 왕복 1시간 30분–2시간 소요됩니다.", "예약 확인 QR코드와 신분증을 입구에서 제시하므로 패스 지갑에 미리 확인해 두세요."], "review": "이른 아침 햇볕이 강해지기 전에 오르는 확정 하이라이트로, 하산 직후 몬사라트 브런치와 알라모아나 쇼핑까지 완벽히 이어집니다.", "mapUrl": "https://maps.google.com/?q=Diamond+Head+State+Monument+Honolulu+HI"},
-    {"title": "폴리네시안 문화센터 + HĀ 쇼 (12/22 확정)", "badge": "12/22 확정 · 무료 주차", "hours": "10:45 숙소 출발 · 후킬라우 마켓 11:00 · 빌리지 12:15–17:30 · HĀ 쇼 19:30–20:45", "fee": "예약 확정 완료 (전용 주차장 무료)", "img": "https://upload.wikimedia.org/wikipedia/commons/7/73/2023-04-20%2C_Polynesian_Cultural_Center%2C_Laie%2C_Hawaii%2C_164237.jpg", "gallery": [{"src": "https://upload.wikimedia.org/wikipedia/commons/7/73/2023-04-20%2C_Polynesian_Cultural_Center%2C_Laie%2C_Hawaii%2C_164237.jpg", "cap": "폴리네시안 문화센터(PCC) 전경"}, {"src": "https://upload.wikimedia.org/wikipedia/commons/b/bb/2018_Polynesian_Cultural_Center_01.jpg", "cap": "PCC 사모아 빌리지 전통 가옥"}], "bullets": ["🚗 이동 시간: 와이키키에서 편도 1시간 10분–1시간 20분 (10:45 출발 권장 · 무료 주차)", "🎭 필수 코스: 사모아 코코넛·불 피우기 쇼(아이 최애) · 카누 퍼레이드 · 6개 폴리네시아 섬 마을 체험", "🔥 HĀ 저녁 쇼(19:30–20:45): 불쇼·북소리 음향이 매우 크므로 만 2세용 귀마개·얇은 겉옷·담요 지참", "🌙 야간 귀가: 쇼 종료 후 출차 정체 + 야간 운전 1시간+ 감안 22:15–22:30 숙소 도착 예정"], "details": ["오전 07:00 숙소에서 12/24 하나우마 베이 온라인 예약을 먼저 마친 뒤 여유 있게 10:45에 출발하세요.", "단지 내 이동 거리가 넓고 평탄하므로 유모차 지참을 강력 추천합니다."], "review": "사모아 쇼부터 저녁 뷔페·HĀ 불쇼까지 하루를 꽉 채우는 확정 메인 일정으로, 유모차·귀마개·겉옷만 챙기면 만 5·2세도 끝까지 즐깁니다.", "mapUrl": "https://maps.google.com/?q=Polynesian+Cultural+Center+Laie+HI"},
-    {"title": "씨라이프 파크 (12/23 확정)", "badge": "12/23 확정 · 동남부 해양", "hours": "매일 10:00–16:00 (09:15 숙소 출발 · 14:15 복귀)", "fee": "예약 확정 완료 (주차비 $18 + 세금 현장 결제)", "img": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Sea_Life_Park_Hawaii.jpg", "gallery": [{"src": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Sea_Life_Park_Hawaii.jpg", "cap": "마카푸우 절벽 아래 씨라이프 파크"}, {"src": "https://upload.wikimedia.org/wikipedia/commons/4/45/Dolphins_Sea_Life_Park_2009.JPG", "cap": "씨라이프 파크 돌고래 쇼"}], "bullets": ["🐬 아이 최애 포인트: 돌고래·바다사자 쇼 · 상어·가오리 대형 수조 · 바다거북 먹이주기 · 펭귄 관람", "🚗 이동·주차: 숙소에서 동남부 해안도로 차량 25–30분 · 주차비 $18+세금 · 유모차 이동 매우 편리", "📅 성탄 장보기 연계: 14:15 파크 종료 후 복귀 동선에서 12/25 휴무 대비 코스트코·타깃·월마트 장보기 완료 필수", "💨 날씨 팁: 마카푸우 절벽 바로 아래라 바람이 강하므로 아이 얇은 바람막이·모자 지참"], "details": ["전날 PCC 늦은 귀가(22:15+) 피로를 고려해 09:15 여유 출발로 잡혀 있습니다.", "입장 즉시 당일 돌고래·바다사자 쇼 시간표를 확인해 동선을 맞추면 만 5·2세 집중력이 최고조에 달합니다."], "review": "만 5세·만 2세 모두 가장 좋아할 돌고래·거북이·펭귄 해양 테마파크 확정 일정이며, 오후 성탄 장보기까지 깔끔하게 이어집니다.", "mapUrl": "https://maps.google.com/?q=Sea+Life+Park+Hawaii+Waimanalo"},
+    {"title": "거북이 스노클링 (12/20 확정)", "stroller": false, "indoor": false, "badge": "12/20 확정 · 숙소 앞 픽업", "hours": "07:25 픽업 – 12:00 복귀 (와이키키 해상 보트 투어)", "fee": "예약 확정 완료 (4인 가족 · 장비·구명조끼 포함)", "img": "https://upload.wikimedia.org/wikipedia/commons/7/7d/A_Sea_Turtle_in_Hawaii.jpg", "gallery": [{"src": "https://upload.wikimedia.org/wikipedia/commons/7/7d/A_Sea_Turtle_in_Hawaii.jpg", "cap": "하와이 바다거북(호누) 스노클링"}, {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/Chelonia_mydas_green_sea_turtle_2.jpg?width=800", "cap": "하와이 푸른바다거북 (Chelonia mydas)"}], "bullets": ["🚐 픽업·복귀: 07:25 숙소(Aston Sunset) 앞 도로변 픽업 → 12:00경 복귀 (오후 낮잠·카파훌루 맛집 연계)", "👶 만 5세·만 2세 팁: 수영복 미리 착용 + 긴팔 래시가드·후드 판초 타월 지참 — 만 2세는 보트 위 거북이 관람 및 교대 입수", "🐢 야생동물 보호: 바다거북(호누)과 법정 최소 3m(10ft) 거리 유지 및 접촉 절대 금지", "🧴 준비물: 리프 세이프 선크림 · 멀미약(출발 30분 전) · 방수팩 · 마른 여벌 옷"], "details": ["보트 탑승 전 아침을 가볍게 먹고, 뱃멀미가 걱정되면 탑승 30분 전 멀미약을 복용하세요.", "투어 종료 후 12:30경 숙소 복귀해 샤워·낮잠 휴식을 취한 뒤 오후에 카파훌루 거리(레오나즈·레인보우 드라이브인)로 가볍게 나가는 일정입니다."], "review": "숙소 바로 앞 픽업으로 렌터카 운전 부담 없이 와이키키 바다거북을 만나는 확정 핵심 일정입니다.", "mapUrl": "https://www.google.com/maps/search/?api=1&query=Waikiki+Beach+Honolulu+HI"},
+    {"title": "다이아몬드 헤드 (12/21 확정)", "stroller": false, "indoor": false, "badge": "12/21 확정 · 아기띠 필수", "hours": "07:35 예약 입장 – 10:15 하산 (개방 06:00–18:00)", "fee": "예약 확정 완료 (비거주자 입장 $5/인 · 주차 $10/대 · 만 3세 이하 무료)", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/DiamondHeadCrater.jpg?width=800", "gallery": [{"src": "https://commons.wikimedia.org/wiki/Special:FilePath/DiamondHeadCrater.jpg?width=800", "cap": "다이아몬드 헤드 분화구 파노라마"}, {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/Moon_over_Diamond_Head_crater_from_Waialae,_Oahu,_Hawaii_-_panoramio.jpg?width=800", "cap": "오아후 남부 다이아몬드 헤드 전경"}], "bullets": ["🚗 출발·주차: 숙소에서 차량 7분(사전예약 주차장 진입 · 예약 시간 30분 전–후 입장 필수)", "👶 유모차 불가: 중반 이후 가파른 74계단 + 어두운 터널 + 99계단 구간 — 만 2세는 아기띠/힙시트 필수, 만 5세는 운동화 착용", "💧 준비물: 1인당 생수 500ml+ · 모자 · 선크림 · 가벼운 간식 (정상 그늘 적음)", "🥞 하산 동선: 10:30 하산 직후 차량 3분 거리 몬사라트 애비뉴(파이오니어 살룬·다이아몬드 헤드 마켓) 브런치 최적"], "details": ["왕복 약 2.6km(1.6마일), 아이 동반 천천히 왕복 1시간 30분–2시간 소요됩니다.", "예약 확인 QR코드와 신분증을 입구에서 제시하므로 패스 지갑에 미리 확인해 두세요."], "review": "이른 아침 햇볕이 강해지기 전에 오르는 확정 하이라이트로, 하산 직후 몬사라트 브런치와 알라모아나 쇼핑까지 완벽히 이어집니다.", "mapUrl": "https://www.google.com/maps/search/?api=1&query=Diamond+Head+State+Monument+Honolulu+HI"},
+    {"title": "폴리네시안 문화센터 + HĀ 쇼 (12/22 확정)", "stroller": true, "indoor": false, "badge": "12/22 확정 · 무료 주차", "hours": "10:45 숙소 출발 · 후킬라우 마켓 11:00 · 빌리지 12:15–17:30 · HĀ 쇼 19:30–20:45", "fee": "예약 확정 완료 (전용 주차장 무료)", "img": "https://upload.wikimedia.org/wikipedia/commons/7/73/2023-04-20%2C_Polynesian_Cultural_Center%2C_Laie%2C_Hawaii%2C_164237.jpg", "gallery": [{"src": "https://upload.wikimedia.org/wikipedia/commons/7/73/2023-04-20%2C_Polynesian_Cultural_Center%2C_Laie%2C_Hawaii%2C_164237.jpg", "cap": "폴리네시안 문화센터(PCC) 전경"}, {"src": "https://upload.wikimedia.org/wikipedia/commons/b/bb/2018_Polynesian_Cultural_Center_01.jpg", "cap": "PCC 사모아 빌리지 전통 가옥"}], "bullets": ["🚗 이동 시간: 와이키키에서 편도 1시간 10분–1시간 20분 (10:45 출발 권장 · 무료 주차)", "🎭 필수 코스: 사모아 코코넛·불 피우기 쇼(아이 최애) · 카누 퍼레이드 · 6개 폴리네시아 섬 마을 체험", "🔥 HĀ 저녁 쇼(19:30–20:45): 불쇼·북소리 음향이 매우 크므로 만 2세용 귀마개·얇은 겉옷·담요 지참", "🌙 야간 귀가: 쇼 종료 후 출차 정체 + 야간 운전 1시간+ 감안 22:15–22:30 숙소 도착 예정"], "details": ["오전 07:00 숙소에서 12/24 하나우마 베이 온라인 예약을 먼저 마친 뒤 여유 있게 10:45에 출발하세요.", "단지 내 이동 거리가 넓고 평탄하므로 유모차 지참을 강력 추천합니다."], "review": "사모아 쇼부터 저녁 뷔페·HĀ 불쇼까지 하루를 꽉 채우는 확정 메인 일정으로, 유모차·귀마개·겉옷만 챙기면 만 5·2세도 끝까지 즐깁니다.", "mapUrl": "https://www.google.com/maps/search/?api=1&query=Polynesian+Cultural+Center+Laie+HI"},
+    {"title": "씨라이프 파크 (12/23 확정)", "stroller": true, "indoor": false, "badge": "12/23 확정 · 동남부 해양", "hours": "매일 10:00–16:00 (09:15 숙소 출발 · 14:15 복귀)", "fee": "예약 확정 완료 (주차비 $18 + 세금 현장 결제)", "img": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Sea_Life_Park_Hawaii.jpg", "gallery": [{"src": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Sea_Life_Park_Hawaii.jpg", "cap": "마카푸우 절벽 아래 씨라이프 파크"}, {"src": "https://upload.wikimedia.org/wikipedia/commons/4/45/Dolphins_Sea_Life_Park_2009.JPG", "cap": "씨라이프 파크 돌고래 쇼"}], "bullets": ["🐬 아이 최애 포인트: 돌고래·바다사자 쇼 · 상어·가오리 대형 수조 · 바다거북 먹이주기 · 펭귄 관람", "🚗 이동·주차: 숙소에서 동남부 해안도로 차량 25–30분 · 주차비 $18+세금 · 유모차 이동 매우 편리", "📅 성탄 장보기 연계: 14:15 파크 종료 후 복귀 동선에서 12/25 휴무 대비 코스트코·타깃·월마트 장보기 완료 필수", "💨 날씨 팁: 마카푸우 절벽 바로 아래라 바람이 강하므로 아이 얇은 바람막이·모자 지참"], "details": ["전날 PCC 늦은 귀가(22:15+) 피로를 고려해 09:15 여유 출발로 잡혀 있습니다.", "입장 즉시 당일 돌고래·바다사자 쇼 시간표를 확인해 동선을 맞추면 만 5·2세 집중력이 최고조에 달합니다."], "review": "만 5세·만 2세 모두 가장 좋아할 돌고래·거북이·펭귄 해양 테마파크 확정 일정이며, 오후 성탄 장보기까지 깔끔하게 이어집니다.", "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sea+Life+Park+Hawaii+Waimanalo"},
     {
-      title: "하와이 칠드런스 디스커버리 센터",
+      title: "하와이 칠드런스 디스커버리 센터", stroller: true, indoor: true,
       badge: "실내 키즈 박물관 · 카카아코",
       emblem: "실내",
       hours: "화–금 09:00–13:00 / 토–일 10:00–15:00 (월·12/24–25 휴관)",
@@ -406,7 +406,7 @@
       ],
     },
     {
-      title: "비숍 박물관 (Bishop Museum)",
+      title: "비숍 박물관 (Bishop Museum)", stroller: true, indoor: true,
       badge: "숙소 키 혜택(성인1+자녀 무료)",
       hours: "매일 09:00–17:00 (12/24–25·1/1 휴관)",
       fee: "일반 성인 ~$34–39 · 숙소 키 제시 시 성인 1+자녀 전원 무료!",
@@ -442,7 +442,7 @@
       ],
     },
     {
-      title: "와이키키 아쿠아리움",
+      title: "와이키키 아쿠아리움", stroller: true, indoor: true,
       badge: "숙소 도보 16분 · 아담한 수족관",
       hours: "매일 09:00–16:30 입장 (17:00 마감 · 12/25 휴관)",
       fee: "성인 $12 / 만 5세(4–12세) $5 / 만 2세(3세 이하) 무료",
@@ -478,7 +478,7 @@
       ],
     },
     {
-      title: "포스터 식물원 (Foster Botanical)",
+      title: "포스터 식물원 (Foster Botanical)", stroller: true, indoor: false,
       badge: "도심 속 열대 정원 · 만 5세 이하 무료",
       hours: "매일 09:00–16:00 (최종 입장 15:30 · 12/25·1/1 휴무)",
       fee: "성인 $5 / 만 5세·만 2세(5세 이하) 무료",
@@ -514,7 +514,7 @@
       ],
     },
     {
-      title: "호놀룰루 동물원 (Honolulu Zoo)",
+      title: "호놀룰루 동물원 (Honolulu Zoo)", stroller: true, indoor: false,
       badge: "숙소 도보 7분 · 유모차 최적",
       hours: "매일 10:00–15:00 입장 (16:00 마감 · 12/25 휴무)",
       fee: "성인 $21 / 만 5세(3–12세) $13 / 만 2세 무료",
@@ -550,7 +550,7 @@
       ],
     },
     {
-      title: "호오말루히아 식물원",
+      title: "호오말루히아 식물원", stroller: true, indoor: false,
       badge: "코올라우 산맥 절경 · 무료",
       hours: "09:00–16:00 (최종 진입 15:30 · 목·12/25·1/1 휴무)",
       fee: "입장·주차 전 연령 무료",
@@ -585,7 +585,7 @@
       ],
     },
     {
-      title: "쿠알로아 랜치 (Movie Sites)",
+      title: "쿠알로아 랜치 (Movie Sites)", stroller: false, indoor: false,
       badge: "쥬라기 공원 촬영지 · 전 연령 버스",
       hours: "매일 운영 (체크인 08:00–16:30 · 12/25·1/1 휴무)",
       fee: "성인 $59.95 / 만 5세(3–12세) $39.95 / 만 2세 무료(+세금)",
@@ -621,7 +621,7 @@
       ],
     },
     {
-      title: "하나우마 베이 스노클링",
+      title: "하나우마 베이 스노클링", stroller: false, indoor: false,
       badge: "이틀 전 07시 예약 · 만 12세 이하 무료",
       hours: "수–일 06:45–16:00 (입장 –13:30 · 월·화·12/25 휴무)",
       fee: "성인 $25(+수수료) / 만 5세·만 2세 무료 · 주차 $3",
@@ -657,7 +657,7 @@
       ],
     },
     {
-      title: "돌 플랜테이션 (파인애플 기차)",
+      title: "돌 플랜테이션 (파인애플 기차)", stroller: true, indoor: false,
       badge: "노스쇼어 길목 · 무료 주차",
       hours: "매일 09:30–17:30 (티켓 –17:00 · 12/25 휴무)",
       fee: "입장 무료 · 기차 성인 $15 / 만 5세 $12.85 / 만 2세 무료",
@@ -692,7 +692,7 @@
       ],
     },
     {
-      title: "와이메아 밸리 (식물원+폭포)",
+      title: "와이메아 밸리 (식물원+폭포)", stroller: true, indoor: false,
       badge: "유모차 가능 폭포 · 12월 매일 개장",
       hours: "12/1–30 매일 09:00–16:00 (12/24 –15시 · 12/25 휴무)",
       fee: "성인 $26 / 만 5세(4–12세) $18 / 만 2세 무료 (셔틀 별도)",
@@ -728,7 +728,7 @@
       ],
     },
     {
-      title: "뵤도인 사원 (Byodo-In)",
+      title: "뵤도인 사원 (Byodo-In)", stroller: true, indoor: false,
       badge: "코올라우 배경 · 잉어 먹이주기",
       hours: "매일 08:30–16:30 (12/24 –12시 · 12/25 휴무)",
       fee: "성인 $10 / 만 2–12세 $6 (카드 전용) · 주차 $6",
@@ -764,7 +764,7 @@
       ],
     },
     {
-      title: "카일루아 비치 파크",
+      title: "카일루아 비치 파크", stroller: false, indoor: false,
       badge: "에메랄드 백사장 · 무료 주차·샤워",
       hours: "공원 04:00–24:00 · 주차장·화장실 05:00–22:00 (연중무휴)",
       fee: "입장·주차 전 연령 무료",
@@ -799,7 +799,7 @@
       ],
     },
     {
-      title: "마카푸우 등대 트레일",
+      title: "마카푸우 등대 트레일", stroller: true, indoor: false,
       badge: "유모차 포장 트레일 · 12월 고래 관찰",
       hours: "동절기(12월) 매일 07:00–18:45 (365일 연중무휴)",
       fee: "입장·주차 전 연령 무료",
@@ -834,7 +834,7 @@
       ],
     },
     {
-      title: "진주만 국립 기념관",
+      title: "진주만 국립 기념관", stroller: true, indoor: false,
       badge: "역사 기념관 · 보트 예약 $1/인",
       hours: "매일 07:00–17:00 (보트 08:00–15:30 · 12/25·1/1 휴무)",
       fee: "비지터 센터 무료 · 보트 예약 $1/인(유아 포함) · 주차 $7",
@@ -870,7 +870,7 @@
       ],
     },
     {
-      title: "호놀룰루 미술관 (Honolulu Museum of Art)",
+      title: "호놀룰루 미술관 (Honolulu Museum of Art)", stroller: true, indoor: true,
       badge: "숙소 키 혜택(성인1+자녀 무료)",
       hours: "수·목·토·일 10–18시 / 금 10–21시 (월·화·12/25 휴관)",
       fee: "일반 성인 $25 · 만 18세 이하 무료 · 숙소 키 성인 1+자녀 무료!",
@@ -905,7 +905,7 @@
       ],
     },
     {
-      title: "할레이바 타운 (Haleiwa Town)",
+      title: "할레이바 타운 (Haleiwa Town)", stroller: true, indoor: false,
       badge: "노스쇼어 서핑 마을 · 돌/와이메아 경유",
       hours: "상점·식당 매일 10:00–18:00 전후 (해변 공원 연중무휴, 12/25 상점 다수 휴무)",
       fee: "타운 산책·주차 무료 (식사·간식 별도)",
@@ -941,7 +941,7 @@
 
   window.TIPS_DATA.events = [
     {
-      title: "Honolulu City Lights (호놀룰루 시청)",
+      title: "Honolulu City Lights (호놀룰루 시청)", stroller: true, indoor: false,
       badge: "12월 필수 야경 · 전 구역 무료",
       when: "12/5 개막 – 12/30 매일 · 야외 점등 18:00– / 시청 내부 07:45–22:00",
       fee: "전 구역 무료 · 시영 주차장 무료",
@@ -977,7 +977,7 @@
       ],
     },
     {
-      title: "힐튼 금요일 밤 불꽃놀이 (12/18 · 12/25)",
+      title: "힐튼 금요일 밤 불꽃놀이 (12/18 · 12/25)", stroller: true, indoor: false,
       badge: "확정 일정 · 매주 금 19:45 무료",
       when: "12/18(금) & 12/25(금) 19:45 (약 5–10분간)",
       fee: "해변·라군 산책로 관람 전 연령 무료",
@@ -1013,7 +1013,7 @@
       ],
     },
     {
-      title: "알라모아나 센터 산타 포토 & 홀리데이 쇼",
+      title: "알라모아나 센터 산타 포토 & 홀리데이 쇼", stroller: true, indoor: true,
       badge: "50피트 빅 산타 · 12/24까지",
       when: "산타 포토 –12/24 · 홀리데이 훌라 매일 15:00 (12/25 휴무)",
       fee: "빅 산타·훌라 쇼·편지쓰기 무료 (산타 포토 패키지 유료)",
@@ -1047,7 +1047,7 @@
       ],
     },
     {
-      title: "12/24–25 크리스마스 마트·명소 휴무 총정리",
+      title: "12/24–25 크리스마스 마트·명소 휴무 총정리", stroller: true, indoor: true,
       badge: "필독 · 크리스마스 운영 체크",
       emblem: "12/25",
       warn: true,
