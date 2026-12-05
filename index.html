@@ -1758,6 +1758,96 @@ tr.shop-done td {
 }
 .lb-close-pill:active { background: rgba(255, 255, 255, 0.28); }
 
+
+/* v38: 네이티브 앱 수준 바텀시트 터치 물리 (드래그 존 분리 · 1:1 추종 · 배경 opacity 연동 · 플릭 닫기 · PTR 차단) */
+html, body {
+  overscroll-behavior-y: none;
+}
+.sheet-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex !important;
+  align-items: flex-end;
+  justify-content: center;
+  background: transparent !important;
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s linear 320ms;
+}
+.sheet-bg.open {
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+.sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.48);
+  opacity: 0;
+  touch-action: none;
+  will-change: opacity;
+  transition: opacity 320ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.sheet-bg.open .sheet-backdrop {
+  opacity: 1;
+}
+.sheet-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 640px;
+  height: 85dvh;
+  max-height: 85dvh;
+  background: var(--surface);
+  border-radius: 22px 22px 0 0;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translate3d(0, 100%, 0);
+  will-change: transform;
+  transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.sheet-bg.open .sheet-shell {
+  transform: translate3d(0, 0, 0);
+}
+.sheet-bg.is-dragging .sheet-shell,
+.sheet-bg.is-dragging .sheet-backdrop {
+  transition: none !important;
+}
+.sheet-drag-zone {
+  flex-shrink: 0;
+  padding: 12px 16px 8px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.sheet-drag-zone:active { cursor: grabbing; }
+.sheet-drag-zone .sheet-handle {
+  width: 44px;
+  height: 5px;
+  border-radius: 999px;
+  background: #cbd5e1;
+  margin: 0 auto;
+}
+.sheet-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  padding: 4px 16px max(28px, env(safe-area-inset-bottom, 28px));
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+@media (min-width: 640px) {
+  .sheet-bg { align-items: center; padding: 16px; }
+  .sheet-shell { border-radius: 20px; }
+}
+
 </style>
 </head>
 <body>
@@ -1812,8 +1902,14 @@ tr.shop-done td {
     </button>
   </nav>
 
-  <div id="sheet-bg" class="sheet-bg" role="dialog" aria-modal="true">
-    <div id="sheet-body" class="sheet"></div>
+  <div id="sheet-bg" class="sheet-bg" role="dialog" aria-modal="true" aria-hidden="true">
+    <div id="sheet-backdrop" class="sheet-backdrop"></div>
+    <div id="sheet-shell" class="sheet-shell">
+      <div id="sheet-drag-zone" class="sheet-drag-zone" aria-label="아래로 내려서 닫기">
+        <div class="sheet-handle"></div>
+      </div>
+      <div id="sheet-body" class="sheet-scroll"></div>
+    </div>
   </div>
   <div id="lb-overlay" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
     <div class="lb-top">
@@ -1855,6 +1951,7 @@ tr.shop-done td {
     shopStore: '코스트코',
     shopChecks: {},
     expFilter: '전체',
+    dinGenre: '전체',
     dinFilter: '전체',
     krwRate: 1400,
     phraseStars: {},
@@ -2016,6 +2113,13 @@ tr.shop-done td {
   let lbHistPushed = false;
   let lbItems = [];
   let lbIdx = 0;
+  let sheetIsOpen = false;
+  let lockedScrollY = 0;
+  let closeTimer = null;
+
+  const sheetBackdrop = document.getElementById('sheet-backdrop');
+  const sheetShell = document.getElementById('sheet-shell');
+  const sheetDragZone = document.getElementById('sheet-drag-zone');
 
   const lbOverlay = document.getElementById('lb-overlay');
   const lbImg = document.getElementById('lb-img');
@@ -2024,6 +2128,17 @@ tr.shop-done td {
   const lbPrev = document.getElementById('lb-prev');
   const lbNext = document.getElementById('lb-next');
   const lbStage = document.getElementById('lb-stage');
+
+  function preloadAdjacent(idx) {
+    if (lbItems.length <= 1) return;
+    [idx - 1, idx + 1].forEach((i) => {
+      const target = lbItems[(i + lbItems.length) % lbItems.length];
+      if (target && target.src) {
+        const im = new Image();
+        im.src = target.src;
+      }
+    });
+  }
 
   function renderLightbox() {
     if (!lbItems.length) return;
@@ -2034,6 +2149,7 @@ tr.shop-done td {
     lbCounter.textContent = `${lbIdx + 1} / ${lbItems.length}`;
     lbPrev.classList.toggle('hide', lbItems.length <= 1);
     lbNext.classList.toggle('hide', lbItems.length <= 1);
+    preloadAdjacent(lbIdx);
   }
 
   function openLightbox(items, startIdx) {
@@ -2041,7 +2157,9 @@ tr.shop-done td {
     lbItems = items;
     lbIdx = Math.max(0, Math.min(startIdx || 0, items.length - 1));
     renderLightbox();
+    lbImg.style.transition = '';
     lbImg.style.transform = '';
+    lbOverlay.style.background = '';
     lbOverlay.classList.add('open');
     if (!lbHistPushed) {
       try { history.pushState({ alohaModal: 'lightbox' }, ''); lbHistPushed = true; } catch (e) {}
@@ -2051,7 +2169,9 @@ tr.shop-done td {
   function closeLightbox(fromPop) {
     if (!lbOverlay.classList.contains('open')) return;
     lbOverlay.classList.remove('open');
+    lbImg.style.transition = '';
     lbImg.style.transform = '';
+    lbOverlay.style.background = '';
     if (!fromPop && lbHistPushed) {
       lbHistPushed = false;
       try { history.back(); } catch (e) {}
@@ -2073,57 +2193,135 @@ tr.shop-done td {
     if (e.target === lbOverlay || e.target === lbStage) closeLightbox(false);
   });
 
-  // Lightbox touch swipe: Left/Right to navigate, Down to close
-  let lbStartX = 0, lbStartY = 0, lbActive = false;
+  // Lightbox 2-axis locked touch swipe + velocity flick + backdrop fade
+  let lbStartX = 0, lbStartY = 0, lbAxis = null, lbSamples = [];
   lbStage.addEventListener('touchstart', (e) => {
-    if (e.touches.length !== 1) return;
+    if (e.touches.length !== 1) { lbAxis = null; return; }
     lbStartX = e.touches[0].clientX;
     lbStartY = e.touches[0].clientY;
-    lbActive = true;
+    lbAxis = null;
+    lbSamples = [{ x: lbStartX, y: lbStartY, t: performance.now() }];
     lbImg.style.transition = 'none';
   }, { passive: true });
   lbStage.addEventListener('touchmove', (e) => {
-    if (!lbActive || e.touches.length !== 1) return;
-    const dx = e.touches[0].clientX - lbStartX;
-    const dy = e.touches[0].clientY - lbStartY;
-    if (Math.abs(dx) > Math.abs(dy)) {
-      lbImg.style.transform = `translateX(${dx * 0.45}px)`;
-    } else if (dy > 0) {
-      lbImg.style.transform = `translateY(${dy * 0.6}px)`;
+    if (e.touches.length !== 1) return;
+    const tx = e.touches[0].clientX;
+    const ty = e.touches[0].clientY;
+    const dx = tx - lbStartX;
+    const dy = ty - lbStartY;
+    if (!lbAxis) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      lbAxis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
     }
-  }, { passive: true });
-  lbStage.addEventListener('touchend', (e) => {
-    if (!lbActive) return;
-    lbActive = false;
-    lbImg.style.transition = 'transform 0.18s ease-out';
-    const t = e.changedTouches[0];
+    if (e.cancelable) e.preventDefault();
+    const now = performance.now();
+    lbSamples.push({ x: tx, y: ty, t: now });
+    while (lbSamples.length > 2 && now - lbSamples[0].t > 100) lbSamples.shift();
+    if (lbAxis === 'x') {
+      lbImg.style.transform = `translate3d(${dx}px, 0, 0)`;
+    } else if (dy > 0) {
+      const p = Math.min(dy / 360, 1);
+      lbImg.style.transform = `translate3d(0, ${dy}px, 0) scale(${(1 - p * 0.14).toFixed(3)})`;
+      lbOverlay.style.background = `rgba(6, 12, 18, ${(0.95 * (1 - p * 0.75)).toFixed(3)})`;
+    }
+  }, { passive: false });
+  function endLbTouch(e) {
+    if (!lbAxis) return;
+    const axis = lbAxis;
+    lbAxis = null;
+    const t = (e.changedTouches && e.changedTouches[0]) || { clientX: lbStartX, clientY: lbStartY };
     const dx = t.clientX - lbStartX;
     const dy = t.clientY - lbStartY;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+    let vx = 0, vy = 0;
+    if (lbSamples.length >= 2) {
+      const a = lbSamples[0], b = lbSamples[lbSamples.length - 1];
+      const dt = b.t - a.t;
+      if (dt > 0) { vx = (b.x - a.x) / dt; vy = (b.y - a.y) / dt; }
+    }
+    lbImg.style.transition = 'transform 240ms cubic-bezier(0.22, 1, 0.36, 1)';
+    if (axis === 'x' && (Math.abs(dx) > window.innerWidth * 0.22 || Math.abs(vx) >= 0.35)) {
       lbImg.style.transform = '';
       stepLightbox(dx < 0 ? 1 : -1);
-    } else if (dy > 75 && Math.abs(dy) > Math.abs(dx)) {
+    } else if (axis === 'y' && (dy > 100 || (vy >= 0.45 && dy > 24))) {
       closeLightbox(false);
     } else {
-      lbImg.style.transform = '';
+      lbImg.style.transform = 'translate3d(0, 0, 0)';
+      lbOverlay.style.background = '';
     }
-  }, { passive: true });
+  }
+  lbStage.addEventListener('touchend', endLbTouch, { passive: true });
+  lbStage.addEventListener('touchcancel', endLbTouch, { passive: true });
+
+  function lockBodyScroll() {
+    if (document.body.dataset.scrollLocked === '1') return;
+    lockedScrollY = window.scrollY;
+    document.body.dataset.scrollLocked = '1';
+    document.body.style.position = 'fixed';
+    document.body.style.top = `-${lockedScrollY}px`;
+    document.body.style.left = '0';
+    document.body.style.right = '0';
+    document.body.style.overflow = 'hidden';
+  }
+
+  function unlockBodyScroll() {
+    if (document.body.dataset.scrollLocked !== '1') return;
+    delete document.body.dataset.scrollLocked;
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.left = '';
+    document.body.style.right = '';
+    document.body.style.overflow = '';
+    window.scrollTo(0, lockedScrollY);
+  }
+
+  function resetSheetInline() {
+    sheetShell.style.transition = '';
+    sheetShell.style.transform = '';
+    sheetBackdrop.style.transition = '';
+    sheetBackdrop.style.opacity = '';
+  }
 
   function openSheet(html) {
-    const wasOpen = sheetBg.classList.contains('open');
-    sheetBody.innerHTML = `<div class="sheet-handle"></div>${html}`;
-    sheetBody.style.transform = '';
+    if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+    const wasOpen = sheetIsOpen;
+    sheetBody.innerHTML = html;
     sheetBody.scrollTop = 0;
-    sheetBg.classList.add('open');
-    if (!wasOpen && !sheetHistPushed) {
-      try { history.pushState({ alohaModal: 'sheet' }, ''); sheetHistPushed = true; } catch (e) {}
+    sheetIsOpen = true;
+    sheetBg.classList.remove('is-dragging');
+    resetSheetInline();
+    if (!wasOpen) {
+      lockBodyScroll();
+      sheetBg.setAttribute('aria-hidden', 'false');
+      requestAnimationFrame(() => {
+        sheetBg.classList.add('open');
+      });
+      if (!sheetHistPushed) {
+        try { history.pushState({ alohaModal: 'sheet' }, ''); sheetHistPushed = true; } catch (e) {}
+      }
     }
   }
 
-  function closeSheet(fromPop) {
-    if (!sheetBg.classList.contains('open')) return;
-    sheetBg.classList.remove('open');
-    sheetBody.style.transform = '';
+  function closeSheet(fromPop, durationMs) {
+    if (!sheetIsOpen) return;
+    sheetIsOpen = false;
+    sheetBg.classList.remove('is-dragging');
+    const ms = durationMs || 260;
+    const curve = 'cubic-bezier(0.32, 0.72, 0, 1)';
+    sheetShell.style.transition = `transform ${ms}ms ${curve}`;
+    sheetBackdrop.style.transition = `opacity ${ms}ms ${curve}`;
+    sheetShell.style.transform = 'translate3d(0, 100%, 0)';
+    sheetBackdrop.style.opacity = '0';
+
+    const finish = () => {
+      if (sheetIsOpen) return;
+      sheetBg.classList.remove('open');
+      sheetBg.setAttribute('aria-hidden', 'true');
+      resetSheetInline();
+      unlockBodyScroll();
+    };
+    if (closeTimer) clearTimeout(closeTimer);
+    closeTimer = setTimeout(finish, ms + 20);
+
     if (!fromPop && sheetHistPushed) {
       sheetHistPushed = false;
       try { history.back(); } catch (e) {}
@@ -2132,55 +2330,106 @@ tr.shop-done td {
     }
   }
 
-  sheetBg.addEventListener('click', (e) => {
-    if (e.target === sheetBg) closeSheet(false);
-  });
+  function snapBackSheet() {
+    sheetBg.classList.remove('is-dragging');
+    const curve = 'cubic-bezier(0.22, 1, 0.36, 1)';
+    sheetShell.style.transition = `transform 300ms ${curve}`;
+    sheetBackdrop.style.transition = `opacity 300ms ${curve}`;
+    sheetShell.style.transform = 'translate3d(0, 0, 0)';
+    sheetBackdrop.style.opacity = '1';
+    setTimeout(() => {
+      if (sheetIsOpen && !sheetBg.classList.contains('is-dragging')) resetSheetInline();
+    }, 320);
+  }
+
+  sheetBackdrop.addEventListener('click', () => closeSheet(false));
 
   // 2-stage Android Back button handler: Lightbox -> Sheet -> Main page
   window.addEventListener('popstate', () => {
     if (lbOverlay.classList.contains('open')) {
       closeLightbox(true);
-    } else if (sheetBg.classList.contains('open')) {
+    } else if (sheetIsOpen) {
       closeSheet(true);
     }
   });
 
-  // One-hand Swipe Down to dismiss bottom sheet when scrolled to top
-  let shStartY = 0, shStartX = 0, shDragging = false, shDy = 0;
-  sheetBody.addEventListener('touchstart', (e) => {
-    if (e.touches.length !== 1) return;
-    if (sheetBody.scrollTop <= 2) {
-      shStartY = e.touches[0].clientY;
-      shStartX = e.touches[0].clientX;
-      shDragging = true;
-      shDy = 0;
-    }
-  }, { passive: true });
-  sheetBody.addEventListener('touchmove', (e) => {
-    if (!shDragging || e.touches.length !== 1) return;
-    const dy = e.touches[0].clientY - shStartY;
-    const dx = e.touches[0].clientX - shStartX;
-    if (dy > 10 && dy > Math.abs(dx) * 1.2 && sheetBody.scrollTop <= 2) {
-      shDy = dy;
-      sheetBody.classList.add('dragging');
-      sheetBody.style.transform = `translateY(${dy}px)`;
-    } else if (dy < 0) {
-      shDragging = false;
-      sheetBody.classList.remove('dragging');
-      sheetBody.style.transform = '';
-    }
-  }, { passive: true });
-  sheetBody.addEventListener('touchend', () => {
-    if (!shDragging) return;
-    shDragging = false;
-    sheetBody.classList.remove('dragging');
-    if (shDy > 75) {
-      closeSheet(false);
+  // Native-physics Bottom Sheet Drag (dedicated top drag zone + seamless scroll-to-drag handoff)
+  let shStartY = 0, shStartX = 0, shCurrentY = 0, shHeight = 0;
+  let shLock = null; // 'drag' | 'scroll' | null
+  let shSamples = [];
+
+  sheetShell.addEventListener('touchstart', (e) => {
+    if (!sheetIsOpen || e.touches.length !== 1) return;
+    const t = e.touches[0];
+    shStartX = t.clientX;
+    shStartY = t.clientY;
+    shCurrentY = 0;
+    shHeight = sheetShell.getBoundingClientRect().height || window.innerHeight * 0.85;
+    shSamples = [{ y: t.clientY, t: performance.now() }];
+    const inDragZone = sheetDragZone.contains(e.target);
+    if (inDragZone) {
+      shLock = 'drag';
+      sheetBg.classList.add('is-dragging');
     } else {
-      sheetBody.style.transform = '';
+      shLock = null;
     }
-    shDy = 0;
   }, { passive: true });
+
+  sheetShell.addEventListener('touchmove', (e) => {
+    if (!sheetIsOpen || e.touches.length !== 1) return;
+    const t = e.touches[0];
+    const dx = t.clientX - shStartX;
+    const dy = t.clientY - shStartY;
+
+    if (shLock === null) {
+      if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+      if (sheetBody.scrollTop <= 0 && dy > 0 && Math.abs(dy) > Math.abs(dx)) {
+        shLock = 'drag';
+        shStartY = t.clientY; // recalibrate to prevent jump
+        sheetBg.classList.add('is-dragging');
+      } else {
+        shLock = 'scroll';
+        return;
+      }
+    }
+    if (shLock !== 'drag') return;
+    if (e.cancelable) e.preventDefault();
+
+    const rawDy = t.clientY - shStartY;
+    const visualY = rawDy < 0 ? rawDy * 0.15 : rawDy;
+    shCurrentY = rawDy;
+    const progress = Math.min(Math.max(rawDy / shHeight, 0), 1);
+    sheetShell.style.transform = `translate3d(0, ${visualY}px, 0)`;
+    sheetBackdrop.style.opacity = String((1 - progress).toFixed(3));
+
+    const now = performance.now();
+    shSamples.push({ y: t.clientY, t: now });
+    while (shSamples.length > 2 && now - shSamples[0].t > 100) shSamples.shift();
+  }, { passive: false });
+
+  function endSheetTouch() {
+    if (shLock !== 'drag') {
+      shLock = null;
+      return;
+    }
+    shLock = null;
+    let velocity = 0;
+    if (shSamples.length >= 2) {
+      const a = shSamples[0], b = shSamples[shSamples.length - 1];
+      const dt = b.t - a.t;
+      if (dt > 0) velocity = (b.y - a.y) / dt;
+    }
+    const distThreshold = Math.max(shHeight * 0.28, 110);
+    if (shCurrentY > distThreshold || (velocity >= 0.45 && shCurrentY > 24)) {
+      const rem = Math.max(shHeight - shCurrentY, 0);
+      const dynMs = velocity > 0.45 ? Math.min(260, Math.max(150, Math.round(rem / velocity))) : 250;
+      closeSheet(false, dynMs);
+    } else {
+      snapBackSheet();
+    }
+  }
+  sheetShell.addEventListener('touchend', endSheetTouch, { passive: true });
+  sheetShell.addEventListener('touchcancel', endSheetTouch, { passive: true });
 
   function copyText(text, label) {
     const msg = label || '클립보드에 복사했습니다';
@@ -3440,66 +3689,78 @@ tr.shop-done td {
     }
   }
 
+  function getDiningGenre(r) {
+    if (r.genre) return r.genre;
+    const n = (r.name || '') + ' ' + (r.badge || '') + ' ' + ((r.bullets && r.bullets[0]) || '');
+    if (/우동|라멘|면/.test(n)) return '우동·면';
+    if (/베이커리|말라사다|스콘|쉐이브|아이스|파이|퍼프|디저트|젤라토/.test(n) && !/듀크스/.test(r.name || '')) return '베이커리·디저트';
+    if (/새우|쉬림프|피어|씨푸드|포케|듀크스/.test(n)) return '씨푸드·새우';
+    if (/팬케이크|아사이볼|커피|샌드위치|브런치|칼라파와이/.test(n)) return '브런치·카페';
+    return '고기·플레이트';
+  }
+
   function renderDining() {
     const areas = ['전체', '와이키키·카파훌루', '알라모아나·카카아코', '다이아몬드헤드·동부', '노스쇼어·PCC 방면'];
-    const areaList = state.diningArea === '전체' ? T.restaurants : T.restaurants.filter((r) => r.area === state.diningArea);
+    const genres = [
+      { id: '전체', label: '전체 장르' },
+      { id: '고기·플레이트', label: '🍖 고기·플레이트' },
+      { id: '씨푸드·새우', label: '🦐 씨푸드·새우' },
+      { id: '우동·면', label: '🍜 우동·면' },
+      { id: '브런치·카페', label: '🥞 브런치·카페' },
+      { id: '베이커리·디저트', label: '🍩 베이커리·디저트' }
+    ];
     const dinFilters = ['전체', '아이·아기의자', '포장·노팁', '무료주차'];
-    const list = state.dinFilter === '전체' ? areaList : areaList.filter((r) => {
-      const blob = [r.name, r.badge, ...(r.bullets || []), ...(r.details || []), r.review].join(' ');
-      if (state.dinFilter === '아이·아기의자') return /아기|유아|아이|키즈|유모차/.test(blob);
-      if (state.dinFilter === '포장·노팁') return /포장|테이크아웃|푸드코트|트럭|베이커리|카운터|드라이브인|마켓/.test(blob);
-      if (state.dinFilter === '무료주차') return /무료 주차|무료주차|주차 무료/.test(blob);
+
+    const list = T.restaurants.filter((r) => {
+      if (state.diningArea !== '전체' && r.area !== state.diningArea) return false;
+      if (state.dinGenre !== '전체' && getDiningGenre(r) !== state.dinGenre) return false;
+      if (state.dinFilter !== '전체') {
+        const blob = [r.name, r.badge, ...(r.bullets || []), ...(r.details || []), r.review].join(' ');
+        if (state.dinFilter === '아이·아기의자' && !/아기|유아|아이|키즈|유모차/.test(blob)) return false;
+        if (state.dinFilter === '포장·노팁' && !/포장|테이크아웃|푸드코트|트럭|베이커리|카운터|드라이브인|마켓/.test(blob)) return false;
+        if (state.dinFilter === '무료주차' && !/무료 주차|무료주차|주차 무료/.test(blob)) return false;
+      }
       return true;
     });
 
     shell.innerHTML = `
-      <div class="e-card" style="padding:11px 13px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <h3 class="e-title" style="font-size:14px;">오아후 세금(4.712%) + 팁 계산기</h3>
-          <span class="tag palm" id="calc-total">$73.63</span>
-        </div>
-        <div class="calc-row">
-          <input type="number" id="calc-amt" class="inp" value="60" min="0" placeholder="메뉴 금액 ($)">
-          <input type="number" id="calc-tip" class="inp" value="18" min="0" max="30" placeholder="팁 (%)">
-        </div>
-        <div id="calc-detail" class="e-sub" style="margin-top:6px;"></div>
-      </div>
-      <div class="chip-strip" id="dining-chips">
+      <div class="chip-strip" id="dining-chips" style="margin-bottom:6px;">
         ${areas.map((a) => `<button class="chip-btn ${state.diningArea === a ? 'active' : ''}" data-area="${a}">${a}</button>`).join('')}
       </div>
-      <div class="qfilter-strip">
-        ${dinFilters.map((f) => `<button type="button" class="qfilter-btn ${state.dinFilter === f ? 'active' : ''}" data-df="${f}">${f === '아이·아기의자' ? '👶 아이·아기의자' : f === '포장·노팁' ? '🥡 포장·노팁' : f === '무료주차' ? '🅿️ 무료주차' : '전체'}</button>`).join('')}
+      <div class="chip-strip" id="dining-genre-chips" style="margin-bottom:6px;">
+        ${genres.map((g) => `<button class="chip-btn ${state.dinGenre === g.id ? 'active' : ''}" data-dgenre="${g.id}">${g.label}</button>`).join('')}
       </div>
-      ${renderCards(list, 'restaurants')}
+      <div class="qfilter-strip">
+        ${dinFilters.map((f) => `<button type="button" class="qfilter-btn ${state.dinFilter === f ? 'active' : ''}" data-df="${f}">${f === '아이·아기의자' ? '👶 아이·아기의자' : f === '포장·노팁' ? '🥡 포장·노팁' : f === '무료주차' ? '🅿️ 무료주차' : '전체 조건'}</button>`).join('')}
+      </div>
+      ${list.length ? renderCards(list, 'restaurants') : `
+        <div class="e-card" style="text-align:center;padding:22px 14px;color:var(--ink-2);">
+          <div style="font-size:13.5px;font-weight:700;margin-bottom:10px;">선택한 조건에 맞는 맛집이 없습니다.</div>
+          <button type="button" class="btn ocean" id="btn-din-reset">필터 초기화</button>
+        </div>
+      `}
     `;
 
-    const amtEl = document.getElementById('calc-amt');
-    const tipEl = document.getElementById('calc-tip');
-    const totEl = document.getElementById('calc-total');
-    const detEl = document.getElementById('calc-detail');
-    function calc() {
-      const a = Math.max(0, parseFloat(amtEl.value) || 0);
-      const t = Math.max(0, parseFloat(tipEl.value) || 0);
-      const tax = a * 0.04712;
-      const tip = a * (t / 100);
-      totEl.textContent = `총 $${(a + tax + tip).toFixed(2)}`;
-      detEl.textContent = `세전 $${a.toFixed(2)} + 세금(4.712%) $${tax.toFixed(2)} + 팁(${t}%) $${tip.toFixed(2)}`;
-    }
-    amtEl.addEventListener('input', calc);
-    tipEl.addEventListener('input', calc);
-    calc();
-
     const dStrip = document.getElementById('dining-chips');
-    if (dStrip) {
-      dStrip.scrollLeft = state.diningChipScroll;
-      dStrip.addEventListener('scroll', () => { state.diningChipScroll = dStrip.scrollLeft; });
-    }
+    if (dStrip) bindStripScroll(dStrip, 'dining-chips');
+    const gStrip = document.getElementById('dining-genre-chips');
+    if (gStrip) bindStripScroll(gStrip, 'dining-genre-chips');
 
     shell.querySelectorAll('[data-area]').forEach((b) => b.addEventListener('click', () => {
-      if (dStrip) state.diningChipScroll = dStrip.scrollLeft;
+      if (dStrip) state.stripScrolls['dining-chips'] = dStrip.scrollLeft;
       state.diningArea = b.dataset.area; render();
     }));
-    shell.querySelectorAll('[data-df]').forEach((b) => b.addEventListener('click', () => { state.dinFilter = b.dataset.df; render(); }));
+    shell.querySelectorAll('[data-dgenre]').forEach((b) => b.addEventListener('click', () => {
+      if (gStrip) state.stripScrolls['dining-genre-chips'] = gStrip.scrollLeft;
+      state.dinGenre = b.dataset.dgenre; render();
+    }));
+    shell.querySelectorAll('[data-df]').forEach((b) => b.addEventListener('click', () => {
+      state.dinFilter = b.dataset.df; render();
+    }));
+    const rst = document.getElementById('btn-din-reset');
+    if (rst) rst.addEventListener('click', () => {
+      state.diningArea = '전체'; state.dinGenre = '전체'; state.dinFilter = '전체'; render();
+    });
     bindCards({ restaurants: list });
   }
 
