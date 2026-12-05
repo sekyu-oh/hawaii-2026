@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v46.1';
+const CACHE_VERSION = 'v47';
 const CACHE_NAME = `aloha-2026-${CACHE_VERSION}`;
 const STATIC_CACHE = 'aloha-static-v1';
 const IMG_CORS_CACHE = 'aloha-img-cors-v1';
@@ -18,7 +18,7 @@ const ASSETS = [
   `./phrases-data.js?v=${CACHE_VERSION}`
 ];
 
-const STATIC_ASSETS = ['./icon-192.png'];
+const STATIC_ASSETS = ['./icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -55,9 +55,17 @@ async function trimCache(cacheName, maxItems) {
 }
 
 function fetchWithTimeout(req, ms) {
+  const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const opts = ctrl ? { signal: ctrl.signal } : undefined;
   return new Promise((resolve, reject) => {
-    const t = setTimeout(() => reject(new Error('timeout')), ms);
-    fetch(req).then((res) => { clearTimeout(t); resolve(res); }, (err) => { clearTimeout(t); reject(err); });
+    const t = setTimeout(() => {
+      if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+      reject(new Error('timeout'));
+    }, ms);
+    fetch(req, opts).then(
+      (res) => { clearTimeout(t); resolve(res); },
+      (err) => { clearTimeout(t); reject(err); }
+    );
   });
 }
 
@@ -70,10 +78,13 @@ self.addEventListener('fetch', (event) => {
     if (event.request.destination === 'image') {
       const isWiki = url.hostname === 'commons.wikimedia.org' || url.hostname === 'upload.wikimedia.org';
       event.respondWith((async () => {
-        const targetCacheName = isWiki ? IMG_CORS_CACHE : IMG_OPAQUE_CACHE;
-        const maxCap = isWiki ? MAX_CORS_IMGS : MAX_OPAQUE_IMGS;
-        const cache = await caches.open(targetCacheName);
-        const cached = await cache.match(event.request);
+        const primaryName = isWiki ? IMG_CORS_CACHE : IMG_OPAQUE_CACHE;
+        const primaryCache = await caches.open(primaryName);
+        let cached = await primaryCache.match(event.request);
+        if (!cached && isWiki) {
+          const fallbackCache = await caches.open(IMG_OPAQUE_CACHE);
+          cached = await fallbackCache.match(event.request);
+        }
         if (cached) return cached;
 
         try {
@@ -122,10 +133,12 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Same-origin static/data assets: Stale-While-Revalidate
+  // Same-origin static/data assets: Stale-While-Revalidate (keep icons in STATIC_CACHE only)
+  const isStaticIcon = /\/icon-(192|512)\.png$/.test(url.pathname);
   event.respondWith((async () => {
+    const targetCacheName = isStaticIcon ? STATIC_CACHE : CACHE_NAME;
     const cached = await caches.match(event.request);
-    const cache = await caches.open(CACHE_NAME);
+    const cache = await caches.open(targetCacheName);
     const networkPromise = fetch(event.request).then((res) => {
       if (res && res.status === 200) cache.put(event.request, res.clone());
       return res;
