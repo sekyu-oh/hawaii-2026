@@ -55,8 +55,12 @@ html, body {
   font-size: 15px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
+  overflow-y: auto;
+  touch-action: pan-y;
 }
+.h-cal-wrap { touch-action: pan-x pan-y; }
+.chip-strip, .date-jump-strip, .qfilter-strip { touch-action: pan-x pan-y; }
 
 a { color: var(--ocean); text-decoration: none; }
 
@@ -1768,7 +1772,8 @@ tr.shop-done td {
 
 
 /* v38: 네이티브 앱 수준 바텀시트 터치 물리 (드래그 존 분리 · 1:1 추종 · 배경 opacity 연동 · 플릭 닫기 · PTR 차단) */
-html, body {
+body.modal-open {
+  overflow: hidden;
   overscroll-behavior-y: none;
 }
 .sheet-bg {
@@ -3192,30 +3197,23 @@ mark.search-hl {
   lbStage.addEventListener('touchend', endLbTouch, { passive: true });
   lbStage.addEventListener('touchcancel', endLbTouch, { passive: true });
 
-  function lockBodyScroll() {
-    if (document.body.dataset.scrollLocked === '1') return;
-    lockedScrollY = window.scrollY;
-    document.body.dataset.scrollLocked = '1';
-    document.body.style.position = 'fixed';
-    document.body.style.top = `-${lockedScrollY}px`;
-    document.body.style.left = '0';
-    document.body.style.right = '0';
-    document.body.style.overflow = 'hidden';
-  }
-
   let sheetLastFocus = null;
   let helperClockTimer = null;
   let sheetBackHandler = null;
 
-  function unlockBodyScroll(skipRestore) {
-    if (document.body.dataset.scrollLocked !== '1') return;
-    delete document.body.dataset.scrollLocked;
+  function lockBodyScroll() {
+    document.body.classList.add('modal-open');
+  }
+
+  function unlockBodyScroll() {
+    document.body.classList.remove('modal-open');
     document.body.style.position = '';
     document.body.style.top = '';
     document.body.style.left = '';
     document.body.style.right = '';
     document.body.style.overflow = '';
-    if (!skipRestore) window.scrollTo(0, lockedScrollY);
+    delete document.body.dataset.scrollLocked;
+    if (shell) shell.removeAttribute('inert');
   }
 
   function resetSheetInline() {
@@ -3258,7 +3256,7 @@ mark.search-hl {
     sheetBackHandler = null;
     sheetIsOpen = false;
     sheetBg.classList.remove('is-dragging');
-    if (shell) shell.removeAttribute('inert');
+    unlockBodyScroll();
     const skipRestore = !!(opts && opts.skipScrollRestore);
     const ms = durationMs || 260;
     const curve = 'cubic-bezier(0.32, 0.72, 0, 1)';
@@ -4401,21 +4399,7 @@ mark.search-hl {
           </div>
         `;
       }
-      const diffDays = Math.ceil((dep.getTime() - now.getTime()) / 86400000);
-      if (diffDays > 0 && diffDays <= 60) {
-        const total = T.packing.length + (state.customPacking || []).length;
-        const done = [...T.packing, ...(state.customPacking || [])].filter((i) => state.checks[i.id]).length;
-        return `
-          <div class="smart-banner">
-            <div class="smart-banner-main">
-              <span class="smart-banner-tag">✈️ 하와이 출발 D-${diffDays}</span>
-              <div class="smart-banner-title">준비물 체크 ${done} / ${total} 완료 (${Math.round((done / (total || 1)) * 100)}%)</div>
-              <div class="smart-banner-sub">12/14(월) 인천 출발 → 호놀룰루 11:10 도착</div>
-            </div>
-            <button type="button" class="smart-banner-btn" id="btn-smart-pack">준비물 →</button>
-          </div>
-        `;
-      }
+
     } catch (e) {}
     return '';
   }
@@ -5460,6 +5444,7 @@ mark.search-hl {
 
   document.querySelectorAll('.bnav-btn').forEach((b) => {
     b.addEventListener('click', () => {
+      unlockBodyScroll();
       const nextTab = b.dataset.tab;
       if (nextTab === state.tab) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
