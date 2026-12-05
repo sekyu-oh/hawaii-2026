@@ -2452,8 +2452,8 @@ body.sun-mode .wx-box { background: #ffffff; border-width: 1.5px; border-color: 
 <script>
 (function () {
   const DATA_VER = 'v44';
-  const APP_VER = 'v44';
-  const APP_UPDATED = '2026.12.05 16:05';
+  const APP_VER = 'v44.1';
+  const APP_UPDATED = '2026.12.05 16:22';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
   const S = window.SCHEDULE_DATA;
@@ -5063,7 +5063,7 @@ body.sun-mode .wx-box { background: #ffffff; border-width: 1.5px; border-color: 
       ? ['전체', '유모차OK', '우천 실내']
       : ['전체', '일정 포함', '유모차OK', '우천 실내'];
     if (!expFilters.includes(state.expFilter)) state.expFilter = '전체';
-    const qfBar = `<div class="qfilter-strip">${expFilters.map((f) => `<button type="button" class="qfilter-btn ${state.expFilter === f ? 'active' : ''}" data-ef="${f}">${f === '일정 포함' ? '📅 일정 포함' : f === '유모차OK' ? '🍼 유모차OK' : f === '우천 실내' ? '☔ 우천 실내' : '전체'}</button>`).join('')}</div>`;
+    const qfBar = `<div class="qfilter-strip" id="explore-qfilter">${expFilters.map((f) => `<button type="button" class="qfilter-btn ${state.expFilter === f ? 'active' : ''}" data-ef="${f}">${f === '일정 포함' ? '📅 일정 포함' : f === '유모차OK' ? '🍼 유모차OK' : f === '우천 실내' ? '☔ 우천 실내' : '전체'}</button>`).join('')}</div>`;
     let body = '';
     let activeMom = T.momKids;
     let activeFam = T.familyCourses;
@@ -5174,7 +5174,7 @@ body.sun-mode .wx-box { background: #ffffff; border-width: 1.5px; border-color: 
         <div class="chip-strip" id="dining-genre-chips" style="margin-bottom:5px;">
           ${genres.map((g) => `<button class="chip-btn ${state.dinGenre === g.id ? 'active' : ''}" data-dgenre="${g.id}">${g.label}</button>`).join('')}
         </div>
-        <div class="qfilter-strip dining-qf-row" style="margin-bottom:0;">
+        <div class="qfilter-strip dining-qf-row" id="dining-qfilter" style="margin-bottom:0;">
           ${dinFilters.map((f) => `<button type="button" class="qfilter-btn ${state.dinFilter === f ? 'active' : ''}" data-df="${f}">${f === '아이·아기의자' ? '👶 아기의자·실내' : f === '포장·노팁' ? '🥡 포장·노팁' : f === '무료주차' ? '🅿️ 무료주차' : '전체 조건'}</button>`).join('')}
         </div>
       </div>
@@ -5246,7 +5246,7 @@ body.sun-mode .wx-box { background: #ffffff; border-width: 1.5px; border-color: 
     }
 
     shell.innerHTML = `
-      <div class="seg-bar">
+      <div class="seg-bar cols-4">
         <button class="seg-item ${state.driveSub === 'hertz' ? 'active' : ''}" data-dsub="hertz">렌터카·주유</button>
         <button class="seg-item ${state.driveSub === 'rules' ? 'active' : ''}" data-dsub="rules">교통·도난</button>
         <button class="seg-item ${state.driveSub === 'parking' ? 'active' : ''}" data-dsub="parking">주차 요금표</button>
@@ -5591,13 +5591,56 @@ body.sun-mode .wx-box { background: #ffffff; border-width: 1.5px; border-color: 
     renderSync();
   }
 
+  const STRIP_SEL = '.chip-strip, .date-jump-strip, .qfilter-strip, .gb-subbar';
+  function getStripKey(el, idx) {
+    return el.id || (state.tab + ':strip:' + idx);
+  }
+  function snapshotAllStrips() {
+    shell.querySelectorAll(STRIP_SEL).forEach((el, idx) => {
+      state.stripScrolls[getStripKey(el, idx)] = el.scrollLeft;
+    });
+  }
+  function restoreAllStrips() {
+    const els = Array.from(shell.querySelectorAll(STRIP_SEL));
+    const apply = () => {
+      els.forEach((el, idx) => {
+        const key = getStripKey(el, idx);
+        const saved = state.stripScrolls[key];
+        if (typeof saved === 'number') el.scrollLeft = saved;
+        const act = el.querySelector('.active');
+        if (act && el.scrollWidth > el.clientWidth + 2) {
+          const left = act.offsetLeft;
+          const right = left + act.offsetWidth;
+          if (left < el.scrollLeft + 8) {
+            el.scrollLeft = Math.max(0, left - 12);
+          } else if (right > el.scrollLeft + el.clientWidth - 8) {
+            el.scrollLeft = right - el.clientWidth + 12;
+          }
+          state.stripScrolls[key] = el.scrollLeft;
+        }
+      });
+    };
+    apply();
+    requestAnimationFrame(apply);
+    els.forEach((el, idx) => {
+      if (el.dataset.stripBound) return;
+      el.dataset.stripBound = '1';
+      const key = getStripKey(el, idx);
+      el.addEventListener('scroll', () => {
+        state.stripScrolls[key] = el.scrollLeft;
+      }, { passive: true });
+    });
+  }
+
   function renderSync() {
+    snapshotAllStrips();
     if (state.tab === 'schedule') renderSchedule();
     else if (state.tab === 'explore') renderExplore();
     else if (state.tab === 'dining') renderDining();
     else if (state.tab === 'driving') renderDriving();
     else if (state.tab === 'shopping') renderShopping();
     else renderHotel();
+    restoreAllStrips();
   }
 
   document.querySelectorAll('.bnav-btn').forEach((b) => {
