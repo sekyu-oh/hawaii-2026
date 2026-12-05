@@ -13,7 +13,7 @@
       "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Korean_cuisine-Mandu_and_kimchi-01.jpg?width=800",
       "imgQuery": "Costco Bibigo steamed dumplings mini wontons Ajinomoto yakitori fried rice",
       "officialUrl": "https://www.costco.com/warehouse-locations/iwilei-honoluluhi-687.html",
-      "mapUrl": "https://maps.google.com/?q=Costco+Wholesale+525+Alakawa+St+Honolulu+HI+96817",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Costco+Wholesale+525+Alakawa+St+Honolulu+HI+96817",
       "review": "장기 여행 중 만 2세·만 5세 아이가 가장 잘 먹는 익숙한 밥·만두·면 라인업! 소분 트레이와 개별 봉지 포장이 많아 2510호 전자레인지 2–4분 만에 설거지 없이 차릴 수 있습니다.",
       "bullets": [
         "🥟 비비고 치킨&야채 찐만두 36개($11.99) · 미니 완탕 3lb($7.49–$9.99) · 소불고기 왕만두($9.69–$14.99)",
@@ -124,7 +124,7 @@
       "img": "https://commons.wikimedia.org/wiki/Special:FilePath/A_bowl_of_chicken_nuggets.jpg?width=800",
       "imgQuery": "Costco Just Bare chicken chunks Kirkland tempura shrimp garlic butter shrimp fish sticks",
       "officialUrl": "https://www.costco.com/p/-/just-bare-lightly-breaded-chicken-breast-chunks-boneless-skinless-4-lbs/100664878",
-      "mapUrl": "https://maps.google.com/?q=Costco+Wholesale+525+Alakawa+St+Honolulu+HI+96817",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Costco+Wholesale+525+Alakawa+St+Honolulu+HI+96817",
       "review": "에어프라이어가 없는 2510호에서 오븐(400–425°F, 15–20분)에 종이호일만 깔고 구우면 기름 튈 일 없이 칙필레급 치킨과 일식당급 새우튀김·명태 피쉬스틱이 완성됩니다.",
       "bullets": [
         "🍗 Just Bare 치킨 청크 4lb($17.69) · Kirkland 치킨 청크 4lb($14.99, 세일 $9.99) · Realgood 스트립 3lb",
@@ -228,7 +228,7 @@
       "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Detroit-style_pizza_showing_typica_lacy_cheese_crust.jpg?width=800",
       "imgQuery": "Costco Motor City Detroit pizza Kirkland lasagna cheese pizza Kodiak waffles",
       "officialUrl": "https://app.warehouserunner.com/costco/1440704-motor-city-pizza-co-double-pepperoni-pizza-2-28-53-oz",
-      "mapUrl": "https://maps.google.com/?q=Costco+Wholesale+525+Alakawa+St+Honolulu+HI+96817",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Costco+Wholesale+525+Alakawa+St+Honolulu+HI+96817",
       "review": "시차 적응이 덜 된 여행 초반 3분 아침(크루아상 샌드위치·코디악 와플)과, 해변 후 아이들 샤워시키는 동안 오븐에 넣어두면 끝나는 라자냐·디트로이트 피자 라인업입니다.",
       "bullets": [
         "🍕 커클랜드 4종 치즈 피자 4판($10.99–$11.79, 판당 $2.75) · 모터시티 디트로이트 피자 2판($12.99–$13.99)",
@@ -332,7 +332,7 @@
       "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Costco_rotisserie_chicken_packaging.jpg?width=800",
       "imgQuery": "Costco Iwilei rotisserie chicken fresh ahi poke street tacos panera soup croissants",
       "officialUrl": "https://www.costco.com/w/-/hi/iwilei/687",
-      "mapUrl": "https://maps.google.com/?q=Costco+Wholesale+525+Alakawa+St+Honolulu+HI+96817",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Costco+Wholesale+525+Alakawa+St+Honolulu+HI+96817",
       "review": "도착 첫날 밤 요리 스트레스 없이 바로 저녁을 차리는 코스트코 즉석 델리·베이커리 8종과, 하와이 창고만의 생 참치 포케·야외 푸드코트 꿀조합입니다.",
       "bullets": [
         "🍗 로티세리 치킨($4.99 고정) · 치킨 샐러드($2.99–$5.99/lb) — 첫날 저녁 + 다음 날 크루아상 샌드위치",
@@ -440,7 +440,7 @@
       "img": "https://corporate.target.com/getmedia/fcae961b-4b48-46b5-a9b6-2f51c6acb5a4/gigglescape-target-brand-overview.jpg?width=1144",
       "imgQuery": "Target Ala Moana Good and Gather mac cheese Eggo waffles Tyson dino nuggets GoGo Squeez",
       "officialUrl": "https://www.target.com/sl/oahu-honolulu-ala-moana/2870",
-      "mapUrl": "https://maps.google.com/?q=Target+1450+Ala+Moana+Blvd+Honolulu+HI+96814",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Target+1450+Ala+Moana+Blvd+Honolulu+HI+96814",
       "review": "코스트코 대용량이 부담스러울 때 최고! 알라모아나점은 냉동·유아식 진열이 크고(무료 주차), 와이키키점(도보 11분)은 수시 보충용으로 완벽합니다. Target PB 'Good & Gather'는 인공색소·고과당시럽을 배제해 안심됩니다.",
       "bullets": [
         "🧇 Eggo 홈스타일 와플 10개($2.99) · 팬케이크 12개($3.79) · Favorite Day 미니 머핀 12개($4.49)",
@@ -538,7 +538,7 @@
       "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Different_sorts_of_Poke_fish%2C_Hawaii_%2845553685834%29.jpg?width=800",
       "imgQuery": "Foodland Farms Ala Moana shoyu ahi poke bowl spam musubi ube butter mochi",
       "officialUrl": "https://foodland.com/about-foodland-farms-ala-moana",
-      "mapUrl": "https://maps.google.com/?q=Foodland+Farms+Ala+Moana+1450+Ala+Moana+Blvd+Honolulu+HI+96814",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Foodland+Farms+Ala+Moana+1450+Ala+Moana+Blvd+Honolulu+HI+96814",
       "review": "알라모아나 센터 1층 Ewa Wing 플래그십! 계산대에서 무료 Maika'i(마이카이) 번호를 등록하면 포케·벤토가 파운드당 $2–$6 즉시 할인됩니다. 해동 쇼유 + 생참치 리무 반 파운드씩 조합이 황금 비율!",
       "bullets": [
         "🐟 해동 아히 포케(Shoyu·Spicy·Oyster): 회원가 $13.99/lb (주간 2lb 특가 $10.99/lb)",
@@ -629,7 +629,7 @@
       "img": "https://commons.wikimedia.org/wiki/Special:FilePath/21st_century_Safeway_store.jpg?width=800",
       "imgQuery": "Safeway Kapahulu deli fried chicken sandwich Times Supermarket Hawaii plate lunch",
       "officialUrl": "https://local.safeway.com/safeway/hi/honolulu/888-kapahulu-ave.html",
-      "mapUrl": "https://maps.google.com/?q=Safeway+888+Kapahulu+Ave+Honolulu+HI+96816",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Safeway+888+Kapahulu+Ave+Honolulu+HI+96816",
       "review": "Aston Waikiki Sunset에서 차로 5–8분 거리로 가장 가까운 24시간 대형마트 Safeway(12/25에도 영업!)와, 로컬 직장인이 줄 서는 가성비 플레이트 런치 강자 Times Supermarket입니다.",
       "bullets": [
         "🍗 Safeway 델리 프라이드치킨 8조각($9.99, 사전주문 $7.99, 10시 이후) · 통 로티세리 치킨($9.99)",
@@ -721,7 +721,7 @@
       "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Whole_Foods_Grocery_Store_%2813933379468%29.jpg?width=800",
       "imgQuery": "Whole Foods Market Queen Honolulu hot bar 365 pizza Down to Earth Hawaii",
       "officialUrl": "https://www.wholefoodsmarket.com/stores/queen",
-      "mapUrl": "https://maps.google.com/?q=Whole+Foods+Market+388+Kamakee+St+Honolulu+HI+96814",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Whole+Foods+Market+388+Kamakee+St+Honolulu+HI+96814",
       "review": "하와이 최대 유기농 플래그십 Whole Foods Queen(워드 빌리지 무료 주차)과 로컬 채식·유기농 강자 Down to Earth! 여행 중 채소 섭취가 부족하거나 계란 알레르기·무첨가 유아식을 찾을 때 최고입니다.",
       "bullets": [
         "🥗 Whole Foods 유기농 핫바·샐러드바(무게제) — 밥·수프 피하고 구운 채소·닭가슴살 위주로 $15–$20 공략",
@@ -813,7 +813,7 @@
       "img": "https://www.donquijotehawaii.com/sites/default/files/styles/image_1070x700/public/images/store/Kaheka%20Store%20Front-small.jpg?itok=RmhQLJhj",
       "imgQuery": "Don Quijote Kaheka H Mart Kakaako Palama Market Makaloa Nijiya Market Ala Moana",
       "officialUrl": "https://www.donquijotehawaii.com/store-locations",
-      "mapUrl": "https://maps.google.com/?q=H+Mart+Kakaako+458+Keawe+St+Honolulu+HI+96813",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=H+Mart+Kakaako+458+Keawe+St+Honolulu+HI+96813",
       "review": "여행 3–4일 차 아이들이 느끼한 미국식에 지칠 때 구원투수가 되어주는 4대 한·일 마트! 특히 니지야 마켓이 알라모아나 센터 1층(#1380)으로 이전해 동선이 훨씬 편해졌습니다.",
       "bullets": [
         "🍱 돈키호테 카헤카: 금요일 3pm 메가 치킨가츠($9.99) · 오카즈야 일일 델리 · 사누키 우동($2.99–$6.49)",
@@ -920,7 +920,7 @@
       "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Loco_Moco.jpg?width=800",
       "imgQuery": "Island Country Markets Waikiki deli menu loco moco poke bowl ABC stores musubi",
       "officialUrl": "https://islandcountrymarkets.com/waikiki/",
-      "mapUrl": "https://maps.google.com/?q=Island+Country+Markets+383+Kalaimoku+St+Honolulu+HI+96815",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Island+Country+Markets+383+Kalaimoku+St+Honolulu+HI+96815",
       "review": "물놀이 후 차를 타거나 요리할 기력이 없을 때! 리츠칼튼 1층 Island Country Markets(ABC 프리미엄 델리)는 와이키키 레스토랑 절반 가격에 갓 조리한 로코모코·생참치 포케볼·우베 팬케이크를 팝니다.",
       "bullets": [
         "🍳 ICM 아침 플레이트(계란2+스팸/소시지+밥) · 우베 팬케이크 / 소시지 팬케이크 랩 — 호텔 조식($30+) 대체",
@@ -1013,7 +1013,7 @@
       "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Starr-120606-7055-Musa_x_paradisiaca-Dwarf_Brazilian_Apple_bunch-Laulima_Farm_Kipahulu-Maui_%2824849079830%29.jpg?width=800",
       "imgQuery": "Hawaii December fruit apple banana Maui gold pineapple solo papaya sharwil avocado starfruit",
       "officialUrl": "https://www.hawaii-guide.com/blog/hawaii-fall-harvest-calendar",
-      "mapUrl": "https://maps.google.com/?q=Kakaako+Farmers+Market+919+Ala+Moana+Blvd+Honolulu+HI+96814",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kakaako+Farmers+Market+919+Ala+Moana+Blvd+Honolulu+HI+96814",
       "review": "12월은 서늘한 겨울 기온 덕분에 솔로 파파야 당도가 최고조에 달하고, 버터처럼 고소한 하와이 샤윌 아보카도·스타프루트·하와이 시트러스·구아바가 쏟아지는 황금 제철입니다.",
       "bullets": [
         "🍌 애플 바나나($2.00–$3.79/lb) · 골드 파인애플(코스트코 $5.89–$5.99/통, 푸드랜드 $1.49–$2.59/lb)",
@@ -1114,7 +1114,7 @@
       "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Rambutan_fruit.jpg?width=800",
       "imgQuery": "Hawaii rambutan lilikoi atemoya dragon fruit longan young coconut soursop",
       "officialUrl": "https://www.pauhanasailing.com/nauticalnotes/tropical-fruit-whats-in-season",
-      "mapUrl": "https://maps.google.com/?q=Maunakea+Marketplace+1120+Maunakea+St+Honolulu+HI+96817",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Maunakea+Marketplace+1120+Maunakea+St+Honolulu+HI+96817",
       "review": "12월 오아후에서는 여름 과일(로컬 망고·용과)을 찾아 헤매기보다 12월이 제철인 람부탄·아떼모야·롱간·릴리코이·생 코코넛 워터를 체험하는 것이 훨씬 맛있고 성공률이 높습니다.",
       "bullets": [
         "🔴 12월 제철 절정: 람부탄($5–$8/lb, 10–3월) · 아떼모야/슈거애플($6–$10/lb, 11–12월 커스터드 맛)",
@@ -1217,7 +1217,7 @@
       "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Strawberries_and_blueberries_%28748900850%29.jpg?width=800",
       "imgQuery": "Costco Hawaii strawberries grapes mandarins fresh cut fruit bowl ABC stores",
       "officialUrl": "https://www.livinginhawaii.com/front-page/grocery-shopping-hawaii-tips-best-prices-2026/",
-      "mapUrl": "https://maps.google.com/?q=Costco+Wholesale+525+Alakawa+St+Honolulu+HI+96817",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Costco+Wholesale+525+Alakawa+St+Honolulu+HI+96817",
       "review": "2주 여행 동안 매일 먹는 딸기·블루베리·씨 없는 포도·만다린(Cuties)은 본토 수입산이라 일반 마트 단가가 높습니다. 3–4일 치는 코스트코, 소량·신선도는 돈키호테·푸드랜드, 비상용은 ABC로 나누세요.",
       "bullets": [
         "🍓 딸기: 코스트코 수경 2lb $5.99(하와이산 2lb $12.99) vs 돈키호테 $4–$7/lb vs 푸드랜드 $5–$8/lb",
@@ -1309,7 +1309,7 @@
       "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Starr-130301-1901-Musa_x_paradisiaca-var_Dippig_fruit_from_farmers_market-Hawea_Pl_Olinda-Maui_%2825206220425%29.jpg?width=800",
       "imgQuery": "KCC Farmers Market Kakaako Farmers Market Maunakea Marketplace Honolulu fruit",
       "officialUrl": "https://www.farmloversmarkets.com/kakaako",
-      "mapUrl": "https://maps.google.com/?q=KCC+Farmers+Market+4303+Diamond+Head+Rd+Honolulu+HI+96816",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=KCC+Farmers+Market+4303+Diamond+Head+Rd+Honolulu+HI+96816",
       "review": "12/14–27 일정에는 토요일이 딱 2번(12/19·12/26) 들어 있습니다! 12/19은 오아후 최대 140+ 부스의 카카아코 마켓, 12/26은 다이아몬드헤드와 묶는 KCC 파머스마켓 동선을 추천합니다.",
       "bullets": [
         "🌴 카카아코 파머스마켓(토 08:00–12:00, 무료 주차): 140+ 부스, 샤윌 아보카도·람부탄·릴리코이 최고",
@@ -1318,6 +1318,7 @@
         "🛒 마트 4곳: 코스트코(대용량 최저가) · 돈키호테(24시간 실속) · 푸드랜드(마이카이 할인) · 홀푸드(유기농)"
       ],
       "table": {
+      "checkable": false,
         "title": "오아후 7대 과일 구매처 위치·시간·주차 비교 (2026)",
         "headers": [
           "구매처",
@@ -1406,7 +1407,7 @@
       "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Ribeye-MCB-MaggieO.jpg?width=800",
       "imgQuery": "Costco prime ribeye NY strip pork belly raw shrimp salmon fillet Reynolds heavy duty foil",
       "officialUrl": "https://www.eatlikenoone.com/price-guide-to-buying-beef-at-costco.htm",
-      "mapUrl": "https://maps.google.com/?q=Aston+Waikiki+Sunset+229+Paoakalani+Ave+Honolulu+HI+96815",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Aston+Waikiki+Sunset+229+Paoakalani+Ave+Honolulu+HI+96815",
       "review": "2026년 소고기 안심은 $31.99–$32.99/lb까지 급등했으므로, 6층 무료 가스 BBQ는 코스트코 채끝·립아이·삼겹살·생새우·연어와 H마트/팔라마 소포장 양념육 조합이 가장 현명합니다!",
       "bullets": [
         "🥩 코스트코 원육: 채끝(Choice $13.99/Prime $18.99) · 립아이($17.99/$22.99) · 삼겹살($3.99–$4.99) · LA갈비($9.49/lb)",
@@ -1526,7 +1527,7 @@
       "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Eggs_and_Bacon.jpg?width=800",
       "imgQuery": "Kings Hawaiian sweet rolls Meadow Gold POG juice Spam less sodium Kirkland eggs",
       "officialUrl": "https://dab.hawaii.gov/blog/main/honolulu-retail-egg-price-data-released-for-second-quarter-of-2026/",
-      "mapUrl": "https://maps.google.com/?q=Target+1450+Ala+Moana+Blvd+Honolulu+HI+96814",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Target+1450+Ala+Moana+Blvd+Honolulu+HI+96814",
       "review": "식기세척기가 없는 2510호에서는 무조리 빵·요거트·시리얼에 프라이팬 1개로 스크램블 에그와 저염 스팸만 더하는 아침이 설거지도 적고 가장 든든합니다.",
       "bullets": [
         "🥚 계란 격차 필독: 호놀룰루 소매 로컬 12구 $10.06(본토 $7.87) vs 코스트코 24구 $5.29–$5.39!",
@@ -1617,7 +1618,7 @@
       "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Bowl_of_white_rice_01.jpg?width=800",
       "imgQuery": "Calrose rice 5lb Raos marinara S&B Golden Curry mild Kirkland water 40 pack",
       "officialUrl": "https://www.target.com/s/calrose+rice",
-      "mapUrl": "https://maps.google.com/?q=Target+1450+Ala+Moana+Blvd+Honolulu+HI+96814",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Target+1450+Ala+Moana+Blvd+Honolulu+HI+96814",
       "review": "식기세척기가 없는 2510호에서 13박 동안 설거지 지옥을 피하는 핵심 전략! 칼로스 쌀 5lb(전기밥솥 소분) + 비상용 햇반 6입, 그리고 냄비/팬 1개로 끝나는 카레·파스타·볶음밥·미역국 조합입니다.",
       "bullets": [
         "🍚 칼로스 쌀 5lb(Hinode $6.69 / Botan $9.59, 약 8–10끼) + 비상용 햇반 6입($11.69) 병행이 가장 경제적",
@@ -1708,7 +1709,7 @@
       "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Biki_Station_at_Don_Quijote_2021-03-03.jpg?width=800",
       "imgQuery": "Costco Iwilei Target Ala Moana Don Quijote Kaheka H Mart Palama Safeway Whole Foods Nijiya",
       "officialUrl": "https://www.donquijotehawaii.com/store-locations",
-      "mapUrl": "https://maps.google.com/?q=Don+Quijote+Honolulu+801+Kaheka+St+Honolulu+HI+96814",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Don+Quijote+Honolulu+801+Kaheka+St+Honolulu+HI+96814",
       "review": "Aston Waikiki Sunset(229 Paoakalani Ave) 출발 실측 기준 오아후 10대 핵심 마트 완벽 비교! 니지야 마켓 알라모아나 1층 이전과 12/24–25 크리스마스 생존 타임라인까지 모두 담았습니다.",
       "bullets": [
         "⏰ 12/24(목) 조기 마감: 코스트코 17:00 · 알라모아나(푸드랜드·니지야) 18:00 · 타깃 20:00 · 돈키호테 23:00",
@@ -1717,6 +1718,7 @@
         "🗺️ 추천 3단계 동선: 1일차 코스트코(생수·계란·고기) → 2일차 알라모아나+돈키호테 → 수시 도보 타깃 와이키키"
       ],
       "table": {
+      "checkable": false,
         "title": "오아후 10대 마트 동선·주차·12/24–25 영업시간 총정리",
         "headers": [
           "마트명 (출발 시간)",
@@ -1829,7 +1831,7 @@
       "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Crayola_crayons.jpg?width=800",
       "imgQuery": "Crayola 24 pack Target Burts Bees lip balm Honolulu Cookie Manoa Honey Hawaii gift",
       "officialUrl": "https://www.target.com/p/crayola-24ct-kids-crayons/-/A-14151826",
-      "mapUrl": "https://maps.google.com/?q=Target+1450+Ala+Moana+Blvd+Honolulu+HI+96814",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Target+1450+Ala+Moana+Blvd+Honolulu+HI+96814",
       "review": "하와이에 가지 않은 사람이 받아도 부담 없이 100% 잘 쓰는 '먹어서 사라지거나 매일 쓰는 실용 소모품'만 엄선했습니다. 남의 여행지 키링·마그넷 대신 아래 조합으로 준비하면 실패율 0%!",
       "bullets": [
         "🖍️ 어린이집 친구($2.5–$3.5): Target Crayola 24색 크레용($1.12–$1.49, 2세는 점보 8색 $3.99) + 개별 호놀룰루 쿠키 / 꿀 마카다미아",
@@ -1838,6 +1840,7 @@
         "🏢 직장·부모님: 직장(코스트코 쿠키·마카다미아·티백 36g) / 부모님·VIP(빅 아일랜드 캔디스·100% 코나 피베리·빈투바 초콜릿·코하나 럼)"
       ],
       "table": {
+      "checkable": false,
         "title": "받는 대상별 추천 선물 조합 & 1인당 예산 (2026)",
         "headers": [
           "받는 대상",
@@ -1921,7 +1924,7 @@
       "img": "https://www.honolulucookie.com/images/holiday-2026/assets/images/products-red/Mele-Peppermint-Macadamia-Mini-Bites-1200.jpg",
       "imgQuery": "Honolulu Cookie 2026 Mele Big Island Candies Ala Moana The Cookie Corner butter bars",
       "officialUrl": "https://www.honolulucookie.com/category/holiday-collection/",
-      "mapUrl": "https://maps.google.com/?q=Big+Island+Candies+1450+Ala+Moana+Blvd+Honolulu+HI+96814",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Big+Island+Candies+1450+Ala+Moana+Blvd+Honolulu+HI+96814",
       "review": "호놀룰루 쿠키만 알고 가면 아쉽습니다! VIP·부모님은 빅 아일랜드 캔디스(알라모아나 1층 유일), 진짜 맛으로는 1982년 현지인 1위 '더 쿠키 코너'의 릴리코이·레몬 버터바가 최고 평점을 받습니다.",
       "bullets": [
         "🍍 호놀룰루 쿠키: 2026 NOHO HOME 협업 Mele 5입 $5.95–30입 틴 $34.95 / 코스트코 16oz 미니 바이츠 $7.99–$10.39",
@@ -2001,7 +2004,7 @@
       "img": "https://cdn11.bigcommerce.com/s-do3nxddvbo/images/stencil/1280x1280/products/7860/15456/62000-ML-SingleCup-Natural-s26__83191.1767145137.jpg?c=1",
       "imgQuery": "Mauna Loa macadamia nuts Hawaiian Host Costco Don Quijote Longs Drugs",
       "officialUrl": "https://hawaiianhost.com/collections/mauna-loa",
-      "mapUrl": "https://maps.google.com/?q=Don+Quijote+Honolulu+801+Kaheka+St+Honolulu+HI+96814",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Don+Quijote+Honolulu+801+Kaheka+St+Honolulu+HI+96814",
       "review": "같은 마카다미아넛·초콜릿이라도 구매처에 따라 가격이 2배 이상 차이 납니다. 대량 구매는 코스트코, 다양한 맛과 전단 특가는 돈키호테·롱스드럭스(무료 CVS 카드)로 공략하세요.",
       "bullets": [
         "🛒 코스트코(최저가): Mauna Loa 6컵 버라이어티 $25.29–$31.99(평균 $26.29) · Hawaiian Host 6박스 $27.79",
@@ -2010,6 +2013,7 @@
         "⭐ 추천 맛 5종: 마우이 어니언&갈릭(안주 1위) · 허니 로스티드(아이·여성) · 씨솔트(부모님) · Founder's · Ube White"
       ],
       "table": {
+      "checkable": false,
         "title": "마카다미아넛·초콜릿 4대 채널 가격 비교 (2026)",
         "headers": [
           "구매처",
@@ -2080,7 +2084,7 @@
       "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Dark_chocolate_bar.jpg?width=800",
       "imgQuery": "Manoa Chocolate Kailua Lonohana Estate Chocolate KOHO Hawaii Choco lea",
       "officialUrl": "https://manoachocolate.com/collections/chocolate-bars",
-      "mapUrl": "https://maps.google.com/?q=Lonohana+Estate+Chocolate+226+Lewers+St+Honolulu+HI+96815",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Lonohana+Estate+Chocolate+226+Lewers+St+Honolulu+HI+96815",
       "review": "일반 마트 초콜릿과 격이 다른 하와이 로컬 빈투바·트리투바 장인 초콜릿! 패키지 디자인과 카카오 원산지 스토리가 훌륭해 부모님·상사·미식가 지인 선물로 극찬받습니다.",
       "bullets": [
         "🍫 Mānoa Chocolate(카일루아 · 와이키키 House of Mana Up): 70% Island Bar $15 / 릴리코이·씨솔트·코나커피 $11–$12",
@@ -2159,7 +2163,7 @@
       "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Spam_Can_in_the_Spam_Shack%2C_SPAM_Museum%2C_Austin_MN_%2833527236353%29.jpg?width=800",
       "imgQuery": "Hawaiian Hurricane Popcorn Hawaiian Chip Company taro chips Hawaiian Sun pancake mix spam",
       "officialUrl": "https://www.hurricanepopcorn.com/collections/all",
-      "mapUrl": "https://maps.google.com/?q=Don+Quijote+Honolulu+801+Kaheka+St+Honolulu+HI+96814",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Don+Quijote+Honolulu+801+Kaheka+St+Honolulu+HI+96814",
       "review": "흔한 쿠키 대신 현지인들이 진짜 즐겨 먹는 센스 만점 먹거리! 특히 Hawaiian Sun 우베·바나나 팬케이크 믹스($3.64)는 주말 아침 가족 간식으로 친구·육아 가정 반응이 폭발적입니다.",
       "bullets": [
         "🍿 허리케인 팝콘: 전자레인지 1팩 $13 / 3팩 $30 / 완제품 $9.50 — 버터+후리카케+아라레 단짠 중독",
@@ -2244,7 +2248,7 @@
       "img": "https://www.lioncoffee.com/wp-content/uploads/FLAV-VanillaMac-10oz-GRND-Angle-800px__54603.1564097243.1280.1280.jpg_c_22526_ga_2.185448233.1816539156.1589827548-198775971__02761.1606181023.1280.1280-370x370.jpg",
       "imgQuery": "Island Vintage Coffee 100% Kona Peaberry Lion Coffee Costco Royal Kona Mulvadi",
       "officialUrl": "https://www.islandvintagecoffee.com/products/peaberry",
-      "mapUrl": "https://maps.google.com/?q=Island+Vintage+Coffee+Royal+Hawaiian+Center+Honolulu",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Island+Vintage+Coffee+Royal+Hawaiian+Center+Honolulu",
       "review": "2027년 7월 1일부터 하와이 블렌드 커피 최소 하와이 원두 비율이 10%→51%로 의무 상향됩니다! 2026년 말은 가성비 10% 블렌드를 살 수 있는 전환기이며, VIP 선물은 여전히 '100% Kona' 또는 신흥 스페셜티 'Kaʻū(카우)'를 고르세요.",
       "bullets": [
         "👑 Island Vintage Coffee: 100% 코나 피베리 7oz $42 / 엑스트라 팬시 $38 / 카우 $35 — 한국인 VIP 만족도 1위",
@@ -2336,7 +2340,7 @@
       "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/6e1962b2-9d1b-4394-a384-e501a47ffff1-retina-large.jpg",
       "imgQuery": "Hawaiian Islands Tea Aunty Lilikoi butter Big Island Bees white honey Manoa Honey Alaea salt",
       "officialUrl": "https://bigislandbees.com/products/ohia-lehua-honey",
-      "mapUrl": "https://maps.google.com/?q=Whole+Foods+Market+388+Kamakee+St+Honolulu+HI+96814",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Whole+Foods+Market+388+Kamakee+St+Honolulu+HI+96814",
       "review": "커피를 안 마시는 분이나 선생님·부모님·미식가에게 최고의 선물! 특히 Hawaiian Islands Tea는 1박스가 36g으로 초경량·$4대라 직장 대량 나눔 부동의 1위입니다.",
       "bullets": [
         "🍵 Hawaiian Islands Tea: 망고마우이·파인애플 20티백 $3.98–$5.94(무게 36g 초경량, 냉침 아이스티 인기)",
@@ -2421,7 +2425,7 @@
       "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Appleton_Estate_V-X_Jamaica_Rum-with_glass.jpg?width=800",
       "imgQuery": "Aloha Shoyu NOH poke mix Kirkland vanilla Ko Hana Rum Ocean Organic Vodka Hawaii",
       "officialUrl": "https://www.kohanarum.com/shop",
-      "mapUrl": "https://maps.google.com/?q=Ko+Hana+Rum+92-1770+Kunia+Rd+Kunia+HI+96759",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ko+Hana+Rum+92-1770+Kunia+Rd+Kunia+HI+96759",
       "review": "트레이더조가 없는 하와이에서 현지 마트로 챙기는 집밥 꿀템(Aloha Shoyu·NOH 포케믹스·후리카케·코스트코 바닐라)과, 2병 제한이 폐지된 주류 면세(부부 4L/$800)를 꽉 채우는 크래프트 주류입니다.",
       "bullets": [
         "🥢 하와이 집밥 소스: Aloha Shoyu(12oz $2.89/24oz $3.99, 덜 짜고 달콤) · NOH 포케믹스(약 $5)·차슈/갈비($2.90) · 후리카케($2.67+)",
@@ -2524,7 +2528,7 @@
       "img": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%9D%B8%EC%B2%9C%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD_%EC%84%B8%EA%B4%80%EA%B2%80%EC%83%89%EB%8C%80_01.jpg?width=800",
       "imgQuery": "Incheon airport Korea customs duty free quarantine prohibited items packing",
       "officialUrl": "https://www.customs.go.kr/kcs/ad/tax/ItemTaxCalculation.do",
-      "mapUrl": "https://maps.google.com/?q=Incheon+International+Airport+Terminal+2",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Incheon+International+Airport+Terminal+2",
       "review": "인천공항 압수 1순위 품목과 2026년 최신 관세청·검역본부 규정을 한 장에 모았습니다. 특히 Everything Bagel 시즈닝(양귀비 씨)과 꿀·릴리코이 버터 기내 반입 실수를 꼭 피하세요.",
       "bullets": [
         "🚫 절대 반입 금지(Blacklist): 생과일 · **스팸(캔 포함 돼지고기)·육포·소시지·베이컨** · **Everything Bagel 시즈닝(양귀비 씨)** · NOH 로코모코 믹스(소고기) · 생두 · 멜라토닌 구미",
@@ -2533,6 +2537,7 @@
         "🧳 수하물 패킹: 꿀·릴리코이 버터·시럽·간장·바닐라·주류(100mL 초과) **무조건 위탁** (테이핑→2중 지퍼백→옷 감싸 캐리어 중앙)"
       ],
       "table": {
+      "checkable": false,
         "title": "2026 한국 입국 검역·면세·수하물 최종 체크표",
         "headers": [
           "구분",
@@ -2618,7 +2623,7 @@
       "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Christmas_ornaments_in_Hawaii_1.jpg?width=800",
       "imgQuery": "Santas Pen Waikiki Hawaii Christmas ornament Nick Kuchar Heather Brown art print",
       "officialUrl": "https://santaspen.com/",
-      "mapUrl": "https://maps.google.com/?q=Santas+Pen+2365+Kalakaua+Ave+Honolulu+HI+96815",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Santas+Pen+2365+Kalakaua+Ave+Honolulu+HI+96815",
       "review": "매년 12월 크리스마스 트리를 꾸밀 때마다 아이들과 2026년 하와이 여행을 꺼내 보는 최고의 추억템! 모애나 서프라이더 1층에 Santa's Pen과 Nick Kuchar가 나란히 있어 동선도 완벽합니다.",
       "bullets": [
         "🎄 Santa's Pen(모애나·쉐라톤·힐튼): 서핑 산타·호누·파인애플 오너먼트 $16.95 — **가족 이름 + `2026` 무료 수작업 각인!**",
@@ -2709,7 +2714,7 @@
       "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Crocs_with_charms.png?width=800",
       "imgQuery": "Crocs Hawaii Jibbitz Aulani Olu Mel ABC suntan Hello Kitty Aloha Stadium Swap Meet",
       "officialUrl": "https://alohastadium.hawaii.gov/directions-parking/a-z-guide-of-guest-services-and-policies-2/",
-      "mapUrl": "https://maps.google.com/?q=Aloha+Stadium+Swap+Meet+99-500+Salt+Lake+Blvd+Aiea+HI+96701",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Aloha+Stadium+Swap+Meet+99-500+Salt+Lake+Blvd+Aiea+HI+96701",
       "review": "만 5세·만 2세 아이들이 하와이에서 직접 고르고 한국에 돌아와서도 오래 기억할 그림책·크록스 지비츠·한정 캐릭터 굿즈와, Upper Halawa 주차장으로 이전한 알로하 스왑밋 최신 정보입니다.",
       "bullets": [
         "📚 하와이 영어 그림책 5선(Barnes & Noble 알라모아나·비숍박물관): Mama Turtle's Eggs($9.95) · Good Night Hawaii($8.94) · Punky Aloha($11.79) · Pele($16.95) · ʻOhana Means Family($17.97)",
@@ -2800,7 +2805,7 @@
       "img": "https://cdn.shopify.com/s/files/1/1119/6322/files/cc_sunny_dots_pink_1_op_b6adcc6a-18af-47e4-9b4c-26cf61987c4e.jpg?v=1780958378",
       "imgQuery": "ALOHA Collection Dean and Deluca Hawaii 2026 tote Patagonia Pataloha Kith Hawaii",
       "officialUrl": "https://www.deandeluca-hawaii.com/tote/",
-      "mapUrl": "https://maps.google.com/?q=DEAN+%26+DELUCA+HAWAII+Royal+Hawaiian+Center+Honolulu",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=DEAN+%26+DELUCA+HAWAII+Royal+Hawaiian+Center+Honolulu",
       "review": "실용성과 하와이 한정 희소성을 모두 잡는 대표 패션·잡화! 4인 가족이라면 새벽 5시 반 줄이 필요한 Stüssy 대신, 오전 7시 딘앤델루카·오전 10시 Kith Hawaii·규모 큰 파타고니아 워드점이 훨씬 현실적입니다.",
       "bullets": [
         "💧 ALOHA Collection(모아나·알라모아나 3층): Mini $26 · Small $36 · Mid $46 · Holo Holo $68 · Day Tripper $76 (매장 한정 프린트)",
@@ -2891,7 +2896,7 @@
       "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Woman_wearing_leather_flip_flops.jpg?width=800",
       "imgQuery": "OluKai Ohana Nohea Moku Island Slipper PT202 Maui Jim polarized sunglasses",
       "officialUrl": "https://olukai.com/",
-      "mapUrl": "https://maps.google.com/?q=Island+Slipper+2201+Kalakaua+Ave+Honolulu+HI+96815",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Island+Slipper+2201+Kalakaua+Ave+Honolulu+HI+96815",
       "review": "부부가 직접 신어보고 써보면 '왜 하와이에서 다들 이걸 사는지' 바로 납득하는 하와이 태생 3대 명품! 특히 올루카이 슬립온과 마우이 짐 편광 렌즈는 남은 하와이 일정 동안 바로 꺼내 쓰기 최고입니다.",
       "bullets": [
         "🩴 OluKai(쉐라톤·힐튼·할레이바): Ohana 방수 쪼리 $80 · Tuahine 방수 가죽 $100 · Nohea Moku($120)·Pehuea($100) 슬립온",
@@ -2976,7 +2981,7 @@
       "img": "https://cdn11.bigcommerce.com/s-do3nxddvbo/products/6941/images/12397/59804-PacificMist-OOA-OrganicKukuiMoisturizingCream-4oz__28423.1706748956.386.513.jpg?c=1",
       "imgQuery": "Malie Organics Hawaii Oils of Aloha Kukui oil Island Soap Surfers Salve Kokua Sun Care",
       "officialUrl": "https://www.kokuasuncare.com/collections/all",
-      "mapUrl": "https://maps.google.com/?q=Malie+Organics+2330+Kalakaua+Ave+Honolulu+HI+96815",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Malie+Organics+2330+Kalakaua+Ave+Honolulu+HI+96815",
       "review": "하와이 5성급 리조트 향을 집으로 가져오는 Mālie Organics, 아이 모기·건조 피부를 책임지는 서퍼스 살브·무향 쿠쿠이 오일, 그리고 2026년 하와이 산호초 법령을 100% 지키는 무기자차 선크림 모음입니다.",
       "bullets": [
         "🌺 Mālie Organics(인터내셔널마켓·알라모아나 3층): Kōkeʻe·Pikake 룸스프레이 $40 · 바디크림 $38 · 디퓨저 $81",
@@ -3067,7 +3072,7 @@
       "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Ala_Moana_Center_packed_before_Hurricane_Lane_%2843869925284%29.jpg?width=800",
       "imgQuery": "Waikele Premium Outlets Oahu Polo Ralph Lauren Coach Tory Burch Carters",
       "officialUrl": "https://www.premiumoutlets.com/outlet/waikele/map/106593/",
-      "mapUrl": "https://maps.google.com/?q=Waikele+Premium+Outlets+94-790+Lumiaina+St+Waipahu+HI+96797",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Waikele+Premium+Outlets+94-790+Lumiaina+St+Waipahu+HI+96797",
       "review": "오아후 유일 대형 아울렛! 단층 야외 구조라 유모차 동선이 편하고, 12/14–27 일정에 홀리데이 세일과 12/26–27 애프터 크리스마스 추가 클리어런스가 딱 겹칩니다.",
       "bullets": [
         "👔 부부 TOP: 폴로 랄프로렌(추가 20–40%) · 코치(50–60%+추가 15–20%, 지갑 5–7만대) · 토리버치(#406) · 케이트스페이드 · 타미(40%) · 캘빈클라인",
@@ -3151,7 +3156,7 @@
       "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Sephora_Store_%2814606936859%29.jpg?width=800",
       "imgQuery": "Sephora Waikiki Ala Moana Rare Beauty Summer Fridays Sol de Janeiro holiday gift set",
       "officialUrl": "https://www.sephora.com/happening/stores/honolulu-ala-moana",
-      "mapUrl": "https://maps.google.com/?q=Sephora+1450+Ala+Moana+Blvd+Honolulu+HI+96814",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sephora+1450+Ala+Moana+Blvd+Honolulu+HI+96814",
       "review": "한국 미입점·직구 인기 미국 뷰티템을 배대지 없이 4.712% 저세율 + 12월 홀리데이 미니 세트 + 연말 20% 세일로 득템하는 최고의 기회! **Target 내 Ulta는 2026.08 종료**되었으니 단독 매장으로 가세요.",
       "bullets": [
         "🔥 12/14(도착 첫날) 저녁: 와이키키점(22시 마감)에서 **Gifts For All 20% OFF** 막차 확인 → **12/26 오전** 알라모아나 추가 20%!",
@@ -3241,7 +3246,7 @@
       "img": "https://gdx-assets.costco.com/adobe/assets/urn:aaid:aem:cf2d1cea-8dcb-48e0-8965-d8ee34503963/as/100403712-847__1.avif?width=727&height=727&fit=bounds&canvas=727%2C727",
       "imgQuery": "Target Lil Critters SmartyPants Childrens Tylenol Neosporin Crest Whitestrips Native Shoes",
       "officialUrl": "https://www.target.com/sl/oahu-honolulu-ala-moana/2870",
-      "mapUrl": "https://maps.google.com/?q=Nordstrom+Rack+1170+Auahi+St+Honolulu+HI+96814",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Nordstrom+Rack+1170+Auahi+St+Honolulu+HI+96814",
       "review": "만 5세·만 2세 육아 가정이라면 한국 직구보다 훨씬 저렴하게 쟁여 오는 미국 마트 필수 실속템! 영양제 6병 한도와 무멜라토닌 확인, 그리고 12월 물놀이 신발 재고 팁까지 한 번에 정리했습니다.",
       "bullets": [
         "🧸 영양제(통관 6병 한도): L'il Critters 190정 $10.99 · SmartyPants $14.29–$22.99 · OLLY $12.89+ (**Melatonin-Free 확인!**) · 센트룸 실버 200정 $36.66 · 커클랜드 오메가3($12–$15)/비타민D($14.99)",
@@ -3332,7 +3337,7 @@
       "img": "https://tcsurf.com/cdn/shop/files/20CapeTaupe_362e81fe-0f6b-4aa1-a0f8-326a51289f65.jpg?v=1796133426&width=1080",
       "imgQuery": "Starbucks Hawaii Discovery Series YETI Honolulu Ala Moana Hydro Flask Hawaii Stanley Target",
       "officialUrl": "https://www.yeti.com/honolulu-store.html",
-      "mapUrl": "https://maps.google.com/?q=YETI+1450+Ala+Moana+Blvd+Honolulu+HI+96814",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=YETI+1450+Ala+Moana+Blvd+Honolulu+HI+96814",
       "review": "하와이 여행 중 얼음물 보냉병으로 바로 쓰고, 한국에 돌아와서도 매일 손이 가는 실용성 100% 기념품! 알라모아나 센터 한 곳에서 4대 브랜드를 전부 비교할 수 있습니다.",
       "bullets": [
         "☕ 스타벅스 하와이: Discovery Series 머그($14.95–$16.95)·파인애플 스터드 콜드컵($22.95–$29.95) — 타깃 내 스벅·외곽 매장 재고 풍부",
@@ -3411,7 +3416,7 @@
       "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Hoka_Demo_at_running_store.png?width=800",
       "imgQuery": "Hoka Bondi 9 On Cloudtilt Apple Ala Moana Ross Dress for Less Honolulu luggage",
       "officialUrl": "https://www.alamoanacenter.com/en/visit/",
-      "mapUrl": "https://maps.google.com/?q=Ross+Dress+for+Less+711+Keeaumoku+St+Honolulu+HI+96814",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ross+Dress+for+Less+711+Keeaumoku+St+Honolulu+HI+96814",
       "review": "오아후 세율 4.712%(본토 8–10%의 절반!)를 살린 러닝화·애플·룰루레몬 쇼핑, 귀국 짐이 늘었을 때 구원투수 Ross 캐리어, 그리고 2026년 폐점·이전 매장 7곳 총정리입니다.",
       "bullets": [
         "🏃 Hoka · On Running · Havaianas: Bondi 9 세일 $140(약 19.3만 원) · **On Cloudtilt $170**(한국 대비 3.4만 원 저렴+와이드 재고) · Havaianas 한정 키즈 $30/성인 $34",
@@ -3420,6 +3425,7 @@
         "⚠️ 2026 폐점·이전 7곳: Apple 와이키키 / Island Slipper 알라모아나 / Greenroom 와이키키 / Moni 쉐라톤 / Ulta at Target / MORI→다운타운 / 스왑밋→Upper Halawa"
       ],
       "table": {
+      "checkable": false,
         "title": "2026 오아후 저세율 쇼핑 & 헛걸음 방지 총정리",
         "headers": [
           "항목 · 매장",
