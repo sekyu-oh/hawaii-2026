@@ -2189,10 +2189,10 @@
   {
     "id": "ph-274",
     "cat": "아이·병원",
-    "ko": "여기 수유실이나 기저귀 갈이대 있나요?",
-    "en": "Is there a nursing room or changing station?",
-    "tip": "옷 갈아입히거나 잠시 쉴 때 유용.",
-    "tags": "아이 수유실 옷갈아입히기"
+    "ko": "여기 가족 화장실(옷 갈아입힐 곳) 있나요?",
+    "en": "Is there a family restroom where we can change clothes?",
+    "tip": "아이 옷 갈아입히거나 잠시 정돈할 때 유용.",
+    "tags": "아이 가족화장실 옷갈아입히기"
   },
   {
     "id": "ph-275",
