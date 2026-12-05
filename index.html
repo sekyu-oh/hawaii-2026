@@ -125,7 +125,7 @@ a { color: var(--ocean); text-decoration: none; }
   position: sticky;
   left: 0;
   z-index: 8;
-  width: 44px;
+  width: 34px;
   flex-shrink: 0;
   background: var(--surface-2);
   border-right: 1px solid var(--border);
@@ -141,7 +141,7 @@ a { color: var(--ocean); text-decoration: none; }
   color: var(--ink-3);
 }
 .h-hour-mark:last-child { border-bottom: none; }
-.h-day-col-wrap { width: 116px; flex-shrink: 0; border-right: 1px solid var(--border); }
+.h-day-col-wrap { width: 106px; flex-shrink: 0; border-right: 1px solid var(--border); }
 .h-day-col-wrap:last-child { border-right: none; }
 .h-day-head {
   height: 44px;
@@ -2279,6 +2279,8 @@ mark.search-hl {
 .e-card[id^="list-day-"] { scroll-margin-top: calc(68px + env(safe-area-inset-top)); }
 .sticky-filter-dock { top: calc(53.5px + env(safe-area-inset-top)); contain: layout style; }
 .h-cal-wrap { overscroll-behavior-x: contain; }
+.h-hour-mark { font-size: 10px; letter-spacing: -0.04em; padding-left: 0; padding-right: 0; }
+.h-time-corner { font-size: 10px; }
 .chip-strip, .date-jump-strip, .qfilter-strip, .gb-subbar, .gal-strip {
   touch-action: pan-x pan-y;
   overscroll-behavior-x: contain;
@@ -2382,6 +2384,8 @@ mark.search-hl {
 <script>
 (function () {
   const DATA_VER = 'v42';
+  const APP_VER = 'v42.2';
+  const APP_UPDATED = '2026.12.05 14:15';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
   const S = window.SCHEDULE_DATA;
@@ -3489,19 +3493,6 @@ mark.search-hl {
     updateBody();
   }
 
-  function toBase64Utf8(str) {
-    const bytes = new TextEncoder().encode(str);
-    let bin = '';
-    bytes.forEach((b) => { bin += String.fromCharCode(b); });
-    return btoa(bin);
-  }
-  function fromBase64Utf8(b64) {
-    const bin = atob(b64);
-    const bytes = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    return new TextDecoder().decode(bytes);
-  }
-
   function openInputSheet({ title, placeholder, submitLabel, multiline, onSubmit, backFn }) {
     openSheet(`
       <div class="sheet-sticky-head u-row-between">
@@ -3528,43 +3519,6 @@ mark.search-hl {
     };
     document.getElementById('in-sheet-ok').addEventListener('click', submit);
     if (!multiline && inp) inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(); });
-  }
-
-  function exportUserProgress() {
-    const payload = {
-      v: 42,
-      checks: state.checks,
-      shopChecks: state.shopChecks,
-      phraseStars: state.phraseStars,
-      customPacking: state.customPacking
-    };
-    const encoded = 'ALOHA2026:' + toBase64Utf8(JSON.stringify(payload));
-    copyText(encoded, '체크·찜 백업 코드를 복사했습니다 (카톡으로 공유 가능)');
-  }
-
-  function importUserProgress() {
-    openInputSheet({
-      title: '체크·찜 백업 코드 불러오기',
-      placeholder: '공유받은 ALOHA2026:... 코드를 붙여넣어 주세요',
-      submitLabel: '불러오기 및 병합',
-      multiline: true,
-      backFn: openPassWallet,
-      onSubmit: (raw) => {
-        if (!raw.startsWith('ALOHA2026:')) { showToast('올바른 백업 코드가 아닙니다'); return; }
-        try {
-          const data = JSON.parse(fromBase64Utf8(raw.slice('ALOHA2026:'.length)));
-          if (data.checks) { state.checks = { ...state.checks, ...data.checks }; saveStore('hawaii2026_checks', state.checks); }
-          if (data.shopChecks) { state.shopChecks = { ...state.shopChecks, ...data.shopChecks }; saveStore('hawaii2026_shop_checks', state.shopChecks); }
-          if (data.phraseStars) { state.phraseStars = { ...state.phraseStars, ...data.phraseStars }; saveStore('hawaii2026_phrase_stars', state.phraseStars); }
-          if (Array.isArray(data.customPacking)) { state.customPacking = data.customPacking; saveStore('hawaii2026_custom_packing', state.customPacking); }
-          closeSheet(false);
-          render();
-          showToast('체크리스트·장바구니·영어 찜을 병합했습니다!');
-        } catch (e) {
-          showToast('백업 코드를 읽을 수 없습니다');
-        }
-      }
-    });
   }
 
   async function manualAppRefresh() {
@@ -3601,7 +3555,10 @@ mark.search-hl {
       openSheet(`
         <div class="sheet-sticky-head" style="display:flex;justify-content:space-between;align-items:center;">
           <div>
-            <span class="tag palm">매일 쓰는 현장 도구</span>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="tag palm">매일 쓰는 현장 도구</span>
+              <span style="font-size:11px;font-weight:700;color:var(--ink-3);">${APP_VER} · ${APP_UPDATED}</span>
+            </div>
             <h3 style="margin:4px 0 0;font-size:18px;">하와이 현장 도우미</h3>
           </div>
           <button class="btn" id="sheet-close">닫기</button>
@@ -3612,37 +3569,25 @@ mark.search-hl {
           <span>🇰🇷 한국 <strong id="clk-kr">${esc(clk.kr)}</strong></span>
         </div>
 
-        <div class="helper-qgrid">
-          <a class="helper-qbtn solid" href="https://www.google.com/maps/dir/?api=1&destination=Aston+Waikiki+Sunset+229+Paoakalani+Ave+Honolulu+HI" target="_blank" rel="noopener noreferrer">🏠 숙소로 길안내 ↗</a>
-          <button type="button" class="helper-qbtn" id="helper-copy-addr">📋 내비 주소 복사</button>
-          <button type="button" class="helper-qbtn" id="helper-copy-unit">🚪 2510호 포함 복사</button>
-          <a class="helper-qbtn" href="https://hawaiibeachsafety.com/oahu" target="_blank" rel="noopener noreferrer">🌊 오아후 파도·안전 ↗</a>
-        </div>
-
-        <div class="helper-util-row">
-          <button type="button" class="helper-util-btn ${state.sunMode ? 'on' : ''}" id="btn-sun-mode">${state.sunMode ? '☀️ 야외 고대비 ON' : '☀️ 야외 고대비'}</button>
+        <div class="helper-util-row" style="margin-top:0;">
+          <a class="helper-qbtn solid" style="flex:1.2;" href="https://www.google.com/maps/dir/?api=1&destination=Aston+Waikiki+Sunset+229+Paoakalani+Ave+Honolulu+HI" target="_blank" rel="noopener noreferrer">🏠 숙소 길안내 ↗</a>
+          <button type="button" class="helper-util-btn ${state.sunMode ? 'on' : ''}" id="btn-sun-mode">${state.sunMode ? '☀️ 고대비 ON' : '☀️ 야외 고대비'}</button>
           <button type="button" class="helper-util-btn" id="btn-app-refresh">🔄 앱 최신화</button>
-          <button type="button" class="helper-util-btn" id="btn-sync-exp">📤 백업</button>
-          <button type="button" class="helper-util-btn" id="btn-sync-imp">📥 복원</button>
         </div>
 
         <div style="font-size:13px;font-weight:800;color:var(--ink);margin:6px 0 6px;">🗣️ 실전 여행 영어 검색 (${(window.PHRASES_DB || []).length}문장 · 음성 듣기 지원)</div>
         <div id="modal-ph-wrap">${renderPhraseExplorerHtml('modal')}</div>
       `);
       document.getElementById('sheet-close').addEventListener('click', () => closeSheet(false));
-      document.getElementById('helper-copy-addr').addEventListener('click', () => copyText('229 Paoakalani Ave, Honolulu, HI 96815', '내비용 영문 주소를 복사했습니다'));
-      document.getElementById('helper-copy-unit').addEventListener('click', () => copyText('Aston Waikiki Sunset, 229 Paoakalani Ave, Unit 2510, Honolulu, HI 96815', '2510호 포함 주소를 복사했습니다'));
       document.getElementById('btn-sun-mode').addEventListener('click', (e) => {
         state.sunMode = !state.sunMode;
         document.body.classList.toggle('sun-mode', state.sunMode);
         saveStore('hawaii2026_sun_mode', state.sunMode);
         e.currentTarget.classList.toggle('on', state.sunMode);
-        e.currentTarget.textContent = state.sunMode ? '☀️ 야외 고대비 ON' : '☀️ 야외 고대비 모드';
+        e.currentTarget.textContent = state.sunMode ? '☀️ 고대비 ON' : '☀️ 야외 고대비';
         showToast(state.sunMode ? '야외 직사광선 고대비 모드 켜짐' : '기본 화면 모드 복원');
       });
       document.getElementById('btn-app-refresh').addEventListener('click', manualAppRefresh);
-      document.getElementById('btn-sync-exp').addEventListener('click', exportUserProgress);
-      document.getElementById('btn-sync-imp').addEventListener('click', importUserProgress);
       const wrap = document.getElementById('modal-ph-wrap');
       bindPhraseExplorer(wrap, 'modal');
 
@@ -4515,7 +4460,7 @@ mark.search-hl {
       shell.querySelectorAll('[data-jidx]').forEach((p) => p.classList.toggle('active', p === b));
       if (state.calMode === 'grid') {
         const wrap = document.getElementById('h-cal-wrap');
-        if (wrap) wrap.scrollTo({ left: idx * 116, behavior: 'smooth' });
+        if (wrap) wrap.scrollTo({ left: idx * 106, behavior: 'smooth' });
       } else {
         const target = document.getElementById('list-day-' + S.days[idx].short);
         if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -4544,7 +4489,7 @@ mark.search-hl {
       calWrap.addEventListener('scroll', () => {
         clearTimeout(scT);
         scT = setTimeout(() => {
-          const idx = Math.max(0, Math.min(S.days.length - 1, Math.round(calWrap.scrollLeft / 116)));
+          const idx = Math.max(0, Math.min(S.days.length - 1, Math.round(calWrap.scrollLeft / 106)));
           if (S.days[idx] && state.activeDate !== S.days[idx].date) {
             state.activeDate = S.days[idx].date;
             shell.querySelectorAll('[data-jidx]').forEach((p) => p.classList.toggle('active', Number(p.dataset.jidx) === idx));
