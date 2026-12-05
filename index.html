@@ -612,6 +612,22 @@ tr:last-child td { border-bottom: none; }
   background: var(--ocean-soft, #f0fdfa); color: var(--ocean, #0f766e);
   font-size: 13.5px; font-weight: 800; cursor: pointer;
 }
+.fam-cost-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  margin-top: 6px; padding: 5px 9px; border-radius: 8px;
+  background: #fef3c7; border: 1px solid #fde68a;
+  color: #92400e; font-size: 12px; font-weight: 800; line-height: 1.35;
+}
+.fx-status-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 8px; padding: 7px 10px; border-radius: 9px;
+  background: var(--ocean-soft, #f0fdfa); border: 1px solid var(--ocean-border, #99f6e4);
+  font-size: 12px; color: var(--ocean, #0f766e); font-weight: 700;
+}
+.fx-reset-btn {
+  border: 1px solid var(--ocean-border, #99f6e4); background: #fff; color: var(--ocean, #0f766e);
+  font-size: 11.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; cursor: pointer; flex-shrink: 0;
+}
 .lb-jump-btn {
   display: inline-flex; align-items: center; gap: 4px;
   margin-top: 6px; padding: 5px 12px; border-radius: 999px;
@@ -2516,12 +2532,12 @@ body.sun-mode .wx-box { background: #ffffff; border-width: 1.5px; border-color: 
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v44"></script>
+<script src="schedule-data.js?v=v46"></script>
 <script>
 (function () {
-  const DATA_VER = 'v44';
-  const APP_VER = 'v45';
-  const APP_UPDATED = '2026.12.05 16:33';
+  const DATA_VER = 'v46';
+  const APP_VER = 'v46';
+  const APP_UPDATED = '2026.12.05 16:45';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
   const S = window.SCHEDULE_DATA;
@@ -3998,8 +4014,81 @@ body.sun-mode .wx-box { background: #ffffff; border-width: 1.5px; border-color: 
     renderHelperSheet();
   }
 
+  const FX_CACHE_KEY = 'aloha2026_fx_v1';
+  async function fetchLiveUsdKrw() {
+    let cached = null;
+    try { cached = JSON.parse(localStorage.getItem(FX_CACHE_KEY) || 'null'); } catch (e) {}
+    if (cached && cached.rate && cached.ts && (Date.now() - cached.ts < 1800000)) {
+      return { rate: cached.rate, ts: cached.ts, source: 'cached' };
+    }
+    if (!navigator.onLine && cached && cached.rate) {
+      return { rate: cached.rate, ts: cached.ts, source: 'offline' };
+    }
+    const endpoints = [
+      async () => {
+        const r = await fetch('https://open.er-api.com/v6/latest/USD');
+        if (!r.ok) throw new Error('er');
+        const d = await r.json();
+        return d && d.rates && d.rates.KRW ? Math.round(d.rates.KRW) : null;
+      },
+      async () => {
+        const r = await fetch('https://api.frankfurter.app/latest?from=USD&to=KRW');
+        if (!r.ok) throw new Error('ff');
+        const d = await r.json();
+        return d && d.rates && d.rates.KRW ? Math.round(d.rates.KRW) : null;
+      }
+    ];
+    for (const fn of endpoints) {
+      try {
+        const rate = await fn();
+        if (rate && rate >= 800 && rate <= 3000) {
+          const rec = { rate, ts: Date.now() };
+          try { localStorage.setItem(FX_CACHE_KEY, JSON.stringify(rec)); } catch (e) {}
+          return { rate, ts: rec.ts, source: 'live' };
+        }
+      } catch (e) {}
+    }
+    if (cached && cached.rate) return { rate: cached.rate, ts: cached.ts, source: 'offline' };
+    return { rate: state.krwRate || 1400, ts: null, source: 'fallback' };
+  }
+
   function openCalcModal(defaultTab) {
     let mode = defaultTab || 'tip';
+    let fxManual = false;
+    let fxLiveRate = null;
+    let fxStatusText = '💱 현재 실시간 환율 불러오는 중...';
+    let activeRate = state.krwRate || 1400;
+    try {
+      const c = JSON.parse(localStorage.getItem(FX_CACHE_KEY) || 'null');
+      if (c && c.rate) { activeRate = c.rate; fxLiveRate = c.rate; }
+    } catch (e) {}
+
+    function updateFxBarUI() {
+      const bar = document.getElementById('calc-fx-bar');
+      if (!bar) return;
+      if (fxManual) {
+        bar.innerHTML = '<span>✏️ 수동 환율 입력 중 (' + Math.round(activeRate).toLocaleString() + '원/$)</span>' +
+          (fxLiveRate ? '<button type="button" class="fx-reset-btn" id="btn-fx-auto">실시간(' + fxLiveRate.toLocaleString() + '원) 복원</button>' : '');
+        const rb = document.getElementById('btn-fx-auto');
+        if (rb) rb.addEventListener('click', () => {
+          fxManual = false;
+          if (fxLiveRate) activeRate = fxLiveRate;
+          applyRateToActiveInput();
+          updateFxBarUI();
+        });
+      } else {
+        bar.innerHTML = '<span>' + esc(fxStatusText) + '</span><span style="font-size:11px;opacity:.8;">터치 시 수동</span>';
+      }
+    }
+
+    function applyRateToActiveInput() {
+      const el = document.getElementById('m-rate') || document.getElementById('u-rate') || document.getElementById('v-rate');
+      if (el) {
+        el.value = Math.round(activeRate);
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    }
+
     function renderCalcSheet() {
       openSheet(`
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -4015,6 +4104,7 @@ body.sun-mode .wx-box { background: #ffffff; border-width: 1.5px; border-color: 
           <button type="button" class="calc-tab-btn ${mode === 'dist' ? 'active' : ''}" data-cm="dist">거리·신발</button>
           <button type="button" class="calc-tab-btn ${mode === 'temp' ? 'active' : ''}" data-cm="temp">온도·부피</button>
         </div>
+        ${mode !== 'dist' ? '<div class="fx-status-bar" id="calc-fx-bar"></div>' : ''}
         ${mode === 'tip' ? `
           <div class="e-card" style="padding:12px;">
             <div style="font-size:12px;font-weight:800;color:var(--ocean);margin-bottom:5px;">💳 세전 금액($) & 환율(원/$)</div>
@@ -4025,7 +4115,7 @@ body.sun-mode .wx-box { background: #ffffff; border-width: 1.5px; border-color: 
               </div>
               <div>
                 <div class="e-sub" style="margin-bottom:3px;">환율 (원/$)</div>
-                <input type="number" id="m-rate" class="inp" value="${state.krwRate}" min="500" step="10">
+                <input type="number" id="m-rate" class="inp" value="${Math.round(activeRate)}" min="500" step="10">
               </div>
             </div>
             <div class="tip-preset-row">
@@ -4054,7 +4144,7 @@ body.sun-mode .wx-box { background: #ffffff; border-width: 1.5px; border-color: 
               </div>
               <div>
                 <div class="e-sub" style="margin-bottom:3px;">환율 (원/$)</div>
-                <input type="number" id="u-rate" class="inp" value="${state.krwRate}" min="500" step="10">
+                <input type="number" id="u-rate" class="inp" value="${Math.round(activeRate)}" min="500" step="10">
               </div>
             </div>
             <div class="calc-result-box" style="margin-top:8px;">
@@ -4142,7 +4232,7 @@ body.sun-mode .wx-box { background: #ffffff; border-width: 1.5px; border-color: 
               </div>
               <div>
                 <div class="e-sub" style="margin-bottom:3px;">환율 (원/$)</div>
-                <input type="number" id="v-rate" class="inp" value="${state.krwRate}" min="500" step="10">
+                <input type="number" id="v-rate" class="inp" value="${Math.round(activeRate)}" min="500" step="10">
               </div>
             </div>
             <div class="calc-result-box" style="margin-top:8px;padding:9px 11px;">
@@ -4167,6 +4257,23 @@ body.sun-mode .wx-box { background: #ffffff; border-width: 1.5px; border-color: 
       sheetBody.querySelectorAll('[data-cm]').forEach((b) => b.addEventListener('click', () => {
         mode = b.dataset.cm; renderCalcSheet();
       }));
+
+      ['m-rate', 'u-rate', 'v-rate'].forEach((rid) => {
+        const rel = document.getElementById(rid);
+        if (!rel) return;
+        const markManual = () => {
+          if (!fxManual) { fxManual = true; updateFxBarUI(); }
+        };
+        rel.addEventListener('pointerdown', markManual);
+        rel.addEventListener('focus', markManual);
+        rel.addEventListener('input', (ev) => {
+          const v = parseFloat(rel.value);
+          if (!Number.isNaN(v) && v >= 500) activeRate = v;
+          if (ev.isTrusted && !fxManual) fxManual = true;
+          updateFxBarUI();
+        });
+      });
+      updateFxBarUI();
 
       // Auto-select on focus + quick clear button for 3-second field usability
       sheetBody.querySelectorAll('input[type="number"]').forEach((inp) => {
@@ -4344,6 +4451,22 @@ body.sun-mode .wx-box { background: #ffffff; border-width: 1.5px; border-color: 
       }
     }
     renderCalcSheet();
+    fetchLiveUsdKrw().then((res) => {
+      if (!res || !res.rate) return;
+      fxLiveRate = res.rate;
+      state.krwRate = res.rate;
+      const tStr = res.ts ? new Date(res.ts).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false }) : '';
+      fxStatusText = res.source === 'live'
+        ? `💱 실시간 1$ = ${res.rate.toLocaleString()}원 (${tStr} 자동)`
+        : res.source === 'cached'
+          ? `💱 실시간 1$ = ${res.rate.toLocaleString()}원 (자동 적용)`
+          : `💱 최근 환율 1$ = ${res.rate.toLocaleString()}원 (오프라인)`;
+      if (!fxManual) {
+        activeRate = res.rate;
+        applyRateToActiveInput();
+      }
+      updateFxBarUI();
+    });
   }
 
   function hlMatch(str, kw) {
@@ -4667,6 +4790,7 @@ body.sun-mode .wx-box { background: #ffffff; border-width: 1.5px; border-color: 
         <div class="kv-grid">
           ${(item.hours || item.when) ? `<div class="kv"><small>운영 / 일정</small>${esc(item.hours || item.when)}</div>` : ''}
           ${item.fee ? `<div class="kv"><small>요금 / 가격</small>${esc(item.fee)}</div>` : ''}
+          ${item.familyCost ? `<div class="kv" style="background:#fffbeb;border-color:#fde68a;grid-column:1 / -1;"><small style="color:#b45309;">👨‍👩‍👧‍👦 우리 4인 가족 (성인2 · 만 5세 · 만 2세)</small><strong style="color:#92400e;">${esc(item.familyCost)}</strong></div>` : ''}
         </div>
       ` : ''}
       ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-head">핵심 포인트</div>${renderStructList(item.bullets)}</div>` : ''}
@@ -4948,6 +5072,7 @@ body.sun-mode .wx-box { background: #ffffff; border-width: 1.5px; border-color: 
             ${(item.hours || item.when) ? `<div class="e-sub">${fmt(item.hours || item.when)}</div>` : ''}
           </div>
         </div>
+        ${item.familyCost ? `<div class="fam-cost-pill">👨‍👩‍👧‍👦 ${esc(item.familyCost)}</div>` : ''}
         ${renderStructList(item.bullets || [])}
         ${hasTbl ? `
           <button type="button" class="e-tbl-toggle" data-tbl-toggle="${tid}">
