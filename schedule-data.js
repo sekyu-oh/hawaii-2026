@@ -1,5 +1,5 @@
 (function () {
-  const M = 'https:' + '//maps.google.com/?q=';
+  const M = 'https://www.google.com/maps/search/?api=1&query=';
   const W = 'https:' + '//commons.wikimedia.org/wiki/Special:FilePath/';
   window.SCHEDULE_DATA = {
     days: [
