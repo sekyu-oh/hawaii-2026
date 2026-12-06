@@ -1565,3 +1565,615 @@
 // === V49_QUICKSTOP_END ===
 
 })();
+
+
+/* === V65_EXPLORE_BEACH_PATCH === */
+(function () {
+  if (!window.TIPS_DATA) return;
+  window.TIPS_DATA.beaches = [
+  {
+    "id": "beach_kuhio",
+    "name": "와이키키·쿠히오 비치",
+    "en": "Waikiki · Kuhio Beach",
+    "area": "와이키키·남부",
+    "fame": "★★★★★",
+    "fameScore": 5,
+    "fameNote": "세계 대표 해변 와이키키의 가족 물놀이 핵심 구간",
+    "decSafety": "매우 안전 (수영 최상)",
+    "decLevel": "safe",
+    "kidFit": "최상",
+    "price": "입장 무료 · 주차 유료(동물원 $1.50/시간, 최대 4시간)",
+    "pros": [
+      "콘크리트 방파제(The Ponds)가 파도를 이중 차단해 수영장처럼 잔잔함",
+      "2510호 숙소에서 도보 5분 컷, 식당·편의점·화장실 즉시 연결"
+    ],
+    "cons": [
+      "12월 연말 성수기 백사장 인파 매우 많음",
+      "주변 주차 공간 협소 및 호텔 주차비 높음"
+    ],
+    "features": "와이키키 남동쪽 끝자락 방파제 보호 구역으로 만 2세 유아 물놀이와 초보 서핑 존이 공존합니다.",
+    "facilities": "화장실 O · 야외 샤워 O · 라이프가드 O",
+    "lat": 21.2728,
+    "lng": -157.8238,
+    "img": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Kuhio_Beach_Park.jpg",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kuhio+Beach+Park+Honolulu+HI"
+  },
+  {
+    "id": "beach_kahanamoku",
+    "name": "듀크 카하나모쿠 라군",
+    "en": "Duke Kahanamoku Lagoon",
+    "area": "와이키키·남부",
+    "fame": "★★★★☆",
+    "fameScore": 4.5,
+    "fameNote": "힐튼 하와이안 빌리지 앞 유아 특화 인공 해수 라군",
+    "decSafety": "매우 안전 (파도 0)",
+    "decLevel": "safe",
+    "kidFit": "최상",
+    "price": "입장 무료(비투숙객 개방) · 힐튼 주차 약 $72/일(보트하버 무료 구역 경쟁 치열)",
+    "pros": [
+      "바다와 분리된 순환 해수 라군이라 파도·이안류가 전혀 없음",
+      "고운 모래와 잔디 그늘, 리조트 식음료·화장실 접근성 우수"
+    ],
+    "cons": [
+      "라군 내부 상주 라이프가드 없음(보호자 밀착 관찰 필수)",
+      "힐튼 주차비가 매우 비싸고 자연 바다 대비 물고기 관찰 요소 적음"
+    ],
+    "features": "아빠 학회(12/15–18) 기간 힐튼 바로 앞이라 점심 합류나 만 2세 첫 모래놀이에 최상입니다.",
+    "facilities": "화장실 O · 야외 샤워 O · 라이프가드 X",
+    "lat": 21.283,
+    "lng": -157.8389,
+    "img": "https://upload.wikimedia.org/wikipedia/commons/2/21/Duke_Kahanamoku_Lagoon_in_Waikiki_%2821987935366%29.jpg",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Duke+Kahanamoku+Lagoon+Honolulu+HI"
+  },
+  {
+    "id": "beach_alamoana",
+    "name": "알라모아나 & 매직 아일랜드",
+    "en": "Ala Moana Beach Park & Magic Island",
+    "area": "와이키키·남부",
+    "fame": "★★★★☆",
+    "fameScore": 4.5,
+    "fameNote": "현지 가족 1순위 도심 해변 공원·일몰·불꽃놀이 명소",
+    "decSafety": "매우 안전 (수영 최상)",
+    "decLevel": "safe",
+    "kidFit": "최상",
+    "price": "입장 무료 · 주차 무료(450면 이상 대형 공용 무료 주차장)",
+    "pros": [
+      "넓은 무료 주차장과 유모차 산책로, 잔디 그늘, 방파제 라군 완비",
+      "알라모아나 센터(푸드랜드·니지야·타겟)와 한 동선으로 묶기 최적"
+    ],
+    "cons": [
+      "주말 오후·금요일 불꽃놀이(19:45) 시간대 출차 정체 심함",
+      "동부 해변 대비 모래 입자가 다소 굵고 산호 조각 섞여 있음"
+    ],
+    "features": "외곽 산호초와 매직 아일랜드 방파제가 파도를 완벽히 막아 12월에도 거울처럼 잔잔합니다.",
+    "facilities": "화장실 O · 야외 샤워 O · 라이프가드 O(다수)",
+    "lat": 21.2856,
+    "lng": -157.8474,
+    "img": "https://upload.wikimedia.org/wikipedia/commons/6/64/Ala_Moana_Beach_Park%2C_Magic_Island%2C_Honolulu.jpg",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Magic+Island+Lagoon+Ala+Moana+Honolulu+HI"
+  },
+  {
+    "id": "beach_kaimana",
+    "name": "카이마나 / 산스 수시 비치",
+    "en": "Kaimana / Sans Souci Beach",
+    "area": "와이키키·남부",
+    "fame": "★★★★☆",
+    "fameScore": 4,
+    "fameNote": "다이아몬드 헤드 자락의 한적한 로컬 감성·몽크물범 해변",
+    "decSafety": "안전 (수영 가능)",
+    "decLevel": "safe",
+    "kidFit": "상",
+    "price": "입장 무료 · 주차 무료–유료(카피올라니 공원 노상·미터기 협소)",
+    "pros": [
+      "와이키키 중심가보다 한적하고 카피올라니 공원 잔디와 바로 연결",
+      "수심이 완만하고 바닥이 모래라 유아 물놀이와 아쿠아리움 연계 최적"
+    ],
+    "cons": [
+      "전용 주차장이 없어 오전 피크·주말 주차가 매우 까다로움",
+      "몽크물범 휴식 시 보호 펜스로 해변 일부가 통제될 수 있음"
+    ],
+    "features": "와이키키 아쿠아리움 바로 옆 로컬 가족 해변으로, 하우 트리(Hau Tree) 브런치와 묶기 좋습니다.",
+    "facilities": "화장실 O · 야외 샤워 O · 라이프가드 O",
+    "lat": 21.2633,
+    "lng": -157.8217,
+    "img": "https://upload.wikimedia.org/wikipedia/commons/8/82/Kaimana_Beach_Hotel.jpg",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kaimana+Beach+Honolulu+HI"
+  },
+  {
+    "id": "beach_hanauma",
+    "name": "하나우마 베이",
+    "en": "Hanauma Bay Nature Preserve",
+    "area": "동부",
+    "fame": "★★★★★",
+    "fameScore": 5,
+    "fameNote": "화산 분화구 해양 보호구역 · 오아후 1위 스노클링 성지",
+    "decSafety": "안전 (만 내부 스노클링 OK)",
+    "decLevel": "safe",
+    "kidFit": "상",
+    "price": "성인 $25 · 만 12세 이하 무료(예약 필수) · 주차 $3(현장 결제)",
+    "pros": [
+      "허리 높이 얕은 물에서도 형형색색 열대어를 바로 코앞에서 관찰",
+      "상부 방문자 센터–해변 무료 트램 포함으로 유아 이동 부담 경감"
+    ],
+    "cons": [
+      "48시간 전 오전 7시(HST) 온라인 선착순 예약이 5분 내 마감",
+      "매주 월·화요일 정기 휴무 및 12/25 크리스마스 휴무"
+    ],
+    "features": "외해 파도를 분화구와 산호초가 막아주며 입장 전 9분 환경 교육 영상 시청이 필수입니다.",
+    "facilities": "화장실 O · 야외 샤워 O · 라이프가드 O · 장비대여/스낵바",
+    "lat": 21.2687,
+    "lng": -157.6931,
+    "img": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Hanauma_Bay.JPG",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Hanauma+Bay+Nature+Preserve+HI"
+  },
+  {
+    "id": "beach_kailua",
+    "name": "카일루아 비치 파크",
+    "en": "Kailua Beach Park",
+    "area": "동부",
+    "fame": "★★★★★",
+    "fameScore": 5,
+    "fameNote": "전미 최고 해변 단골 선정 · 에메랄드빛 파우더 백사장",
+    "decSafety": "보통–안전 (무역풍 확인)",
+    "decLevel": "caution",
+    "kidFit": "상",
+    "price": "입장 무료 · 주차 무료(공원 내 대형 무료 주차장)",
+    "pros": [
+      "라니카이급 절경에 화장실·샤워·무료 주차장·라이프가드 모두 완비",
+      "밀가루처럼 고운 모래와 완만한 경사로 아이 모래놀이 최상급"
+    ],
+    "cons": [
+      "12월 오후 북동 무역풍이 세지면 모래 날림·파도 상승(오전 추천)",
+      "간혹 고깔해파리 주의보 발령 및 주말 오전 10시 이후 주차장 만차"
+    ],
+    "features": "라니카이 대신 유아 가족의 메인 거점으로 삼고 카일루아 타운 브런치·팬케이크와 묶기 완벽합니다.",
+    "facilities": "화장실 O · 야외 샤워 O · 라이프가드 O",
+    "lat": 21.3974,
+    "lng": -157.7272,
+    "img": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Kailua_Beach_lifeguard_tower_at_sunset.jpg",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kailua+Beach+Park+HI"
+  },
+  {
+    "id": "beach_lanikai",
+    "name": "라니카이 비치",
+    "en": "Lanikai Beach",
+    "area": "동부",
+    "fame": "★★★★★",
+    "fameScore": 5,
+    "fameNote": "천국의 바다 · 모쿨루아 쌍둥이 섬 배경 오아후 1위 포토스폿",
+    "decSafety": "보통–안전 (안전요원 없음)",
+    "decLevel": "caution",
+    "kidFit": "중",
+    "price": "입장 무료 · 전용 주차장 없음(주택가 노상 주차 단속 엄격)",
+    "pros": [
+      "오아후에서 가장 환상적인 터키옥색 물빛과 모쿨루아 섬 전망",
+      "수심이 얕고 고운 백사장으로 오전 짧은 가족 스냅·발 담그기 최고"
+    ],
+    "cons": [
+      "화장실·샤워실·매점·라이프가드가 전혀 없음(가장 가까운 화장실 1.6km)",
+      "주택가 좁은 진입로와 극심한 주차난(주말·공휴일 단속 심함)"
+    ],
+    "features": "유아 가족은 카일루아 비치 파크에서 물놀이하고, 라니카이는 오전 30분 사진·산책 코스로 추천합니다.",
+    "facilities": "화장실 X · 야외 샤워 X · 라이프가드 X",
+    "lat": 21.3922,
+    "lng": -157.715,
+    "img": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Lanikai_Beach.jpg",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Lanikai+Beach+Kailua+HI"
+  },
+  {
+    "id": "beach_waimanalo",
+    "name": "와이마날로 비치 파크",
+    "en": "Waimanalo Beach Park",
+    "area": "동부",
+    "fame": "★★★★☆",
+    "fameScore": 4,
+    "fameNote": "오아후 최장 5km+ 백사장과 코올라우 산맥 절벽 뷰",
+    "decSafety": "주의 (겨울 파도 강화)",
+    "decLevel": "caution",
+    "kidFit": "중",
+    "price": "입장 무료 · 주차 무료(공원 내 넓은 무료 주차장)",
+    "pros": [
+      "관광객이 적어 평일 끝없는 백사장과 소나무 그늘을 한적하게 독점",
+      "웅장한 코올라우 산맥과 에메랄드 바다 대비가 가족 스냅에 압도적"
+    ],
+    "cons": [
+      "12월 겨울 동부 파도·쇼어브레이크 강화로 유아 입수보다 모래놀이 위주",
+      "주차장 차량 털이 주의 구역(차량 내 귀중품 보관 절대 금지)"
+    ],
+    "features": "동부 72번 해안 드라이브 중간에 도시락 피크닉과 한적한 해변 산책을 즐기기 좋습니다.",
+    "facilities": "화장실 O · 야외 샤워 O · 라이프가드 O",
+    "lat": 21.3336,
+    "lng": -157.6978,
+    "img": "https://upload.wikimedia.org/wikipedia/commons/1/18/Waimanalo_Beach%2C_Waimanalo_%28503392%29_%2819365571206%29.jpg",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Waimanalo+Beach+Park+HI"
+  },
+  {
+    "id": "beach_sandy",
+    "name": "샌디 비치",
+    "en": "Sandy Beach Park",
+    "area": "동부",
+    "fame": "★★★★☆",
+    "fameScore": 4,
+    "fameNote": "보디서핑 성지 · 72번 동부 해안 드라이브 대표 경유지",
+    "decSafety": "극도 위험 (입수 절대 금지)",
+    "decLevel": "danger",
+    "kidFit": "관람전용",
+    "price": "입장 무료 · 주차 무료(해변 바로 앞 넓은 무료 주차장)",
+    "pros": [
+      "주차장에서 바로 역동적인 파도와 보디서퍼들의 묘기를 안전하게 관람",
+      "할로나 블로우홀·마카푸우 전망대와 72번 드라이브 동선으로 완벽 연계"
+    ],
+    "cons": [
+      "미국 최다 목·척추 부상 해변(Break Neck Beach) · 물가 접근도 위험",
+      "그늘이 거의 없고 바람이 강해 모자·선크림 필수"
+    ],
+    "features": "수영이 아닌 푸드트럭 간식·연날리기·파도 구경 전용 포인트로만 방문하세요.",
+    "facilities": "화장실 O · 야외 샤워 O · 라이프가드 O",
+    "lat": 21.2866,
+    "lng": -157.672,
+    "img": "https://upload.wikimedia.org/wikipedia/commons/9/91/Sandy_Beach_Oahu.jpg",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sandy+Beach+Park+Honolulu+HI"
+  },
+  {
+    "id": "beach_koolina",
+    "name": "코올리나 라군 (4개)",
+    "en": "Ko Olina Lagoons",
+    "area": "서부",
+    "fame": "★★★★★",
+    "fameScore": 4.5,
+    "fameNote": "디즈니 아울라니·포시즌스 앞 4개 반달형 인공 라군",
+    "decSafety": "매우 안전 (사계절 잔잔)",
+    "decLevel": "safe",
+    "kidFit": "최상",
+    "price": "입장 무료(4개 모두 개방) · 공용 무료 주차(라군 4 약 100면 추천)",
+    "pros": [
+      "석조 방파제가 12월 서부 외해 파도를 완벽 차단해 유아 물놀이 최상",
+      "4개 라군이 유모차 해안 산책로로 연결 + 오아후 최고 황금빛 석양"
+    ],
+    "cons": [
+      "라이프가드 없음(보호자 상시 관찰 필수)",
+      "무료 주차장이 오전 9시 전후 만차 · 와이키키에서 차로 약 45–60분"
+    ],
+    "features": "강수량이 적은 맑은 서부 해안으로, 라군 4 공용 주차장(약 100면)을 노리면 가장 여유롭습니다.",
+    "facilities": "화장실 O · 야외 샤워 O · 라이프가드 X",
+    "lat": 21.3379,
+    "lng": -158.1247,
+    "img": "https://upload.wikimedia.org/wikipedia/commons/5/52/Ko_Olina_Lagune.jpg",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ko+Olina+Lagoon+4+Kapolei+HI"
+  },
+  {
+    "id": "beach_laniakea",
+    "name": "라니아케아 거북이 비치",
+    "en": "Laniakea Beach",
+    "area": "노스쇼어",
+    "fame": "★★★★☆",
+    "fameScore": 4.5,
+    "fameNote": "야생 푸른바다거북(호누) 일광욕 관찰 1순위 명소",
+    "decSafety": "위험 (겨울 파도·입수 금지)",
+    "decLevel": "danger",
+    "kidFit": "관람전용",
+    "price": "입장 무료 · 주차 무료(국도 건너편 비포장 구역, 횡단 주의)",
+    "pros": [
+      "야생 바다거북을 법정 안전거리 3m 앞에서 관찰해 아이 반응 폭발적",
+      "할레이바 타운에서 차로 5분이라 노스쇼어 드라이브에 자연 연계"
+    ],
+    "cons": [
+      "화장실·샤워·라이프가드 전무 + 혼잡한 2차선 국도 횡단 주의",
+      "거북이 구경 차량으로 카메하메하 하이웨이 만성 정체 구간"
+    ],
+    "features": "수영이 아닌 거북이 관찰 전용 해변입니다. 접촉·먹이 주기 엄금, 자원봉사자 안내선 준수 필수.",
+    "facilities": "화장실 X · 야외 샤워 X · 라이프가드 X",
+    "lat": 21.618,
+    "lng": -158.0864,
+    "img": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Laniakea_Beach%2C_Haleiwa_%28503569%29_%2820215975321%29.jpg",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Laniakea+Beach+Haleiwa+HI"
+  },
+  {
+    "id": "beach_waimea",
+    "name": "와이메아 베이",
+    "en": "Waimea Bay Beach Park",
+    "area": "노스쇼어",
+    "fame": "★★★★★",
+    "fameScore": 5,
+    "fameNote": "겨울 9m+ 초대형 빅웨이브 · 에디 아이카우 서핑의 성지",
+    "decSafety": "극도 위험 (겨울 빅웨이브 금지)",
+    "decLevel": "danger",
+    "kidFit": "관람전용",
+    "price": "입장 무료 · 주차 무료(44면 소규모, 오전 일찍 만차)",
+    "pros": [
+      "12월에만 볼 수 있는 압도적 빅웨이브와 프로 서퍼 라이딩 직관",
+      "길 건너 와이메아 밸리(식물원·폭포 유모차 산책)와 완벽 연계"
+    ],
+    "cons": [
+      "12월 겨울철 치명적 대형 파도·급경사로 물가 접근·입수 절대 금지",
+      "주차장이 44면뿐이라 파도 큰 날엔 주차가 매우 어려움"
+    ],
+    "features": "여름엔 호수처럼 잔잔하지만 12월엔 완전히 다른 얼굴을 보여줍니다. 반드시 위쪽 안전선 뒤 관람!",
+    "facilities": "화장실 O · 야외 샤워 O · 라이프가드 O",
+    "lat": 21.6416,
+    "lng": -158.0638,
+    "img": "https://upload.wikimedia.org/wikipedia/commons/d/d1/WaimeaBay.jpg",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Waimea+Bay+Beach+Park+HI"
+  },
+  {
+    "id": "beach_sunset",
+    "name": "선셋 비치",
+    "en": "Sunset Beach Park",
+    "area": "노스쇼어",
+    "fame": "★★★★★",
+    "fameScore": 4.5,
+    "fameNote": "세계 프로 서핑 대회(트리플 크라운) 무대 · 노스쇼어 일몰 명소",
+    "decSafety": "극도 위험 (겨울 대형 파도 금지)",
+    "decLevel": "danger",
+    "kidFit": "관람전용",
+    "price": "입장 무료 · 주차 무료(해변 건너편·도로변 무료 주차)",
+    "pros": [
+      "약 3km 광활한 백사장과 겨울 빅웨이브·서핑 대회를 한눈에 감상",
+      "노스쇼어 푸드트럭(푸푸케아·할레이바)과 석양 감상 코스로 일품"
+    ],
+    "cons": [
+      "12월 4–9m급 거대 파도와 강한 이안류로 입수 절대 불가",
+      "대회 기간(12월 중순 Pipe Masters 전후) 교통 정체 극심"
+    ],
+    "features": "겨울 노스쇼어의 장관을 백사장 위쪽에서 안전하게 감상하고 일몰 사진을 남기는 명소입니다.",
+    "facilities": "화장실 O · 야외 샤워 O · 라이프가드 O",
+    "lat": 21.678,
+    "lng": -158.0414,
+    "img": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Sunset_at_Sunset_Beach%2C_Pupukea%2C_Oahu%2C_Hawaii.jpg",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sunset+Beach+Park+Pupukea+HI"
+  },
+  {
+    "id": "beach_sharkscove",
+    "name": "샤크스 코브 (푸푸케아)",
+    "en": "Shark's Cove (Pupukea)",
+    "area": "노스쇼어",
+    "fame": "★★★★☆",
+    "fameScore": 4.5,
+    "fameNote": "여름철 최고 타이드풀 스노클링 · 겨울엔 파도 관람 & 푸드트럭 거점",
+    "decSafety": "극도 위험 (겨울 파도·용암바위 금지)",
+    "decLevel": "danger",
+    "kidFit": "관람전용",
+    "price": "입장 무료 · 주차 무료(푸푸케아 비치 파크·푸드랜드 인근)",
+    "pros": [
+      "길 건너 푸드랜드 푸푸케아(A급 화장실·포케)와 노스쇼어 푸드트럭 집결지",
+      "독특한 화산 용암 바위 해안에 부딪히는 겨울 파도 풍경이 장관"
+    ],
+    "cons": [
+      "12월엔 거친 파도가 용암 바위를 덮쳐 스노클링·입수 절대 금지",
+      "모래가 적고 날카로운 바위 지형이라 아이와 바위 위 접근 위험"
+    ],
+    "features": "겨울 여행에서는 입수 대신 푸드랜드 보급 + 푸드트럭 점심 + 해안 전망 휴식처로 활용하세요.",
+    "facilities": "화장실 O · 야외 샤워 O · 라이프가드 X",
+    "lat": 21.6517,
+    "lng": -158.0628,
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Shark_S_Cove_On_Oahu_(175842469).jpeg?width=900",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sharks+Cove+Pupukea+HI"
+  }
+];
+  const appendUnique = (arr, items) => {
+    if (!Array.isArray(arr)) return;
+    items.forEach((it) => { if (!arr.some((x) => x.title === it.title)) arr.push(it); });
+  };
+  appendUnique(window.TIPS_DATA.events, [
+  {
+    "title": "로열 하와이안 센터 무료 산타 포토 & 홀리데이 쇼 (12/16 · 12/19)",
+    "stroller": true,
+    "indoor": false,
+    "badge": "12/16(수)·12/19(토) · 사진·쿠키 무료",
+    "hours": "산타 포토 수·토 17:30–19:30 / 홀리데이 쇼 토 17:00 (12/19 마감)",
+    "fee": "무료 (가족당 인화 사진 1장 + 디지털 파일 + 호놀룰루 쿠키 포함)",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Royal_Hawaiian_Center_Waikiki.jpg?width=800",
+    "imgQuery": "Royal Hawaiian Center Waikiki Christmas tree Santa",
+    "officialUrl": "https://www.royalhawaiiancenter.com/events/weekly-holiday-performance-and-photos-with-santa-2026",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Royal+Hawaiian+Center+The+Royal+Grove",
+    "review": "알라모아나 유료 산타 대신 인화 사진 1장, 디지털 사본, 호놀룰루 페퍼민트 쿠키까지 무료로 받는 와이키키 최고의 가족 산타 이벤트입니다.",
+    "bullets": [
+      "📅 여행 중 가능 날짜: 12/16(수) 또는 12/19(토) 단 2회! (12/19 최종 마감)",
+      "⏰ 17:00경 도착해 토요일 홀리데이 공연을 먼저 보고 17:30 산타 포토 줄에 서면 대기 지루함 최소화.",
+      "👶 1층 야외 로열 그로브 잔디라 유모차 접근이 편하고 만 2세 아이가 잠시 걸어 다니기 좋습니다."
+    ],
+    "details": "인기 무료 행사라 마감 시간 전에 대기열이 조기 종료될 수 있으니 17:00–17:15 도착을 권장합니다."
+  },
+  {
+    "title": "모올렐로 스튜디오 크리스마스 스펙태큘러 (무료 인공눈·라이트 쇼)",
+    "stroller": true,
+    "indoor": false,
+    "badge": "12/18–22 · 하와이 인공눈 6분 쇼",
+    "hours": "스노우&라이트 쇼 금·토 20:15·21:00 / 일(12/20) 19:15·20:00 (12/21–22 연장)",
+    "fee": "야외 원더랜드·인공눈 쇼·산타 포토 무료 (뮤지컬·스모어 별도)",
+    "img": "https://upload.wikimedia.org/wikipedia/commons/4/45/Honolulu_City_Lights.jpg",
+    "imgQuery": "Honolulu Christmas snow light show family event",
+    "officialUrl": "https://moolelostudios.square.site/christmasspectacular",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sacred+Hearts+Academy+Honolulu",
+    "review": "와이키키에서 차로 10분 거리 카이무키(Sacred Hearts Academy)에서 하와이 밤하늘에 인공눈이 6분간 쏟아지는 무료 스노우·라이트 쇼와 스모어 화덕을 즐길 수 있습니다.",
+    "bullets": [
+      "❄️ 12/20(일) 19:15 타임 강력 추천: 금·토 20:15는 유아 취침 시간과 겹치므로 일요일 이른 타임이 최적.",
+      "🎅 야외 원더랜드(개인 카메라 산타 포토, 북극 편지쓰기, 스노우 쇼) 전면 무료 입장.",
+      "🚗 숙소에서 차로 약 10분(카이무키), 저녁 식사 후 가볍게 다녀오기 좋습니다."
+    ],
+    "details": "오리지널 크리스마스 뮤지컬 관람은 별도 유료 티켓이 필요하며, 야외 눈 쇼와 포토존만 무료로 즐겨도 아이들 만족도가 매우 높습니다."
+  },
+  {
+    "title": "와이키키 비치 워크 홀리데이 멜레 2026 (12/19–25 매일 횃불 훌라)",
+    "stroller": true,
+    "indoor": false,
+    "badge": "12/19–25 매일 18:00 · 7일 연속 특별공연",
+    "hours": "2026-12-19(토)–12-25(금) 매일 18:00–19:00",
+    "fee": "무료",
+    "img": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Waikiki_Beach_Walk.jpg",
+    "imgQuery": "Waikiki Beach Walk Holiday Mele hula show",
+    "officialUrl": "https://www.waikikibeachwalk.com/Events-And-News/December2026/Holiday-Mele-2026.htm",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Waikiki+Beach+Walk+Plaza",
+    "review": "크리스마스 카운트다운 7일 동안 매일 다른 하와이 정상급 훌라 할라우와 어린이 훌라 팀이 횃불 아래 크리스마스 특별 공연을 펼칩니다.",
+    "bullets": [
+      "🔥 딱 1시간(18:00–19:00) 진행이라 저녁 식사 전후 아이 컨디션에 무리 없이 관람 가능.",
+      "👶 야외 광장 가장자리에 유모차를 세워두고 편하게 볼 수 있고, 12/25 성탄절 저녁에도 정상 진행!"
+    ],
+    "details": "야드하우스·루스 크리스 등 주변 레스토랑 및 12/25 힐튼 불꽃놀이(19:45) 동선과 자연스럽게 이어집니다."
+  },
+  {
+    "title": "워드 빌리지 알로하 프라이데이 홀리데이 뮤직 & 데코 (12/18 금)",
+    "stroller": true,
+    "indoor": false,
+    "badge": "12/18(금) 17–19시 · 라이브+잔디 놀이터",
+    "hours": "라이브 뮤직 12/18(금) 17:00–19:00 / 홀리데이 데코 11/27–1/2 상시",
+    "fee": "무료",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Ward_Village_Honolulu.jpg?width=800",
+    "imgQuery": "Ward Village Victoria Ward Park Honolulu holiday",
+    "officialUrl": "https://www.wardvillage.com/holiday-guide/holiday-happenings/",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Victoria+Ward+Park+Honolulu",
+    "review": "카카아코 빅토리아 워드 파크 잔디 광장에서 금요일 저녁 무료 크리스마스 라이브 음악과 시즌 포토존, 클라이밍 놀이터를 함께 즐길 수 있습니다.",
+    "bullets": [
+      "🎵 학회 마지막 날 12/18(금) 17:00–19:00 아빠와 합류해 들르거나 힐튼 불꽃놀이(19:45) 전 워밍업으로 딱!",
+      "🌿 공원 내 인조잔디·클라이밍 놀이터·그늘 쉼터 완비 + 바로 옆 홀푸즈 마켓 장보기 연계 최적."
+    ],
+    "details": "워드 빌리지 주차장 무료 이용 가능하며 카카아코 H마트와도 차로 3분 거리입니다."
+  }
+]);
+  appendUnique(window.TIPS_DATA.familyCourses, [
+  {
+    "title": "하와이안 철도 협회 에와 역사 관광열차 (Hawaiian Railway Society)",
+    "stroller": true,
+    "indoor": false,
+    "badge": "오아후 유일 100년 협궤 기차 · 수·토·일",
+    "emblem": "기차",
+    "area": "중부·서부",
+    "hours": "수 13:00 / 토 12:00·15:00 / 일 13:00·15:00 (약 2시간, 12/25 휴무)",
+    "fee": "1인 $20 (연령별 $13–$20, 만 2세 미만 무릎 무료) · 장난감 기차 박물관 무료",
+    "familyCost": "4인 약 $60–$80",
+    "img": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Hawaiian_Railway_Society_train.jpg",
+    "imgQuery": "Hawaiian Railway Society Ewa Beach train Oahu",
+    "officialUrl": "https://www.hawaiianrailway.com/",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Hawaiian+Railway+Society+Ewa+Beach",
+    "review": "오아후에서 유일하게 운행 중인 100년 전통 협궤 열차를 타고 시원한 바람을 맞으며 서부 해안선과 코올리나까지 왕복 2시간 달리는 아이들 취향 저격 코스입니다.",
+    "bullets": [
+      "🚂 시속 약 24km의 느긋한 속도 + 탁 트인 창문으로 탈것을 좋아하는 만 5세·만 2세 만족도 최상!",
+      "🍦 일요일 13:00 편 제외 전 운행편이 코올리나에 잠시 정차해 아이스크림·간식 타임 제공.",
+      "🚻 중요: 열차 내 화장실이 없으므로 출발 30분 전 도착해 역 화장실 이용 + 무료 장난감 기차 박물관 관람 필수!"
+    ],
+    "details": "코올리나 라군 물놀이 일정과 같은 서부권으로 묶으면 이동 효율이 뛰어납니다."
+  },
+  {
+    "title": "케이키 킹덤 호놀룰루 (Keiki Kingdom · 최대 실내 키즈카페)",
+    "stroller": true,
+    "indoor": true,
+    "badge": "우천·더위 대피 1순위 · 영유아 분리구역",
+    "emblem": "실내",
+    "area": "와이키키·시내",
+    "hours": "일–목 10:00–20:00 / 금–토 10:00–21:00",
+    "fee": "어린이 2시간 $22 · 3시간 $32 / 보호자 $5 / 전용 양말 $3 (무료 주차)",
+    "familyCost": "4인 2시간 약 $60",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Indoor_playground_kids.jpg?width=800",
+    "imgQuery": "Keiki Kingdom Honolulu indoor playground",
+    "officialUrl": "https://www.keikikingdom.com/honolulu/pricing",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Keiki+Kingdom+Honolulu",
+    "review": "와이키키에서 차로 10분 거리, 호놀룰루 최대 규모 냉방 실내 키즈카페입니다. 워드 센터 Kids City 폐점 이후 무료 주차와 시내 접근성 면에서 최고의 우천 대피소입니다.",
+    "bullets": [
+      "🧒 만 5세용 대형 멀티레벨 미끄럼틀·트램펄린·클라이밍과 별도로 만 2세용 영유아 분리 게이트 구역 완비.",
+      "🧦 방문 전 홈페이지 온라인 면책동의서(Waiver) 사전 작성 + 전용 그립 양말($3) 착용 필수.",
+      "🅿️ 무료 주차 완비로 스콜(우천) 날이나 오후 강렬한 햇볕을 피해 아이 체력을 빼기에 최고입니다."
+    ],
+    "details": "1460 S Beretania St 위치로 알라모아나·돈키호테 장보기 동선과 5분 거리입니다."
+  },
+  {
+    "title": "알로하 스타디움 스왑밋 & 마켓플레이스 (오아후 최대 노천 마켓)",
+    "stroller": true,
+    "indoor": false,
+    "badge": "수·토·일 한정 · 기념품·아동복 반값",
+    "emblem": "마켓",
+    "area": "중부·서부",
+    "hours": "수·토 08:00–15:00 / 일 06:30–15:00 (월·화·목·금 휴무)",
+    "fee": "12세 이상 $2 · 11세 이하 무료 · 주차 무료",
+    "familyCost": "4인 $4",
+    "img": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Aloha_Stadium_Swap_Meet.jpg",
+    "imgQuery": "Aloha Stadium Swap Meet Marketplace Oahu",
+    "officialUrl": "https://alohastadium.hawaii.gov/aloha-stadium-swap-meet-marketplace/",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Aloha+Stadium+Swap+Meet",
+    "review": "400여 개 부스에서 하와이안 아동복·우쿨렐레·마카다미아 넛·기념품을 와이키키 반값 이하로 득템하는 오아후 최대 노천 마켓입니다.",
+    "bullets": [
+      "⏰ 그늘이 적어 정오엔 더우므로 오전 08:30–10:30 사이 방문 강력 추천!",
+      "🍼 전 구간 평지 아스팔트라 유모차 이동이 매우 편하고, 푸드트럭 파인애플 스무디·쉐이브 아이스로 당 충전 가능.",
+      "💵 소액 현금을 챙기면 여러 벌 구매 시 흥정이 수월합니다."
+    ],
+    "details": "진주만 국립 기념관 바로 옆이라 같은 오전 동선으로 묶기 좋습니다."
+  },
+  {
+    "title": "코코 크레이터 식물원 (Koko Crater · 무료 사막·선인장 분화구)",
+    "stroller": false,
+    "indoor": false,
+    "badge": "무료 입장 · 거대 선인장·바오밥 숲",
+    "emblem": "식물원",
+    "area": "동부·카일루아",
+    "hours": "매일 07:00–18:00 (12/25 휴무)",
+    "fee": "무료 (주차 무료 · 입구 보안요원 상주)",
+    "familyCost": "4인 $0",
+    "img": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Koko_Crater_Botanical_Garden.jpg",
+    "imgQuery": "Koko Crater Botanical Garden cactus plumeria Oahu",
+    "officialUrl": "https://www.honolulu.gov/dpr/honolulu-botanical-gardens/koko-crater-botanical-garden/",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Koko+Crater+Botanical+Garden",
+    "review": "계단 지옥인 코코 헤드 트레일과 완전히 다른 분화구 안쪽 평탄한 사막 식물원입니다. 거대 선인장과 바오밥나무가 가득해 만 5세가 공룡 숲처럼 열광합니다.",
+    "bullets": [
+      "🌵 전체 3.2km 완주 대신 입구–플루메리아 숲–선인장 구역까지만 왕복 30–40분 가볍게 산책 추천.",
+      "💧 매점·식수대 없고 간이 화장실만 있으므로 물·간식·모자·운동화·아기띠(비포장 자갈길이라 유모차 불편) 준비!",
+      "🗺️ 하나우마 베이·샌디 비치·코코 마리나와 5–10분 거리라 동부 드라이브에 가볍게 추가하기 좋습니다."
+    ],
+    "details": "호오말루히아·포스터(열대우림)와 전혀 다른 건조 사막 식생이라 색다른 가족 사진 명소입니다."
+  }
+]);
+  appendUnique(window.TIPS_DATA.momKids, [
+  {
+    "title": "쿠히오 비치 훌라 마운드 무료 석양 훌라 (도보 6분)",
+    "stroller": true,
+    "indoor": false,
+    "badge": "숙소 도보 6분 · 토요일 18:30 무료",
+    "hours": "매주 토요일 18:30–19:30 (2026년 화요일 폐지 · 여행 중 12/19, 12/26)",
+    "fee": "무료",
+    "img": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Kuhio_Beach_Park.jpg",
+    "imgQuery": "Kuhio Beach Hula Show Waikiki sunset",
+    "officialUrl": "https://kbhulashow.wixsite.com/official/schedule",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kuhio+Beach+Hula+Mound",
+    "review": "숙소에서 걸어서 6분 거리, 와이키키 해변 잔디 위에 돗자리나 비치타월을 깔고 석양과 라이브 우쿨렐레·정통 훌라를 자유롭게 감상하는 30년 전통 무료 공연입니다.",
+    "bullets": [
+      "📅 2026년 6월부터 토요일(18:30–19:30) 단독 운영 → 여행 중 12/19(토) 또는 12/26(토) 방문!",
+      "🧺 비치타월 깔고 앉아 아이들이 자유롭게 움직여도 전혀 눈치 보이지 않으며 18:00경 앞자리 선점 추천."
+    ],
+    "details": "기상 악화 시 취소될 수 있으며, 쿠히오 비치 오후 물놀이 직후 저녁 일정으로 이어가기 완벽합니다."
+  },
+  {
+    "title": "와이키키 마켓 (Waikiki Market · 도보 8분 로컬 대형 마트)",
+    "stroller": true,
+    "indoor": true,
+    "badge": "숙소 도보 8분 · 포케·유부초밥·우천 OK",
+    "hours": "매일 06:00–22:00",
+    "fee": "입장 무료 (식료품·델리 구매 / 주차 2시간 $4)",
+    "img": "https://upload.wikimedia.org/wikipedia/commons/5/59/Spam_musubi.jpg",
+    "imgQuery": "Waikiki Market Lilia Waikiki poke deli grocery",
+    "officialUrl": "https://www.waikikimarkethawaii.com/",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Waikiki+Market+2380+Kuhio+Ave",
+    "review": "2510호 풀키친을 쓰는 엄마에게 가장 든든한 도보 8분 풀서비스 로컬 마트입니다. 엘리베이터로 유모차 진입이 쾌적하고 포케·로스트 치킨·완성 유부초밥·과일·우유를 한 번에 해결합니다.",
+    "bullets": [
+      "🍱 학회 기간(12/15–18) 차 없이 엄마 혼자 아이 둘 점심·간식·저녁 장보기를 해결하는 1순위 거점.",
+      "☔ 냉방이 시원하고 2층 매장이 넓어 한낮 더위나 갑작스러운 스콜 피신처로도 훌륭합니다."
+    ],
+    "details": "2380 Kuhio Ave 2층 위치, 바로 옆 타겟 와이키키와 묶어 도보 장보기 코스로 최고입니다."
+  },
+  {
+    "title": "모아나 서프라이더 반얀트리 코트야드 & 12월 진저브레드 로비",
+    "stroller": true,
+    "indoor": true,
+    "badge": "숙소 도보 10분 · 무료 트리·진저브레드 전시",
+    "hours": "로비·코트야드 상시 개방 (홀리데이 전시 11월 말–12월 말)",
+    "fee": "무료 관람 (카페 이용 시 별도)",
+    "img": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Moana_Surfrider_Hotel_Waikiki.jpg",
+    "imgQuery": "Moana Surfrider Waikiki banyan courtyard gingerbread house",
+    "officialUrl": "https://www.marriott.com/en-us/hotels/hnlwi-moana-surfrider-a-westin-resort-and-spa-waikiki-beach/experiences/holidays/",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Moana+Surfrider+Waikiki+Beach",
+    "review": "1901년 개관한 와이키키의 퍼스트레이디 클래식 리조트 공용 공간입니다. 12월 로비의 대형 트리와 정교한 호텔 진저브레드 모형, 중정의 120년 거대 반얀트리 그늘이 매력적입니다.",
+    "bullets": [
+      "🎄 12월 한정: 로비 대형 트리 + 모아나 서프라이더 진저브레드 하우스 + 산타 우체통 무료 구경!",
+      "🪑 앞쪽 베란다 흰색 흔들의자와 안쪽 반얀트리 그늘에서 아이와 잠시 쉬어가기 좋습니다."
+    ],
+    "details": "로열 하와이안 센터·인터내셔널 마켓 플레이스에서 도보 3분 거리라 학회 기간 오후 산책 코스로 자연스럽게 연결됩니다."
+  }
+]);
+})();
