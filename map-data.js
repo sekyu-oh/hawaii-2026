@@ -1,0 +1,2564 @@
+/* FILE: map-data.js | VER: v51 */
+(function () {
+  window.HAWAII_MAP_DATA = Object.freeze({
+  "SCHEMA_VERSION": 1,
+  "BBOX": {
+    "minLat": 21.245,
+    "maxLat": 21.72,
+    "minLng": -158.29,
+    "maxLng": -157.64
+  },
+  "anchors": {
+    "home": "aston_waikiki_sunset",
+    "conference": "hilton_hawaiian_village"
+  },
+  "places": {
+    "aston_waikiki_sunset": {
+      "name": "Aston Waikiki Sunset (숙소 2510호)",
+      "lat": 21.2738,
+      "lng": -157.8229,
+      "cat": "anchor",
+      "area": "와이키키·시내",
+      "precision": "entrance",
+      "tags": [
+        "anchor",
+        "parking",
+        "restroom",
+        "shower",
+        "indoor"
+      ],
+      "restroomGrade": "A",
+      "restroomNote": "숙소 객실·로비 화장실 + 6층 수영장 야외 샤워기",
+      "shower": true,
+      "shade": true,
+      "parkingTier": "free",
+      "fee": "투숙객 무료 (1–5층 셀프)",
+      "tip": "주차장 높이 제한 6ft(183cm) — 대형 SUV 업그레이드 거절 필수. 귀환 시 Kuhio Ave(양방향) → Paoakalani Ave 진입",
+      "alert": "차고 높이 6ft(183cm) 제한 · 일방통행 주의"
+    },
+    "hilton_hawaiian_village": {
+      "name": "힐튼 하와이안 빌리지 (IEEE CDC 학회장)",
+      "lat": 21.2836,
+      "lng": -157.8371,
+      "cat": "anchor",
+      "area": "와이키키·시내",
+      "precision": "rooftop",
+      "sharedComplexId": "hilton_village",
+      "tags": [
+        "anchor",
+        "event",
+        "restroom",
+        "indoor",
+        "shower"
+      ],
+      "restroomGrade": "A",
+      "restroomNote": "타파 타워·알리이 타워 1층 로비 쾌적 실내 화장실",
+      "shower": true,
+      "shade": true,
+      "parkingTier": "paid",
+      "fee": "셀프 $72.25/일 (학회·불꽃놀이 시 도보/우버 권장)",
+      "tip": "12/15–18 IEEE CDC 학회(08:30–17:30) · 12/18 & 12/25 19:45 금요 불꽃놀이(18:30 이후 Kalia Rd 차량 정체)"
+    },
+    "hnl_airport": {
+      "name": "호놀룰루 국제공항 (HNL)",
+      "lat": 21.3245,
+      "lng": -157.9251,
+      "cat": "transport",
+      "area": "중부·서부",
+      "precision": "rooftop",
+      "tags": [
+        "schedule",
+        "indoor",
+        "restroom"
+      ],
+      "restroomGrade": "A",
+      "restroomNote": "터미널 전 구역 공용 화장실",
+      "tip": "KE051 도착(12/14) · KE052 귀국(12/27)"
+    },
+    "hertz_conrac": {
+      "name": "Hertz 렌터카 (HNL CONRAC)",
+      "lat": 21.3302,
+      "lng": -157.9209,
+      "cat": "transport",
+      "area": "중부·서부",
+      "precision": "entrance",
+      "tags": [
+        "schedule",
+        "driving",
+        "indoor"
+      ],
+      "tip": "300 Rodgers Blvd · Midsize SUV 픽업/반납 (숙소 6ft 제한으로 대형 SUV 업그레이드 거절!)"
+    },
+    "texaco_airport": {
+      "name": "공항 인근 주유소 (Texaco / 반납 전 주유)",
+      "lat": 21.3348,
+      "lng": -157.9165,
+      "cat": "driving",
+      "area": "중부·서부",
+      "precision": "entrance",
+      "tags": [
+        "driving",
+        "gas"
+      ],
+      "tip": "렌터카 반납 직전 최종 주유 거점 (HNL CONRAC 차량 3분)"
+    },
+    "fc_turtle_snorkel": {
+      "name": "거북이 스노클링 (12/20 확정)",
+      "lat": 21.2738,
+      "lng": -157.8229,
+      "cat": "explore",
+      "area": "와이키키·시내",
+      "precision": "entrance",
+      "tags": [
+        "explore",
+        "schedule",
+        "confirmed"
+      ],
+      "tip": "12/20 07:25–12:00 숙소 앞 도로변 픽업"
+    },
+    "fc_diamond_head": {
+      "name": "다이아몬드 헤드 (12/21 확정)",
+      "lat": 21.2617,
+      "lng": -157.8056,
+      "cat": "explore",
+      "area": "와이키키·시내",
+      "precision": "parking",
+      "tags": [
+        "explore",
+        "schedule",
+        "confirmed",
+        "parking"
+      ],
+      "restroomGrade": "B",
+      "restroomNote": "분화구 주차장 입구 공중화장실",
+      "parkingTier": "paid",
+      "fee": "주차 $10/대 + 입장 $5/인 (사전예약 필수)",
+      "tip": "1차선 터널 교행 병목 — 예약 20분 전 터널 앞 도착 필수 (30분 경과 시 입장 거부)",
+      "alert": "예약 시간 30분 컷오프 · 아기띠 필수"
+    },
+    "fc_pcc": {
+      "name": "폴리네시안 문화센터 + HĀ 쇼 (12/22 확정)",
+      "lat": 21.6391,
+      "lng": -157.9212,
+      "cat": "explore",
+      "area": "노스쇼어·북부",
+      "precision": "parking",
+      "tags": [
+        "explore",
+        "schedule",
+        "confirmed",
+        "parking",
+        "restroom"
+      ],
+      "restroomGrade": "A",
+      "restroomNote": "센터 내 다수 쾌적 화장실 완비",
+      "parkingTier": "free",
+      "fee": "전용 무료 주차",
+      "tip": "12/22 서핑대회 정체 회피: H-3 → 동부 해안(83번 북상) 추천 · 20:45 HĀ 쇼 종료 후 야간 2차선 주의",
+      "alert": "H-3 → 동부 해안 경로 권장 · 야간 운전 주의"
+    },
+    "fc_sea_life_park": {
+      "name": "씨라이프 파크 (12/23 확정)",
+      "lat": 21.3143,
+      "lng": -157.6626,
+      "cat": "explore",
+      "area": "동부·카일루아",
+      "precision": "parking",
+      "tags": [
+        "explore",
+        "schedule",
+        "confirmed",
+        "parking",
+        "restroom"
+      ],
+      "restroomGrade": "A",
+      "restroomNote": "파크 내부 가족 화장실",
+      "parkingTier": "paid",
+      "fee": "주차 $18+세금 (카드 전용)",
+      "tip": "12/23 09:15–14:15 · 오후 복귀 동선에서 성탄 장보기 완료 필수"
+    },
+    "fc_discovery_center": {
+      "name": "하와이 칠드런스 디스커버리 센터",
+      "lat": 21.2943,
+      "lng": -157.8628,
+      "cat": "explore",
+      "area": "와이키키·시내",
+      "precision": "rooftop",
+      "tags": [
+        "explore",
+        "indoor",
+        "restroom"
+      ],
+      "restroomGrade": "A",
+      "restroomNote": "실내 냉방 + 유아 친화 화장실",
+      "shade": true
+    },
+    "fc_bishop_museum": {
+      "name": "비숍 박물관 (Bishop Museum)",
+      "lat": 21.3328,
+      "lng": -157.8706,
+      "cat": "explore",
+      "area": "와이키키·시내",
+      "precision": "parking",
+      "tags": [
+        "explore",
+        "indoor",
+        "restroom",
+        "parking",
+        "schedule"
+      ],
+      "restroomGrade": "A",
+      "restroomNote": "박물관 본관 실내 쾌적 화장실",
+      "shade": true,
+      "parkingTier": "paid",
+      "fee": "주차 $10/일 (QR 결제) · 숙소 키 제시 시 성인1+자녀 전원 무료!"
+    },
+    "fc_waikiki_aquarium": {
+      "name": "와이키키 아쿠아리움",
+      "lat": 21.2658,
+      "lng": -157.8217,
+      "cat": "explore",
+      "area": "와이키키·시내",
+      "precision": "rooftop",
+      "tags": [
+        "explore",
+        "indoor",
+        "restroom"
+      ],
+      "restroomGrade": "A",
+      "restroomNote": "실내 냉방·유아 집중도 최적(숙소 도보 12–15분)",
+      "shade": true
+    },
+    "fc_foster_botanical": {
+      "name": "포스터 식물원 (Foster Botanical)",
+      "lat": 21.3168,
+      "lng": -157.8588,
+      "cat": "explore",
+      "area": "와이키키·시내",
+      "precision": "entrance",
+      "tags": [
+        "explore"
+      ],
+      "shade": true
+    },
+    "fc_honolulu_zoo": {
+      "name": "호놀룰루 동물원 (Honolulu Zoo)",
+      "lat": 21.2708,
+      "lng": -157.8213,
+      "cat": "explore",
+      "area": "와이키키·시내",
+      "precision": "entrance",
+      "tags": [
+        "explore",
+        "parking",
+        "restroom"
+      ],
+      "restroomGrade": "B",
+      "restroomNote": "동물원 내부 공중화장실",
+      "parkingTier": "budget",
+      "fee": "주차 $1.50/시간 (최대 4시간 · 숙소 도보 7분 추천)"
+    },
+    "fc_hoomaluhia": {
+      "name": "호오말루히아 식물원",
+      "lat": 21.3872,
+      "lng": -157.8069,
+      "cat": "explore",
+      "area": "동부·카일루아",
+      "precision": "entrance",
+      "tags": [
+        "explore",
+        "schedule"
+      ],
+      "parkingTier": "free",
+      "fee": "입장·주차 무료"
+    },
+    "fc_kualoa_ranch": {
+      "name": "쿠알로아 랜치 (Movie Sites)",
+      "lat": 21.5213,
+      "lng": -157.8373,
+      "cat": "explore",
+      "area": "노스쇼어·북부",
+      "precision": "parking",
+      "tags": [
+        "explore",
+        "schedule",
+        "parking",
+        "restroom"
+      ],
+      "restroomGrade": "A",
+      "restroomNote": "비지터 센터 쾌적 화장실",
+      "parkingTier": "free",
+      "fee": "무료 주차 (체크인 45분 전 도착 권장)"
+    },
+    "fc_hanauma_bay": {
+      "name": "하나우마 베이 스노클링",
+      "lat": 21.2725,
+      "lng": -157.6949,
+      "cat": "explore",
+      "area": "동부·카일루아",
+      "precision": "parking",
+      "tags": [
+        "explore",
+        "schedule",
+        "parking",
+        "shower"
+      ],
+      "restroomGrade": "B",
+      "restroomNote": "상단·하단 비치 공용 화장실 & 샤워기",
+      "shower": true,
+      "parkingTier": "budget",
+      "fee": "주차 $3 현금(선착순 300면) · 입장 $25(이틀 전 07:00 예약)",
+      "tip": "입장권은 주차를 보장하지 않음! 만차 회차 시 코코 마리나 센터 대기 (최종 입장 13:30)",
+      "alert": "주차 선착순(현금 $3) · 만차 시 코코 마리나 대기"
+    },
+    "fc_dole_plantation": {
+      "name": "돌 플랜테이션 (파인애플 기차)",
+      "lat": 21.526,
+      "lng": -158.0376,
+      "cat": "explore",
+      "area": "중부·서부",
+      "precision": "parking",
+      "tags": [
+        "explore",
+        "schedule",
+        "parking",
+        "restroom"
+      ],
+      "restroomGrade": "A",
+      "restroomNote": "스토어 옆 공용 화장실",
+      "parkingTier": "free",
+      "fee": "무료 주차 (09:30 개장 직후 여유)"
+    },
+    "fc_waimea_valley": {
+      "name": "와이메아 밸리 (식물원+폭포)",
+      "lat": 21.6363,
+      "lng": -158.0545,
+      "cat": "explore",
+      "area": "노스쇼어·북부",
+      "precision": "parking",
+      "tags": [
+        "explore",
+        "schedule",
+        "restroom"
+      ],
+      "restroomGrade": "A",
+      "restroomNote": "입구·폭포 인근 화장실",
+      "parkingTier": "free",
+      "shade": true
+    },
+    "fc_byodo_in": {
+      "name": "뵤도인 사원 (Byodo-In)",
+      "lat": 21.4309,
+      "lng": -157.8318,
+      "cat": "explore",
+      "area": "동부·카일루아",
+      "precision": "parking",
+      "tags": [
+        "explore",
+        "parking"
+      ],
+      "parkingTier": "budget",
+      "fee": "주차 $6/대 (카드 전용)"
+    },
+    "fc_kailua_beach": {
+      "name": "카일루아 비치 파크",
+      "lat": 21.3976,
+      "lng": -157.727,
+      "cat": "explore",
+      "area": "동부·카일루아",
+      "precision": "parking",
+      "tags": [
+        "explore",
+        "parking",
+        "shower"
+      ],
+      "restroomGrade": "B",
+      "restroomNote": "비치 파크 화장실·야외 샤워 완비",
+      "shower": true,
+      "parkingTier": "free",
+      "fee": "무료 주차"
+    },
+    "fc_makapuu_trail": {
+      "name": "마카푸우 등대 트레일",
+      "lat": 21.3099,
+      "lng": -157.6562,
+      "cat": "explore",
+      "area": "동부·카일루아",
+      "precision": "parking",
+      "tags": [
+        "explore"
+      ],
+      "parkingTier": "free",
+      "alert": "주차장 차량 털이 주의(트렁크 포함 귀중품 완전 비우기) · 그늘·화장실 없음"
+    },
+    "fc_pearl_harbor": {
+      "name": "진주만 국립 기념관",
+      "lat": 21.3679,
+      "lng": -157.9383,
+      "cat": "explore",
+      "area": "중부·서부",
+      "precision": "parking",
+      "tags": [
+        "explore",
+        "parking",
+        "restroom"
+      ],
+      "restroomGrade": "A",
+      "restroomNote": "비지터 센터 화장실 (가방 반입 금지)",
+      "parkingTier": "budget",
+      "fee": "주차 $7/일 (현장 QR 결제)"
+    },
+    "fc_homa": {
+      "name": "호놀룰루 미술관 (Honolulu Museum of Art)",
+      "lat": 21.3037,
+      "lng": -157.8487,
+      "cat": "explore",
+      "area": "와이키키·시내",
+      "precision": "parking",
+      "tags": [
+        "explore",
+        "indoor",
+        "restroom",
+        "parking"
+      ],
+      "restroomGrade": "A",
+      "restroomNote": "실내 냉방·쾌적 화장실 · 숙소 키 제시 시 성인1+자녀 전원 무료",
+      "shade": true,
+      "parkingTier": "budget",
+      "fee": "1111 Victoria St 주차 $3/시간 (최대 $8)"
+    },
+    "fc_haleiwa_town": {
+      "name": "할레이바 타운 (Haleiwa Town)",
+      "lat": 21.5924,
+      "lng": -158.1032,
+      "cat": "explore",
+      "area": "노스쇼어·북부",
+      "precision": "parking",
+      "sharedComplexId": "haleiwa_lots",
+      "tags": [
+        "explore",
+        "schedule",
+        "parking",
+        "restroom"
+      ],
+      "restroomGrade": "A",
+      "restroomNote": "할레이바 스토어 랏(마츠모토 뒤편) A급 화장실 — 라니아케아 전 필수 정차",
+      "parkingTier": "free",
+      "fee": "상가·공영 무료 주차"
+    },
+    "fc_koolina": {
+      "name": "코올리나 라군 4곳 & 아울라니 산책 (Ko Olina)",
+      "lat": 21.3396,
+      "lng": -158.1235,
+      "cat": "explore",
+      "area": "중부·서부",
+      "precision": "parking",
+      "tags": [
+        "explore",
+        "shower"
+      ],
+      "shower": true,
+      "restroomGrade": "A",
+      "restroomNote": "라군 1–4 공용 화장실·샤워"
+    },
+    "fc_halona_sandy": {
+      "name": "72번 동부 해안 전망대 (할로나 블로우홀 · 샌디 비치)",
+      "lat": 21.2817,
+      "lng": -157.6773,
+      "cat": "explore",
+      "area": "동부·카일루아",
+      "precision": "parking",
+      "tags": [
+        "explore",
+        "quickStop"
+      ],
+      "parkingTier": "free",
+      "alert": "전망대 주차장 차량 털이 주의 · 샌디 비치 파도 강함(입수 주의)"
+    },
+    "fc_hawaii_kai_lookout": {
+      "name": "한국지도마을 전망대 (하와이 카이 룩아웃)",
+      "lat": 21.2704,
+      "lng": -157.7042,
+      "cat": "explore",
+      "area": "동부·카일루아",
+      "precision": "parking",
+      "tags": [
+        "explore",
+        "quickStop"
+      ],
+      "parkingTier": "free"
+    },
+    "fc_dh_beach_kahala": {
+      "name": "다이아몬드 헤드 비치 전망대 & 카할라 호텔 돌고래 라군",
+      "lat": 21.2724,
+      "lng": -157.7755,
+      "cat": "explore",
+      "area": "와이키키·시내",
+      "precision": "rooftop",
+      "tags": [
+        "explore",
+        "quickStop",
+        "restroom"
+      ],
+      "restroomGrade": "A",
+      "restroomNote": "카할라 리조트 로비 A급 화장실"
+    },
+    "fc_downtown_iolani": {
+      "name": "호놀룰루 다운타운 역사 지구 (이올라니 궁전 · 카메하메하)",
+      "lat": 21.3069,
+      "lng": -157.8588,
+      "cat": "explore",
+      "area": "와이키키·시내",
+      "precision": "rooftop",
+      "tags": [
+        "explore",
+        "quickStop"
+      ]
+    },
+    "fc_aloha_tower": {
+      "name": "알로하 타워 10층 전망대 & 차이나타운",
+      "lat": 21.3071,
+      "lng": -157.8658,
+      "cat": "explore",
+      "area": "와이키키·시내",
+      "precision": "rooftop",
+      "tags": [
+        "explore",
+        "quickStop"
+      ]
+    },
+    "fc_kakaako_salt": {
+      "name": "카카아코 벽화거리 & SALT 앳 아워 카카아코",
+      "lat": 21.2981,
+      "lng": -157.8606,
+      "cat": "explore",
+      "area": "와이키키·시내",
+      "precision": "rooftop",
+      "sharedComplexId": "salt_kakaako",
+      "tags": [
+        "explore",
+        "quickStop",
+        "restroom"
+      ],
+      "restroomGrade": "A",
+      "restroomNote": "SALT 2층 쾌적 공용 화장실"
+    },
+    "fc_kualoa_regional": {
+      "name": "쿠알로아 리저널 파크 & 중국인 모자섬 (Mokoliʻi)",
+      "lat": 21.5112,
+      "lng": -157.8359,
+      "cat": "explore",
+      "area": "노스쇼어·북부",
+      "precision": "parking",
+      "tags": [
+        "explore",
+        "quickStop"
+      ],
+      "parkingTier": "free",
+      "restroomGrade": "B"
+    },
+    "fc_tropical_farms": {
+      "name": "트로피컬 팜스 마카다미아 넛 농장 (Tropical Farms)",
+      "lat": 21.5008,
+      "lng": -157.8442,
+      "cat": "explore",
+      "area": "노스쇼어·북부",
+      "precision": "parking",
+      "tags": [
+        "explore",
+        "quickStop"
+      ],
+      "parkingTier": "free"
+    },
+    "fc_lanikai_beach": {
+      "name": "라니카이 비치 (Lanikai Beach)",
+      "lat": 21.3926,
+      "lng": -157.7155,
+      "cat": "explore",
+      "area": "동부·카일루아",
+      "precision": "area",
+      "tags": [
+        "explore",
+        "quickStop"
+      ],
+      "restroomGrade": "none",
+      "shower": false,
+      "alert": "주차·화장실·샤워 전무! 카일루아 비치 파크 주차 후 도보 이동 권장"
+    },
+    "fc_waimanalo_beach": {
+      "name": "와이마날로 비치 파크 (Waimanalo Beach Park)",
+      "lat": 21.3379,
+      "lng": -157.6947,
+      "cat": "explore",
+      "area": "동부·카일루아",
+      "precision": "parking",
+      "tags": [
+        "explore",
+        "quickStop"
+      ],
+      "parkingTier": "free",
+      "alert": "주차장 차량 털이 주의(귀중품 완전 비우기)"
+    },
+    "fc_laniakea_turtle": {
+      "name": "라니아케아 거북이 비치 & 노스쇼어 겨울 빅웨이브",
+      "lat": 21.6186,
+      "lng": -158.0853,
+      "cat": "explore",
+      "area": "노스쇼어·북부",
+      "precision": "parking",
+      "tags": [
+        "explore",
+        "quickStop"
+      ],
+      "restroomGrade": "none",
+      "shower": false,
+      "shade": false,
+      "tip": "12/20 서핑대회 정체·화장실/샤워/그늘 전무! 플랜B: 할레이바 알리이 비치 파크 · 사전 화장실: 할레이바 스토어 랏",
+      "alert": "화장실·샤워·그늘 없음 · 고속도로 횡단 주의 · 플랜B 할레이바 알리이"
+    },
+    "fc_tantalus_pali": {
+      "name": "탄탈루스 전망대 & 누우아누 팔리 전망대",
+      "lat": 21.3149,
+      "lng": -157.8219,
+      "cat": "explore",
+      "area": "와이키키·시내",
+      "precision": "parking",
+      "tags": [
+        "explore",
+        "quickStop"
+      ],
+      "alert": "팔리 룩아웃 차량 털이 다발 구역(귀중품 절대 방치 금지)"
+    },
+    "fc_manoa_falls": {
+      "name": "마노아 폭포 트레일 & 리온 수목원 (Manoa Falls)",
+      "lat": 21.3329,
+      "lng": -157.8005,
+      "cat": "explore",
+      "area": "와이키키·시내",
+      "precision": "parking",
+      "tags": [
+        "explore"
+      ],
+      "shade": true
+    },
+    "fc_koko_marina": {
+      "name": "코코 마리나 센터 (Koko Marina Center)",
+      "lat": 21.2812,
+      "lng": -157.7118,
+      "cat": "explore",
+      "area": "동부·카일루아",
+      "precision": "parking",
+      "sharedComplexId": "koko_marina",
+      "tags": [
+        "explore",
+        "quickStop",
+        "indoor",
+        "restroom"
+      ],
+      "restroomGrade": "A",
+      "restroomNote": "동부 72번 드라이브 A급 화장실 & 지붕 회랑 스콜 대피처",
+      "shade": true,
+      "parkingTier": "free",
+      "tip": "하나우마 베이 만차 회차 시 최적 대기 거점(차량 5분)"
+    },
+    "fc_waikele": {
+      "name": "와이켈레 프리미엄 아울렛 (Waikele Premium Outlets)",
+      "lat": 21.4024,
+      "lng": -158.0056,
+      "cat": "explore",
+      "area": "중부·서부",
+      "precision": "parking",
+      "tags": [
+        "explore",
+        "restroom"
+      ],
+      "restroomGrade": "A",
+      "parkingTier": "free"
+    },
+    "fc_punchbowl": {
+      "name": "펀치볼 태평양 국립묘지 (Punchbowl Crater)",
+      "lat": 21.3133,
+      "lng": -157.8467,
+      "cat": "explore",
+      "area": "와이키키·시내",
+      "precision": "parking",
+      "tags": [
+        "explore",
+        "quickStop"
+      ],
+      "parkingTier": "free"
+    },
+    "fc_star_of_honolulu": {
+      "name": "스타 오브 호놀룰루 선셋 디너 크루즈 (Star of Honolulu)",
+      "lat": 21.3065,
+      "lng": -157.8655,
+      "cat": "explore",
+      "area": "와이키키·시내",
+      "precision": "entrance",
+      "tags": [
+        "explore"
+      ]
+    },
+    "fc_china_walls": {
+      "name": "차이나 월스 & 스피팅 케이브 (포트락 절벽 다이빙)",
+      "lat": 21.2618,
+      "lng": -157.7097,
+      "cat": "explore",
+      "area": "동부·카일루아",
+      "precision": "area",
+      "tags": [
+        "explore",
+        "quickStop"
+      ]
+    },
+    "fc_laie_point": {
+      "name": "라이에 포인트 주립 전망대 (Lāʻie Point)",
+      "lat": 21.6487,
+      "lng": -157.9125,
+      "cat": "explore",
+      "area": "노스쇼어·북부",
+      "precision": "parking",
+      "tags": [
+        "explore",
+        "quickStop"
+      ],
+      "parkingTier": "free"
+    },
+    "fc_makapuu_lookout": {
+      "name": "마카푸우 포인트 도로변 전망대 (Makapuʻu Lookout)",
+      "lat": 21.3125,
+      "lng": -157.6584,
+      "cat": "explore",
+      "area": "동부·카일루아",
+      "precision": "parking",
+      "tags": [
+        "explore",
+        "quickStop"
+      ],
+      "parkingTier": "free"
+    },
+    "fc_waialae_beach": {
+      "name": "와이알라에 비치 파크 (카할라 무료 주차 거점)",
+      "lat": 21.2703,
+      "lng": -157.7779,
+      "cat": "explore",
+      "area": "와이키키·시내",
+      "precision": "parking",
+      "tags": [
+        "explore",
+        "quickStop",
+        "shower"
+      ],
+      "parkingTier": "free",
+      "shower": true,
+      "restroomGrade": "B"
+    },
+    "fc_puuomahuka": {
+      "name": "푸우 오 마후카 헤이아우 (와이메아 베이 조망 언덕)",
+      "lat": 21.6424,
+      "lng": -158.0593,
+      "cat": "explore",
+      "area": "노스쇼어·북부",
+      "precision": "parking",
+      "tags": [
+        "explore",
+        "quickStop"
+      ],
+      "parkingTier": "free"
+    },
+    "fc_green_world_coffee": {
+      "name": "그린 월드 커피 팜 (Green World Coffee Farm)",
+      "lat": 21.5197,
+      "lng": -158.0332,
+      "cat": "explore",
+      "area": "중부·서부",
+      "precision": "parking",
+      "tags": [
+        "explore",
+        "quickStop",
+        "restroom"
+      ],
+      "restroomGrade": "A",
+      "parkingTier": "free"
+    },
+    "fc_waialua_sugar_mill": {
+      "name": "올드 와이알루아 슈가 밀 (커피·수제비누 공장)",
+      "lat": 21.5762,
+      "lng": -158.1292,
+      "cat": "explore",
+      "area": "노스쇼어·북부",
+      "precision": "parking",
+      "tags": [
+        "explore",
+        "quickStop"
+      ],
+      "parkingTier": "free"
+    },
+    "fc_h3_highway": {
+      "name": "H-3 고속도로 절경 드라이브 (코올라우 협곡)",
+      "lat": 21.391,
+      "lng": -157.826,
+      "cat": "explore",
+      "area": "동부·카일루아",
+      "precision": "area",
+      "tags": [
+        "explore",
+        "quickStop",
+        "driving"
+      ],
+      "tip": "카네오헤 → 호놀룰루(남서행) 방향이 코올라우 협곡 정면 절경! 터널 구간 통신 음영 주의"
+    },
+    "fc_kawaiahao_church": {
+      "name": "카와이아하오 교회 (산호초 석조 교회)",
+      "lat": 21.3042,
+      "lng": -157.8576,
+      "cat": "explore",
+      "area": "와이키키·시내",
+      "precision": "rooftop",
+      "tags": [
+        "explore",
+        "quickStop"
+      ]
+    },
+    "fc_kahuku_sugar_mill": {
+      "name": "카후쿠 슈가 밀 & 노스쇼어 과일 가판대",
+      "lat": 21.6787,
+      "lng": -157.951,
+      "cat": "explore",
+      "area": "노스쇼어·북부",
+      "precision": "parking",
+      "tags": [
+        "explore",
+        "quickStop"
+      ],
+      "parkingTier": "free"
+    },
+    "mk_kuhio_beach": {
+      "name": "쿠히오 비치 방파제 (Kuhio Beach)",
+      "lat": 21.2747,
+      "lng": -157.8245,
+      "cat": "momKids",
+      "area": "와이키키·시내",
+      "precision": "area",
+      "tags": [
+        "momKids",
+        "shower"
+      ],
+      "shower": true,
+      "tip": "오전 10시 이전 방문 권장(천연 그늘 없음) · 훌라 마운드 샤워기 한산 · 화장실은 길 건너 메리어트 1–2층 추천"
+    },
+    "mk_hilton_lagoon": {
+      "name": "힐튼 듀크 카하나모쿠 라군",
+      "lat": 21.2816,
+      "lng": -157.8384,
+      "cat": "momKids",
+      "area": "와이키키·시내",
+      "precision": "area",
+      "sharedComplexId": "hilton_village",
+      "tags": [
+        "momKids",
+        "shower"
+      ],
+      "shower": true
+    },
+    "mk_kapiolani_park": {
+      "name": "카피올라니 공원 & 와이키키 센터",
+      "lat": 21.2665,
+      "lng": -157.8195,
+      "cat": "momKids",
+      "area": "와이키키·시내",
+      "precision": "area",
+      "tags": [
+        "momKids"
+      ],
+      "shade": true,
+      "tip": "대형 반얀트리 그늘·파빌리온 스콜 대피 가능"
+    },
+    "mk_alohilani_oceanarium": {
+      "name": "알로힐라니 리조트 오셔나리움 (Alohilani Oceanarium)",
+      "lat": 21.2745,
+      "lng": -157.8235,
+      "cat": "momKids",
+      "area": "와이키키·시내",
+      "precision": "rooftop",
+      "tags": [
+        "momKids",
+        "indoor",
+        "restroom"
+      ],
+      "restroomGrade": "A",
+      "restroomNote": "숙소 도보 2–3분 · 28만 갤런 무료 수족관 + 실내 냉방",
+      "shade": true
+    },
+    "mk_waikiki_library": {
+      "name": "와이키키-카파훌루 공공 도서관 (Waikiki-Kapahulu Library)",
+      "lat": 21.2725,
+      "lng": -157.8169,
+      "cat": "momKids",
+      "area": "와이키키·시내",
+      "precision": "rooftop",
+      "tags": [
+        "momKids",
+        "indoor",
+        "restroom"
+      ],
+      "restroomGrade": "A",
+      "restroomNote": "무료 실내 냉방·어린이 그림책·화장실",
+      "shade": true
+    },
+    "mk_royal_hawaiian": {
+      "name": "로열 하와이안 센터 · 쉐라톤 모래조각 · 핑크 팰리스 산책",
+      "lat": 21.2781,
+      "lng": -157.8286,
+      "cat": "momKids",
+      "area": "와이키키·시내",
+      "precision": "rooftop",
+      "sharedComplexId": "royal_hawaiian",
+      "tags": [
+        "momKids",
+        "indoor",
+        "restroom",
+        "parking",
+        "xmasOpen"
+      ],
+      "restroomGrade": "A",
+      "restroomNote": "B동 2층 쾌적 실내 화장실 (12/25 성탄절 정상 개방!)",
+      "shade": true,
+      "parkingTier": "budget",
+      "fee": "$25 구매 밸리데이션 시 1시간 무료 + 2·3시간째 각 $3"
+    },
+    "mk_army_museum": {
+      "name": "하와이 미 육군 박물관 & 포트 드루시 비치 공원",
+      "lat": 21.2797,
+      "lng": -157.8347,
+      "cat": "momKids",
+      "area": "와이키키·시내",
+      "precision": "rooftop",
+      "tags": [
+        "momKids",
+        "indoor",
+        "restroom"
+      ],
+      "restroomGrade": "A",
+      "restroomNote": "무료 실내 냉방(스콜 대피 최적) + 포트 드루시 나무 그늘",
+      "shade": true
+    },
+    "mk_hyatt_regency": {
+      "name": "하얏트 리젠시 와이키키 파머스 마켓 & 폭포 아트리움",
+      "lat": 21.2764,
+      "lng": -157.8253,
+      "cat": "momKids",
+      "area": "와이키키·시내",
+      "precision": "rooftop",
+      "tags": [
+        "momKids",
+        "indoor",
+        "restroom"
+      ],
+      "restroomGrade": "A",
+      "shade": true
+    },
+    "mk_sans_souci": {
+      "name": "산스 수시 / 카이마나 비치 (Sans Souci Beach)",
+      "lat": 21.2634,
+      "lng": -157.8211,
+      "cat": "momKids",
+      "area": "와이키키·시내",
+      "precision": "area",
+      "tags": [
+        "momKids",
+        "shower"
+      ],
+      "shower": true,
+      "restroomGrade": "B"
+    },
+    "mk_alamoana_magic": {
+      "name": "알라모아나 센터 무료 훌라 쇼 & 매직 아일랜드 라군",
+      "lat": 21.291,
+      "lng": -157.8435,
+      "cat": "momKids",
+      "area": "알라모아나·카카아코",
+      "precision": "parking",
+      "sharedComplexId": "ala_moana",
+      "tags": [
+        "momKids",
+        "indoor",
+        "restroom",
+        "parking",
+        "mart",
+        "schedule"
+      ],
+      "restroomGrade": "A",
+      "restroomNote": "2–3층 백화점(노드스트롬·니만마커스) 오아후 최상급 화장실",
+      "shade": true,
+      "shower": true,
+      "parkingTier": "free",
+      "fee": "11,000면 이상 대형 무료 주차 (매직 아일랜드 22시 이후 견인 주의)"
+    },
+    "mk_intl_marketplace": {
+      "name": "인터내셔널 마켓 플레이스 (무료 훌라 & 반얀트리)",
+      "lat": 21.2779,
+      "lng": -157.8266,
+      "cat": "momKids",
+      "area": "와이키키·시내",
+      "precision": "rooftop",
+      "sharedComplexId": "intl_market",
+      "tags": [
+        "momKids",
+        "indoor",
+        "restroom"
+      ],
+      "restroomGrade": "A",
+      "restroomNote": "2–3층 화장실 쾌적·대기 짧음 (숙소 도보 10분)",
+      "shade": true
+    },
+    "mk_waikiki_beach_walk": {
+      "name": "와이키키 비치 워크 무료 훌라 (Kū Haʻaheo)",
+      "lat": 21.2797,
+      "lng": -157.8313,
+      "cat": "momKids",
+      "area": "와이키키·시내",
+      "precision": "rooftop",
+      "tags": [
+        "momKids",
+        "indoor",
+        "restroom"
+      ],
+      "restroomGrade": "A",
+      "shade": true
+    },
+    "mk_kahala_mall": {
+      "name": "카할라 몰 (Kahala Mall · 실내 우천 대피소)",
+      "lat": 21.2775,
+      "lng": -157.7867,
+      "cat": "momKids",
+      "area": "와이키키·시내",
+      "precision": "parking",
+      "tags": [
+        "momKids",
+        "indoor",
+        "restroom",
+        "parking"
+      ],
+      "restroomGrade": "A",
+      "restroomNote": "완전 실내 냉방 몰 + 무료 주차 + 홀푸드 인접",
+      "shade": true,
+      "parkingTier": "free"
+    },
+    "ev_city_lights": {
+      "name": "Honolulu City Lights (호놀룰루 시청)",
+      "lat": 21.3049,
+      "lng": -157.8576,
+      "cat": "event",
+      "area": "와이키키·시내",
+      "precision": "rooftop",
+      "tags": [
+        "event",
+        "schedule",
+        "parking"
+      ],
+      "tip": "18:00 점등 · 무료 Frank F. Fasi 주차장은 Beretania St(서행 일방통행) 좌측 차선(Alapaʻi St 직후)으로만 진입!",
+      "alert": "17:30 이후 다운타운 주차 혼잡 · Beretania St 좌측 진입 주의"
+    },
+    "ev_hilton_fireworks": {
+      "name": "힐튼 금요일 밤 불꽃놀이 (12/18 · 12/25)",
+      "lat": 21.2814,
+      "lng": -157.8388,
+      "cat": "event",
+      "area": "와이키키·시내",
+      "precision": "area",
+      "sharedComplexId": "hilton_village",
+      "tags": [
+        "event",
+        "schedule",
+        "xmasOpen"
+      ],
+      "tip": "매주 금 19:45 (12/18·12/25 정상) · 18:30 이후 차량 진입 금지, 19:00 숙소 도보 출발 권장"
+    },
+    "ev_alamoana_santa": {
+      "name": "알라모아나 센터 산타 포토 & 홀리데이 쇼",
+      "lat": 21.2912,
+      "lng": -157.8438,
+      "cat": "event",
+      "area": "알라모아나·카카아코",
+      "precision": "rooftop",
+      "sharedComplexId": "ala_moana",
+      "tags": [
+        "event",
+        "indoor"
+      ]
+    },
+    "ev_xmas_summary": {
+      "name": "12/24–25 크리스마스 마트·명소 휴무 총정리",
+      "lat": 21.2781,
+      "lng": -157.8286,
+      "cat": "event",
+      "area": "와이키키·시내",
+      "precision": "area",
+      "tags": [
+        "event",
+        "xmasOpen"
+      ],
+      "tip": "12/25 정상: 해변·돈키호테(08–22)·로열 하와이안·힐튼 불꽃놀이 / 칼라카우아 공원변 미터기 및 미터 주차장은 성탄절에도 유료 단속!"
+    },
+    "ev_kcc_market": {
+      "name": "KCC 파머스 마켓 (토요일 오전 한정 · 12/19 · 12/26)",
+      "lat": 21.2673,
+      "lng": -157.8012,
+      "cat": "event",
+      "area": "와이키키·시내",
+      "precision": "parking",
+      "tags": [
+        "event"
+      ],
+      "parkingTier": "free",
+      "tip": "토 07:30–11:00 · 다이아몬드 헤드 도보 대안 주차 거점"
+    },
+    "rs_marugame": {
+      "name": "마루가메 우동 와이키키",
+      "lat": 21.2794,
+      "lng": -157.826,
+      "cat": "dining",
+      "area": "와이키키·카파훌루",
+      "precision": "rooftop",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_steak_shack": {
+      "name": "스테이크 섁 (Steak Shack)",
+      "lat": 21.2788,
+      "lng": -157.8323,
+      "cat": "dining",
+      "area": "와이키키·카파훌루",
+      "precision": "rooftop",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_rainbow_drivein": {
+      "name": "레인보우 드라이브인",
+      "lat": 21.2757,
+      "lng": -157.8143,
+      "cat": "dining",
+      "area": "와이키키·카파훌루",
+      "precision": "parking",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_tsurutontan": {
+      "name": "츠루톤탄 와이키키",
+      "lat": 21.2783,
+      "lng": -157.8284,
+      "cat": "dining",
+      "area": "와이키키·카파훌루",
+      "precision": "rooftop",
+      "sharedComplexId": "royal_hawaiian",
+      "tags": [
+        "dining",
+        "indoor"
+      ]
+    },
+    "rs_leonards": {
+      "name": "레오나즈 베이커리 본점",
+      "lat": 21.2848,
+      "lng": -157.8135,
+      "cat": "dining",
+      "area": "와이키키·카파훌루",
+      "precision": "parking",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_dukes": {
+      "name": "듀크스 와이키키 (Duke's)",
+      "lat": 21.2768,
+      "lng": -157.8277,
+      "cat": "dining",
+      "area": "와이키키·카파훌루",
+      "precision": "rooftop",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_island_vintage": {
+      "name": "아일랜드 빈티지 커피",
+      "lat": 21.2782,
+      "lng": -157.8287,
+      "cat": "dining",
+      "area": "와이키키·카파훌루",
+      "precision": "rooftop",
+      "sharedComplexId": "royal_hawaiian",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_liliha_alamoana": {
+      "name": "릴리하 베이커리 알라모아나",
+      "lat": 21.2906,
+      "lng": -157.8442,
+      "cat": "dining",
+      "area": "알라모아나·카카아코",
+      "precision": "rooftop",
+      "sharedComplexId": "ala_moana",
+      "tags": [
+        "dining",
+        "indoor"
+      ]
+    },
+    "rs_giovannis_kakaako": {
+      "name": "지오바니 새우트럭 카카아코",
+      "lat": 21.2962,
+      "lng": -157.8551,
+      "cat": "dining",
+      "area": "알라모아나·카카아코",
+      "precision": "rooftop",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_makai_market": {
+      "name": "알라모아나 마카이 마켓 푸드코트",
+      "lat": 21.2909,
+      "lng": -157.8434,
+      "cat": "dining",
+      "area": "알라모아나·카카아코",
+      "precision": "rooftop",
+      "sharedComplexId": "ala_moana",
+      "tags": [
+        "dining",
+        "indoor",
+        "restroom"
+      ],
+      "restroomGrade": "A",
+      "shade": true
+    },
+    "rs_highway_inn": {
+      "name": "하이웨이 인 카카아코",
+      "lat": 21.298,
+      "lng": -157.8604,
+      "cat": "dining",
+      "area": "알라모아나·카카아코",
+      "precision": "rooftop",
+      "sharedComplexId": "salt_kakaako",
+      "tags": [
+        "dining",
+        "indoor"
+      ]
+    },
+    "rs_nicos_pier38": {
+      "name": "니코스 피어 38 (Nico's)",
+      "lat": 21.3189,
+      "lng": -157.878,
+      "cat": "dining",
+      "area": "알라모아나·카카아코",
+      "precision": "parking",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_pioneer_saloon": {
+      "name": "파이오니어 살룬 몬사라트",
+      "lat": 21.2704,
+      "lng": -157.8109,
+      "cat": "dining",
+      "area": "다이아몬드헤드·동부",
+      "precision": "rooftop",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_dh_market": {
+      "name": "다이아몬드 헤드 마켓 & 그릴",
+      "lat": 21.2707,
+      "lng": -157.8087,
+      "cat": "dining",
+      "area": "다이아몬드헤드·동부",
+      "precision": "parking",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_boots_kimos": {
+      "name": "부츠 앤 키모스 (카일루아)",
+      "lat": 21.3944,
+      "lng": -157.7445,
+      "cat": "dining",
+      "area": "다이아몬드헤드·동부",
+      "precision": "parking",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_kalapawai": {
+      "name": "칼라파와이 마켓 (카일루아/와이마날로)",
+      "lat": 21.3982,
+      "lng": -157.731,
+      "cat": "dining",
+      "area": "다이아몬드헤드·동부",
+      "precision": "parking",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_giovannis_north": {
+      "name": "지오바니 새우트럭 (카후쿠/할레이바)",
+      "lat": 21.6788,
+      "lng": -157.9508,
+      "cat": "dining",
+      "area": "노스쇼어·PCC 방면",
+      "precision": "parking",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_matsumoto": {
+      "name": "마츠모토 쉐이브 아이스",
+      "lat": 21.5926,
+      "lng": -158.1031,
+      "cat": "dining",
+      "area": "노스쇼어·PCC 방면",
+      "precision": "rooftop",
+      "sharedComplexId": "haleiwa_lots",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_teds_bakery": {
+      "name": "테즈 베이커리 (Ted's Bakery)",
+      "lat": 21.6746,
+      "lng": -158.0419,
+      "cat": "dining",
+      "area": "노스쇼어·PCC 방면",
+      "precision": "parking",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_kua_aina": {
+      "name": "쿠아 아이나 버거 (할레이바)",
+      "lat": 21.592,
+      "lng": -158.103,
+      "cat": "dining",
+      "area": "노스쇼어·PCC 방면",
+      "precision": "rooftop",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_iyasume": {
+      "name": "무수비 카페 이야스메 (Musubi Cafe IYASUME)",
+      "lat": 21.2756,
+      "lng": -157.8239,
+      "cat": "dining",
+      "area": "와이키키·카파훌루",
+      "precision": "rooftop",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_ono_seafood": {
+      "name": "오노 씨푸드 (Ono Seafood)",
+      "lat": 21.2818,
+      "lng": -157.8141,
+      "cat": "dining",
+      "area": "와이키키·카파훌루",
+      "precision": "parking",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_paia_fish": {
+      "name": "파야 피시 마켓 와이키키 (Paia Fish Market)",
+      "lat": 21.2784,
+      "lng": -157.8256,
+      "cat": "dining",
+      "area": "와이키키·카파훌루",
+      "precision": "rooftop",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_wolfgangs": {
+      "name": "울프강 스테이크하우스 와이키키 (해피아워 · W Lanai)",
+      "lat": 21.278,
+      "lng": -157.8289,
+      "cat": "dining",
+      "area": "와이키키·카파훌루",
+      "precision": "rooftop",
+      "sharedComplexId": "royal_hawaiian",
+      "tags": [
+        "dining",
+        "indoor"
+      ]
+    },
+    "rs_eggs_n_things": {
+      "name": "에그슨 띵스 와이키키 (Eggs 'n Things)",
+      "lat": 21.2747,
+      "lng": -157.8239,
+      "cat": "dining",
+      "area": "와이키키·카파훌루",
+      "precision": "rooftop",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_monkeypod": {
+      "name": "몽키포드 키친 와이키키 (Monkeypod Kitchen)",
+      "lat": 21.2777,
+      "lng": -157.8318,
+      "cat": "dining",
+      "area": "와이키키·카파훌루",
+      "precision": "rooftop",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_arancino": {
+      "name": "아란치노 디 마레 (Arancino di Mare)",
+      "lat": 21.2736,
+      "lng": -157.8235,
+      "cat": "dining",
+      "area": "와이키키·카파훌루",
+      "precision": "rooftop",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_konos": {
+      "name": "코노스 와이키키 (Kono's Northshore)",
+      "lat": 21.2758,
+      "lng": -157.8229,
+      "cat": "dining",
+      "area": "와이키키·카파훌루",
+      "precision": "rooftop",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_tropics_bar": {
+      "name": "트로픽스 바 앤 그릴 (힐튼 하와이안 빌리지)",
+      "lat": 21.2819,
+      "lng": -157.8376,
+      "cat": "dining",
+      "area": "와이키키·카파훌루",
+      "precision": "rooftop",
+      "sharedComplexId": "hilton_village",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_waiola": {
+      "name": "와이올라 쉐이브 아이스 (Waiola Shave Ice)",
+      "lat": 21.2923,
+      "lng": -157.8266,
+      "cat": "dining",
+      "area": "와이키키·카파훌루",
+      "precision": "parking",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_house_without_key": {
+      "name": "하우스 위드아웃 어 키 (할레쿨라니 선셋·훌라)",
+      "lat": 21.2782,
+      "lng": -157.8317,
+      "cat": "dining",
+      "area": "와이키키·카파훌루",
+      "precision": "rooftop",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_heavenly": {
+      "name": "헤븐리 아일랜드 라이프스타일 (Heavenly)",
+      "lat": 21.2791,
+      "lng": -157.8273,
+      "cat": "dining",
+      "area": "와이키키·카파훌루",
+      "precision": "rooftop",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_side_street": {
+      "name": "사이드 스트리트 인 (Side Street Inn)",
+      "lat": 21.2932,
+      "lng": -157.8407,
+      "cat": "dining",
+      "area": "알라모아나·카카아코",
+      "precision": "rooftop",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_zippys": {
+      "name": "지피스 (Zippy's · 맥컬리 / 카파훌루)",
+      "lat": 21.2804,
+      "lng": -157.8139,
+      "cat": "dining",
+      "area": "알라모아나·카카아코",
+      "precision": "parking",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_moku_kitchen": {
+      "name": "모쿠 키친 (Moku Kitchen · SALT 카카아코)",
+      "lat": 21.2983,
+      "lng": -157.8608,
+      "cat": "dining",
+      "area": "알라모아나·카카아코",
+      "precision": "rooftop",
+      "sharedComplexId": "salt_kakaako",
+      "tags": [
+        "dining",
+        "indoor"
+      ]
+    },
+    "rs_helenas": {
+      "name": "헬레나스 하와이안 푸드 (Helena's Hawaiian Food)",
+      "lat": 21.3312,
+      "lng": -157.8655,
+      "cat": "dining",
+      "area": "알라모아나·카카아코",
+      "precision": "rooftop",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_kona_brewing": {
+      "name": "코나 브루잉 컴퍼니 펍 (코코 마리나)",
+      "lat": 21.2815,
+      "lng": -157.7114,
+      "cat": "dining",
+      "area": "다이아몬드헤드·동부",
+      "precision": "rooftop",
+      "sharedComplexId": "koko_marina",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_bogarts": {
+      "name": "보가츠 카페 (Bogart's Cafe · 몬사라트)",
+      "lat": 21.2706,
+      "lng": -157.8106,
+      "cat": "dining",
+      "area": "다이아몬드헤드·동부",
+      "precision": "rooftop",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_koko_head_cafe": {
+      "name": "코코 헤드 카페 (Koko Head Cafe · 카이무키)",
+      "lat": 21.2826,
+      "lng": -157.8005,
+      "cat": "dining",
+      "area": "다이아몬드헤드·동부",
+      "precision": "rooftop",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_over_easy": {
+      "name": "오버 이지 카일루아 (Over Easy)",
+      "lat": 21.3941,
+      "lng": -157.7418,
+      "cat": "dining",
+      "area": "다이아몬드헤드·동부",
+      "precision": "rooftop",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_island_snow": {
+      "name": "아일랜드 스노우 카일루아 (Island Snow)",
+      "lat": 21.3965,
+      "lng": -157.7351,
+      "cat": "dining",
+      "area": "다이아몬드헤드·동부",
+      "precision": "rooftop",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_hau_tree": {
+      "name": "하우 트리 (Hau Tree · 카이마나 비치)",
+      "lat": 21.2631,
+      "lng": -157.8213,
+      "cat": "dining",
+      "area": "다이아몬드헤드·동부",
+      "precision": "rooftop",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_seven_brothers": {
+      "name": "세븐 브라더스 버거 (Seven Brothers · 라이에/카후쿠)",
+      "lat": 21.6461,
+      "lng": -157.9219,
+      "cat": "dining",
+      "area": "노스쇼어·PCC 방면",
+      "precision": "parking",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_kahuku_farms": {
+      "name": "카후쿠 팜스 (Kahuku Farms)",
+      "lat": 21.6889,
+      "lng": -157.9718,
+      "cat": "dining",
+      "area": "노스쇼어·PCC 방면",
+      "precision": "parking",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_romys": {
+      "name": "로미스 카후쿠 새우 (Romy's Kahuku Prawns)",
+      "lat": 21.682,
+      "lng": -157.9532,
+      "cat": "dining",
+      "area": "노스쇼어·PCC 방면",
+      "precision": "parking",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_haleiwa_bowls": {
+      "name": "할레이바 볼스 (Haleiwa Bowls)",
+      "lat": 21.5944,
+      "lng": -158.1038,
+      "cat": "dining",
+      "area": "노스쇼어·PCC 방면",
+      "precision": "rooftop",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_roys_beach": {
+      "name": "로이스 비치 하우스 (Roy's Beach House · 터틀베이)",
+      "lat": 21.7056,
+      "lng": -158.0005,
+      "cat": "dining",
+      "area": "노스쇼어·PCC 방면",
+      "precision": "parking",
+      "tags": [
+        "dining"
+      ]
+    },
+    "rs_haleiwa_joes_haiku": {
+      "name": "할레이바 조스 하이쿠 가든스 (Haleiwa Joe's · 카네오헤)",
+      "lat": 21.4163,
+      "lng": -157.8075,
+      "cat": "dining",
+      "area": "노스쇼어·PCC 방면",
+      "precision": "parking",
+      "tags": [
+        "dining"
+      ]
+    },
+    "pk_waikiki_shell": {
+      "name": "와이키키 셸 무료 주차장 (카피올라니 공원)",
+      "lat": 21.2683,
+      "lng": -157.8165,
+      "cat": "parking",
+      "area": "와이키키·시내",
+      "precision": "parking",
+      "tags": [
+        "parking"
+      ],
+      "parkingTier": "free",
+      "fee": "무료",
+      "tip": "Monsarrat Ave 맞은편 · 공원·동물원·카이마나 비치 이용 시 유용"
+    },
+    "pk_fasi_municipal": {
+      "name": "Frank F. Fasi 공영주차장 (호놀룰루 시청)",
+      "lat": 21.3056,
+      "lng": -157.8555,
+      "cat": "parking",
+      "area": "와이키키·시내",
+      "precision": "parking",
+      "tags": [
+        "parking"
+      ],
+      "parkingTier": "free",
+      "fee": "무료 (야간 공영)",
+      "tip": "일방통행 Beretania St(서행) 좌측 차선(Alapaʻi St 직후)으로만 진입 가능!",
+      "alert": "Beretania St 서행 좌측 차선 진입 필수"
+    },
+    "mart_costco_iwilei": {
+      "name": "코스트코 이윌레이 (Costco Iwilei · 주유/장보기)",
+      "lat": 21.3186,
+      "lng": -157.8693,
+      "cat": "mart",
+      "area": "알라모아나·카카아코",
+      "precision": "parking",
+      "tags": [
+        "mart",
+        "gas",
+        "indoor",
+        "restroom"
+      ],
+      "restroomGrade": "A",
+      "parkingTier": "free",
+      "tip": "와이키키 최인접 저가 주유·대용량 장보기 (12/25 휴무 → 12/23 완료 필수)"
+    },
+    "mart_target_alamoana": {
+      "name": "타깃 알라모아나 (Target Ala Moana)",
+      "lat": 21.2923,
+      "lng": -157.8439,
+      "cat": "mart",
+      "area": "알라모아나·카카아코",
+      "precision": "parking",
+      "sharedComplexId": "ala_moana",
+      "tags": [
+        "mart",
+        "indoor",
+        "restroom"
+      ],
+      "restroomGrade": "A",
+      "parkingTier": "free",
+      "shade": true,
+      "tip": "유아용품·간식·기념품 최적 (12/25 휴무)"
+    },
+    "mart_don_quijote": {
+      "name": "돈키호테 카헤카점 (Don Quijote · 12/25 정상)",
+      "lat": 21.2943,
+      "lng": -157.84,
+      "cat": "mart",
+      "area": "알라모아나·카카아코",
+      "precision": "parking",
+      "tags": [
+        "mart",
+        "indoor",
+        "restroom",
+        "xmasOpen"
+      ],
+      "restroomGrade": "A",
+      "parkingTier": "free",
+      "shade": true,
+      "tip": "12/25 성탄절 08–22시 정상 영업! 12/23–25 지상 만차 시 별관·옥상 주차장 이용"
+    },
+    "mart_walmart_keeamoku": {
+      "name": "월마트 호놀룰루 (Walmart Keeaumoku)",
+      "lat": 21.2939,
+      "lng": -157.8424,
+      "cat": "mart",
+      "area": "알라모아나·카카아코",
+      "precision": "parking",
+      "tags": [
+        "mart",
+        "indoor",
+        "restroom"
+      ],
+      "restroomGrade": "A",
+      "parkingTier": "free",
+      "shade": true,
+      "tip": "기념품·과자·생필품 최저가 (12/25 휴무)"
+    },
+    "mart_foodland_alamoana": {
+      "name": "푸드랜드 팜스 알라모아나 (포케 성지)",
+      "lat": 21.2913,
+      "lng": -157.8425,
+      "cat": "mart",
+      "area": "알라모아나·카카아코",
+      "precision": "rooftop",
+      "sharedComplexId": "ala_moana",
+      "tags": [
+        "mart",
+        "indoor",
+        "restroom"
+      ],
+      "restroomGrade": "A",
+      "parkingTier": "free",
+      "tip": "하와이 최고 가성비 포케·무수비·과일 (12/25 휴무)"
+    },
+    "mart_foodland_pupukea": {
+      "name": "푸드랜드 푸푸케아 (노스쇼어 보급·A급 화장실)",
+      "lat": 21.6512,
+      "lng": -158.0623,
+      "cat": "mart",
+      "area": "노스쇼어·북부",
+      "precision": "parking",
+      "tags": [
+        "mart",
+        "restroom"
+      ],
+      "restroomGrade": "A",
+      "restroomNote": "노스쇼어 드라이브 중 포케·간식·화장실 필수 정차",
+      "parkingTier": "free"
+    },
+    "mart_whole_foods_queen": {
+      "name": "홀푸드 마켓 퀸 (Whole Foods Queen · 카카아코)",
+      "lat": 21.2935,
+      "lng": -157.8517,
+      "cat": "mart",
+      "area": "알라모아나·카카아코",
+      "precision": "parking",
+      "tags": [
+        "mart",
+        "indoor",
+        "restroom"
+      ],
+      "restroomGrade": "A",
+      "parkingTier": "free",
+      "shade": true
+    },
+    "mart_whole_foods_kailua": {
+      "name": "홀푸드 마켓 카일루아 (윈드워드 A급 화장실)",
+      "lat": 21.3949,
+      "lng": -157.7435,
+      "cat": "mart",
+      "area": "동부·카일루아",
+      "precision": "parking",
+      "tags": [
+        "mart",
+        "indoor",
+        "restroom"
+      ],
+      "restroomGrade": "A",
+      "parkingTier": "free",
+      "shade": true
+    },
+    "mart_abc_waikiki": {
+      "name": "ABC 스토어 와이키키 (숙소 도보 2분)",
+      "lat": 21.2742,
+      "lng": -157.8237,
+      "cat": "mart",
+      "area": "와이키키·시내",
+      "precision": "rooftop",
+      "tags": [
+        "mart",
+        "xmasOpen"
+      ],
+      "tip": "물·과일·무수비·비치용품 즉시 보급 (12/25 정상)"
+    },
+    "mart_safeway_kapahulu": {
+      "name": "세이프웨이 카파훌루 (Safeway Kapahulu)",
+      "lat": 21.2839,
+      "lng": -157.8136,
+      "cat": "mart",
+      "area": "와이키키·카파훌루",
+      "precision": "parking",
+      "tags": [
+        "mart",
+        "indoor",
+        "restroom"
+      ],
+      "restroomGrade": "A",
+      "parkingTier": "free",
+      "shade": true
+    },
+    "spot_marriott_restroom": {
+      "name": "와이키키 비치 메리어트 로비 (A급 화장실·스콜 대피)",
+      "lat": 21.2733,
+      "lng": -157.8235,
+      "cat": "amenity",
+      "area": "와이키키·시내",
+      "precision": "entrance",
+      "tags": [
+        "indoor",
+        "restroom",
+        "xmasOpen"
+      ],
+      "restroomGrade": "A",
+      "restroomNote": "숙소·쿠히오 비치 도보 3분 · 1–2층 쾌적 실내 화장실 & 1층 아케이드 스콜 대피",
+      "shade": true
+    },
+    "spot_haleiwa_alii_beach": {
+      "name": "할레이바 알리이 비치 파크 (거북이 플랜B · 샤워/화장실)",
+      "lat": 21.5949,
+      "lng": -158.1066,
+      "cat": "explore",
+      "area": "노스쇼어·북부",
+      "precision": "parking",
+      "tags": [
+        "explore",
+        "quickStop",
+        "shower"
+      ],
+      "restroomGrade": "B",
+      "restroomNote": "라니아케아 정체·만차 시 유아 동반 안전 대안(주차·화장실·샤워 완비)",
+      "shower": true,
+      "parkingTier": "free"
+    },
+    "spot_windward_mall": {
+      "name": "윈드워드 몰 (동부/H-3 우천 실내 키즈·A급 화장실)",
+      "lat": 21.4214,
+      "lng": -157.8047,
+      "cat": "amenity",
+      "area": "동부·카일루아",
+      "precision": "parking",
+      "tags": [
+        "indoor",
+        "restroom",
+        "mart"
+      ],
+      "restroomGrade": "A",
+      "restroomNote": "실내 키즈 플레이존 + 냉방 + A급 화장실 + 무료 주차",
+      "shade": true,
+      "parkingTier": "free"
+    }
+  },
+  "indexMaps": {
+    "familyCourses": [
+      "fc_turtle_snorkel",
+      "fc_diamond_head",
+      "fc_pcc",
+      "fc_sea_life_park",
+      "fc_discovery_center",
+      "fc_bishop_museum",
+      "fc_waikiki_aquarium",
+      "fc_foster_botanical",
+      "fc_honolulu_zoo",
+      "fc_hoomaluhia",
+      "fc_kualoa_ranch",
+      "fc_hanauma_bay",
+      "fc_dole_plantation",
+      "fc_waimea_valley",
+      "fc_byodo_in",
+      "fc_kailua_beach",
+      "fc_makapuu_trail",
+      "fc_pearl_harbor",
+      "fc_homa",
+      "fc_haleiwa_town",
+      "fc_koolina",
+      "fc_halona_sandy",
+      "fc_hawaii_kai_lookout",
+      "fc_dh_beach_kahala",
+      "fc_downtown_iolani",
+      "fc_aloha_tower",
+      "fc_kakaako_salt",
+      "fc_kualoa_regional",
+      "fc_tropical_farms",
+      "fc_lanikai_beach",
+      "fc_waimanalo_beach",
+      "fc_laniakea_turtle",
+      "fc_tantalus_pali",
+      "fc_manoa_falls",
+      "fc_koko_marina",
+      "fc_waikele",
+      "fc_punchbowl",
+      "fc_star_of_honolulu",
+      "fc_china_walls",
+      "fc_laie_point",
+      "fc_makapuu_lookout",
+      "fc_waialae_beach",
+      "fc_puuomahuka",
+      "fc_green_world_coffee",
+      "fc_waialua_sugar_mill",
+      "fc_h3_highway",
+      "fc_kawaiahao_church",
+      "fc_kahuku_sugar_mill"
+    ],
+    "momKids": [
+      "mk_kuhio_beach",
+      "mk_hilton_lagoon",
+      "mk_kapiolani_park",
+      "mk_alohilani_oceanarium",
+      "mk_waikiki_library",
+      "mk_royal_hawaiian",
+      "mk_army_museum",
+      "mk_hyatt_regency",
+      "mk_sans_souci",
+      "mk_alamoana_magic",
+      "mk_intl_marketplace",
+      "mk_waikiki_beach_walk",
+      "mk_kahala_mall"
+    ],
+    "events": [
+      "ev_city_lights",
+      "ev_hilton_fireworks",
+      "ev_alamoana_santa",
+      "ev_xmas_summary",
+      "ev_kcc_market"
+    ],
+    "restaurants": [
+      "rs_marugame",
+      "rs_steak_shack",
+      "rs_rainbow_drivein",
+      "rs_tsurutontan",
+      "rs_leonards",
+      "rs_dukes",
+      "rs_island_vintage",
+      "rs_liliha_alamoana",
+      "rs_giovannis_kakaako",
+      "rs_makai_market",
+      "rs_highway_inn",
+      "rs_nicos_pier38",
+      "rs_pioneer_saloon",
+      "rs_dh_market",
+      "rs_boots_kimos",
+      "rs_kalapawai",
+      "rs_giovannis_north",
+      "rs_matsumoto",
+      "rs_teds_bakery",
+      "rs_kua_aina",
+      "rs_iyasume",
+      "rs_ono_seafood",
+      "rs_paia_fish",
+      "rs_wolfgangs",
+      "rs_eggs_n_things",
+      "rs_monkeypod",
+      "rs_arancino",
+      "rs_konos",
+      "rs_tropics_bar",
+      "rs_waiola",
+      "rs_house_without_key",
+      "rs_heavenly",
+      "rs_side_street",
+      "rs_zippys",
+      "rs_moku_kitchen",
+      "rs_helenas",
+      "rs_kona_brewing",
+      "rs_bogarts",
+      "rs_koko_head_cafe",
+      "rs_over_easy",
+      "rs_island_snow",
+      "rs_hau_tree",
+      "rs_seven_brothers",
+      "rs_kahuku_farms",
+      "rs_romys",
+      "rs_haleiwa_bowls",
+      "rs_roys_beach",
+      "rs_haleiwa_joes_haiku"
+    ],
+    "parkingTable": [
+      "aston_waikiki_sunset",
+      "mk_alamoana_magic",
+      "fc_honolulu_zoo",
+      "pk_waikiki_shell",
+      "fc_bishop_museum",
+      "fc_homa",
+      "mk_royal_hawaiian",
+      "hilton_hawaiian_village",
+      "fc_hanauma_bay",
+      "fc_pearl_harbor",
+      "fc_sea_life_park",
+      "fc_byodo_in",
+      "fc_diamond_head",
+      "fc_kualoa_ranch",
+      "fc_pcc",
+      "fc_dole_plantation",
+      "fc_haleiwa_town",
+      "fc_kailua_beach",
+      "pk_fasi_municipal"
+    ],
+    "scheduleEvents": {
+      "d14-1": "hnl_airport",
+      "d14-2": "hertz_conrac",
+      "d14-3": "aston_waikiki_sunset",
+      "d14-4": "aston_waikiki_sunset",
+      "12/15-dad": "hilton_hawaiian_village",
+      "12/15-mom": "aston_waikiki_sunset",
+      "12/15-eve": "aston_waikiki_sunset",
+      "12/16-dad": "hilton_hawaiian_village",
+      "12/16-mom": "aston_waikiki_sunset",
+      "12/16-eve": "aston_waikiki_sunset",
+      "12/17-dad": "hilton_hawaiian_village",
+      "12/17-mom": "aston_waikiki_sunset",
+      "12/17-eve": "aston_waikiki_sunset",
+      "12/18-dad": "hilton_hawaiian_village",
+      "12/18-mom": "aston_waikiki_sunset",
+      "d18-fw": "hilton_hawaiian_village",
+      "d19-1": "fc_dole_plantation",
+      "d19-2": "fc_waimea_valley",
+      "d19-3": "fc_haleiwa_town",
+      "d20-1": "fc_turtle_snorkel",
+      "d20-2": "aston_waikiki_sunset",
+      "d21-1": "fc_diamond_head",
+      "d21-2": "rs_pioneer_saloon",
+      "d21-3": "mk_alamoana_magic",
+      "d22-0": "aston_waikiki_sunset",
+      "d22-1": "aston_waikiki_sunset",
+      "d22-2": "fc_pcc",
+      "d22-3": "fc_pcc",
+      "d23-1": "fc_sea_life_park",
+      "d23-2": "mart_costco_iwilei",
+      "d24-1": "fc_hanauma_bay",
+      "d24-3": "ev_city_lights",
+      "d25-1": "aston_waikiki_sunset",
+      "d25-2": "aston_waikiki_sunset",
+      "d25-fw": "hilton_hawaiian_village",
+      "d26-1": "fc_kualoa_ranch",
+      "d26-2": "fc_hoomaluhia",
+      "d26-3": "fc_bishop_museum",
+      "d26-4": "aston_waikiki_sunset",
+      "d27-1": "hertz_conrac",
+      "d27-2": "hnl_airport"
+    }
+  },
+  "aliases": {
+    "거북이 스노클링 (12/20 확정)": "fc_turtle_snorkel",
+    "다이아몬드 헤드 (12/21 확정)": "fc_diamond_head",
+    "폴리네시안 문화센터 + HĀ 쇼 (12/22 확정)": "fc_pcc",
+    "씨라이프 파크 (12/23 확정)": "fc_sea_life_park",
+    "하와이 칠드런스 디스커버리 센터": "fc_discovery_center",
+    "비숍 박물관 (Bishop Museum)": "fc_bishop_museum",
+    "와이키키 아쿠아리움": "fc_waikiki_aquarium",
+    "포스터 식물원 (Foster Botanical)": "fc_foster_botanical",
+    "호놀룰루 동물원 (Honolulu Zoo)": "fc_honolulu_zoo",
+    "호오말루히아 식물원": "fc_hoomaluhia",
+    "쿠알로아 랜치 (Movie Sites)": "fc_kualoa_ranch",
+    "하나우마 베이 스노클링": "fc_hanauma_bay",
+    "돌 플랜테이션 (파인애플 기차)": "fc_dole_plantation",
+    "와이메아 밸리 (식물원+폭포)": "fc_waimea_valley",
+    "뵤도인 사원 (Byodo-In)": "fc_byodo_in",
+    "카일루아 비치 파크": "fc_kailua_beach",
+    "마카푸우 등대 트레일": "fc_makapuu_trail",
+    "진주만 국립 기념관": "fc_pearl_harbor",
+    "호놀룰루 미술관 (Honolulu Museum of Art)": "fc_homa",
+    "할레이바 타운 (Haleiwa Town)": "fc_haleiwa_town",
+    "코올리나 라군 4곳 & 아울라니 산책 (Ko Olina)": "fc_koolina",
+    "72번 동부 해안 전망대 (할로나 블로우홀 · 샌디 비치)": "fc_halona_sandy",
+    "한국지도마을 전망대 (하와이 카이 룩아웃)": "fc_hawaii_kai_lookout",
+    "다이아몬드 헤드 비치 전망대 & 카할라 호텔 돌고래 라군": "fc_dh_beach_kahala",
+    "호놀룰루 다운타운 역사 지구 (이올라니 궁전 · 카메하메하)": "fc_downtown_iolani",
+    "알로하 타워 10층 전망대 & 차이나타운": "fc_aloha_tower",
+    "카카아코 벽화거리 & SALT 앳 아워 카카아코": "fc_kakaako_salt",
+    "쿠알로아 리저널 파크 & 중국인 모자섬 (Mokoliʻi)": "fc_kualoa_regional",
+    "트로피컬 팜스 마카다미아 넛 농장 (Tropical Farms)": "fc_tropical_farms",
+    "라니카이 비치 (Lanikai Beach)": "fc_lanikai_beach",
+    "와이마날로 비치 파크 (Waimanalo Beach Park)": "fc_waimanalo_beach",
+    "라니아케아 거북이 비치 & 노스쇼어 겨울 빅웨이브": "fc_laniakea_turtle",
+    "탄탈루스 전망대 & 누우아누 팔리 전망대": "fc_tantalus_pali",
+    "마노아 폭포 트레일 & 리온 수목원 (Manoa Falls)": "fc_manoa_falls",
+    "코코 마리나 센터 (Koko Marina Center)": "fc_koko_marina",
+    "와이켈레 프리미엄 아울렛 (Waikele Premium Outlets)": "fc_waikele",
+    "펀치볼 태평양 국립묘지 (Punchbowl Crater)": "fc_punchbowl",
+    "스타 오브 호놀룰루 선셋 디너 크루즈 (Star of Honolulu)": "fc_star_of_honolulu",
+    "차이나 월스 & 스피팅 케이브 (포트락 절벽 다이빙)": "fc_china_walls",
+    "라이에 포인트 주립 전망대 (Lāʻie Point)": "fc_laie_point",
+    "마카푸우 포인트 도로변 전망대 (Makapuʻu Lookout)": "fc_makapuu_lookout",
+    "와이알라에 비치 파크 (카할라 무료 주차 거점)": "fc_waialae_beach",
+    "푸우 오 마후카 헤이아우 (와이메아 베이 조망 언덕)": "fc_puuomahuka",
+    "그린 월드 커피 팜 (Green World Coffee Farm)": "fc_green_world_coffee",
+    "올드 와이알루아 슈가 밀 (커피·수제비누 공장)": "fc_waialua_sugar_mill",
+    "H-3 고속도로 절경 드라이브 (코올라우 협곡)": "fc_h3_highway",
+    "카와이아하오 교회 (산호초 석조 교회)": "fc_kawaiahao_church",
+    "카후쿠 슈가 밀 & 노스쇼어 과일 가판대": "fc_kahuku_sugar_mill",
+    "쿠히오 비치 방파제 (Kuhio Beach)": "mk_kuhio_beach",
+    "힐튼 듀크 카하나모쿠 라군": "mk_hilton_lagoon",
+    "카피올라니 공원 & 와이키키 센터": "mk_kapiolani_park",
+    "알로힐라니 리조트 오셔나리움 (Alohilani Oceanarium)": "mk_alohilani_oceanarium",
+    "와이키키-카파훌루 공공 도서관 (Waikiki-Kapahulu Library)": "mk_waikiki_library",
+    "로열 하와이안 센터 · 쉐라톤 모래조각 · 핑크 팰리스 산책": "mk_royal_hawaiian",
+    "하와이 미 육군 박물관 & 포트 드루시 비치 공원": "mk_army_museum",
+    "하얏트 리젠시 와이키키 파머스 마켓 & 폭포 아트리움": "mk_hyatt_regency",
+    "산스 수시 / 카이마나 비치 (Sans Souci Beach)": "mk_sans_souci",
+    "알라모아나 센터 무료 훌라 쇼 & 매직 아일랜드 라군": "mk_alamoana_magic",
+    "인터내셔널 마켓 플레이스 (무료 훌라 & 반얀트리)": "mk_intl_marketplace",
+    "와이키키 비치 워크 무료 훌라 (Kū Haʻaheo)": "mk_waikiki_beach_walk",
+    "카할라 몰 (Kahala Mall · 실내 우천 대피소)": "mk_kahala_mall",
+    "Honolulu City Lights (호놀룰루 시청)": "ev_city_lights",
+    "힐튼 금요일 밤 불꽃놀이 (12/18 · 12/25)": "ev_hilton_fireworks",
+    "알라모아나 센터 산타 포토 & 홀리데이 쇼": "ev_alamoana_santa",
+    "12/24–25 크리스마스 마트·명소 휴무 총정리": "ev_xmas_summary",
+    "KCC 파머스 마켓 (토요일 오전 한정 · 12/19 · 12/26)": "ev_kcc_market",
+    "마루가메 우동 와이키키": "rs_marugame",
+    "스테이크 섁 (Steak Shack)": "rs_steak_shack",
+    "레인보우 드라이브인": "rs_rainbow_drivein",
+    "츠루톤탄 와이키키": "rs_tsurutontan",
+    "레오나즈 베이커리 본점": "rs_leonards",
+    "듀크스 와이키키 (Duke's)": "rs_dukes",
+    "아일랜드 빈티지 커피": "rs_island_vintage",
+    "릴리하 베이커리 알라모아나": "rs_liliha_alamoana",
+    "지오바니 새우트럭 카카아코": "rs_giovannis_kakaako",
+    "알라모아나 마카이 마켓 푸드코트": "rs_makai_market",
+    "하이웨이 인 카카아코": "rs_highway_inn",
+    "니코스 피어 38 (Nico's)": "rs_nicos_pier38",
+    "파이오니어 살룬 몬사라트": "rs_pioneer_saloon",
+    "다이아몬드 헤드 마켓 & 그릴": "rs_dh_market",
+    "부츠 앤 키모스 (카일루아)": "rs_boots_kimos",
+    "칼라파와이 마켓 (카일루아/와이마날로)": "rs_kalapawai",
+    "지오바니 새우트럭 (카후쿠/할레이바)": "rs_giovannis_north",
+    "마츠모토 쉐이브 아이스": "rs_matsumoto",
+    "테즈 베이커리 (Ted's Bakery)": "rs_teds_bakery",
+    "쿠아 아이나 버거 (할레이바)": "rs_kua_aina",
+    "무수비 카페 이야스메 (Musubi Cafe IYASUME)": "rs_iyasume",
+    "오노 씨푸드 (Ono Seafood)": "rs_ono_seafood",
+    "파야 피시 마켓 와이키키 (Paia Fish Market)": "rs_paia_fish",
+    "울프강 스테이크하우스 와이키키 (해피아워 · W Lanai)": "rs_wolfgangs",
+    "에그슨 띵스 와이키키 (Eggs 'n Things)": "rs_eggs_n_things",
+    "몽키포드 키친 와이키키 (Monkeypod Kitchen)": "rs_monkeypod",
+    "아란치노 디 마레 (Arancino di Mare)": "rs_arancino",
+    "코노스 와이키키 (Kono's Northshore)": "rs_konos",
+    "트로픽스 바 앤 그릴 (힐튼 하와이안 빌리지)": "rs_tropics_bar",
+    "와이올라 쉐이브 아이스 (Waiola Shave Ice)": "rs_waiola",
+    "하우스 위드아웃 어 키 (할레쿨라니 선셋·훌라)": "rs_house_without_key",
+    "헤븐리 아일랜드 라이프스타일 (Heavenly)": "rs_heavenly",
+    "사이드 스트리트 인 (Side Street Inn)": "rs_side_street",
+    "지피스 (Zippy's · 맥컬리 / 카파훌루)": "rs_zippys",
+    "모쿠 키친 (Moku Kitchen · SALT 카카아코)": "rs_moku_kitchen",
+    "헬레나스 하와이안 푸드 (Helena's Hawaiian Food)": "rs_helenas",
+    "코나 브루잉 컴퍼니 펍 (코코 마리나)": "rs_kona_brewing",
+    "보가츠 카페 (Bogart's Cafe · 몬사라트)": "rs_bogarts",
+    "코코 헤드 카페 (Koko Head Cafe · 카이무키)": "rs_koko_head_cafe",
+    "오버 이지 카일루아 (Over Easy)": "rs_over_easy",
+    "아일랜드 스노우 카일루아 (Island Snow)": "rs_island_snow",
+    "하우 트리 (Hau Tree · 카이마나 비치)": "rs_hau_tree",
+    "세븐 브라더스 버거 (Seven Brothers · 라이에/카후쿠)": "rs_seven_brothers",
+    "카후쿠 팜스 (Kahuku Farms)": "rs_kahuku_farms",
+    "로미스 카후쿠 새우 (Romy's Kahuku Prawns)": "rs_romys",
+    "할레이바 볼스 (Haleiwa Bowls)": "rs_haleiwa_bowls",
+    "로이스 비치 하우스 (Roy's Beach House · 터틀베이)": "rs_roys_beach",
+    "할레이바 조스 하이쿠 가든스 (Haleiwa Joe's · 카네오헤)": "rs_haleiwa_joes_haiku",
+    "Aston Waikiki Sunset (숙소)": "aston_waikiki_sunset",
+    "알라모아나 센터 & 매직 아일랜드": "mk_alamoana_magic",
+    "호놀룰루 동물원 / 쿠히오 비치": "fc_honolulu_zoo",
+    "와이키키 셸 (카피올라니 공원)": "pk_waikiki_shell",
+    "호놀룰루 미술관 (HoMA)": "fc_homa",
+    "로열 하와이안 센터": "mk_royal_hawaiian",
+    "힐튼 하와이안 빌리지": "hilton_hawaiian_village",
+    "하나우마 베이 자연보호구역": "fc_hanauma_bay",
+    "쿠알로아 랜치 (12/26 예정)": "fc_kualoa_ranch",
+    "폴리네시안 문화센터 (12/22 확정)": "fc_pcc",
+    "돌 플랜테이션 (12/19 예정)": "fc_dole_plantation",
+    "할레이바 타운 (12/19 경유)": "fc_haleiwa_town",
+    "카일루아 비치 파크 (12/25 선택)": "fc_kailua_beach",
+    "Honolulu City Lights (시청)": "pk_fasi_municipal",
+    "🏨 2510호 체크인 · 층별 구조(1–6층) · 엘리베이터 키카드": "aston_waikiki_sunset",
+    "🅿️ 무료 셀프 주차장(1–5층) 진입 · 주차 · 출차 초보 매뉴얼": "aston_waikiki_sunset",
+    "🍳 2510호 풀키친 취사도구 · 가전 · 생활(3중 교차검증)": "aston_waikiki_sunset",
+    "🎟️ 어메니티 피($35+세금) 무료 입장 혜택 (비숍·HoMA)": "aston_waikiki_sunset",
+    "🧺 각 층 세탁실(25층) · WASH 앱 & 동전 버튼별 설명서": "aston_waikiki_sunset",
+    "🏖️ 비치타월 대여(1F/4F 확인) & 5층 Sunset Mini Mart": "aston_waikiki_sunset",
+    "🔥 6층 무료 가스 BBQ 그릴 1→7단계 안전 점화·굽기 매뉴얼": "aston_waikiki_sunset",
+    "🏊 6층 온수 수영장 · 피트니스 · 라운지 (+ 12월 공사 필독)": "aston_waikiki_sunset",
+    "🚗 Hertz HNL CONRAC 픽업·반납 완벽 가이드": "hertz_conrac",
+    "⛽ 하와이 주유 방법 & Costco Iwilei 주유소 팁": "aston_waikiki_sunset",
+    "👶 카시트 법규(HRS §291-11.5) & 필수 교통법규": "aston_waikiki_sunset",
+    "🔒 렌터카 차량 털이 예방 & 해변 주차 수칙": "hertz_conrac",
+    "KE051 호놀룰루 도착": "hnl_airport",
+    "Hertz 픽업·장보기": "hertz_conrac",
+    "Aston Sunset 체크인": "aston_waikiki_sunset",
+    "첫날 저녁·휴식": "aston_waikiki_sunset",
+    "아빠: IEEE CDC": "hilton_hawaiian_village",
+    "엄마+아이 휴양·쇼핑": "aston_waikiki_sunset",
+    "가족 저녁·산책": "aston_waikiki_sunset",
+    "힐튼 불꽃놀이": "hilton_hawaiian_village",
+    "돌 플랜테이션": "fc_dole_plantation",
+    "와이메아 밸리 (경유)": "fc_waimea_valley",
+    "할레이바 타운 (경유)": "fc_haleiwa_town",
+    "거북이 스노클링": "fc_turtle_snorkel",
+    "낮잠 휴식·카파훌루 맛집": "aston_waikiki_sunset",
+    "다이아몬드 헤드": "fc_diamond_head",
+    "몬사라트 브런치 (경유)": "rs_pioneer_saloon",
+    "알라모아나 센터 쇼핑": "mk_alamoana_magic",
+    "하나우마 베이 예약": "aston_waikiki_sunset",
+    "아침·PCC 출발 준비": "aston_waikiki_sunset",
+    "폴리네시안 문화센터": "fc_pcc",
+    "뷔페 + HĀ 저녁 쇼": "fc_pcc",
+    "씨라이프 파크": "fc_sea_life_park",
+    "성탄 장보기 (필수)": "mart_costco_iwilei",
+    "하나우마 베이": "fc_hanauma_bay",
+    "이브 저녁·City Lights": "ev_city_lights",
+    "늦잠·수영장·해변 휴식": "aston_waikiki_sunset",
+    "Aston 6층 성탄 BBQ": "aston_waikiki_sunset",
+    "성탄 힐튼 불꽃놀이": "hilton_hawaiian_village",
+    "쿠알로아 랜치": "fc_kualoa_ranch",
+    "호오말루히아 (경유)": "fc_hoomaluhia",
+    "비숍 박물관": "fc_bishop_museum",
+    "숙소 복귀·귀국 짐 정리": "aston_waikiki_sunset",
+    "체크아웃·주유·반납": "hertz_conrac",
+    "KE052 귀국 출발": "hnl_airport"
+  },
+  "oahuOutline": {
+    "coast": [
+      [
+        21.258,
+        -157.81
+      ],
+      [
+        21.265,
+        -157.823
+      ],
+      [
+        21.28,
+        -157.838
+      ],
+      [
+        21.292,
+        -157.855
+      ],
+      [
+        21.307,
+        -157.868
+      ],
+      [
+        21.318,
+        -157.905
+      ],
+      [
+        21.312,
+        -157.958
+      ],
+      [
+        21.31,
+        -158.02
+      ],
+      [
+        21.301,
+        -158.105
+      ],
+      [
+        21.338,
+        -158.128
+      ],
+      [
+        21.398,
+        -158.158
+      ],
+      [
+        21.46,
+        -158.202
+      ],
+      [
+        21.535,
+        -158.232
+      ],
+      [
+        21.576,
+        -158.28
+      ],
+      [
+        21.586,
+        -158.235
+      ],
+      [
+        21.584,
+        -158.165
+      ],
+      [
+        21.594,
+        -158.105
+      ],
+      [
+        21.622,
+        -158.082
+      ],
+      [
+        21.645,
+        -158.062
+      ],
+      [
+        21.676,
+        -158.04
+      ],
+      [
+        21.708,
+        -158
+      ],
+      [
+        21.702,
+        -157.968
+      ],
+      [
+        21.675,
+        -157.942
+      ],
+      [
+        21.648,
+        -157.912
+      ],
+      [
+        21.608,
+        -157.906
+      ],
+      [
+        21.562,
+        -157.872
+      ],
+      [
+        21.515,
+        -157.836
+      ],
+      [
+        21.462,
+        -157.84
+      ],
+      [
+        21.43,
+        -157.808
+      ],
+      [
+        21.448,
+        -157.748
+      ],
+      [
+        21.402,
+        -157.724
+      ],
+      [
+        21.385,
+        -157.71
+      ],
+      [
+        21.345,
+        -157.698
+      ],
+      [
+        21.312,
+        -157.652
+      ],
+      [
+        21.282,
+        -157.674
+      ],
+      [
+        21.27,
+        -157.694
+      ],
+      [
+        21.262,
+        -157.712
+      ],
+      [
+        21.275,
+        -157.748
+      ],
+      [
+        21.268,
+        -157.782
+      ],
+      [
+        21.258,
+        -157.81
+      ]
+    ],
+    "roads": [
+      [
+        [
+          21.275,
+          -157.812
+        ],
+        [
+          21.298,
+          -157.838
+        ],
+        [
+          21.314,
+          -157.865
+        ],
+        [
+          21.338,
+          -157.91
+        ],
+        [
+          21.375,
+          -157.955
+        ],
+        [
+          21.388,
+          -158.008
+        ],
+        [
+          21.342,
+          -158.12
+        ]
+      ],
+      [
+        [
+          21.388,
+          -157.988
+        ],
+        [
+          21.455,
+          -158.015
+        ],
+        [
+          21.526,
+          -158.037
+        ],
+        [
+          21.592,
+          -158.103
+        ]
+      ],
+      [
+        [
+          21.368,
+          -157.915
+        ],
+        [
+          21.388,
+          -157.855
+        ],
+        [
+          21.396,
+          -157.815
+        ],
+        [
+          21.422,
+          -157.782
+        ]
+      ],
+      [
+        [
+          21.273,
+          -157.822
+        ],
+        [
+          21.278,
+          -157.745
+        ],
+        [
+          21.273,
+          -157.695
+        ],
+        [
+          21.282,
+          -157.677
+        ],
+        [
+          21.314,
+          -157.662
+        ],
+        [
+          21.34,
+          -157.695
+        ],
+        [
+          21.395,
+          -157.738
+        ]
+      ],
+      [
+        [
+          21.422,
+          -157.802
+        ],
+        [
+          21.521,
+          -157.837
+        ],
+        [
+          21.639,
+          -157.921
+        ],
+        [
+          21.678,
+          -157.951
+        ],
+        [
+          21.674,
+          -158.042
+        ],
+        [
+          21.636,
+          -158.055
+        ],
+        [
+          21.592,
+          -158.103
+        ]
+      ]
+    ]
+  }
+});
+})();
+/* EOF: map-data.js | VER: v51 */
