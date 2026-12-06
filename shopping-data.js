@@ -3523,3 +3523,115 @@
   }
 // === V43_PATCH_END ===
 })();
+
+// === V58_KFOOD_SHOP_START ===
+(function () {
+  if (!window.TIPS_DATA || !window.TIPS_DATA.shopping || !Array.isArray(window.TIPS_DATA.shopping.groceries)) return;
+  const list = window.TIPS_DATA.shopping.groceries;
+  const title = "코스트코·대형마트 한식 필수품 (햇반·김치·김·만두·라면 9종)";
+  if (!list.some((x) => x && x.title === title)) {
+    list.push({
+  "group": "BBQ·풀키친·마트",
+  "title": "코스트코·대형마트 한식 필수품 (햇반·김치·김·만두·라면 9종)",
+  "badge": "한식 가성비 · 13박 필수",
+  "hours": "코스트코 이윌레이 · 월마트 · 타깃 · H마트 카카아코",
+  "fee": "$3.18–$20.00 (코스트코 햇반 12입 $8.99–$12.99 · 종가집 김치 1.5kg $8.49–$9)",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Korean_cuisine-Mandu_and_kimchi-01.jpg?width=800",
+  "imgQuery": "Costco Bibigo Sticky White Rice Jongga Kimchi Kirkland Roasted Seaweed",
+  "officialUrl": "https://www.costco.com/p/-/bibigo,-cooked-sticky-white-rice-bowls,-medium-grain,-7.4-oz,-12-count/4000040390",
+  "mapUrl": "https://www.google.com/maps/search/?api=1&query=Costco+Wholesale+Iwilei+Honolulu",
+  "review": "12/14 공항 렌터카 픽업 직후 코스트코 이윌레이에서 비비고 즉석밥(햇반) 12입·종가집 김치·커클랜드 구운김만 챙겨도 13박 한식 스트레스가 80% 해결됩니다. 소용량이 필요하면 월마트·타깃·H마트로 보완하세요.",
+  "bullets": [
+    "🍚 코스트코 비비고 즉석밥(12입): 정가 $12.99 / 할인 시 $8.99 — H마트 CJ 햇반 12입($18.99–$19.99) 대비 압도적 가성비",
+    "🥬 코스트코 종가집 맛김치(1.5kg 통): 약 $8.49–$9.00(MSG 무첨가·한국산) — 대용량 부담 시 월마트 비비고 김치 10oz($3.18) 추천",
+    "🍙 커클랜드 유기농 구운김(10팩): $9.99–$10.99(한국산 참기름 김) — 만 5세·만 2세 밥반찬·외출 간식 1순위",
+    "🥟 비비고 불고기 왕만두(48oz, $9.69–$14.99) · 농심 신라면 18입($14–$20): 2510호 풀키친·전자레인지로 5분 완성"
+  ],
+  "table": {
+    "title": "코스트코·대형마트 한식 9종 실측 가격 비교 (2026 기준)",
+    "headers": [
+      "품목 (브랜드·규격)",
+      "구매처",
+      "예상 가격",
+      "4인 가족 실전 팁"
+    ],
+    "rows": [
+      [
+        "비비고 즉석밥 210g×12입 (#1685578)",
+        "코스트코 이윌레이",
+        "$8.99–$12.99",
+        "한국 햇반과 동일 중립종 백미 · 전자레인지 90초 (최강 가성비)"
+      ],
+      [
+        "종가집 맛김치 1.5kg 통 (52.9oz)",
+        "코스트코 이윌레이",
+        "$8.49–$9.00",
+        "한국 대상 정품·MSG 무첨가 · 13박 가족용 딱 맞음 (2.5kg 통은 $13.79–$14.99)"
+      ],
+      [
+        "커클랜드 유기농 구운김 10팩 (#1193197)",
+        "코스트코 이윌레이",
+        "$9.99–$10.99",
+        "한국산 참기름 김 · 아이 둘 매일 밥반찬 & 비치 간식 필수"
+      ],
+      [
+        "비비고 불고기 왕만두 48oz (#1186001)",
+        "코스트코 이윌레이",
+        "$9.69–$14.99",
+        "안 맵고 달콤한 소고기 불고기 맛 · 만 5세·2세 최애 메뉴"
+      ],
+      [
+        "농심 신라면 18입 박스 (#1251429)",
+        "코스트코 이윌레이",
+        "$14.00–$20.00",
+        "세일 시 $12–$14 · 어른 해장·야식용 (18입 많으면 마트 5입 구매)"
+      ],
+      [
+        "비비고 썰은 김치 10oz 소병",
+        "월마트 (Keeaumoku)",
+        "약 $3.18",
+        "코스트코 1.5kg가 부담될 때 남김없이 먹기 좋은 소용량"
+      ],
+      [
+        "비비고 볶은김치·카레 컵밥 (8.65oz)",
+        "타깃 (알라모아나)",
+        "약 $3.99",
+        "전자레인지 90초 한 끼 · 학회 기간 엄마 점심 간편식"
+      ],
+      [
+        "CJ 햇반 6입 / 12입 (한국 정품)",
+        "H마트 카카아코",
+        "$11.69 / $18.99–$19.99",
+        "코스트코 미방문 시 대안 · 미역국($5.49)·조미김·김밥 함께 구매"
+      ],
+      [
+        "양념 불고기·국거리·반찬 소팩",
+        "H마트 / 팔라마 마켓",
+        "$6.99–$16.99",
+        "6층 무료 가스 BBQ 또는 2510호 원팬 조리용 한국식 밑반찬"
+      ]
+    ]
+  },
+  "details": [
+    "하와이 물류 특성상 본토 코스트코 대비 $1–$2 정도 높게 책정될 수 있으며, 12/25 성탄절은 코스트코·타깃·월마트 모두 휴무이므로 12/14(도착일) 또는 12/23(씨라이프 복귀길)에 장보기를 마쳐야 합니다.",
+    "코스트코 종가집 김치(1.5kg)는 개봉 후 냉장 보관 시 숙성이 빨라지므로, 초반엔 생김치로 먹고 후반엔 2510호 프라이팬에서 김치볶음밥·김치찌개로 활용하면 100% 소진할 수 있습니다.",
+    "출처: Costco 공식(costco.com), Warehouse Runner (2026.12), KimchiGuide (2026), H Mart 공식."
+  ],
+  "gallery": [
+    {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Korean_cuisine-Mandu_and_kimchi-01.jpg?width=800",
+      "cap": "코스트코 비비고 만두 & 종가집 김치 한식 조합"
+    },
+    {
+      "src": "https://hmartus.vtexassets.com/arquivos/ids/180363/1000_COOKEDWHITERICE_18PK.png?v=639144563371270000",
+      "cap": "13박 필수품 즉석밥(비비고·CJ 햇반) 박스"
+    },
+    {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Gimbabcheonguk-gimbap-seoul-2019-7-28.jpg?width=800",
+      "cap": "H마트·팔라마 마켓 외출용 한식 김밥·반찬"
+    }
+  ]
+});
+  }
+})();
+// === V58_KFOOD_SHOP_END ===
