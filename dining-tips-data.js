@@ -1024,3 +1024,40 @@
   window.TIPS_DATA.restaurants = (window.TIPS_DATA.restaurants || []).concat(v48NewRest);
 // === V48_DINING_END ===
 })();
+
+
+/* === V65_TOWEL_PACKING_PATCH === */
+(function () {
+  if (!window.TIPS_DATA) return;
+  const hi = window.TIPS_DATA.hotelInfo || [];
+  const towelCard = hi.find((x) => x.title && x.title.includes('비치타월'));
+  if (towelCard) {
+    towelCard.title = '🏖️ 비치타월 대여 규정(익일 반납·4인 매수) & 5층 마트';
+    towelCard.badge = '4인 기본 4장 · 전날 대여 가능 추정 · 분실 $25/장';
+    towelCard.fee = '어메니티 피($35+세금) 포함 무료 대여 · 미반납/분실 시 장당 $25(후기 기준)';
+    towelCard.review = '공식 홈페이지에 익일 반납 금지 조항은 없으며, 2026년 투숙 후기상 1층 프런트(24시간) 수시 대여·교환 및 4층 하우스키핑(06–20시) 교환이 확인됩니다. 전날 저녁 대여 후 다음날 반납 또는 새벽 출발 직전 1층 수령 모두 실무적으로 가능하며, 4인 가족 등록 시 기본 4장(필요 시 추가 요청 가능) 대여할 수 있습니다.';
+    const extraBullets = [
+      '🌙 전날 저녁 대여 → 다음날 반납: 당일 반납 강제 규정 미확인 + 1층 프런트 24시간 운영 → 스노클링(07:25)·다이아몬드 헤드(07:35) 전날 저녁 미리 빌려 객실 보관 후 다음날 반납(또는 새벽 1층 수령) 가능 추정. 단, 체크아웃 전 전량 반납 필수!',
+      '👨‍👩‍👧‍👦 4인 가족 최대 대여 매수: 체크인 시 만 2세 포함 4인 전원 등록 시 기본 4장 확보(후기상 재고 범위 내 1–2장 추가 요청도 유연). 분실·미반납 시 장당 $25 청구 보고.',
+      '🔑 2510호 필수 확인: Aqua-Aston 공식 관리 객실이면 프런트/4층 무료 대여 이용, 개별 호스트(Airbnb 등) 관리 객실이면 객실 내 비치 타월을 각 층 세탁실에서 직접 세탁 사용 → 체크인 시 프런트(808-922-0511)에서 대여 창구(1F vs 4F)와 반납 규칙 최종 확인!'
+    ];
+    towelCard.bullets = extraBullets.concat((towelCard.bullets || []).filter((b) => !b.includes('전날 저녁 대여')));
+  }
+
+  const pk = window.TIPS_DATA.packing || [];
+  const addPack = (item) => {
+    if (!pk.some((x) => x.item === item.item)) pk.push(item);
+  };
+  addPack({
+    cat: '숙소·바베큐',
+    item: '접이식 보냉가방(10–15L) + 얇은 아이스팩(위탁수하물) + 경량 밀폐 도시락통',
+    qty: '1세트',
+    note: '해변·드라이브 도시락(유부초밥·무스비·과일) 식중독 예방 필수! 아이스팩은 반드시 위탁수하물, 현지 얼린 생수병 2–3개로 대체/보강 가능'
+  });
+  addPack({
+    cat: '현지 마트 구매',
+    item: '대형 소프트 쿨러백(15–20L) + 일회용 도시락통·지퍼백',
+    qty: '현지 구매',
+    note: '월마트($5.99–$17.86)·타겟($20–$29.99)·ABC스토어($10.99–$24.99)에서 첫날 장보기 시 구매하면 4인 음료+도시락 보냉 완벽'
+  });
+})();
