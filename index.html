@@ -3500,6 +3500,33 @@ body.sun-mode #map-shell .hmap-list-pill.is-on { background: var(--ocean); color
   body.pc-mode #btn-top { right: 28px; bottom: 28px; }
   body.pc-mode .toast { left: calc(50% + 110px); }
 }
+
+/* === V64_PC_SUBBAR_SCROLL_CSS === */
+@media (hover: hover) and (pointer: fine) {
+  #map-shell .hmap-subbar,
+  #map-shell .hmap-chips {
+    cursor: grab;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(15,23,42,0.28) transparent;
+    padding-bottom: 4px;
+  }
+  #map-shell .hmap-subbar::-webkit-scrollbar,
+  #map-shell .hmap-chips::-webkit-scrollbar {
+    height: 5px;
+    display: block;
+  }
+  #map-shell .hmap-subbar::-webkit-scrollbar-thumb,
+  #map-shell .hmap-chips::-webkit-scrollbar-thumb {
+    background: rgba(15,23,42,0.28);
+    border-radius: 999px;
+  }
+  #map-shell .hmap-subbar.is-dragging,
+  #map-shell .hmap-chips.is-dragging {
+    cursor: grabbing;
+    user-select: none;
+  }
+}
+
 /* === V57_PC_MODE_CSS_END === */
 </style>
 </head>
@@ -3593,11 +3620,11 @@ body.sun-mode #map-shell .hmap-list-pill.is-on { background: var(--ocean); color
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v63"></script>
+<script src="schedule-data.js?v=v64"></script>
 <script>
 (function () {
-  const DATA_VER = 'v63';
-  const APP_VER = 'v63';
+  const DATA_VER = 'v64';
+  const APP_VER = 'v64';
   const APP_UPDATED = '2026.12.06 16:14';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
