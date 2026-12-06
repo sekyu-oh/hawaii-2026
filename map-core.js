@@ -1,4 +1,4 @@
-/* FILE: map-core.js | VER: v61 */
+/* FILE: map-core.js | VER: v62 */
 (function () {
   'use strict';
 
@@ -57,6 +57,29 @@
   let forceOsmFallback = false;
   let tileProvider = 'auto'; // 'auto' | 'carto' | 'esri' | 'osm'
   let cartoProbeState = 'pending'; // 'pending' | 'ok' | 'blocked'
+  const CARTO_TILE_BUST = '62';
+  let cartoRetryEpoch = 0;
+  let cartoProbeSeq = 0;
+  let cartoKeyOpen = false;
+  let fallbackToastTimer = null;
+  let cartoLayerClass = null;
+
+  function updateDiag(patch) {
+    try {
+      window.__MAP_DIAG__ = Object.assign(window.__MAP_DIAG__ || {
+        version: 'v62',
+        activeProvider: 'INIT',
+        cartoProbeState: 'pending',
+        fallbackReason: 'NONE',
+        probeStatus: 0,
+        tileSizes: [],
+        chromaticRatio: null,
+        latencyMs: 0,
+        retryEpoch: 0
+      }, patch);
+    } catch (e) {}
+  }
+  updateDiag({ version: 'v62' });
   let offlineUnderlayVisible = false;
   let mapHistPushed = false;
 
@@ -90,31 +113,210 @@
   }
 
 
-  function probeCartoKey(cartoKey) {
-    if (!cartoKey) { cartoProbeState = 'blocked'; return; }
-    const probeUrl = `https://basemaps.cartocdn.com/rastertiles/voyager/14/1009/7200@2x.png?key=${encodeURIComponent(cartoKey)}`;
-    fetch(probeUrl, { mode: 'cors', credentials: 'omit', cache: 'no-store' })
-      .then((res) => {
-        if (!res.ok) throw new Error('status ' + res.status);
-        return res.blob();
-      })
-      .then((blob) => {
-        // Real Waikiki z14 @2x tile is >25KB; blank "API KEY REQUIRED" watermark PNG is tiny (<13KB)
-        if (blob.size < 13000) {
+  async function analyzeTileChroma(blob) {
+    try {
+      const size = 64;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      if (!ctx) return null;
+
+      if (typeof createImageBitmap === 'function') {
+        const bmp = await createImageBitmap(blob);
+        ctx.drawImage(bmp, 0, 0, size, size);
+        if (typeof bmp.close === 'function') bmp.close();
+      } else {
+        const imgUrl = URL.createObjectURL(blob);
+        try {
+          await new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => { ctx.drawImage(img, 0, 0, size, size); resolve(); };
+            img.onerror = reject;
+            img.src = imgUrl;
+          });
+        } finally {
+          URL.revokeObjectURL(imgUrl);
+        }
+      }
+
+      const data = ctx.getImageData(0, 0, size, size).data;
+      let opaque = 0;
+      let chromatic = 0;
+      let lightGray = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        const a = data[i + 3];
+        if (a < 128) continue;
+        opaque++;
+        const r = data[i], g = data[i + 1], b = data[i + 2];
+        const mx = r > g ? (r > b ? r : b) : (g > b ? g : b);
+        const mn = r < g ? (r < b ? r : b) : (g < b ? g : b);
+        if (mx - mn > 8) chromatic++;
+        else if ((r + g + b) >= 480) lightGray++;
+      }
+      if (opaque < size * size * 0.1) return { chromaticRatio: 0, lightGrayRatio: 1, isWatermark: true };
+      const chromaticRatio = chromatic / opaque;
+      const lightGrayRatio = lightGray / opaque;
+      return {
+        chromaticRatio: Number(chromaticRatio.toFixed(4)),
+        lightGrayRatio: Number(lightGrayRatio.toFixed(4)),
+        isWatermark: chromaticRatio < 0.005 && lightGrayRatio > 0.7
+      };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function showFallbackToast(forceShow) {
+    const el = rootEl && rootEl.querySelector('#hmap-fallback-toast');
+    if (!el) return;
+    try {
+      if (!forceShow && sessionStorage.getItem('hmap_v62_fb_toast') === '1') return;
+      sessionStorage.setItem('hmap_v62_fb_toast', '1');
+    } catch (e) {}
+    el.innerHTML =
+      '<span class="hmap-ft-dot" aria-hidden="true"></span>' +
+      '<span class="hmap-ft-txt">브라우저 보안 설정으로 Esri 도로 지도로 전환했어요</span>' +
+      '<button type="button" class="hmap-ft-act" id="hmap-ft-open">지도 변경</button>' +
+      '<button type="button" class="hmap-ft-x" id="hmap-ft-close" aria-label="닫기">×</button>';
+    el.style.display = 'inline-flex';
+    const openBtn = el.querySelector('#hmap-ft-open');
+    const closeBtn = el.querySelector('#hmap-ft-close');
+    const hide = () => { el.style.display = 'none'; clearTimeout(fallbackToastTimer); };
+    if (openBtn) openBtn.addEventListener('click', () => { hide(); toggleLayerPop(true); });
+    if (closeBtn) closeBtn.addEventListener('click', hide);
+    clearTimeout(fallbackToastTimer);
+    fallbackToastTimer = setTimeout(hide, 6000);
+    el.onmouseenter = () => clearTimeout(fallbackToastTimer);
+    el.onmouseleave = () => { clearTimeout(fallbackToastTimer); fallbackToastTimer = setTimeout(hide, 3000); };
+  }
+
+  function hideFallbackToast() {
+    const el = rootEl && rootEl.querySelector('#hmap-fallback-toast');
+    if (el) el.style.display = 'none';
+    clearTimeout(fallbackToastTimer);
+  }
+
+  function probeCartoKey(cartoKey, isManualRetry) {
+    if (!cartoKey) {
+      cartoProbeState = 'blocked';
+      updateDiag({ cartoProbeState: 'blocked', fallbackReason: 'NO_KEY', activeProvider: 'ESRI' });
+      return Promise.resolve('blocked');
+    }
+    const seq = ++cartoProbeSeq;
+    const t0 = Date.now();
+    const q = '?key=' + encodeURIComponent(cartoKey) + '&v=' + CARTO_TILE_BUST + '&r=' + cartoRetryEpoch;
+    // Two distinct Oahu z14 tiles (Waikiki coastline vs Diamond Head/East Honolulu)
+    const url1 = 'https://basemaps.cartocdn.com/rastertiles/voyager/14/1009/7200@2x.png' + q;
+    const url2 = 'https://basemaps.cartocdn.com/rastertiles/voyager/14/1010/7201@2x.png' + q;
+
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = setTimeout(() => { if (ctrl) { try { ctrl.abort(); } catch (e) {} } }, 2200);
+    const fetchOpts = {
+      mode: 'cors',
+      credentials: 'omit',
+      cache: 'no-store',
+      referrerPolicy: 'origin',
+      signal: ctrl ? ctrl.signal : undefined
+    };
+
+    return Promise.all([fetch(url1, fetchOpts), fetch(url2, fetchOpts)])
+      .then(async ([r1, r2]) => {
+        clearTimeout(timer);
+        if (seq !== cartoProbeSeq) return cartoProbeState;
+        if (!r1.ok || !r2.ok) {
           cartoProbeState = 'blocked';
-          if (tileProvider === 'auto' && !ui.satMode) {
+          updateDiag({
+            cartoProbeState: 'blocked',
+            activeProvider: ui.satMode ? 'SAT' : 'ESRI',
+            fallbackReason: 'HTTP_' + r1.status + '_' + r2.status,
+            probeStatus: r1.status,
+            latencyMs: Date.now() - t0,
+            retryEpoch: cartoRetryEpoch
+          });
+          if (!ui.satMode && (tileProvider === 'auto' || tileProvider === 'carto')) {
+            if (tileProvider === 'carto') tileProvider = 'auto';
             applyBaseTile();
-            showStatusPill('브라우저 Referer 제한 감지 → Esri 고화질 도로 지도로 자동 전환');
+            showFallbackToast(!!isManualRetry);
           }
-        } else {
-          cartoProbeState = 'ok';
+          return 'blocked';
         }
-      })
-      .catch(() => {
-        cartoProbeState = 'blocked';
-        if (tileProvider === 'auto' && !ui.satMode) {
+        const [b1, b2] = await Promise.all([r1.arrayBuffer(), r2.arrayBuffer()]);
+        if (seq !== cartoProbeSeq) return cartoProbeState;
+
+        const sizes = [b1.byteLength, b2.byteLength];
+        // Check 1: Identical byte size for 2 completely different geographic tiles => 100% watermark
+        let isWm = sizes[0] === sizes[1] || sizes[0] < 12000;
+        let reason = sizes[0] === sizes[1] ? 'WATERMARK_DUPLICATE_TILE' : (sizes[0] < 12000 ? 'WATERMARK_SMALL_TILE' : 'NONE');
+        let chromaInfo = null;
+
+        // Check 2: 64x64 Canvas chroma inspection (watermark is 100% monochrome gray/white)
+        if (!isWm) {
+          chromaInfo = await analyzeTileChroma(new Blob([b1], { type: 'image/png' }));
+          if (seq !== cartoProbeSeq) return cartoProbeState;
+          if (chromaInfo && chromaInfo.isWatermark) {
+            isWm = true;
+            reason = 'WATERMARK_MONOCHROME';
+          }
+        }
+
+        if (isWm) {
+          cartoProbeState = 'blocked';
+          updateDiag({
+            cartoProbeState: 'blocked',
+            activeProvider: ui.satMode ? 'SAT' : 'ESRI',
+            fallbackReason: reason,
+            probeStatus: r1.status,
+            tileSizes: sizes,
+            chromaticRatio: chromaInfo ? chromaInfo.chromaticRatio : 0,
+            latencyMs: Date.now() - t0,
+            retryEpoch: cartoRetryEpoch
+          });
+          if (!ui.satMode && (tileProvider === 'auto' || tileProvider === 'carto')) {
+            if (tileProvider === 'carto') tileProvider = 'auto';
+            applyBaseTile();
+            showFallbackToast(!!isManualRetry);
+          }
+          return 'blocked';
+        }
+
+        cartoProbeState = 'ok';
+        updateDiag({
+          cartoProbeState: 'ok',
+          activeProvider: ui.satMode ? 'SAT' : 'CARTO',
+          fallbackReason: 'NONE',
+          probeStatus: r1.status,
+          tileSizes: sizes,
+          chromaticRatio: chromaInfo ? chromaInfo.chromaticRatio : null,
+          latencyMs: Date.now() - t0,
+          retryEpoch: cartoRetryEpoch
+        });
+        hideFallbackToast();
+        if (!ui.satMode && (tileProvider === 'auto' || tileProvider === 'carto')) {
           applyBaseTile();
+          if (isManualRetry) showStatusPill('CARTO 고화질 지도로 전환했어요');
         }
+        return 'ok';
+      })
+      .catch((err) => {
+        clearTimeout(timer);
+        if (seq !== cartoProbeSeq) return cartoProbeState;
+        cartoProbeState = 'blocked';
+        const isAbort = err && err.name === 'AbortError';
+        updateDiag({
+          cartoProbeState: 'blocked',
+          activeProvider: ui.satMode ? 'SAT' : 'ESRI',
+          fallbackReason: isAbort ? 'TIMEOUT' : 'EDGE_BLOCKED_OR_CORS',
+          probeStatus: 0,
+          latencyMs: Date.now() - t0,
+          retryEpoch: cartoRetryEpoch
+        });
+        if (!ui.satMode && (tileProvider === 'auto' || tileProvider === 'carto')) {
+          if (tileProvider === 'carto') tileProvider = 'auto';
+          applyBaseTile();
+          showFallbackToast(!!isManualRetry);
+        }
+        return 'blocked';
       });
   }
 
@@ -125,6 +327,7 @@
     } catch (e) {}
     forceOsmFallback = false;
     tileProvider = 'auto';
+    cartoRetryEpoch++;
     cartoProbeState = 'pending';
     tileErrorTimes = [];
     hideOfflineUnderlay();
@@ -436,13 +639,18 @@
           '<div id="hmap-chips" class="hmap-chips"></div>' +
           '<div id="hmap-subbar" class="hmap-subbar" style="display:none;"></div>' +
           '<div id="hmap-status-pill" class="hmap-status-pill" style="display:none;"></div>' +
+          '<div id="hmap-fallback-toast" class="hmap-fallback-toast" style="display:none;" role="status" aria-live="polite"></div>' +
         '</div>' +
         '<div id="hmap-fab-right" class="hmap-fab-right">' +
-          '<button type="button" id="hmap-btn-zin" class="hmap-fab sm" aria-label="확대" title="확대">+</button>' +
-          '<button type="button" id="hmap-btn-zout" class="hmap-fab sm" aria-label="축소" title="축소">−</button>' +
-          '<button type="button" id="hmap-btn-gps" class="hmap-fab" aria-label="내 위치" title="내 위치">📍</button>' +
-          '<button type="button" id="hmap-btn-home" class="hmap-fab" aria-label="숙소 도보권" title="숙소 중심 · 도보 5·10·15분 링">🏠</button>' +
-          '<button type="button" id="hmap-btn-layer" class="hmap-fab" aria-label="레이어 및 설정" title="위성 · 선모드 · 오아후 전체">☰</button>' +
+          '<button type="button" id="hmap-btn-layer" class="hmap-fab" aria-label="레이어 및 설정" title="지도 스타일 · 권역 · 설정">☰</button>' +
+          '<div class="hmap-fab-grp">' +
+            '<button type="button" id="hmap-btn-gps" class="hmap-fab" aria-label="내 위치" title="내 위치">📍</button>' +
+            '<button type="button" id="hmap-btn-home" class="hmap-fab" aria-label="숙소 도보권" title="숙소 중심 · 도보 5·10·15분 링">🏠</button>' +
+          '</div>' +
+          '<div class="hmap-fab-grp">' +
+            '<button type="button" id="hmap-btn-zin" class="hmap-fab sm" aria-label="확대" title="확대">+</button>' +
+            '<button type="button" id="hmap-btn-zout" class="hmap-fab sm" aria-label="축소" title="축소">−</button>' +
+          '</div>' +
         '</div>' +
         '<div id="hmap-layer-pop" class="hmap-layer-pop" style="display:none;"></div>' +
         '<div id="hmap-bottom-dock" class="hmap-bottom-dock">' +
@@ -496,6 +704,25 @@
     offlineUnderlayVisible = false;
   }
 
+  function getCartoTileLayerClass(L) {
+    if (!cartoLayerClass) {
+      cartoLayerClass = L.TileLayer.extend({
+        createTile: function (coords, done) {
+          const tile = document.createElement('img');
+          L.DomEvent.on(tile, 'load', L.Util.bind(this._tileOnLoad, this, done, tile));
+          L.DomEvent.on(tile, 'error', L.Util.bind(this._tileOnError, this, done, tile));
+          // Must set referrerPolicy BEFORE src so Edge/Chrome/Safari always transmit origin Referer
+          tile.referrerPolicy = 'origin';
+          tile.alt = '';
+          tile.setAttribute('role', 'presentation');
+          tile.src = this.getTileUrl(coords);
+          return tile;
+        }
+      });
+    }
+    return cartoLayerClass;
+  }
+
   function applyBaseTile() {
     if (!map || !window.L) return;
     const L = window.L;
@@ -514,45 +741,61 @@
     const pane = map.getPane('tilePane');
     if (pane) pane.classList.remove('hmap-tile-dark-filter', 'hmap-tile-sun-filter');
 
+    const wrap = rootEl && rootEl.querySelector('.hmap-wrap');
+    if (wrap) wrap.classList.toggle('is-sat', !!ui.satMode);
+
     let url = '';
     const opts = {
       maxZoom: 18,
-      keepBuffer: 1,
+      keepBuffer: 2,
       updateWhenZooming: false,
-      updateWhenIdle: true
+      updateWhenIdle: window.innerWidth < 1024
     };
 
-    const useCarto = !ui.satMode && (
-      tileProvider === 'carto' ||
-      (tileProvider === 'auto' && cartoKey && isAllowedCartoHost && !forceOsmFallback && cartoProbeState !== 'blocked')
-    );
+    // 0-Second Watermark Guard: Only mount CARTO once pre-flight probe confirms 'ok'.
+    // While 'pending', mount crisp keyless Esri immediately and swap to CARTO seamlessly on 'ok'!
+    const canTryCarto = !ui.satMode && !!cartoKey && isAllowedCartoHost && !forceOsmFallback &&
+      (tileProvider === 'auto' || tileProvider === 'carto');
+    if (canTryCarto && cartoProbeState === 'pending') {
+      probeCartoKey(cartoKey, false);
+    }
+    const useCarto = canTryCarto && cartoProbeState === 'ok';
 
     if (ui.satMode) {
       url = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
       opts.maxNativeZoom = 18;
       opts.attribution = 'Source: Esri, Maxar';
+      updateDiag({ activeProvider: 'SAT' });
     } else if (useCarto) {
       const style = theme.darkMode ? 'dark_all' : 'rastertiles/voyager';
-      url = `https://basemaps.cartocdn.com/${style}/{z}/{x}/{y}@2x.png?key=${encodeURIComponent(cartoKey)}`;
+      url = 'https://basemaps.cartocdn.com/' + style + '/{z}/{x}/{y}@2x.png?key=' +
+        encodeURIComponent(cartoKey) + '&v=' + CARTO_TILE_BUST + '&r=' + cartoRetryEpoch;
       opts.maxNativeZoom = 19;
       opts.attribution = '© OSM, © CARTO';
-      if (cartoProbeState === 'pending') probeCartoKey(cartoKey);
+      updateDiag({ activeProvider: 'CARTO' });
     } else if (tileProvider === 'osm') {
       url = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
       opts.maxNativeZoom = 19;
       opts.attribution = '© OpenStreetMap';
       if (theme.darkMode && pane) pane.classList.add('hmap-tile-dark-filter');
+      updateDiag({ activeProvider: 'OSM' });
     } else {
-      // Keyless, Referer-independent crisp Esri World Street Map (works 100% on PC Edge/Chrome/iOS/Android!)
       url = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}';
       opts.maxNativeZoom = 18;
       opts.attribution = 'Tiles © Esri';
       if (theme.darkMode && pane) pane.classList.add('hmap-tile-dark-filter');
+      updateDiag({ activeProvider: 'ESRI' });
     }
 
     if (theme.sunMode && !ui.satMode && pane) pane.classList.add('hmap-tile-sun-filter');
 
-    baseTileLayer = L.tileLayer(url, opts);
+    if (useCarto) {
+      const CartoCls = getCartoTileLayerClass(L);
+      baseTileLayer = new CartoCls(url, opts);
+    } else {
+      baseTileLayer = L.tileLayer(url, opts);
+    }
+
     baseTileLayer.on('tileload', () => {
       if (offlineUnderlayVisible) hideOfflineUnderlay();
     });
@@ -563,9 +806,11 @@
       if (tileErrorTimes.length >= 6) {
         if (useCarto) {
           cartoProbeState = 'blocked';
+          tileProvider = 'auto';
           tileErrorTimes = [];
+          updateDiag({ cartoProbeState: 'blocked', activeProvider: 'ESRI', fallbackReason: 'RUNTIME_TILEERROR' });
           applyBaseTile();
-          showStatusPill('CARTO 타일 오류 → Esri 도로 지도로 자동 전환');
+          showFallbackToast(false);
         } else if (tileProvider !== 'osm' && !ui.satMode) {
           tileProvider = 'osm';
           tileErrorTimes = [];
@@ -578,9 +823,12 @@
       }
     });
     baseTileLayer.addTo(map);
+
     if (ui.satMode && cartoKey && isAllowedCartoHost && cartoProbeState === 'ok') {
-      satLabelLayer = L.tileLayer(
-        `https://basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}@2x.png?key=${encodeURIComponent(cartoKey)}`,
+      const CartoCls = getCartoTileLayerClass(L);
+      satLabelLayer = new CartoCls(
+        'https://basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}@2x.png?key=' +
+          encodeURIComponent(cartoKey) + '&v=' + CARTO_TILE_BUST + '&r=' + cartoRetryEpoch,
         { maxZoom: 18, maxNativeZoom: 19, keepBuffer: 1, updateWhenZooming: false, updateWhenIdle: true, opacity: 0.95 }
       );
       satLabelLayer.addTo(map);
@@ -1382,15 +1630,40 @@
 
     const theme = host.getTheme();
     const hasKey = !!getCartoKey();
+    const isCartoOn = !ui.satMode && ((tileProvider === 'carto' && cartoProbeState === 'ok') || (tileProvider === 'auto' && cartoProbeState === 'ok'));
+    const isEsriOn = !ui.satMode && (tileProvider === 'esri' || ((tileProvider === 'auto' || tileProvider === 'carto') && cartoProbeState !== 'ok'));
+    const isOsmOn = !ui.satMode && tileProvider === 'osm';
+    const isSatOn = !!ui.satMode;
+    const cartoBadge = cartoProbeState === 'blocked'
+      ? '<span class="hmap-tile-badge blocked">차단됨</span>'
+      : (cartoProbeState === 'pending' ? '<span class="hmap-tile-badge probing">확인중</span>' : '');
+
     pop.innerHTML =
-      '<div class="hmap-pop-title">지도 레이어 · 편의 설정</div>' +
+      '<div class="hmap-pop-title">지도 스타일</div>' +
+      '<div class="hmap-tile-grid">' +
+        '<button type="button" class="hmap-tile-card ' + (isCartoOn ? 'on' : '') + '" data-la="street">' +
+          '<div class="hmap-tile-swatch carto">' + cartoBadge + '</div>' +
+          '<div class="hmap-tile-name"><span>CARTO</span>' + (isCartoOn ? '<span class="hmap-tile-chk">✓</span>' : '') + '</div>' +
+        '</button>' +
+        '<button type="button" class="hmap-tile-card ' + (isEsriOn ? 'on' : '') + '" data-la="esri">' +
+          '<div class="hmap-tile-swatch esri"></div>' +
+          '<div class="hmap-tile-name"><span>Esri 도로</span>' + (isEsriOn ? '<span class="hmap-tile-chk">✓</span>' : '') + '</div>' +
+        '</button>' +
+        '<button type="button" class="hmap-tile-card ' + (isOsmOn ? 'on' : '') + '" data-la="osm">' +
+          '<div class="hmap-tile-swatch osm"></div>' +
+          '<div class="hmap-tile-name"><span>OSM 기본</span>' + (isOsmOn ? '<span class="hmap-tile-chk">✓</span>' : '') + '</div>' +
+        '</button>' +
+        '<button type="button" class="hmap-tile-card ' + (isSatOn ? 'on' : '') + '" data-la="sat">' +
+          '<div class="hmap-tile-swatch sat"></div>' +
+          '<div class="hmap-tile-name"><span>위성 지도</span>' + (isSatOn ? '<span class="hmap-tile-chk">✓</span>' : '') + '</div>' +
+        '</button>' +
+      '</div>' +
+      (cartoProbeState === 'blocked'
+        ? '<button type="button" class="hmap-retry-btn" id="hmap-carto-retry">🔄 CARTO 다시 시도 (캐시 우회)</button>'
+        : '') +
       '<div class="hmap-pop-grid">' +
-        `<button type="button" class="hmap-pop-btn ${(!ui.satMode && (tileProvider === 'carto' || (tileProvider === 'auto' && cartoProbeState !== 'blocked'))) ? 'on' : ''}" data-la="street">🗺️ CARTO</button>` +
-        `<button type="button" class="hmap-pop-btn ${(!ui.satMode && (tileProvider === 'esri' || (tileProvider === 'auto' && cartoProbeState === 'blocked'))) ? 'on' : ''}" data-la="esri">🗺️ Esri 도로</button>` +
-        `<button type="button" class="hmap-pop-btn ${(!ui.satMode && tileProvider === 'osm') ? 'on' : ''}" data-la="osm">🗺️ OSM 기본</button>` +
-        `<button type="button" class="hmap-pop-btn ${ui.satMode ? 'on' : ''}" data-la="sat">🛰️ 위성 지도</button>` +
-        `<button type="button" class="hmap-pop-btn ${theme.sunMode ? 'on' : ''}" data-la="sun">☀️ 야외 고대비</button>` +
-        `<button type="button" class="hmap-pop-btn ${ui.showWalkRings ? 'on' : ''}" data-la="rings">👶 도보 5·10·15분</button>` +
+        '<button type="button" class="hmap-pop-btn ' + (theme.sunMode ? 'on' : '') + '" data-la="sun">☀️ 야외 고대비</button>' +
+        '<button type="button" class="hmap-pop-btn ' + (ui.showWalkRings ? 'on' : '') + '" data-la="rings">👶 도보 5·10·15분</button>' +
         '<button type="button" class="hmap-pop-btn" data-la="hilton">🎓 학회장(힐튼)</button>' +
         '<button type="button" class="hmap-pop-btn" data-la="oahu">🏝️ 오아후 전체</button>' +
       '</div>' +
@@ -1404,32 +1677,76 @@
         '</div>' +
       '</div>' +
       '<div class="hmap-pop-carto">' +
-        `<div class="hmap-pop-sub">CARTO 고화질 키: <strong>${hasKey ? '적용됨 ✓' : '미등록'}</strong></div>` +
-        '<div class="hmap-pop-key-row">' +
-          `<input type="text" id="hmap-carto-inp" class="hmap-carto-inp" placeholder="CARTO API 키" value="${esc(getCartoKey())}">` +
-          '<button type="button" class="hmap-pop-save" id="hmap-carto-save">적용</button>' +
+        '<button type="button" class="hmap-pop-acc-btn" id="hmap-carto-acc">' +
+          '<span>🔑 CARTO 키·고급 설정 (' + (hasKey ? '등록됨' : '미등록') + ')</span>' +
+          '<span>' + (cartoKeyOpen ? '▴' : '▾') + '</span>' +
+        '</button>' +
+        '<div id="hmap-carto-body" style="display:' + (cartoKeyOpen ? 'block' : 'none') + ';">' +
+          '<div class="hmap-pop-tip">Edge에서 CARTO가 차단되면 주소창 자물쇠 → 추적 방지 끄기 후 다시 시도하세요.</div>' +
+          '<div class="hmap-pop-key-row">' +
+            '<input type="text" id="hmap-carto-inp" class="hmap-carto-inp" placeholder="CARTO API 키" value="' + esc(getCartoKey()) + '">' +
+            '<button type="button" class="hmap-pop-save" id="hmap-carto-save">적용</button>' +
+          '</div>' +
         '</div>' +
       '</div>';
 
     pop.style.display = 'block';
+    const retryBtn = pop.querySelector('#hmap-carto-retry');
+    if (retryBtn) {
+      retryBtn.addEventListener('click', () => {
+        retryBtn.disabled = true;
+        retryBtn.textContent = 'CARTO 연결 확인 중...';
+        cartoRetryEpoch++;
+        ui.satMode = false;
+        tileProvider = 'auto';
+        cartoProbeState = 'pending';
+        probeCartoKey(getCartoKey(), true).then((st) => {
+          if (st === 'ok') {
+            toggleLayerPop(false);
+          } else {
+            cartoKeyOpen = true;
+            toggleLayerPop(true, true);
+            showStatusPill('브라우저 차단 유지 · Esri 도로 지도 유지');
+          }
+        });
+      });
+    }
+
+    const accBtn = pop.querySelector('#hmap-carto-acc');
+    if (accBtn) {
+      accBtn.addEventListener('click', () => {
+        cartoKeyOpen = !cartoKeyOpen;
+        const body = pop.querySelector('#hmap-carto-body');
+        if (body) body.style.display = cartoKeyOpen ? 'block' : 'none';
+        accBtn.lastElementChild.textContent = cartoKeyOpen ? '▴' : '▾';
+      });
+    }
+
     pop.querySelectorAll('[data-la]').forEach((b) => {
       b.addEventListener('click', () => {
         const act = b.dataset.la;
-        if (act === 'street') { ui.satMode = false; tileProvider = 'carto'; cartoProbeState = 'pending'; forceOsmFallback = false; applyBaseTile(); }
+        if (act === 'street') {
+          if (cartoProbeState === 'blocked') {
+            cartoKeyOpen = true;
+            cartoRetryEpoch++;
+            ui.satMode = false;
+            tileProvider = 'auto';
+            cartoProbeState = 'pending';
+            showStatusPill('CARTO 연결 다시 확인 중...');
+            probeCartoKey(getCartoKey(), true).then((st) => {
+              if (st !== 'ok' && ui.layerMenuOpen) toggleLayerPop(true, true);
+            });
+            toggleLayerPop(true, true);
+            return;
+          }
+          ui.satMode = false;
+          tileProvider = 'carto';
+          forceOsmFallback = false;
+          applyBaseTile();
+        }
         else if (act === 'esri') { ui.satMode = false; tileProvider = 'esri'; applyBaseTile(); }
         else if (act === 'osm') { ui.satMode = false; tileProvider = 'osm'; applyBaseTile(); }
         else if (act === 'sat') { ui.satMode = true; applyBaseTile(); }
-        else if (act === 'clearTiles') {
-          if (window.caches) {
-            caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('aloha-map-tiles')).map((k) => caches.delete(k)))).finally(() => {
-              forceOsmFallback = false;
-              applyBaseTile();
-              host.showToast('지도 타일 캐시를 초기화하고 다시 불러왔어요');
-            });
-          } else {
-            applyBaseTile();
-          }
-        }
         else if (act === 'sun') { host.toggleSunMode(); applyBaseTile(); renderMarkers(); }
         else if (act === 'rings') {
           ui.showWalkRings = !ui.showWalkRings;
@@ -1461,7 +1778,7 @@
         const rv = REG_VIEWS[rb.dataset.reg];
         if (rv && map) {
           map.flyTo(rv.center, rv.zoom, { duration: 0.4 });
-          showStatusPill(`📍 ${rv.label} 권역으로 이동`);
+          showStatusPill('📍 ' + rv.label + ' 권역으로 이동');
         }
         toggleLayerPop(false);
       });
@@ -1471,7 +1788,7 @@
     if (saveBtn && inp) {
       saveBtn.addEventListener('click', () => {
         setCartoKey(inp.value);
-        host.showToast(inp.value.trim() ? 'CARTO 고화질 타일 키를 적용했어요' : '기본 지도로 전환했어요');
+        host.showToast(inp.value.trim() ? 'CARTO 고화질 타일 키를 적용하고 연결을 확인 중이에요' : '기본 지도로 전환했어요');
         toggleLayerPop(false);
       });
     }
@@ -1765,4 +2082,4 @@
     destroy
   });
 })();
-/* EOF: map-core.js | VER: v61 */
+/* EOF: map-core.js | VER: v62 */
