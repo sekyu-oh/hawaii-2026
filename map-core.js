@@ -1,4 +1,4 @@
-/* FILE: map-core.js | VER: v59 */
+/* FILE: map-core.js | VER: v60 */
 (function () {
   'use strict';
 
@@ -477,6 +477,7 @@
 
     const theme = host.getTheme();
     const cartoKey = getCartoKey();
+    const isAllowedCartoHost = !location.hostname || location.hostname === 'sekyu-oh.github.io';
     const pane = map.getPane('tilePane');
     if (pane) pane.classList.remove('hmap-tile-dark-filter', 'hmap-tile-sun-filter');
 
@@ -486,7 +487,6 @@
       keepBuffer: 1,
       updateWhenZooming: false,
       updateWhenIdle: true,
-      crossOrigin: true,
       referrerPolicy: 'strict-origin-when-cross-origin'
     };
 
@@ -494,10 +494,9 @@
       url = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
       opts.maxNativeZoom = 18;
       opts.attribution = 'Source: Esri, Maxar · Labels © CARTO';
-    } else if (cartoKey && !forceOsmFallback) {
+    } else if (cartoKey && isAllowedCartoHost && !forceOsmFallback) {
       const style = theme.darkMode ? 'dark_all' : 'rastertiles/voyager';
-      url = `https://{s}.basemaps.cartocdn.com/${style}/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(cartoKey)}`;
-      opts.subdomains = 'abcd';
+      url = `https://basemaps.cartocdn.com/${style}/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(cartoKey)}`;
       opts.maxNativeZoom = 19;
       opts.attribution = '© OSM, © CARTO';
     } else {
@@ -532,8 +531,8 @@
     baseTileLayer.addTo(map);
     if (ui.satMode && cartoKey && !forceOsmFallback) {
       satLabelLayer = L.tileLayer(
-        `https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(cartoKey)}`,
-        { subdomains: 'abcd', maxZoom: 18, maxNativeZoom: 19, keepBuffer: 1, updateWhenZooming: false, updateWhenIdle: true, crossOrigin: true, opacity: 0.95 }
+        `https://basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(cartoKey)}`,
+        { maxZoom: 18, maxNativeZoom: 19, keepBuffer: 1, updateWhenZooming: false, updateWhenIdle: true, opacity: 0.95 }
       );
       satLabelLayer.addTo(map);
     }
@@ -1716,4 +1715,4 @@
     destroy
   });
 })();
-/* EOF: map-core.js | VER: v59 */
+/* EOF: map-core.js | VER: v60 */
