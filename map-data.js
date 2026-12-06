@@ -2926,83 +2926,127 @@
 })();
 /* EOF: map-data.js | VER: v52 */
 
-
 /* === V65_MAP_COORDS_PATCH === */
 (function () {
   const M = window.HAWAII_MAP_DATA;
   if (!M || !M.places || !M.aliases) return;
   const newPlaces = {
     sunset_beach: {
-      id: 'sunset_beach', title: '선셋 비치 (Sunset Beach)', cat: 'explore', area: '노스쇼어·북부',
-      lat: 21.6780, lng: -158.0414, indoor: false, stroller: true, xmasOpen: true,
-      fee: '무료', park: '무료', wc: '공용 화장실', note: '12월 겨울 빅웨이브 관람 전용(입수 금지)'
+      name: '선셋 비치 (Sunset Beach)', cat: 'explore', area: '노스쇼어·북부',
+      lat: 21.6780, lng: -158.0414, precision: 'entrance',
+      tags: ['explore', 'beach', 'restroom', 'shower', 'xmas_open'],
+      restroomGrade: 'B', restroomNote: '공원 공용 화장실·야외 샤워', shower: true, shade: false,
+      parkingTier: 'free', fee: '무료',
+      tip: '12월 겨울 빅웨이브 관람 전용(입수 금지) · 노스쇼어 일몰 명소'
     },
     sharks_cove: {
-      id: 'sharks_cove', title: '샤크스 코브 (푸푸케아)', cat: 'explore', area: '노스쇼어·북부',
-      lat: 21.6517, lng: -158.0628, indoor: false, stroller: false, xmasOpen: true,
-      fee: '무료', park: '무료', wc: '푸푸케아 공용/푸드랜드', note: '12월 입수 금지 · 푸드트럭·푸드랜드 보급 거점'
+      name: '샤크스 코브 (푸푸케아)', cat: 'explore', area: '노스쇼어·북부',
+      lat: 21.6517, lng: -158.0628, precision: 'entrance',
+      tags: ['explore', 'beach', 'restroom', 'shower', 'xmas_open'],
+      restroomGrade: 'A', restroomNote: '길 건너 푸드랜드 푸푸케아 A급 화장실 + 공용 화장실', shower: true, shade: false,
+      parkingTier: 'free', fee: '무료',
+      tip: '12월 파도·용암바위 입수 금지 · 푸드랜드 보급 + 푸드트럭 점심 거점'
+    },
+    waimea_bay_beach: {
+      name: '와이메아 베이 (Waimea Bay)', cat: 'explore', area: '노스쇼어·북부',
+      lat: 21.6416, lng: -158.0638, precision: 'entrance',
+      tags: ['explore', 'beach', 'restroom', 'shower', 'xmas_open'],
+      restroomGrade: 'B', restroomNote: '비치 파크 공용 화장실·야외 샤워', shower: true, shade: false,
+      parkingTier: 'free', fee: '무료 (44면 소규모)',
+      tip: '12월 9m+ 겨울 빅웨이브 입수 절대 금지 · 백사장 위쪽 안전선 뒤 관람'
     },
     hawaiian_railway: {
-      id: 'hawaiian_railway', title: '하와이안 철도 협회 에와 역사 관광열차 (Hawaiian Railway Society)', cat: 'explore', area: '중부·서부',
-      lat: 21.3396, lng: -158.0375, indoor: false, stroller: true, xmasOpen: false,
-      fee: '$20(만2세미만 무료)', park: '무료', wc: '역 화장실(열차 내 없음)', note: '수·토·일 운행 · 100년 협궤 기차 2시간'
+      name: '하와이안 철도 협회 에와 역사 관광열차 (Hawaiian Railway Society)', cat: 'explore', area: '중부·서부',
+      lat: 21.3396, lng: -158.0375, precision: 'entrance',
+      tags: ['explore', 'stroller', 'restroom', 'parking'],
+      restroomGrade: 'B', restroomNote: '역 화장실(열차 내 화장실 없음, 탑승 전 필수 이용)', shower: false, shade: true,
+      parkingTier: 'free', fee: '$20(만 2세 미만 무릎 무료)',
+      tip: '수·토·일 운행 · 100년 협궤 기차 2시간 + 무료 장난감 기차 박물관'
     },
     keiki_kingdom: {
-      id: 'keiki_kingdom', title: '케이키 킹덤 호놀룰루 (Keiki Kingdom · 최대 실내 키즈카페)', cat: 'explore', area: '와이키키·시내',
-      lat: 21.2981, lng: -157.8387, indoor: true, stroller: true, xmasOpen: false,
-      fee: '2시간 $22 / 보호자 $5', park: '무료', wc: 'A급 실내 화장실', note: '우천·더위 대피 1순위 · 만2세 영유아 분리 구역'
+      name: '케이키 킹덤 호놀룰루 (Keiki Kingdom · 최대 실내 키즈카페)', cat: 'explore', area: '와이키키·시내',
+      lat: 21.2981, lng: -157.8387, precision: 'entrance',
+      tags: ['explore', 'indoor', 'stroller', 'restroom', 'parking'],
+      restroomGrade: 'A', restroomNote: 'A급 실내 키즈카페 화장실', shower: false, shade: true,
+      parkingTier: 'free', fee: '2시간 $22 / 보호자 $5 / 양말 $3',
+      tip: '우천·더위 대피 1순위 · 만 2세 영유아 분리 구역 완비 · 무료 주차'
     },
     aloha_swap_meet: {
-      id: 'aloha_swap_meet', title: '알로하 스타디움 스왑밋 & 마켓플레이스 (오아후 최대 노천 마켓)', cat: 'explore', area: '중부·서부',
-      lat: 21.3729, lng: -157.9299, indoor: false, stroller: true, xmasOpen: false,
-      fee: '$2(11세이하 무료)', park: '무료', wc: '공용 화장실', note: '수·토·일 오전 추천 · 하와이 아동복·기념품 반값'
+      name: '알로하 스타디움 스왑밋 & 마켓플레이스 (오아후 최대 노천 마켓)', cat: 'explore', area: '중부·서부',
+      lat: 21.3729, lng: -157.9299, precision: 'entrance',
+      tags: ['explore', 'stroller', 'restroom', 'parking'],
+      restroomGrade: 'B', restroomNote: '스타디움 공용 화장실', shower: false, shade: false,
+      parkingTier: 'free', fee: '$2 (11세 이하 무료)',
+      tip: '수·토·일 오전 08:30–10:30 추천 · 하와이 아동복·기념품 와이키키 반값'
     },
     koko_crater_garden: {
-      id: 'koko_crater_garden', title: '코코 크레이터 식물원 (Koko Crater · 무료 사막·선인장 분화구)', cat: 'explore', area: '동부·카일루아',
-      lat: 21.2879, lng: -157.6819, indoor: false, stroller: false, xmasOpen: false,
-      fee: '무료', park: '무료', wc: '간이 화장실', note: '평탄한 분화구 선인장·바오밥 숲 왕복 30–40분'
+      name: '코코 크레이터 식물원 (Koko Crater · 무료 사막·선인장 분화구)', cat: 'explore', area: '동부·카일루아',
+      lat: 21.2879, lng: -157.6819, precision: 'entrance',
+      tags: ['explore', 'parking'],
+      restroomGrade: 'C', restroomNote: '입구 간이 화장실(매점·식수대 없음)', shower: false, shade: false,
+      parkingTier: 'free', fee: '무료',
+      tip: '평탄한 분화구 선인장·바오밥 숲 왕복 30–40분 산책 추천'
     },
     kuhio_hula_mound: {
-      id: 'kuhio_hula_mound', title: '쿠히오 비치 훌라 마운드 무료 석양 훌라 (도보 6분)', cat: 'momKids', area: '와이키키·시내',
-      lat: 21.2756, lng: -157.8247, indoor: false, stroller: true, xmasOpen: true,
-      fee: '무료', park: '도보 6분', wc: '쿠히오 비치 화장실', note: '매주 토 18:30–19:30 정통 무료 훌라'
+      name: '쿠히오 비치 훌라 마운드 무료 석양 훌라 (도보 6분)', cat: 'momKids', area: '와이키키·시내',
+      lat: 21.2756, lng: -157.8247, precision: 'entrance',
+      tags: ['momKids', 'stroller', 'xmas_open'],
+      restroomGrade: 'B', restroomNote: '쿠히오 비치 공용 화장실', shower: true, shade: false,
+      parkingTier: 'walk', fee: '무료',
+      tip: '매주 토요일 18:30–19:30 정통 무료 훌라 (여행 중 12/19, 12/26)'
     },
     waikiki_market: {
-      id: 'waikiki_market', title: '와이키키 마켓 (Waikiki Market · 도보 8분 로컬 대형 마트)', cat: 'mart', area: '와이키키·시내',
-      lat: 21.2797, lng: -157.8260, indoor: true, stroller: true, xmasOpen: true,
-      fee: '무료', park: '도보 8분', wc: 'A급 매장 화장실', note: '매일 06–22시 · 포케·완성 유부초밥·과일·장보기'
+      name: '와이키키 마켓 (Waikiki Market · 도보 8분 로컬 대형 마트)', cat: 'mart', area: '와이키키·시내',
+      lat: 21.2797, lng: -157.8260, precision: 'entrance',
+      tags: ['mart', 'momKids', 'indoor', 'stroller', 'restroom', 'xmas_open'],
+      restroomGrade: 'A', restroomNote: '2층 매장 깔끔한 화장실', shower: false, shade: true,
+      parkingTier: 'walk', fee: '무료 입장 (주차 2시간 $4)',
+      tip: '매일 06–22시 · 포케·완성 유부초밥·로스트 치킨·과일 도보 8분 해결'
     },
     moana_surfrider: {
-      id: 'moana_surfrider', title: '모아나 서프라이더 반얀트리 코트야드 & 12월 진저브레드 로비', cat: 'momKids', area: '와이키키·시내',
-      lat: 21.2770, lng: -157.8267, indoor: true, stroller: true, xmasOpen: true,
-      fee: '무료 관람', park: '도보 10분', wc: 'A급 호텔 로비 화장실', note: '12월 진저브레드 하우스·트리·반얀트리 그늘'
+      name: '모아나 서프라이더 반얀트리 코트야드 & 12월 진저브레드 로비', cat: 'momKids', area: '와이키키·시내',
+      lat: 21.2770, lng: -157.8267, precision: 'entrance',
+      tags: ['momKids', 'indoor', 'stroller', 'restroom', 'xmas_open'],
+      restroomGrade: 'A', restroomNote: '호텔 로비 A급 화장실', shower: false, shade: true,
+      parkingTier: 'walk', fee: '무료 관람',
+      tip: '12월 한정 대형 트리·진저브레드 하우스·120년 반얀트리 그늘·흔들의자'
     },
     moolelo_xmas: {
-      id: 'moolelo_xmas', title: '모올렐로 스튜디오 크리스마스 스펙태큘러 (무료 인공눈·라이트 쇼)', cat: 'event', area: '와이키키·시내',
-      lat: 21.2858, lng: -157.8047, indoor: false, stroller: true, xmasOpen: false,
-      fee: '야외 쇼 무료', park: '캠퍼스·인근', wc: '캠퍼스 화장실', note: '12/20(일) 19:15 인공눈 6분 쇼 추천'
+      name: '모올렐로 스튜디오 크리스마스 스펙태큘러 (무료 인공눈·라이트 쇼)', cat: 'event', area: '와이키키·시내',
+      lat: 21.2858, lng: -157.8047, precision: 'entrance',
+      tags: ['event', 'stroller', 'restroom'],
+      restroomGrade: 'B', restroomNote: '캠퍼스 화장실', shower: false, shade: false,
+      parkingTier: 'free', fee: '야외 쇼·원더랜드 무료',
+      tip: '12/20(일) 19:15 인공눈 6분 쇼 추천 · 와이키키에서 차로 10분'
     },
     ward_village_park: {
-      id: 'ward_village_park', title: '워드 빌리지 알로하 프라이데이 홀리데이 뮤직 & 데코 (12/18 금)', cat: 'event', area: '와이키키·시내',
-      lat: 21.2923, lng: -157.8548, indoor: false, stroller: true, xmasOpen: true,
-      fee: '무료', park: '워드 빌리지 무료', wc: '인근 상가 화장실', note: '12/18(금) 17–19시 라이브+잔디 놀이터'
+      name: '워드 빌리지 알로하 프라이데이 홀리데이 뮤직 & 데코 (12/18 금)', cat: 'event', area: '와이키키·시내',
+      lat: 21.2923, lng: -157.8548, precision: 'entrance',
+      tags: ['event', 'stroller', 'restroom', 'parking', 'xmas_open'],
+      restroomGrade: 'A', restroomNote: '인근 워드 빌리지·홀푸즈 A급 화장실', shower: false, shade: true,
+      parkingTier: 'free', fee: '무료',
+      tip: '12/18(금) 17–19시 무료 라이브 + 인조잔디 클라이밍 놀이터'
     }
   };
-  Object.keys(newPlaces).forEach((k) => {
-    if (!M.places[k]) M.places[k] = newPlaces[k];
-  });
+  Object.keys(newPlaces).forEach((k) => { M.places[k] = newPlaces[k]; });
+
   const newAliases = {
+    '와이키키·쿠히오 비치': 'mk_kuhio_beach',
+    '듀크 카하나모쿠 라군': 'mk_hilton_lagoon',
+    '알라모아나 & 매직 아일랜드': 'mk_alamoana_magic',
+    '카이마나 / 산스 수시 비치': 'mk_sans_souci',
+    '하나우마 베이': 'fc_hanauma_bay',
+    '카일루아 비치 파크': 'fc_kailua_beach',
+    '라니카이 비치': 'fc_lanikai_beach',
+    '와이마날로 비치 파크': 'fc_waimanalo_beach',
+    '샌디 비치': 'fc_halona_sandy',
+    '코올리나 라군 (4개)': 'fc_koolina',
+    '라니아케아 거북이 비치': 'fc_laniakea_turtle',
+    '와이메아 베이': 'waimea_bay_beach',
     '선셋 비치': 'sunset_beach',
     '샤크스 코브 (푸푸케아)': 'sharks_cove',
-    '와이키키·쿠히오 비치': 'kuhio_beach',
-    '알라모아나 & 매직 아일랜드': 'alamoana_magic',
-    '카이마나 / 산스 수시 비치': 'kaimana_beach',
-    '코올리나 라군 (4개)': 'koolina',
-    '라니아케아 거북이 비치': 'laniakea',
-    '와이메아 베이': 'waimea_valley',
-    '샌디 비치': 'east_72_lookout',
-    '로열 하와이안 센터 무료 산타 포토 & 홀리데이 쇼 (12/16 · 12/19)': 'royal_hawaiian_center',
-    '와이키키 비치 워크 홀리데이 멜레 2026 (12/19–25 매일 횃불 훌라)': 'waikiki_beach_walk',
+    '로열 하와이안 센터 무료 산타 포토 & 홀리데이 쇼 (12/16 · 12/19)': 'mk_royal_hawaiian',
+    '와이키키 비치 워크 홀리데이 멜레 2026 (12/19–25 매일 횃불 훌라)': 'mk_waikiki_beach_walk',
     '모올렐로 스튜디오 크리스마스 스펙태큘러 (무료 인공눈·라이트 쇼)': 'moolelo_xmas',
     '워드 빌리지 알로하 프라이데이 홀리데이 뮤직 & 데코 (12/18 금)': 'ward_village_park',
     '하와이안 철도 협회 에와 역사 관광열차 (Hawaiian Railway Society)': 'hawaiian_railway',
@@ -3013,7 +3057,5 @@
     '와이키키 마켓 (Waikiki Market · 도보 8분 로컬 대형 마트)': 'waikiki_market',
     '모아나 서프라이더 반얀트리 코트야드 & 12월 진저브레드 로비': 'moana_surfrider'
   };
-  Object.keys(newAliases).forEach((a) => {
-    if (!M.aliases[a]) M.aliases[a] = newAliases[a];
-  });
+  Object.keys(newAliases).forEach((a) => { M.aliases[a] = newAliases[a]; });
 })();
