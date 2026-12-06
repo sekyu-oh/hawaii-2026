@@ -6,7 +6,7 @@
   // 2026-09-25부터 CARTO 무료 타일은 Referer 제한 API 키가 필요합니다.
   // 키를 아래에 입력하거나, 지도 탭 우측 [레이어 → CARTO 키 설정]에서 바로 등록할 수 있습니다.
   // 키가 비어 있으면 자동으로 무키 OSM + Esri 위성 + 오프라인 오아후 벡터 언더레이로 즉시 작동합니다.
-  const DEFAULT_CARTO_KEY = '';
+  const DEFAULT_CARTO_KEY = 'cb1_5lqc_1_b1c8abcda0e967a920c481a3';
   const CARTO_KEY_STORAGE = 'hawaii_map_carto_key';
 
   const LEAFLET_VER = '1.9.4';
