@@ -1,4 +1,4 @@
-/* FILE: map-core.js | VER: v63 */
+/* FILE: map-core.js | VER: v64 */
 (function () {
   'use strict';
 
@@ -67,7 +67,7 @@
   function updateDiag(patch) {
     try {
       window.__MAP_DIAG__ = Object.assign(window.__MAP_DIAG__ || {
-        version: 'v63',
+        version: 'v64',
         activeProvider: 'INIT',
         cartoProbeState: 'pending',
         fallbackReason: 'NONE',
@@ -79,7 +79,7 @@
       }, patch);
     } catch (e) {}
   }
-  updateDiag({ version: 'v63' });
+  updateDiag({ version: 'v64' });
   let offlineUnderlayVisible = false;
   let mapHistPushed = false;
 
@@ -928,9 +928,67 @@
     }
   }
 
+  function getFitOpts(pad) {
+    const isPc = document.body.classList.contains('pc-mode') && window.innerWidth >= 1024;
+    if (isPc) {
+      return { paddingTopLeft: [420, pad], paddingBottomRight: [68, pad] };
+    }
+    return { padding: [pad, pad] };
+  }
+
+  function enableMouseDragScroll(el) {
+    if (!el || el.dataset.dragScrollBound) return;
+    el.dataset.dragScrollBound = '1';
+    let isDown = false;
+    let startX = 0;
+    let startScroll = 0;
+    let moved = false;
+
+    el.addEventListener('mousedown', (e) => {
+      if (e.button !== 0) return;
+      isDown = true;
+      moved = false;
+      startX = e.pageX;
+      startScroll = el.scrollLeft;
+      el.classList.add('is-dragging');
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      const dx = e.pageX - startX;
+      if (Math.abs(dx) > 4) moved = true;
+      if (moved) {
+        e.preventDefault();
+        el.scrollLeft = startScroll - dx;
+      }
+    });
+    window.addEventListener('mouseup', () => {
+      if (!isDown) return;
+      isDown = false;
+      el.classList.remove('is-dragging');
+      if (moved) {
+        el.dataset.suppressClickUntil = String(Date.now() + 120);
+      }
+    });
+    el.addEventListener('click', (e) => {
+      const until = Number(el.dataset.suppressClickUntil || 0);
+      if (Date.now() < until) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+    el.addEventListener('wheel', (e) => {
+      if (el.scrollWidth > el.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        el.scrollLeft += e.deltaY;
+      }
+    }, { passive: false });
+  }
+
   function renderSubbar() {
     const subEl = rootEl && rootEl.querySelector('#hmap-subbar');
     if (!subEl) return;
+    enableMouseDragScroll(subEl);
+    const prevSubScroll = subEl.scrollLeft;
 
     if (ui.filter === 'drive') {
       const routes = mapData.driveRoutes || [];
@@ -940,6 +998,7 @@
         routes.map((rt) =>
           `<button type="button" class="hmap-sub-btn ${ui.activeDriveId === rt.id ? 'active' : ''}" data-drv="${esc(rt.id)}">${esc(rt.name)}</button>`
         ).join('');
+      subEl.scrollLeft = prevSubScroll;
       const exBtn = subEl.querySelector('#hmap-drv-extras');
       if (exBtn) {
         exBtn.addEventListener('click', () => {
@@ -958,7 +1017,7 @@
           renderMarkers();
           const rt = getActiveDriveRoute();
           if (rt && map && window.L) {
-            map.fitBounds(window.L.latLngBounds(rt.coords), { padding: [55, 55] });
+            map.fitBounds(window.L.latLngBounds(rt.coords), getFitOpts(55));
             openDriveSummaryCard(rt);
           }
         });
@@ -969,6 +1028,7 @@
       subEl.innerHTML = days.map((d, i) =>
         `<button type="button" class="hmap-sub-btn ${ui.activeDayDate === d.date ? 'active' : ''}" data-day="${esc(d.date)}">D${i + 1} ${esc(d.date)}</button>`
       ).join('');
+      subEl.scrollLeft = prevSubScroll;
       subEl.querySelectorAll('[data-day]').forEach((b) => {
         b.addEventListener('click', () => {
           ui.activeDayDate = b.dataset.day;
@@ -979,7 +1039,7 @@
           if (stops.length && map && window.L) {
             const pts = stops.map((s) => [s.rec.lat, s.rec.lng]);
             if (pts.length === 1) map.flyTo(pts[0], 14, { duration: 0.35 });
-            else map.fitBounds(window.L.latLngBounds(pts), { padding: [65, 65] });
+            else map.fitBounds(window.L.latLngBounds(pts), getFitOpts(65));
           }
           openDayListCard(ui.activeDayDate);
         });
@@ -996,6 +1056,7 @@
   function renderChips() {
     const el = rootEl && rootEl.querySelector('#hmap-chips');
     if (!el) return;
+    enableMouseDragScroll(el);
     const prevScroll = el.scrollLeft;
 
     el.innerHTML = QUICK_FILTERS.map((f) => {
@@ -1025,7 +1086,7 @@
         if (ui.filter === 'drive') {
           const rt = getActiveDriveRoute();
           if (rt && map && window.L) {
-            map.fitBounds(window.L.latLngBounds(rt.coords), { padding: [55, 55] });
+            map.fitBounds(window.L.latLngBounds(rt.coords), getFitOpts(55));
             openDriveSummaryCard(rt);
           }
         } else if (ui.filter === 'schedule') {
@@ -1033,7 +1094,7 @@
           if (stops.length && map && window.L) {
             const pts = stops.map((s) => [s.rec.lat, s.rec.lng]);
             if (pts.length === 1) map.flyTo(pts[0], 14, { duration: 0.35 });
-            else map.fitBounds(window.L.latLngBounds(pts), { padding: [65, 65] });
+            else map.fitBounds(window.L.latLngBounds(pts), getFitOpts(65));
           }
           openDayListCard(ui.activeDayDate);
         } else if (ui.filter === 'fav') {
@@ -1041,7 +1102,7 @@
           if (favs.length && map && window.L) {
             const pts = favs.map((r) => [r.lat, r.lng]);
             if (pts.length === 1) map.flyTo(pts[0], 15, { duration: 0.35 });
-            else map.fitBounds(window.L.latLngBounds(pts), { padding: [60, 60] });
+            else map.fitBounds(window.L.latLngBounds(pts), getFitOpts(60));
             showStatusPill(`⭐ 찜한 곳 ${favs.length}곳을 한 화면에 표시`);
           }
           if (ui.sheetMode === 'drive') closeCard();
@@ -1991,7 +2052,8 @@
         zoom: 14,
         minZoom: 9,
         maxZoom: 18,
-        maxBounds: [[bb.minLat - 0.15, bb.minLng - 0.15], [bb.maxLat + 0.15, bb.maxLng + 0.15]],
+        maxBounds: [[bb.minLat - 2.2, bb.minLng - 3.0], [bb.maxLat + 2.2, bb.maxLng + 3.0]],
+        maxBoundsViscosity: 0.4,
         zoomControl: false,
         preferCanvas: true
       });
@@ -2095,4 +2157,4 @@
     destroy
   });
 })();
-/* EOF: map-core.js | VER: v63 */
+/* EOF: map-core.js | VER: v64 */
