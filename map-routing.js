@@ -1,5 +1,5 @@
 /**
- * Hawaii 2026 PWA — map-routing.js (VER: v77 · Aloha Map v2 대개편)
+ * Hawaii 2026 PWA — map-routing.js (VER: v78 · Aloha Map v2 대개편)
  * Zero-Build Vanilla ES6+ / Leaflet 1.9.4 / Offline-First
  *
  * 10대 전문 패널 개편 마스터 플랜 통합 구현:
@@ -16,8 +16,8 @@
 (function (global) {
   'use strict';
 
-  const VER = 'v77';
-  const CACHE_PREFIX = 'hawaii_road_v77_';
+  const VER = 'v78';
+  const CACHE_PREFIX = 'hawaii_road_v78_';
   const COURSE_STORAGE_KEY = 'aloha2026_courses_v75';
   const CACHE_MAX = 80;
   const OSRM_BASE = 'https://router.project-osrm.org/route/v1';
@@ -157,7 +157,7 @@
   let _routeRenderer = null;
   let _overlayGroup = null;
   let _ghostGroup = null;
-  const HOOKED = '__alohaV77Hooked';
+  const HOOKED = '__alohaV78Hooked';
 
   function ensureRoutePanes(map) {
     if (!map || typeof map.getPane !== 'function') return;
@@ -190,7 +190,7 @@
         }
       }
     });
-    // 상단 미니멀 v77 컨텍스트/모드 툴바 1회 마운트
+    // 상단 미니멀 v78 컨텍스트/모드 툴바 1회 마운트
     setTimeout(mountUnifiedTopBar, 200);
   }
 
@@ -235,7 +235,7 @@
       const poly = origPoly.call(this, latlngs, options);
       try {
         const opts = options || {};
-        if (!opts._v77Own && Array.isArray(latlngs) && latlngs.length >= 2 && latlngs.length <= 25) {
+        if (!opts._v78Own && Array.isArray(latlngs) && latlngs.length >= 2 && latlngs.length <= 25) {
           const stops = latlngs.map((pt) => {
             if (Array.isArray(pt)) return { lat: Number(pt[0]), lng: Number(pt[1]) };
             if (pt && typeof pt.lat === 'number') return { lat: pt.lat, lng: pt.lng };
@@ -310,7 +310,7 @@
   })();
 
   /* -----------------------------------------------------------------------
-   * 3. v77 디자인 시스템 CSS (3축 컬러 · 3테마 · 3단 시트 · 360px 제로 오버플로우)
+   * 3. v78 디자인 시스템 CSS (3축 컬러 · 3테마 · 3단 시트 · 360px 제로 오버플로우)
    * ----------------------------------------------------------------------- */
   function injectStyles() {
     const old = document.getElementById('hmap-v72-style');
@@ -338,8 +338,8 @@
 
       .hmap-v76-top-hidden, .hmap-v75-hidden { display: none !important; }
 
-      /* 상단 v77 듀얼 컨텍스트 + 원탭 퀵 허브 바 */
-      #aloha-v77-hub {
+      /* 상단 v78 듀얼 컨텍스트 + 원탭 퀵 허브 바 */
+      #aloha-__KEEP_V78_DASH__hub {
         position: fixed; left: 10px; right: 10px; top: 62px; z-index: 460;
         display: flex; align-items: center; justify-content: space-between; gap: 5px;
         padding: 5px 7px; border-radius: 14px;
@@ -348,25 +348,25 @@
         max-width: 520px; margin: 0 auto; box-sizing: border-box;
       }
       @media (min-width: 900px) {
-        #aloha-v77-hub { left: 432px; right: auto; width: 460px; margin: 0; }
+        #aloha-__KEEP_V78_DASH__hub { left: 432px; right: auto; width: 460px; margin: 0; }
       }
-      .v77-hub-seg { display: flex; gap: 3px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
-      .v77-hub-seg::-webkit-scrollbar { display: none; }
-      .v77-hub-btn {
+      .__KEEP_V78_DASH__hub-seg { display: flex; gap: 3px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+      .__KEEP_V78_DASH__hub-seg::-webkit-scrollbar { display: none; }
+      .__KEEP_V78_DASH__hub-btn {
         flex: 0 0 auto; height: 30px; padding: 0 9px; border-radius: 999px;
         border: var(--mr-bw) solid transparent; background: transparent; color: var(--mr-muted);
         font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
       }
-      .v77-hub-btn.active { background: var(--mr-accent); color: #ffffff; }
-      .v77-ctx-btn {
+      .__KEEP_V78_DASH__hub-btn.active { background: var(--mr-accent); color: #ffffff; }
+      .__KEEP_V78_DASH__ctx-btn {
         flex: 0 0 auto; height: 30px; padding: 0 9px; border-radius: 999px;
         border: var(--mr-bw) solid var(--mr-border); background: var(--mr-subtle); color: var(--mr-text);
         font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap;
       }
-      .v77-ctx-btn.field { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+      .__KEEP_V78_DASH__ctx-btn.field { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
 
       /* 플로팅 허브 드로어 (드라이브 프리셋 / 내 동선 / 현지 3초 퀵바) */
-      #aloha-v77-drawer {
+      #aloha-__KEEP_V78_DASH__drawer {
         position: fixed; left: 10px; right: 10px; top: 108px; z-index: 459;
         max-width: 520px; margin: 0 auto; padding: 10px; border-radius: 16px;
         background: var(--mr-surface); border: var(--mr-bw) solid var(--mr-border);
@@ -375,16 +375,16 @@
         display: none; flex-direction: column; gap: 7px; color: var(--mr-text);
       }
       @media (min-width: 900px) {
-        #aloha-v77-drawer { left: 432px; right: auto; width: 460px; margin: 0; }
+        #aloha-__KEEP_V78_DASH__drawer { left: 432px; right: auto; width: 460px; margin: 0; }
       }
-      #aloha-v77-drawer.open { display: flex; }
-      .v77-preset-item {
+      #aloha-__KEEP_V78_DASH__drawer.open { display: flex; }
+      .__KEEP_V78_DASH__preset-item {
         display: flex; align-items: center; justify-content: space-between; gap: 8px;
         padding: 9px 10px; border-radius: 12px; border: var(--mr-bw) solid var(--mr-border);
         background: var(--mr-subtle); cursor: pointer; text-align: left; color: var(--mr-text);
       }
-      .v77-preset-t { font-size: 12.5px; font-weight: 800; }
-      .v77-preset-s { font-size: 11px; color: var(--mr-muted); margin-top: 2px; }
+      .__KEEP_V78_DASH__preset-t { font-size: 12.5px; font-weight: 800; }
+      .__KEEP_V78_DASH__preset-s { font-size: 11px; color: var(--mr-muted); margin-top: 2px; }
 
       /* 3단 바텀시트 (Peek 72px ↔ Half 46dvh ↔ Full 78dvh) */
       .hmap-v75-sheet-planner {
@@ -445,6 +445,9 @@
       .mr-strip-wrap { display: flex; align-items: center; gap: 4px; width: 100%; min-width: 0; background: var(--mr-subtle); border: var(--mr-bw) solid var(--mr-border); border-radius: 10px; padding: 4px 5px; }
       .mr-strip-track { display: flex; align-items: center; gap: 3px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; touch-action: pan-x; }
       .mr-strip-track::-webkit-scrollbar { display: none; }
+      .mr-strip-track, .mr-chips, .mr-cards, .__KEEP_V78_DASH__hub-seg { cursor: grab; user-select: none; -webkit-user-select: none; }
+      .mr-strip-track.is-dragging, .mr-chips.is-dragging, .mr-cards.is-dragging, .__KEEP_V78_DASH__hub-seg.is-dragging { cursor: grabbing !important; scroll-snap-type: none !important; }
+      .mr-strip-track.is-dragging *, .mr-chips.is-dragging *, .mr-cards.is-dragging *, .__KEEP_V78_DASH__hub-seg.is-dragging * { cursor: grabbing !important; }
       .mr-stop-chip { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px; height: 25px; padding: 0 7px; border-radius: 999px; background: var(--mr-surface); border: var(--mr-bw) solid var(--mr-border); font-size: 11px; font-weight: 700; color: var(--mr-text); white-space: nowrap; }
       .mr-stop-chip.home { background: #0f172a; color: #fff; border-color: #0f172a; }
       .mr-stop-chip.ghost { border: 1.5px dashed #ea580c; background: #fff7ed; color: #c2410c; }
@@ -525,17 +528,17 @@
   }
 
   /* -----------------------------------------------------------------------
-   * 4. 상단 통합 v77 허브 바 (탐색 · 드라이브 · 내 동선 · 🇰🇷계획/🌺현지 토글)
+   * 4. 상단 통합 v78 허브 바 (탐색 · 드라이브 · 내 동선 · 🇰🇷계획/🌺현지 토글)
    * ----------------------------------------------------------------------- */
   function mountUnifiedTopBar() {
     if (typeof document === 'undefined' || !document.body) return;
     injectStyles();
-    if (document.getElementById('aloha-v77-hub')) return;
+    if (document.getElementById('aloha-__KEEP_V78_DASH__hub')) return;
 
     const hub = document.createElement('div');
-    hub.id = 'aloha-v77-hub';
+    hub.id = 'aloha-__KEEP_V78_DASH__hub';
     const drawer = document.createElement('div');
-    drawer.id = 'aloha-v77-drawer';
+    drawer.id = 'aloha-__KEEP_V78_DASH__drawer';
     document.body.appendChild(hub);
     document.body.appendChild(drawer);
 
@@ -551,13 +554,13 @@
       const isField = MapState.contextMode === 'field';
       const savedCnt = loadCourses().length;
       hub.innerHTML = `
-        <div class="v77-hub-seg">
-          <button type="button" class="v77-hub-btn ${MapState.activeMode === 'explore' ? 'active' : ''}" data-hub="explore">🧭 탐색</button>
-          <button type="button" class="v77-hub-btn ${MapState.activeMode === 'drive' ? 'active' : ''}" data-hub="drive">🚗 5대코스</button>
-          <button type="button" class="v77-hub-btn ${MapState.activeMode === 'plan' ? 'active' : ''}" data-hub="plan">⭐ 내동선${savedCnt ? `(${savedCnt})` : ''}</button>
-          ${isField ? `<button type="button" class="v77-hub-btn ${MapState.activeMode === 'field' ? 'active' : ''}" data-hub="field">⚡ 3초긴급</button>` : ''}
+        <div class="__KEEP_V78_DASH__hub-seg">
+          <button type="button" class="__KEEP_V78_DASH__hub-btn ${MapState.activeMode === 'explore' ? 'active' : ''}" data-hub="explore">🧭 탐색</button>
+          <button type="button" class="__KEEP_V78_DASH__hub-btn ${MapState.activeMode === 'drive' ? 'active' : ''}" data-hub="drive">🚗 5대코스</button>
+          <button type="button" class="__KEEP_V78_DASH__hub-btn ${MapState.activeMode === 'plan' ? 'active' : ''}" data-hub="plan">⭐ 내동선${savedCnt ? `(${savedCnt})` : ''}</button>
+          ${isField ? `<button type="button" class="__KEEP_V78_DASH__hub-btn ${MapState.activeMode === 'field' ? 'active' : ''}" data-hub="field">⚡ 3초긴급</button>` : ''}
         </div>
-        <button type="button" class="v77-ctx-btn ${isField ? 'field' : ''}" id="v77-ctx-toggle" title="계획/현지 모드 전환">
+        <button type="button" class="__KEEP_V78_DASH__ctx-btn ${isField ? 'field' : ''}" id="__KEEP_V78_DASH__ctx-toggle" title="계획/현지 모드 전환">
           ${isField ? '🌺 현지' : '🇰🇷 계획'}
         </button>
       `;
@@ -578,7 +581,7 @@
         });
       });
 
-      hub.querySelector('#v77-ctx-toggle')?.addEventListener('click', () => {
+      hub.querySelector('#__KEEP_V78_DASH__ctx-toggle')?.addEventListener('click', () => {
         MapState.contextMode = MapState.contextMode === 'plan' ? 'field' : 'plan';
         showMiniToast(MapState.contextMode === 'field'
           ? '🌺 현지 모드: 3초 긴급(화장실·주차·숙소6ft) 활성화'
@@ -600,13 +603,13 @@
         drawer.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <strong style="font-size:13px;">🚗 오아후 5대 검증 코스 (1탭 실제도로)</strong>
-            <button type="button" class="mr-pill-btn" id="v77-prefetch-all">📥 오프라인 저장</button>
+            <button type="button" class="mr-pill-btn" id="__KEEP_V78_DASH__prefetch-all">📥 오프라인 저장</button>
           </div>
           ${DRIVE_PRESETS.map((p) => `
-            <button type="button" class="v77-preset-item" data-preset="${p.id}">
+            <button type="button" class="__KEEP_V78_DASH__preset-item" data-preset="${p.id}">
               <div>
-                <div class="v77-preset-t">${p.title}</div>
-                <div class="v77-preset-s">${p.sub} · ${p.stops.length}곳</div>
+                <div class="__KEEP_V78_DASH__preset-t">${p.title}</div>
+                <div class="__KEEP_V78_DASH__preset-s">${p.sub} · ${p.stops.length}곳</div>
               </div>
               <span style="font-weight:800;color:var(--mr-accent);">보기 →</span>
             </button>
@@ -620,7 +623,7 @@
             openStandalonePlanner(p.stops, p.mode, p.mode === 'driving' ? 'round' : 'oneway');
           });
         });
-        drawer.querySelector('#v77-prefetch-all')?.addEventListener('click', async () => {
+        drawer.querySelector('#__KEEP_V78_DASH__prefetch-all')?.addEventListener('click', async () => {
           showMiniToast('📥 5대 코스 실제 도로를 오프라인 캐시에 저장 중...');
           let ok = 0;
           for (const p of DRIVE_PRESETS) {
@@ -638,14 +641,14 @@
         drawer.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <strong style="font-size:13px;">⭐ 저장된 내 동선 (${list.length}개)</strong>
-            <button type="button" class="mr-pill-btn" id="v77-close-dr">닫기</button>
+            <button type="button" class="mr-pill-btn" id="__KEEP_V78_DASH__close-dr">닫기</button>
           </div>
           ${list.length ? list.map((c) => `
-            <div class="v77-preset-item" style="flex-direction:column;align-items:stretch;">
+            <div class="__KEEP_V78_DASH__preset-item" style="flex-direction:column;align-items:stretch;">
               <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span class="v77-preset-t">${c.dateTag} · ${c.stops.map((s) => s.name).join(' → ')}</span>
+                <span class="__KEEP_V78_DASH__preset-t">${c.dateTag} · ${c.stops.map((s) => s.name).join(' → ')}</span>
               </div>
-              <div class="v77-preset-s">${c.distKm}km · 주행 ${c.driveMin}분 · 복귀 ${c.returnText} (${c.statusLabel})</div>
+              <div class="__KEEP_V78_DASH__preset-s">${c.distKm}km · 주행 ${c.driveMin}분 · 복귀 ${c.returnText} (${c.statusLabel})</div>
               <div style="display:flex;gap:5px;margin-top:6px;">
                 <button type="button" class="mr-pill-btn map-big" data-open-c="${c.id}">🗺️ 지도에 표시</button>
                 <button type="button" class="mr-pill-btn" style="background:#fee500;color:#191919;" data-kakao-c="${c.id}">💬 카톡 복사</button>
@@ -654,7 +657,7 @@
             </div>
           `).join('') : `<div style="padding:14px;text-align:center;color:var(--mr-muted);font-size:12px;">아직 저장된 동선이 없습니다. 지도에서 핀을 눌러 묶음을 조립하고 ⭐ 저장해 보세요!</div>`}
         `;
-        drawer.querySelector('#v77-close-dr')?.addEventListener('click', () => drawer.classList.remove('open'));
+        drawer.querySelector('#__KEEP_V78_DASH__close-dr')?.addEventListener('click', () => drawer.classList.remove('open'));
         drawer.querySelectorAll('[data-open-c]').forEach((b) => b.addEventListener('click', () => {
           const c = loadCourses().find((x) => x.id === b.getAttribute('data-open-c'));
           if (c && c.stops) { drawer.classList.remove('open'); openStandalonePlanner(c.stops, 'driving', c.roundTrip === false ? 'oneway' : 'round'); }
@@ -676,18 +679,18 @@
         drawer.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <strong style="font-size:13px;">🌺 하와이 현지 3초 긴급 퀵바</strong>
-            <button type="button" class="mr-pill-btn" id="v77-close-dr">닫기</button>
+            <button type="button" class="mr-pill-btn" id="__KEEP_V78_DASH__close-dr">닫기</button>
           </div>
           <div style="padding:8px 10px;border-radius:10px;background:#fef3c7;color:#92400e;font-size:11.5px;font-weight:700;">
             ⚠️ 숙소(Aston Sunset) 주차장 높이 6ft(183cm) 제한 · Kūhiō Ave → Paoakalani Ave 일방통행 진입 · 전면주차 필수
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-            <a class="v77-preset-item" style="text-decoration:none;justify-content:center;font-weight:800;" href="${homeUrl}" target="_blank" rel="noopener noreferrer">🏨 숙소 바로 복귀 ↗</a>
-            <button type="button" class="v77-preset-item" style="justify-content:center;font-weight:800;" id="v77-near-restroom">🚽 가까운 화장실A+</button>
+            <a class="__KEEP_V78_DASH__preset-item" style="text-decoration:none;justify-content:center;font-weight:800;" href="${homeUrl}" target="_blank" rel="noopener noreferrer">🏨 숙소 바로 복귀 ↗</a>
+            <button type="button" class="__KEEP_V78_DASH__preset-item" style="justify-content:center;font-weight:800;" id="__KEEP_V78_DASH__near-restroom">🚽 가까운 화장실A+</button>
           </div>
         `;
-        drawer.querySelector('#v77-close-dr')?.addEventListener('click', () => drawer.classList.remove('open'));
-        drawer.querySelector('#v77-near-restroom')?.addEventListener('click', () => {
+        drawer.querySelector('#__KEEP_V78_DASH__close-dr')?.addEventListener('click', () => drawer.classList.remove('open'));
+        drawer.querySelector('#__KEEP_V78_DASH__near-restroom')?.addEventListener('click', () => {
           const placesObj = global.HAWAII_MAP_DATA && global.HAWAII_MAP_DATA.places;
           if (!placesObj || !_leafletMap) return;
           const ctr = _leafletMap.getCenter();
@@ -711,10 +714,10 @@
 
   // 상단 허브(5대 코스 / 내 동선)에서 직접 띄우는 독립 3단 플래너 시트
   function openStandalonePlanner(stops, travelMode, tripMode) {
-    let host = document.getElementById('aloha-v77-standalone-sheet');
+    let host = document.getElementById('aloha-__KEEP_V78_DASH__standalone-sheet');
     if (!host) {
       host = document.createElement('div');
-      host.id = 'aloha-v77-standalone-sheet';
+      host.id = 'aloha-__KEEP_V78_DASH__standalone-sheet';
       host.style.cssText = 'position:fixed;left:8px;right:8px;bottom:64px;z-index:480;border-radius:18px;background:var(--mr-surface);border:var(--mr-bw) solid var(--mr-border);box-shadow:0 10px 30px rgba(15,23,42,0.24);max-width:520px;margin:0 auto;';
       document.body.appendChild(host);
     }
@@ -746,8 +749,8 @@
    * 5. 스와이프 차단 가드 + 간선도로 추출 + OSRM 라우팅 + 공간 연산 (v76 검증 로직)
    * ----------------------------------------------------------------------- */
   function attachSwipeBlockGuard(sheetEl) {
-    if (!sheetEl || sheetEl.dataset.v77SwipeBlocked === '1') return;
-    sheetEl.dataset.v77SwipeBlocked = '1';
+    if (!sheetEl || sheetEl.dataset.v78SwipeBlocked === '1') return;
+    sheetEl.dataset.v78SwipeBlocked = '1';
     let sx = 0, sy = 0, horiz = false;
     sheetEl.addEventListener('touchstart', (e) => {
       if (!e.touches || !e.touches.length) return;
@@ -1195,7 +1198,7 @@
     toggleTopSearchBars(false);
     if (MapState.sheetEl) {
       MapState.sheetEl.classList.remove('hmap-v75-sheet-planner', 'snap-peek', 'snap-full');
-      if (MapState.sheetEl.id === 'aloha-v77-standalone-sheet') MapState.sheetEl.style.display = 'none';
+      if (MapState.sheetEl.id === 'aloha-__KEEP_V78_DASH__standalone-sheet') MapState.sheetEl.style.display = 'none';
     }
     MapState.sheetSnap = 'closed';
     MapState.showDateTray = false;
@@ -1213,7 +1216,7 @@
     const legs = (routeRes && routeRes.legs && routeRes.legs.length) ? routeRes.legs : null;
     const allCoords = (routeRes && routeRes.coords) || fullStops.map((s) => [s.lat, s.lng]);
 
-    const lineOpts = { pane: ROUTE_PANE, renderer: _routeRenderer || undefined, interactive: false, lineCap: 'round', lineJoin: 'round', _v77Own: true };
+    const lineOpts = { pane: ROUTE_PANE, renderer: _routeRenderer || undefined, interactive: false, lineCap: 'round', lineJoin: 'round', _v78Own: true };
 
     if (legs && legs.every((l) => l.coords && l.coords.length >= 2)) {
       legs.forEach((leg, i) => {
@@ -1298,7 +1301,7 @@
 
     MapState.previewSpot = spot;
     const fullTest = [HOME_ANCHOR, ...optimizeStopOrder([...MapState.stops, spot])];
-    const gOpts = { pane: ROUTE_PANE, renderer: _routeRenderer || undefined, interactive: false, _v77Own: true };
+    const gOpts = { pane: ROUTE_PANE, renderer: _routeRenderer || undefined, interactive: false, _v78Own: true };
 
     L.polyline(fullTest.map((s) => [s.lat, s.lng]), { ...gOpts, color: '#ea580c', weight: 4.5, dashArray: '8, 8', className: 'mr-ghost-line' }).addTo(_ghostGroup);
     L.marker([spot.lat, spot.lng], {
@@ -1598,7 +1601,7 @@
   function enhanceBottomSheetIfPresent() {
     const shareBtn = Array.from(document.querySelectorAll('button, a')).find((el) => /공유복사/.test(el.textContent || ''));
     if (!shareBtn) {
-      if (MapState.sheetSnap !== 'closed' && MapState.sheetEl && MapState.sheetEl.id !== 'aloha-v77-standalone-sheet') {
+      if (MapState.sheetSnap !== 'closed' && MapState.sheetEl && MapState.sheetEl.id !== 'aloha-__KEEP_V78_DASH__standalone-sheet') {
         clearAllOverlay();
       }
       return;
@@ -1631,7 +1634,7 @@
     trigger.insertAdjacentElement('afterend', panel);
 
     trigger.addEventListener('click', () => {
-      const standalone = document.getElementById('aloha-v77-standalone-sheet');
+      const standalone = document.getElementById('aloha-__KEEP_V78_DASH__standalone-sheet');
       if (standalone) standalone.style.display = 'none';
 
       MapState.sheetSnap = 'half';
@@ -1657,6 +1660,74 @@
       panel.style.display = 'flex';
       renderPlannerDock(panel);
     });
+  }
+
+  /* === v78 PC 마우스 드래그 가로 스크롤 + 세로 휠 가로 스크롤 통합 핸들러 === */
+  if (typeof document !== 'undefined' && typeof window !== 'undefined' && !window.__ALOHA_DRAG_SCROLL_BOUND__) {
+    window.__ALOHA_DRAG_SCROLL_BOUND__ = true;
+    const DRAG_SEL = '.mr-strip-track, .mr-chips, .mr-cards, .__KEEP_V78_DASH__hub-seg';
+    let activeTrack = null;
+    let startX = 0;
+    let startScrollLeft = 0;
+    let moved = false;
+    let suppressClickUntil = 0;
+
+    document.addEventListener('mousedown', (e) => {
+      if (e.button !== 0) return;
+      const track = e.target && e.target.closest ? e.target.closest(DRAG_SEL) : null;
+      if (!track) return;
+      if (e.target.closest('button[data-rm-stop]')) return;
+      activeTrack = track;
+      startX = e.clientX;
+      startScrollLeft = track.scrollLeft;
+      moved = false;
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!activeTrack) return;
+      const dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 4) {
+        moved = true;
+        activeTrack.classList.add('is-dragging');
+      }
+      if (moved) {
+        e.preventDefault();
+        activeTrack.scrollLeft = startScrollLeft - dx;
+      }
+    });
+
+    const endDrag = () => {
+      if (!activeTrack) return;
+      activeTrack.classList.remove('is-dragging');
+      if (moved) suppressClickUntil = Date.now() + 90;
+      activeTrack = null;
+      moved = false;
+    };
+    window.addEventListener('mouseup', endDrag);
+    window.addEventListener('blur', endDrag);
+
+    document.addEventListener('click', (e) => {
+      if (Date.now() < suppressClickUntil) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+
+    document.addEventListener('dragstart', (e) => {
+      if (e.target && e.target.closest && e.target.closest(DRAG_SEL)) {
+        e.preventDefault();
+      }
+    });
+
+    document.addEventListener('wheel', (e) => {
+      const track = e.target && e.target.closest ? e.target.closest(DRAG_SEL) : null;
+      if (!track) return;
+      if (track.scrollWidth <= track.clientWidth + 1) return;
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        track.scrollLeft += e.deltaY;
+      }
+    }, { passive: false });
   }
 
   if (typeof MutationObserver !== 'undefined' && typeof document !== 'undefined') {
