@@ -1,5 +1,5 @@
-/* FILE: sw.js | VER: v54 */
-const CACHE_VERSION = 'v54';
+/* FILE: sw.js | VER: v55 */
+const CACHE_VERSION = 'v55';
 const CACHE_NAME = `aloha-2026-${CACHE_VERSION}`;
 const MAP_ASSETS_CACHE = `aloha-map-assets-${CACHE_VERSION}`;
 const MAP_TILES_CACHE = 'aloha-map-tiles-v1';
@@ -222,4 +222,4 @@ self.addEventListener('fetch', (event) => {
     return netRes || new Response('Offline', { status: 503, statusText: 'Offline' });
   })());
 });
-/* EOF: sw.js | VER: v54 */
+/* EOF: sw.js | VER: v55 */
