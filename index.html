@@ -6,6 +6,7 @@
   <title>Aloha 2026 · 하와이 가족 여행 가이드</title>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#0b6e75">
+  <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="description" content="2026년 12/14–27 오아후 4인 가족 여행 가이드 · 오프라인 PWA">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -2876,6 +2877,235 @@ body.dark-mode .modal-fav-btn { background: #1e293b; border-color: #334155; colo
 body.dark-mode .modal-fav-btn.on { background: rgba(245, 158, 11, 0.22); border-color: #f59e0b; color: #fbbf24; }
 /* === V50_PRO_CSS_END === */
 
+/* === V51_MAP_CSS_START === */
+.bnav {
+  grid-template-columns: repeat(7, 1fr);
+  padding: 5px 1px calc(5px + env(safe-area-inset-bottom));
+}
+.bnav-btn {
+  min-height: 50px;
+  font-size: 10px;
+  letter-spacing: -0.03em;
+  gap: 2px;
+  padding: 3px 0;
+  white-space: nowrap;
+}
+.bnav-btn svg { width: 17px; height: 17px; }
+.bnav-btn.active { border-radius: 8px; }
+.bnav-btn.active::before { left: 26%; right: 26%; height: 2.5px; }
+
+/* Permanent Map Container: visibility isolation prevents iOS WebKit black-screen on return */
+.map-shell {
+  position: fixed;
+  top: 52px;
+  left: 0;
+  right: 0;
+  bottom: calc(58px + env(safe-area-inset-bottom));
+  z-index: -1;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  background: var(--bg);
+  overflow: hidden;
+}
+.map-shell.is-active {
+  z-index: 35;
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+body.map-tab-active #app-shell,
+body.map-tab-active #btn-top { display: none !important; }
+
+#map-shell .hmap-wrap { position: relative; width: 100%; height: 100%; }
+#map-shell .hmap-canvas { width: 100%; height: 100%; touch-action: none; background: #cfe3e8; }
+body.dark-mode #map-shell .hmap-canvas { background: #0f172a; }
+#map-shell .hmap-tile-dark-filter { filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(90%); }
+#map-shell .hmap-tile-sun-filter { filter: contrast(1.22) saturate(1.15); }
+
+#map-shell .hmap-top {
+  position: absolute; top: 8px; left: 10px; right: 10px; z-index: 500;
+  display: flex; flex-direction: column; gap: 6px; pointer-events: none;
+}
+#map-shell .hmap-top > * { pointer-events: auto; }
+#map-shell .hmap-top.is-compact .hmap-chips { display: none; }
+#map-shell .hmap-search-row {
+  display: flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.96); border: 1px solid var(--border);
+  border-radius: 12px; padding: 4px 8px; box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+}
+body.dark-mode #map-shell .hmap-search-row { background: rgba(22,27,34,0.96); border-color: #30363d; }
+body.sun-mode #map-shell .hmap-search-row { background: #fff; border: 2px solid #111; }
+#map-shell .hmap-return-btn {
+  flex-shrink: 0; border: none; background: var(--ocean); color: #fff;
+  border-radius: 8px; padding: 6px 9px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+}
+#map-shell .hmap-search {
+  flex: 1; min-width: 0; border: none; background: transparent; color: var(--ink);
+  font-size: 13.5px; padding: 6px 4px; outline: none;
+}
+#map-shell .hmap-search-clr {
+  border: none; background: var(--surface-2); color: var(--ink-2);
+  width: 24px; height: 24px; border-radius: 99px; font-size: 12px; cursor: pointer;
+  align-items: center; justify-content: center;
+}
+#map-shell .hmap-chips {
+  display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; padding: 1px 0;
+  touch-action: pan-x;
+}
+#map-shell .hmap-chips::-webkit-scrollbar { display: none; }
+#map-shell .hmap-chip {
+  flex: 0 0 auto; border: 1px solid var(--border); background: rgba(255,255,255,0.95);
+  color: var(--ink-2); border-radius: 999px; padding: 5px 10px;
+  font-size: 11.5px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+body.dark-mode #map-shell .hmap-chip { background: rgba(22,27,34,0.95); color: #e6edf3; border-color: #30363d; }
+body.sun-mode #map-shell .hmap-chip { background: #fff; color: #000; border: 1.5px solid #111; }
+#map-shell .hmap-chip.active { background: var(--ocean); color: #fff; border-color: var(--ocean); }
+#map-shell .hmap-cnt { opacity: 0.8; font-size: 10.5px; margin-left: 2px; }
+#map-shell .hmap-status-pill {
+  align-self: center; background: rgba(17,24,39,0.88); color: #fff;
+  padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+}
+
+/* Right 2-button stack (92px total: zero collision with top/bottom) */
+#map-shell .hmap-fab-right {
+  position: absolute; right: 10px; top: 108px; z-index: 480;
+  display: flex; flex-direction: column; gap: 8px;
+}
+#map-shell .hmap-fab {
+  width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--border);
+  background: rgba(255,255,255,0.96); color: var(--ink); font-size: 18px;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.14);
+}
+body.dark-mode #map-shell .hmap-fab { background: rgba(22,27,34,0.96); color: #fff; border-color: #30363d; }
+body.sun-mode #map-shell .hmap-fab { background: #fff; border: 2px solid #111; }
+
+#map-shell .hmap-layer-pop {
+  position: absolute; right: 10px; top: 158px; width: 256px; z-index: 520;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 12px; box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+}
+#map-shell .hmap-pop-title { font-size: 12.5px; font-weight: 800; margin-bottom: 8px; color: var(--ink); }
+#map-shell .hmap-pop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+#map-shell .hmap-pop-btn {
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--ink);
+  border-radius: 9px; padding: 8px 6px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+}
+#map-shell .hmap-pop-btn.on { background: var(--ocean); color: #fff; border-color: var(--ocean); }
+#map-shell .hmap-pop-carto { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); }
+#map-shell .hmap-pop-sub { font-size: 11px; color: var(--ink-2); margin-bottom: 5px; }
+#map-shell .hmap-pop-key-row { display: flex; gap: 5px; }
+#map-shell .hmap-carto-inp {
+  flex: 1; min-width: 0; border: 1px solid var(--border); border-radius: 8px;
+  padding: 6px 8px; font-size: 11.5px; background: var(--bg); color: var(--ink);
+}
+#map-shell .hmap-pop-save {
+  border: none; background: var(--ocean); color: #fff; border-radius: 8px;
+  padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+}
+
+/* Split 3-Second Emergency Bar (state-exclusive) */
+#map-shell .hmap-emerg-bar {
+  position: absolute; left: 10px; right: 10px; bottom: 12px; z-index: 480;
+  display: flex; gap: 8px; justify-content: center; pointer-events: none;
+}
+#map-shell .hmap-emerg-btn {
+  pointer-events: auto; flex: 1; max-width: 180px; border: none; border-radius: 999px;
+  padding: 10px 12px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.22); color: #fff;
+}
+#map-shell .hmap-emerg-btn.wc { background: #dc2626; }
+#map-shell .hmap-emerg-btn.rain { background: #0284c7; }
+
+/* Bottom Preview / Cluster / Emergency Card */
+#map-shell .hmap-card {
+  position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 510;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 13px 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.24);
+  max-height: 52%; overflow-y: auto; overscroll-behavior: contain;
+}
+body.sun-mode #map-shell .hmap-card { background: #fff; border: 2px solid #111; }
+#map-shell .hmap-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+#map-shell .hmap-card-title-wrap { min-width: 0; flex: 1; }
+#map-shell .hmap-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
+#map-shell .hmap-b {
+  font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: var(--surface-2); color: var(--ink-2);
+}
+#map-shell .hmap-b.ok { background: #dcfce7; color: #166534; }
+#map-shell .hmap-b.warn { background: #fef3c7; color: #92400e; }
+#map-shell .hmap-b.err { background: #fee2e2; color: #991b1b; }
+#map-shell .hmap-card-title { font-size: 15.5px; font-weight: 800; color: var(--ink); line-height: 1.28; }
+#map-shell .hmap-card-sub { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+#map-shell .hmap-card-head-acts { display: flex; gap: 5px; flex-shrink: 0; }
+#map-shell .hmap-ico-btn {
+  width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--ink); font-size: 15px; cursor: pointer;
+}
+#map-shell .hmap-ico-btn.on { background: #fef3c7; border-color: #f59e0b; color: #b45309; }
+#map-shell .hmap-alert {
+  margin-top: 7px; padding: 6px 9px; border-radius: 9px;
+  background: #fef2f2; color: #991b1b; font-size: 11.5px; font-weight: 700;
+}
+#map-shell .hmap-tip {
+  margin-top: 6px; font-size: 12px; color: var(--ink-2); line-height: 1.45;
+}
+#map-shell .hmap-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+#map-shell .hmap-act-btn {
+  flex: 1 1 auto; text-align: center; text-decoration: none;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--ink);
+  border-radius: 10px; padding: 9px 10px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+}
+#map-shell .hmap-act-btn.primary { background: var(--ocean); border-color: var(--ocean); color: #fff; }
+#map-shell .hmap-act-btn.soft { background: var(--surface); }
+#map-shell .hmap-law-note { margin-top: 7px; font-size: 10.5px; color: var(--ink-3); text-align: center; }
+
+/* Cluster & Pin Labels */
+#map-shell .hmap-cluster {
+  width: 34px; height: 34px; border-radius: 999px; background: var(--ocean); color: #fff;
+  border: 2.5px solid #fff; font-size: 12.5px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.28);
+}
+#map-shell .hmap-cluster.has-fav { border-color: #f59e0b; }
+#map-shell .hmap-pin-lbl {
+  display: inline-block; transform: translate(-50%, -100%);
+  background: rgba(15,23,42,0.92); color: #fff; padding: 2px 7px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 800; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+#map-shell .hmap-pin-lbl.is-sel { background: var(--ocean); }
+#map-shell .hmap-cluster-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+#map-shell .hmap-cluster-item {
+  display: flex; align-items: center; gap: 9px; width: 100%; text-align: left;
+  border: 1px solid var(--border); background: var(--surface-2); border-radius: 10px;
+  padding: 8px 10px; cursor: pointer; color: var(--ink);
+}
+#map-shell .hmap-ci-dot {
+  width: 28px; height: 28px; border-radius: 999px; display: flex; align-items: center;
+  justify-content: center; font-size: 13px; flex-shrink: 0; color: #fff;
+}
+#map-shell .hmap-ci-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+#map-shell .hmap-ci-body strong { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#map-shell .hmap-ci-body small { font-size: 11px; color: var(--ink-2); }
+#map-shell .hmap-ci-arr { font-size: 18px; color: var(--ink-3); }
+
+/* Offline Degraded Fallback List */
+#map-shell .hmap-offline-view {
+  position: absolute; inset: 0; padding: 98px 12px 16px; overflow-y: auto; background: var(--bg); z-index: 420;
+}
+#map-shell .hmap-off-banner {
+  background: #fef3c7; color: #92400e; padding: 9px 12px; border-radius: 10px;
+  font-size: 12px; font-weight: 700; margin-bottom: 10px;
+}
+#map-shell .hmap-off-list { display: flex; flex-direction: column; gap: 8px; }
+#map-shell .hmap-off-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
+}
+#map-shell .hmap-off-main { flex: 1; min-width: 0; font-size: 13px; }
+/* === V51_MAP_CSS_END === */
 </style>
 </head>
 <body>
@@ -2901,6 +3131,7 @@ body.dark-mode .modal-fav-btn.on { background: rgba(245, 158, 11, 0.22); border-
   </header>
 
   <main id="app-shell" class="shell"></main>
+  <section id="map-shell" class="map-shell" aria-label="오아후 지도" aria-hidden="true"></section>
   <button type="button" id="btn-top" aria-label="맨 위로">↑</button>
 
   <nav class="bnav" role="tablist" aria-label="메인 메뉴">
@@ -2927,6 +3158,10 @@ body.dark-mode .modal-fav-btn.on { background: rgba(245, 158, 11, 0.22); border-
     <button type="button" class="bnav-btn" data-tab="shopping">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
       쇼핑
+    </button>
+    <button type="button" class="bnav-btn" data-tab="map">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+      지도
     </button>
   </nav>
 
@@ -2962,12 +3197,12 @@ body.dark-mode .modal-fav-btn.on { background: rgba(245, 158, 11, 0.22); border-
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v50"></script>
+<script src="schedule-data.js?v=v51"></script>
 <script>
 (function () {
-  const DATA_VER = 'v50';
-  const APP_VER = 'v50';
-  const APP_UPDATED = '2026.12.06 11:25';
+  const DATA_VER = 'v51';
+  const APP_VER = 'v51';
+  const APP_UPDATED = '2026.12.06 12:35';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
   const S = window.SCHEDULE_DATA;
@@ -2995,7 +3230,8 @@ body.dark-mode .modal-fav-btn.on { background: rgba(245, 158, 11, 0.22); border-
     dining: ['dining-tips-data.js'],
     driving: ['dining-tips-data.js'],
     hotel: ['dining-tips-data.js', 'phrases-data.js'],
-    shopping: ['shopping-data.js']
+    shopping: ['shopping-data.js'],
+    map: ['map-data.js', 'map-core.js']
   };
   const ALL_LAZY_FILES = ['explore-data.js', 'dining-tips-data.js', 'shopping-data.js', 'guidebook-data.js', 'phrases-data.js'];
   function ensureData(files) {
@@ -5305,6 +5541,7 @@ body.dark-mode .modal-fav-btn.on { background: rgba(245, 158, 11, 0.22); border-
   function renderInfoModal(item, opts) {
     const fromEvent = opts && opts.fromEvent;
     const fromSub = opts && opts.sub;
+    const fromMap = opts && opts.fromMap;
     openSheet(`
       <div class="sheet-sticky-head" style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
         <div>
@@ -5331,6 +5568,7 @@ body.dark-mode .modal-fav-btn.on { background: rgba(245, 158, 11, 0.22); border-
       ${item.review ? `<div class="sec-box is-review"><div class="sec-head">추천 이유 · 한줄 후기</div><div style="font-size:13px;line-height:1.55;">${fmt(item.review)}</div></div>` : ''}${(item.gallery && item.gallery.length) ? `<div class="sec-box"><div class="gal-head-row"><div class="sec-head" id="gal-head-lbl">참고 사진 (${item.gallery.length}장 · ${state.galGridMode ? '모아보기' : '좌우 스와이프'})</div>${item.gallery.length >= 2 ? `<button type="button" class="gal-mode-btn" id="gal-mode-toggle">${state.galGridMode ? '↔ 스와이프' : '⊞ 모아보기'}</button>` : ''}</div><div class="gal-strip ${state.galGridMode ? 'is-grid' : ''}" id="detail-gal-strip">${item.gallery.map((g, idx) => `<div class="gal-card" data-gal-idx="${idx}"><img class="gal-img" src="${esc(g.src)}" alt="${esc(g.cap || item.title || item.name)}" loading="${idx === 0 ? 'eager' : 'lazy'}" ${idx === 0 ? 'fetchpriority="high"' : ''} decoding="async" referrerpolicy="no-referrer" data-fb="gal"><div class="gal-meta"><span>${esc(g.cap || '')}</span><span class="gal-idx">${idx + 1} / ${item.gallery.length}</span></div></div>`).join('')}</div></div>` : ''}
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
         ${item.mapUrl ? `<a class="btn ocean" href="${esc(item.mapUrl)}" target="_blank" rel="noopener noreferrer">Google 지도 열기 ↗</a>` : ''}
+        ${(!fromMap && item.mapUrl) ? `<button type="button" class="btn soft" id="sheet-open-map">📍 지도에서 보기</button>` : ''}
         <button type="button" class="btn soft" id="sheet-copy-info">📋 정보 복사</button>
         ${item.officialUrl ? `<a class="btn soft" href="${esc(item.officialUrl)}" target="_blank" rel="noopener noreferrer">공식 사이트 ↗</a>` : ''}
         ${item.imgQuery ? `<a class="btn soft" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(item.imgQuery)}" target="_blank" rel="noopener noreferrer">구글 이미지 더보기 ↗</a>` : ''}
@@ -5353,6 +5591,15 @@ body.dark-mode .modal-fav-btn.on { background: rgba(245, 158, 11, 0.22); border-
           cardBtn.setAttribute('aria-pressed', nowOn ? 'true' : 'false');
         }
         if (state.expFilter === '찜한 곳' || state.dinFilter === '찜한 곳') render();
+      });
+    }
+    const mMapBtn = document.getElementById('sheet-open-map');
+    if (mMapBtn) {
+      mMapBtn.addEventListener('click', () => {
+        const prevTab = state.tab;
+        const tabNames = { schedule: '일정', explore: '탐험', dining: '맛집', driving: '운전', hotel: '숙소', shopping: '쇼핑' };
+        closeSheet(false);
+        openMapWithFocus(item.title || item.name || '', prevTab, tabNames[prevTab] || '이전 탭');
       });
     }
     const mCopyBtn = document.getElementById('sheet-copy-info');
@@ -6657,7 +6904,158 @@ body.dark-mode .modal-fav-btn.on { background: rgba(245, 158, 11, 0.22); border-
     });
   }
 
+
+  /* === V51_MAP_BRIDGE_START === */
+  const ENABLE_MAP_TAB = true;
+  const mapShellEl = document.getElementById('map-shell');
+  let mapInitialized = false;
+  let mapInitPromise = null;
+  let mapErrCount = 0;
+  let mapPrevTab = 'schedule';
+  let pendingMapFocus = null;
+
+  (function checkMapKillSwitch() {
+    try {
+      const qs = new URLSearchParams(window.location.search);
+      if (qs.get('nomap') === '1') localStorage.setItem('hawaii_map_disabled', '1');
+      else if (qs.get('nomap') === '0') localStorage.removeItem('hawaii_map_disabled');
+    } catch (e) {}
+  })();
+
+  function isMapDisabled() {
+    if (!ENABLE_MAP_TAB) return true;
+    try {
+      if (localStorage.getItem('hawaii_map_disabled') === '1') return true;
+      if (sessionStorage.getItem('hawaii_map_tripped') === '1') return true;
+    } catch (e) {}
+    return false;
+  }
+
+  function showMapFallbackUI(reason) {
+    if (!mapShellEl) return;
+    mapShellEl.innerHTML =
+      '<div style="padding:24px 16px;text-align:center;">' +
+        '<h3 style="margin:0 0 8px;font-size:16px;">지도 일시 중단</h3>' +
+        '<p style="margin:0 0 14px;font-size:13px;color:var(--ink-2);">' + esc(reason || '지도 모듈 로딩 중 문제가 발생했습니다. 기존 1–6번 탭은 정상 작동합니다.') + '</p>' +
+        '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">' +
+          '<button type="button" class="btn ocean" id="hmap-retry-btn">다시 시도</button>' +
+          '<button type="button" class="btn soft" id="hmap-go-schedule">일정 탭으로 이동</button>' +
+        '</div>' +
+      '</div>';
+    const rb = mapShellEl.querySelector('#hmap-retry-btn');
+    if (rb) rb.addEventListener('click', () => {
+      try { sessionStorage.removeItem('hawaii_map_tripped'); localStorage.removeItem('hawaii_map_disabled'); } catch (e) {}
+      mapErrCount = 0; mapInitialized = false; mapInitPromise = null;
+      activateMapShell();
+    });
+    const gb = mapShellEl.querySelector('#hmap-go-schedule');
+    if (gb) gb.addEventListener('click', () => { state.tab = 'schedule'; render(); });
+  }
+
+  function safeMapCall(fnName, ...args) {
+    try {
+      const mod = window.HawaiiMapModule;
+      if (!mod || mod.CONTRACT_VERSION !== 1 || typeof mod[fnName] !== 'function') return null;
+      return mod[fnName](...args);
+    } catch (err) {
+      mapErrCount++;
+      if (mapErrCount >= 2) {
+        try { sessionStorage.setItem('hawaii_map_tripped', '1'); } catch (e) {}
+      }
+      showMapFallbackUI('지도 실행 중 오류가 감지되어 안전 모드로 격리했습니다.');
+      return null;
+    }
+  }
+
+  const mapHostApi = Object.freeze({
+    isFav: (title) => isFav(title),
+    toggleFav: (title) => toggleFav(title),
+    openInfoModal: (item, opts) => renderInfoModal(item, opts),
+    openEventModal: (ev) => renderEventModal(ev),
+    getTheme: () => ({ darkMode: !!state.darkMode, sunMode: !!state.sunMode }),
+    toggleSunMode: () => {
+      state.sunMode = !state.sunMode;
+      if (state.sunMode) { state.darkMode = false; document.body.classList.remove('dark-mode'); saveStore('hawaii2026_dark_mode', false); }
+      document.body.classList.toggle('sun-mode', state.sunMode);
+      saveStore('hawaii2026_sun_mode', state.sunMode);
+      syncThemeColor();
+      showToast(state.sunMode ? '☀️ 야외 고대비 모드 ON' : '야외 고대비 모드 OFF');
+    },
+    showToast: (msg) => showToast(msg),
+    returnToPrevTab: () => {
+      state.tab = mapPrevTab || 'schedule';
+      render();
+    },
+    getData: () => ({ schedule: S, tips: T }),
+    reportError: () => {}
+  });
+
+  function activateMapShell() {
+    if (!mapShellEl) return;
+    document.body.classList.add('map-tab-active');
+    mapShellEl.classList.add('is-active');
+    mapShellEl.setAttribute('aria-hidden', 'false');
+
+    if (isMapDisabled()) {
+      showMapFallbackUI('안전 모드(?nomap=1)로 지도가 비활성화되어 있습니다.');
+      return;
+    }
+
+    // Phase 1: Core map-data.js + map-core.js; Phase 2: domain files via allSettled
+    const runInit = () => {
+      const mod = window.HawaiiMapModule;
+      const dataObj = window.HAWAII_MAP_DATA;
+      if (!mod || mod.CONTRACT_VERSION !== 1 || !dataObj || dataObj.SCHEMA_VERSION !== 1) {
+        showMapFallbackUI('지도 모듈 버전 불일치로 안전 격리되었습니다.');
+        return;
+      }
+      if (!mapInitialized) {
+        mapInitialized = true;
+        mapInitPromise = Promise.resolve(safeMapCall('init', mapShellEl, mapHostApi, dataObj)).then(() => {
+          safeMapCall('mount', pendingMapFocus ? { returnTabLabel: pendingMapFocus.returnLabel } : {});
+          if (pendingMapFocus) {
+            safeMapCall('focusItem', pendingMapFocus.title, { returnTabLabel: pendingMapFocus.returnLabel });
+            pendingMapFocus = null;
+          }
+        });
+      } else {
+        Promise.resolve(mapInitPromise).then(() => {
+          safeMapCall('mount', pendingMapFocus ? { returnTabLabel: pendingMapFocus.returnLabel } : {});
+          if (pendingMapFocus) {
+            safeMapCall('focusItem', pendingMapFocus.title, { returnTabLabel: pendingMapFocus.returnLabel });
+            pendingMapFocus = null;
+          }
+        });
+      }
+    };
+
+    Promise.allSettled(['explore-data.js', 'dining-tips-data.js', 'shopping-data.js'].map((f) => loadDataFile(f))).then(() => {
+      if (state.tab === 'map' && mapInitialized) safeMapCall('mount', {});
+    });
+    runInit();
+  }
+
+  function deactivateMapShell() {
+    if (!mapShellEl) return;
+    if (mapShellEl.classList.contains('is-active')) {
+      safeMapCall('unmount');
+      mapShellEl.classList.remove('is-active');
+      mapShellEl.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('map-tab-active');
+    }
+  }
+
+  function openMapWithFocus(title, prevTab, returnLabel) {
+    mapPrevTab = prevTab || 'schedule';
+    pendingMapFocus = { title, returnLabel };
+    state.tab = 'map';
+    render();
+  }
+  /* === V51_MAP_BRIDGE_END === */
+
   function renderSync() {
+    if (state.tab === 'map') { activateMapShell(); return; }
+    deactivateMapShell();
     snapshotAllStrips();
     if (state.tab === 'schedule') renderSchedule();
     else if (state.tab === 'explore') renderExplore();
