@@ -1,30 +1,24 @@
 /**
- * Hawaii 2026 PWA — map-routing.js (VER: v73)
+ * Hawaii 2026 PWA — map-routing.js (VER: v74)
  * Zero-Build Vanilla ES6+ / Leaflet 1.9.4 / Offline-First
  *
- * 핵심 기능:
- * 1. 기존 map-core.js(CARTO 키, referrerPolicy, __MAP_DIAG__, PC [420, pad]) 무손상 연동
- * 2. 핀 중심 1-Tap 동선 & 경유지 탐색기:
- *    - 바텀 시트(장소 상세)에 [🛣️ 가는 길 + 주변 스팟] 버튼 자동 주입
- *    - 한국 등 오아후 외 지역(150km 초과) 접속 시 숙소(Aston Sunset) 기준 거리·시간 자동 보정
- *    - 실제 OSRM 도로 경로 렌더링 + localStorage 영구 오프라인 캐시
- *    - [가는 길 경유지(경로 1km)] / [근처 유명 스팟(목적지 5km)] 2탭 + 카테고리 필터(탐험/맛집·마트/화장실·주차)
- *    - [+ 경유 추가] 원탭 시 순서 자동 삽입 + 도로 재계산 + 12월 일몰(17:55) & 40분 연속 주행 체크
- *    - [⭐ 조합 저장]으로 12/19 등 날짜별 후보 코스 저장·불러오기
- *    - 다중 경유지 포함 Google Maps 1-Tap 길안내 딥링크
- * 3. 기존 직선 L.polyline(드라이브/일정동선) 자동 실제 도로 업그레이드 훅
+ * v74 주요 보완:
+ * 1. 바텀 시트 좌우 스와이프 지점이동 완전 차단 (가로 카드/칩 스크롤만 부드럽게 동작, < > 버튼 유지)
+ * 2. 모바일 Flexbox 가로 넘침(버튼·알림·탭 잘림) 100% 해결 (min-width:0, max-width:100%, word-break)
+ * 3. 장거리(8km+) 드라이브 시 숙소 인근(2.5km 이내) 와이키키 중복 스팟 자동 제외 → 진짜 경유지 노출
+ * 4. 바텀 시트 세로 스크롤(max-height: 68vh) 및 360px 모바일 2열 버튼 정렬 최적화
+ * 5. 기존 map-core.js(CARTO 키, referrerPolicy, __MAP_DIAG__, PC [420, pad]) 무손상 유지
  */
 (function (global) {
   'use strict';
 
-  const VER = 'v73';
-  const CACHE_PREFIX = 'hawaii_road_v73_';
+  const VER = 'v74';
+  const CACHE_PREFIX = 'hawaii_road_v74_';
   const COMBO_STORAGE_KEY = 'hawaii_v72_saved_combos';
   const CACHE_MAX = 80;
   const OSRM_BASE = 'https://router.project-osrm.org/route/v1';
   const OSRM_TIMEOUT_MS = 4200;
 
-  // 숙소 기준 좌표 (Aston Waikiki Sunset 2510호)
   const HOME_ANCHOR = Object.freeze({
     id: 'aston_waikiki_sunset',
     name: '숙소(Aston Sunset)',
@@ -32,83 +26,139 @@
     lng: -157.820539
   });
 
-  // 오아후 국소 평면 투영 상수 (중심 위도 21.45° 기준, 오차 < 0.1%)
   const OAHU_REF_LAT = 21.45;
   const OAHU_REF_LNG = -157.95;
   const M_PER_LAT = 110740;
   const M_PER_LNG = 111320 * Math.cos((OAHU_REF_LAT * Math.PI) / 180);
 
-  // 2026년 12월 오아후 일몰 (17:55 = 1075분, 골든아워 17:15 = 1035분)
   const DEC_SUNSET_MIN = 17 * 60 + 55;
   const DEC_GOLDEN_MIN = 17 * 60 + 15;
 
   /* -----------------------------------------------------------------------
-   * 1. 경량 스타일 주입 (기존 Aloha 2026 틸/화이트 톤 + 다크/선모드 대응)
+   * 1. 모바일 가로 넘침 방지 & 깔끔한 360px 대응 스타일
    * ----------------------------------------------------------------------- */
   function injectStyles() {
-    if (document.getElementById('hmap-v72-style')) return;
+    const old = document.getElementById('hmap-v72-style');
+    if (old) old.remove();
     const style = document.createElement('style');
     style.id = 'hmap-v72-style';
     style.textContent = `
+      .hmap-v72-sheet-lock {
+        max-height: 70vh !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch;
+        box-sizing: border-box !important;
+      }
       .hmap-v72-trigger {
-        width: 100%; margin-top: 8px; padding: 10px 12px; border-radius: 12px;
+        width: 100%; max-width: 100%; box-sizing: border-box;
+        margin-top: 8px; padding: 10px 12px; border-radius: 12px;
         border: 1.5px solid #0d7377; background: #f0fdfa; color: #0f5257;
         font-size: 13px; font-weight: 700; cursor: pointer;
         display: flex; align-items: center; justify-content: center; gap: 6px;
         transition: all 0.16s ease;
       }
       .hmap-v72-trigger.active { background: #0d7377; color: #ffffff; }
+      .hmap-v72-panel, .hmap-v72-panel * {
+        box-sizing: border-box;
+      }
       .hmap-v72-panel {
+        width: 100%; max-width: 100%; min-width: 0; overflow-x: hidden;
         margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(148,163,184,0.3);
         display: flex; flex-direction: column; gap: 8px; font-size: 12px;
       }
-      .hmap-v72-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
-      .hmap-v72-tabs { display: flex; gap: 6px; }
-      .hmap-v72-tab {
-        flex: 1; padding: 7px 8px; border-radius: 10px; border: 1px solid rgba(148,163,184,0.35);
-        background: rgba(148,163,184,0.1); color: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+      .hmap-v72-panel .hmap-gmaps-box {
+        width: 100% !important; max-width: 100% !important; min-width: 0 !important;
+        overflow: hidden !important; padding: 10px !important;
       }
-      .hmap-v72-tab.active { background: #0d7377; color: #fff; border-color: #0d7377; }
-      .hmap-v72-chips { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+      .hmap-v72-panel .hmap-gmaps-top {
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px;
+        width: 100%; min-width: 0;
+      }
+      .hmap-v72-panel .hmap-gmaps-path {
+        white-space: normal !important; word-break: keep-all !important;
+        overflow-wrap: anywhere !important; line-height: 1.4 !important;
+      }
+      .hmap-v72-panel .hmap-gmaps-meta {
+        white-space: normal !important; word-break: keep-all !important;
+      }
+      .hmap-v72-row {
+        display: flex; align-items: center; gap: 6px; width: 100%; min-width: 0; flex-wrap: nowrap;
+      }
+      .hmap-v72-gmaps-link {
+        flex: 1 1 auto; min-width: 0; padding: 9px 10px; border-radius: 10px;
+        background: #1a73e8; color: #ffffff !important; text-decoration: none;
+        font-size: 12px; font-weight: 700; text-align: center;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .hmap-v72-save-btn {
+        flex: 0 0 auto; padding: 9px 11px; border-radius: 10px;
+        border: 1.5px solid #0d7377; background: #ffffff; color: #0d7377;
+        font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+      }
+      .hmap-v72-tabs {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; min-width: 0;
+      }
+      .hmap-v72-tab {
+        width: 100%; min-width: 0; padding: 8px 6px; border-radius: 10px;
+        border: 1px solid rgba(148,163,184,0.35);
+        background: rgba(148,163,184,0.12); color: inherit;
+        font-size: 11.5px; font-weight: 700; cursor: pointer;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .hmap-v72-tab.active { background: #0d7377; color: #ffffff; border-color: #0d7377; }
+      .hmap-v72-chips {
+        display: flex; gap: 5px; width: 100%; max-width: 100%; min-width: 0;
+        overflow-x: auto; padding-bottom: 2px; scrollbar-width: none;
+        touch-action: pan-x;
+      }
       .hmap-v72-chips::-webkit-scrollbar { display: none; }
       .hmap-v72-chip {
-        padding: 4px 9px; border-radius: 999px; border: 1px solid rgba(148,163,184,0.4);
+        flex: 0 0 auto; padding: 5px 10px; border-radius: 999px;
+        border: 1px solid rgba(148,163,184,0.4);
         background: transparent; color: inherit; font-size: 11px; font-weight: 600;
         white-space: nowrap; cursor: pointer;
       }
-      .hmap-v72-chip.active { background: #1e293b; color: #fff; border-color: #1e293b; }
+      .hmap-v72-chip.active { background: #1e293b; color: #ffffff; border-color: #1e293b; }
       .hmap-v72-cards {
-        display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 4px;
-        scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+        display: flex; gap: 8px; width: 100%; max-width: 100%; min-width: 0;
+        overflow-x: auto; padding: 2px 0 6px;
+        scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
+        touch-action: pan-x;
       }
       .hmap-v72-card {
-        min-width: 172px; max-width: 196px; flex: 0 0 auto; scroll-snap-align: start;
-        padding: 9px 10px; border-radius: 12px; border: 1px solid rgba(148,163,184,0.35);
-        background: rgba(255,255,255,0.85); color: #0f172a;
+        width: 176px; min-width: 176px; max-width: 176px; flex: 0 0 auto;
+        scroll-snap-align: start; padding: 9px 10px; border-radius: 12px;
+        border: 1px solid rgba(148,163,184,0.35);
+        background: rgba(255,255,255,0.92); color: #0f172a;
         display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
       }
-      .hmap-v72-card-title { font-size: 12px; font-weight: 700; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .hmap-v72-card-meta { font-size: 11px; color: #475569; line-height: 1.35; }
+      .hmap-v72-card-title {
+        font-size: 12px; font-weight: 700; line-height: 1.3;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      }
+      .hmap-v72-card-meta {
+        font-size: 11px; color: #475569; line-height: 1.35;
+        white-space: normal; word-break: keep-all;
+      }
       .hmap-v72-add-btn {
         width: 100%; padding: 6px 8px; border-radius: 8px; border: 1px solid #0d7377;
         background: #ffffff; color: #0d7377; font-size: 11px; font-weight: 700; cursor: pointer;
       }
       .hmap-v72-add-btn.added { background: #0d7377; color: #ffffff; }
       .hmap-v72-alert {
-        padding: 6px 9px; border-radius: 9px; font-size: 11px; font-weight: 600; line-height: 1.35;
+        width: 100%; max-width: 100%; min-width: 0;
+        padding: 7px 10px; border-radius: 9px; font-size: 11px; font-weight: 600;
+        line-height: 1.4; white-space: normal; word-break: keep-all;
       }
       .hmap-v72-alert.safe { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
       .hmap-v72-alert.warn { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
       .hmap-v72-alert.alert { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
-      .hmap-v72-mini-btn {
-        padding: 5px 9px; border-radius: 8px; border: 1px solid rgba(148,163,184,0.45);
-        background: transparent; color: inherit; font-size: 11px; font-weight: 700; cursor: pointer;
-      }
       .hmap-v72-pin-badge {
         display: flex; align-items: center; justify-content: center;
         width: 24px; height: 24px; border-radius: 999px;
-        font-size: 11px; font-weight: 800; color: #fff;
-        border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.32);
+        font-size: 11px; font-weight: 800; color: #ffffff;
+        border: 2px solid #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,0.32);
       }
       [data-theme="dark"] .hmap-v72-trigger { background: #134e4a; color: #ccfbf1; border-color: #2dd4bf; }
       [data-theme="dark"] .hmap-v72-trigger.active { background: #14b8a6; color: #042f2e; }
@@ -116,13 +166,76 @@
       [data-theme="dark"] .hmap-v72-card-meta { color: #cbd5e1; }
       [data-theme="dark"] .hmap-v72-add-btn { background: #0f172a; color: #5eead4; border-color: #2dd4bf; }
       [data-theme="dark"] .hmap-v72-add-btn.added { background: #14b8a6; color: #042f2e; }
+      [data-theme="dark"] .hmap-v72-save-btn { background: #0f172a; color: #5eead4; border-color: #2dd4bf; }
       [data-theme="dark"] .hmap-v72-chip.active { background: #38bdf8; color: #0f172a; border-color: #38bdf8; }
     `;
     document.head.appendChild(style);
   }
 
   /* -----------------------------------------------------------------------
-   * 2. Encoded Polyline 디코더 + OSRM 3-Tier 라우팅 + 오프라인 캐시
+   * 2. 바텀 시트 좌우 스와이프 지점이동 차단 가드 (캡처링 단계)
+   *    - < > 버튼 탭, 세로 스크롤, 가로 카드 스크롤은 100% 정상 유지
+   *    - 시트 본체에서 좌우 스와이프 시 이전/다음 핀으로 튀는 현상 원천 차단
+   * ----------------------------------------------------------------------- */
+  function attachSwipeBlockGuard(sheetEl) {
+    if (!sheetEl || sheetEl.dataset.v74SwipeBlocked === '1') return;
+    sheetEl.dataset.v74SwipeBlocked = '1';
+    sheetEl.classList.add('hmap-v72-sheet-lock');
+
+    let startX = 0;
+    let startY = 0;
+    let isHorizontal = false;
+
+    sheetEl.addEventListener('touchstart', (e) => {
+      if (!e.touches || !e.touches.length) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      isHorizontal = false;
+      // 가로 스크롤 영역(카드/칩/패널) 내부 터치는 시트 스와이프 리스너로 전달 차단
+      if (e.target && e.target.closest && e.target.closest('#hmap-v72-panel')) {
+        e.stopPropagation();
+      }
+    }, { capture: true, passive: true });
+
+    sheetEl.addEventListener('touchmove', (e) => {
+      if (!e.touches || !e.touches.length) return;
+      const dx = Math.abs(e.touches[0].clientX - startX);
+      const dy = Math.abs(e.touches[0].clientY - startY);
+      if (dx > 10 && dx > dy) isHorizontal = true;
+      if (isHorizontal || (e.target && e.target.closest && e.target.closest('#hmap-v72-panel'))) {
+        e.stopPropagation();
+      }
+    }, { capture: true, passive: true });
+
+    sheetEl.addEventListener('touchend', (e) => {
+      if (isHorizontal || (e.target && e.target.closest && e.target.closest('#hmap-v72-panel'))) {
+        e.stopPropagation();
+      }
+      isHorizontal = false;
+    }, { capture: true, passive: true });
+
+    // 포인터 이벤트 기반 스와이프(PC/일부 모바일 브라우저)도 동일하게 차단
+    let pStartX = 0;
+    let pStartY = 0;
+    sheetEl.addEventListener('pointerdown', (e) => {
+      pStartX = e.clientX;
+      pStartY = e.clientY;
+      if (e.target && e.target.closest && e.target.closest('#hmap-v72-panel')) {
+        e.stopPropagation();
+      }
+    }, { capture: true });
+
+    sheetEl.addEventListener('pointerup', (e) => {
+      const dx = Math.abs(e.clientX - pStartX);
+      const dy = Math.abs(e.clientY - pStartY);
+      if ((dx > 16 && dx > dy) || (e.target && e.target.closest && e.target.closest('#hmap-v72-panel'))) {
+        e.stopPropagation();
+      }
+    }, { capture: true });
+  }
+
+  /* -----------------------------------------------------------------------
+   * 3. Encoded Polyline 디코더 + OSRM 3-Tier 라우팅 + 오프라인 캐시
    * ----------------------------------------------------------------------- */
   function decodePolyline(str, precision) {
     if (!str || typeof str !== 'string') return [];
@@ -208,7 +321,7 @@
                 const nm = (st.ref || st.name || '').trim();
                 if (nm && nm !== '-' && rList[rList.length - 1] !== nm) {
                   rList.push(nm);
-                  if (!allRoads.includes(nm) && allRoads.length < 6) allRoads.push(nm);
+                  if (!allRoads.includes(nm) && allRoads.length < 5) allRoads.push(nm);
                 }
               });
               return {
@@ -236,7 +349,6 @@
       }
     }
 
-    // 오프라인 폴백: 직선 거리 × 1.35 추정
     let estDistM = 0;
     for (let i = 0; i < stops.length - 1; i++) {
       estDistM += haversineM(stops[i].lat, stops[i].lng, stops[i + 1].lat, stops[i + 1].lng) * 1.35;
@@ -253,7 +365,7 @@
   }
 
   /* -----------------------------------------------------------------------
-   * 3. 공간 연산: 오아후 평면 투영 + 경로 주변(Corridor) + 목적지 근처 스팟 탐색
+   * 4. 공간 연산: 오아후 평면 투영 + 스마트 경로 주변(Corridor) + 근처 스팟
    * ----------------------------------------------------------------------- */
   function haversineM(lat1, lng1, lat2, lng2) {
     const R = 6371000;
@@ -300,6 +412,9 @@
     const idx = buildRouteIndex(routeCoords);
     const CORRIDOR_RADIUS_M = 1200;
     const NEARBY_RADIUS_M = 5000;
+    // 장거리(8km 이상) 드라이브 시 와이키키 숙소 인근 2.5km 스팟 제외 → 진짜 중간 경유지 노출
+    const startExcludeM = idx.totalDistM > 8000 ? 2500 : 500;
+    const endExcludeM = 600;
     const corridor = [];
     const nearby = [];
 
@@ -312,7 +427,6 @@
       const distToDestM = haversineM(pl.lat, pl.lng, destPlace.lat, destPlace.lng);
       const p = projectOahu(pl.lat, pl.lng);
 
-      // 1) 목적지 근처 스팟 (반경 5km 이내)
       if (distToDestM <= NEARBY_RADIUS_M) {
         nearby.push({
           id,
@@ -328,7 +442,6 @@
         });
       }
 
-      // 2) 가는 길 경유지 (실제 도로선 양옆 1.2km 이내, 출발·도착 700m 초근접 중복 제외)
       if (p.x < idx.bbox.minX - CORRIDOR_RADIUS_M || p.x > idx.bbox.maxX + CORRIDOR_RADIUS_M ||
           p.y < idx.bbox.minY - CORRIDOR_RADIUS_M || p.y > idx.bbox.maxY + CORRIDOR_RADIUS_M) {
         return;
@@ -355,7 +468,7 @@
         }
       }
 
-      if (found && bestAlong > 600 && bestAlong < Math.max(800, idx.totalDistM - 600)) {
+      if (found && bestAlong > startExcludeM && bestAlong < Math.max(startExcludeM + 200, idx.totalDistM - endExcludeM)) {
         const minDistM = Math.round(Math.sqrt(bestSq));
         const side = bestCross < 0 ? 'right' : 'left';
         const extraDistM = Math.round((minDistM * 2 * (side === 'left' ? 1.45 : 1.25)) / 50) * 50;
@@ -384,7 +497,7 @@
   }
 
   /* -----------------------------------------------------------------------
-   * 4. Google Maps 다중 경유지 딥링크 + 조합 저장 + 일몰 안전 평가
+   * 5. Google Maps 다중 경유지 딥링크 + 조합 저장 + 일몰 안전 평가
    * ----------------------------------------------------------------------- */
   function buildGoogleMapsLinks(stops, mode) {
     const travelmode = mode === 'walking' ? 'walking' : 'driving';
@@ -403,15 +516,16 @@
       p.set('destination', fmt(ch[ch.length - 1]));
       if (ch.length > 2) p.set('waypoints', ch.slice(1, -1).map(fmt).join('|'));
       return {
-        label: chunks.length > 1 ? `Google 다중 길안내 (${idx + 1}/${chunks.length})` : `Google 길안내 (${stops.length}곳 연결)`,
+        label: chunks.length > 1 ? `Google 다중 길안내 (${idx + 1}/${chunks.length})` : `Google 길안내 (${stops.length}곳)`,
         url: `https://www.google.com/maps/dir/?${p.toString()}`
       };
     });
   }
 
   function evaluateDriveSafety(totalDurMin, stopCount) {
-    // 09:00 출발 + 경유지당 평균 45분 체류 + 왕복 주행 가정
-    const stayMin = Math.max(0, (stopCount - 1) * 45);
+    // 09:00 출발, 목적지 90분 + 중간 경유지당 45분 체류 + 왕복 주행 기준
+    const extraStops = Math.max(0, stopCount - 2);
+    const stayMin = 90 + extraStops * 45;
     const estReturnMin = 9 * 60 + totalDurMin * 2 + stayMin;
     const hh = String(Math.floor(estReturnMin / 60) % 24).padStart(2, '0');
     const mm = String(estReturnMin % 60).padStart(2, '0');
@@ -420,18 +534,18 @@
     if (estReturnMin > DEC_SUNSET_MIN) {
       return {
         cls: 'alert',
-        text: `🌅 09:00 출발 기준 왕복 귀가 약 ${hh}:${mm} (12월 일몰 17:55 초과)${needsBreak ? ' · 🚻 40분+ 연속주행 중간 화장실 권장' : ''}`
+        text: `🌅 09:00 출발 기준 왕복 귀가 약 ${hh}:${mm} (12월 일몰 17:55 초과)${needsBreak ? ' · 🚻 40분+ 연속주행 화장실 체크' : ''}`
       };
     }
     if (estReturnMin > DEC_GOLDEN_MIN || needsBreak) {
       return {
         cls: 'warn',
-        text: `${needsBreak ? '🚻 편도 40분+ 연속주행(유아 화장실 체크 권장) · ' : ''}🌅 예상 복귀 약 ${hh}:${mm} (일몰 17:55 전)`
+        text: `${needsBreak ? '🚻 편도 40분+ 연속주행(유아 화장실 권장) · ' : ''}🌅 09:00 출발 시 예상 복귀 약 ${hh}:${mm} (일몰 17:55 전)`
       };
     }
     return {
       cls: 'safe',
-      text: `☀️ 여유 일정 (09:00 출발 시 예상 복귀 약 ${hh}:${mm} · 일몰 17:55 전 안전)`
+      text: `☀️ 여유 일정 · 09:00 출발 시 예상 복귀 약 ${hh}:${mm} (일몰 17:55 전 안전)`
     };
   }
 
@@ -460,13 +574,12 @@
   }
 
   /* -----------------------------------------------------------------------
-   * 5. Leaflet 맵 인스턴스 캡처 + 직선 폴리라인 자동 실제 도로 업그레이드 훅
+   * 6. Leaflet 맵 캡처 + 직선 경로 자동 실제 도로 업그레이드 훅
    * ----------------------------------------------------------------------- */
   let _leafletMap = null;
   let _overlayGroup = null;
   let _hookInstalled = false;
 
-  // 현재 활성 핀 탐색 상태
   const state = {
     active: false,
     destPlace: null,
@@ -502,7 +615,6 @@
     const isReal = routeRes && routeRes.isRealRoad;
     const coords = (routeRes && routeRes.coords) || stops.map((s) => [s.lat, s.lng]);
 
-    // 1) 이중 스트로크 실제 도로 폴리라인
     L.polyline(coords, {
       color: isDark ? '#0f172a' : '#ffffff',
       weight: 8,
@@ -522,7 +634,6 @@
       _v72Upgraded: true
     }).addTo(_overlayGroup);
 
-    // 2) 출발·경유·도착 번호 배지 마커
     stops.forEach((st, idx) => {
       const isStart = idx === 0;
       const isEnd = idx === stops.length - 1;
@@ -539,7 +650,6 @@
         .addTo(_overlayGroup);
     });
 
-    // 3) 가는 길 경유지(주황) / 근처 유명 스팟(보라) 강조 핀
     (highlightSpots || []).slice(0, 8).forEach((sp) => {
       const color = state.activeTab === 'corridor' ? '#f59e0b' : '#7c3aed';
       const icon = L.divIcon({
@@ -553,12 +663,11 @@
         .addTo(_overlayGroup);
     });
 
-    // PC 사이드바(420px) 패딩 유지하며 경로 전체 fitBounds
     try {
       const isPc = global.innerWidth >= 900;
       _leafletMap.fitBounds(inner.getBounds(), {
-        paddingTopLeft: isPc ? [420, 48] : [32, 64],
-        paddingBottomRight: [32, isPc ? 48 : 260],
+        paddingTopLeft: isPc ? [420, 48] : [28, 64],
+        paddingBottomRight: [28, isPc ? 48 : 300],
         maxZoom: 14
       });
     } catch (_) {}
@@ -568,7 +677,6 @@
     if (_hookInstalled || !global.L) return false;
     const L = global.L;
 
-    // 1) Leaflet map 인스턴스 자동 캡처
     if (typeof L.map === 'function') {
       const origMap = L.map;
       L.map = function () {
@@ -578,7 +686,6 @@
       };
     }
 
-    // 2) 기존 map-core.js 직선 경로(2–25개 경유지) 자동 실제 도로 업그레이드
     if (typeof L.polyline === 'function') {
       const origPoly = L.polyline;
       L.polyline = function (latlngs, options) {
@@ -611,7 +718,7 @@
   }
 
   /* -----------------------------------------------------------------------
-   * 6. 바텀 시트(openPreviewCard) 자동 감지 & v72 UI 주입
+   * 7. 바텀 시트(openPreviewCard) 자동 감지 & v74 UI 주입
    * ----------------------------------------------------------------------- */
   function matchPlaceByTitle(titleText) {
     const placesObj = global.HAWAII_MAP_DATA && global.HAWAII_MAP_DATA.places;
@@ -683,7 +790,7 @@
       ? activeList.map((sp) => {
           const isAdded = state.waypoints.some((w) => w.id === sp.id);
           const metaLine = state.activeTab === 'corridor'
-            ? `우회 약 +${sp.extraMin}분 (+${sp.extraDistM}m) · ${sp.side === 'right' ? '오른쪽 진입' : '반대편 차선'}`
+            ? `우회 +${sp.extraMin}분 (+${sp.extraDistM}m) · ${sp.side === 'right' ? '우측 진입' : '반대편 차선'}`
             : `목적지에서 차 약 ${sp.driveMin}분 (${(sp.distM / 1000).toFixed(1)}km)`;
           const tags = [
             sp.restroomGrade ? `🚽${sp.restroomGrade}` : '',
@@ -697,26 +804,26 @@
                 <div class="hmap-v72-card-meta">${metaLine}${tags ? `<br>${tags}` : ''}</div>
               </div>
               <button type="button" class="hmap-v72-add-btn ${isAdded ? 'added' : ''}" data-wp-id="${sp.id}">
-                ${isAdded ? '✓ 경유지 포함됨 (해제)' : '+ 경유 추가'}
+                ${isAdded ? '✓ 경유 포함 (해제)' : '+ 경유 추가'}
               </button>
             </div>
           `;
         }).join('')
-      : `<div style="padding:10px;opacity:0.7;font-size:11px;">현재 필터 조건에 맞는 스팟이 없습니다. 위 필터를 [전체]로 바꿔보세요.</div>`;
+      : `<div style="padding:10px;opacity:0.7;font-size:11px;white-space:normal;">조건에 맞는 스팟이 없습니다. 위 필터를 [전체]로 바꿔보세요.</div>`;
 
     panelEl.innerHTML = `
       <div class="hmap-gmaps-box">
         <div class="hmap-gmaps-top">
-          <span class="hmap-gmaps-lbl">${routeRes.isRealRoad ? '실제 도로 경로' : '오프라인 추정 경로'} · ${stops.length}곳</span>
-          <div>${roadPillsHtml}</div>
+          <span class="hmap-gmaps-lbl">${routeRes.isRealRoad ? '실제 도로 경로' : '오프라인 추정'} · ${stops.length}곳</span>
+          <div style="display:flex;flex-wrap:wrap;gap:3px;">${roadPillsHtml}</div>
         </div>
         <div class="hmap-gmaps-path">${pathStr}</div>
         <div class="hmap-gmaps-meta">편도 약 ${km}km · 순수 주행 약 ${durMin}분</div>
-        <div class="hmap-v72-row" style="margin-top:6px;">
-          <a class="hmap-gmaps-btn" style="flex:1;text-align:center;" href="${links[0] ? links[0].url : '#'}" target="_blank" rel="noopener noreferrer">
+        <div class="hmap-v72-row" style="margin-top:7px;">
+          <a class="hmap-v72-gmaps-link" href="${links[0] ? links[0].url : '#'}" target="_blank" rel="noopener noreferrer">
             ${links[0] ? links[0].label : 'Google 길안내'} ↗
           </a>
-          <button type="button" class="hmap-v72-mini-btn" id="hmap-v72-save-combo">⭐ 조합 저장</button>
+          <button type="button" class="hmap-v72-save-btn" id="hmap-v72-save-combo">⭐ 조합 저장</button>
         </div>
       </div>
 
@@ -724,10 +831,10 @@
 
       <div class="hmap-v72-tabs">
         <button type="button" class="hmap-v72-tab ${state.activeTab === 'corridor' ? 'active' : ''}" data-v72-tab="corridor">
-          🛣️ 가는 길 경유지 (${found.corridor.length})
+          🛣️ 가는 길 경유 (${found.corridor.length})
         </button>
         <button type="button" class="hmap-v72-tab ${state.activeTab === 'nearby' ? 'active' : ''}" data-v72-tab="nearby">
-          📍 근처 유명 스팟 (${found.nearby.length})
+          📍 근처 스팟 (${found.nearby.length})
         </button>
       </div>
 
@@ -744,15 +851,14 @@
 
       ${savedCombos.length ? `
         <div class="hmap-v72-chips" style="padding-top:2px;">
-          <span style="font-size:11px;font-weight:700;opacity:0.75;align-self:center;">저장됨:</span>
-          ${savedCombos.slice(0, 4).map((c) => `
+          <span style="font-size:11px;font-weight:700;opacity:0.75;align-self:center;flex:0 0 auto;">저장됨:</span>
+          ${savedCombos.slice(0, 5).map((c) => `
             <button type="button" class="hmap-v72-chip" data-load-combo="${c.id}">⭐ ${c.label}</button>
           `).join('')}
         </div>
       ` : ''}
     `;
 
-    // 이벤트 바인딩
     panelEl.querySelectorAll('[data-v72-tab]').forEach((b) => {
       b.addEventListener('click', () => {
         state.activeTab = b.getAttribute('data-v72-tab');
@@ -786,8 +892,8 @@
     if (saveBtn) {
       saveBtn.addEventListener('click', () => {
         saveCombo(state.destPlace.name, buildOrderedStops());
-        saveBtn.textContent = '✓ 저장 완료!';
-        setTimeout(() => refreshV72Panel(panelEl), 600);
+        saveBtn.textContent = '✓ 저장됨!';
+        setTimeout(() => refreshV72Panel(panelEl), 550);
       });
     }
 
@@ -805,7 +911,6 @@
   }
 
   function enhanceBottomSheetIfPresent() {
-    // 기존 map-core.js 바텀 시트(공유복사 / Google 길안내 버튼이 들어 있는 컨테이너) 탐색
     const buttons = Array.from(document.querySelectorAll('button, a'));
     const shareBtn = buttons.find((el) => /공유복사/.test(el.textContent || ''));
     if (!shareBtn) {
@@ -816,23 +921,23 @@
     const sheetEl = shareBtn.closest('[class*="sheet"], [class*="card"], [id*="sheet"], [id*="card"]') || shareBtn.parentElement.parentElement;
     if (!sheetEl) return;
 
-    // 장소 제목 추출
+    injectStyles();
+    // 모든 바텀 시트에서 좌우 스와이프 지점이동 원천 차단
+    attachSwipeBlockGuard(sheetEl);
+
     const heading = sheetEl.querySelector('h2, h3, h4, [class*="title"], strong');
     const titleText = heading ? (heading.textContent || '').trim() : '';
     const place = matchPlaceByTitle(titleText);
     if (!place) return;
 
-    // 한국 등 150km 밖 접속 시 거리 자동 보정
     fixKoreaDistanceText(sheetEl, place);
 
-    // 다른 핀으로 바뀌었으면 기존 오버레이 초기화
     if (state.destPlace && state.destPlace.id !== place.id) {
       clearV72Overlay();
     }
 
     if (sheetEl.querySelector('#hmap-v72-trigger')) return;
 
-    injectStyles();
     const trigger = document.createElement('button');
     trigger.type = 'button';
     trigger.id = 'hmap-v72-trigger';
@@ -844,7 +949,8 @@
     panel.className = 'hmap-v72-panel';
     panel.style.display = 'none';
 
-    shareBtn.insertAdjacentElement('afterend', trigger);
+    const btnRow = shareBtn.parentElement && shareBtn.parentElement.children.length > 1 ? shareBtn.parentElement : shareBtn;
+    btnRow.insertAdjacentElement('afterend', trigger);
     trigger.insertAdjacentElement('afterend', panel);
 
     trigger.addEventListener('click', () => {
@@ -865,7 +971,6 @@
     });
   }
 
-  // Leaflet 로드 감시 + 바텀 시트 DOM 감시 시작
   const _leafletWatch = setInterval(() => {
     if (installLeafletHooks()) clearInterval(_leafletWatch);
   }, 350);
