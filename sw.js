@@ -1,11 +1,18 @@
-const CACHE_VERSION = 'v50';
+/* FILE: sw.js | VER: v51 */
+const CACHE_VERSION = 'v51';
 const CACHE_NAME = `aloha-2026-${CACHE_VERSION}`;
+const MAP_ASSETS_CACHE = `aloha-map-assets-${CACHE_VERSION}`;
+const MAP_TILES_CACHE = 'aloha-map-tiles-v1';
 const STATIC_CACHE = 'aloha-static-v1';
 const IMG_CORS_CACHE = 'aloha-img-cors-v1';
 const IMG_OPAQUE_CACHE = 'aloha-img-opaque-v1';
 const MAX_CORS_IMGS = 150;
-const MAX_OPAQUE_IMGS = 25;
+const MAX_OPAQUE_IMGS = 15;
+const MAP_TILES_TARGET = 260;
+const MAP_TILES_CAP = 350;
+let tilePutCount = 0;
 
+// CORE_CACHE: strictly existing 9 core files (map failures can NEVER break core 1-6 tabs)
 const ASSETS = [
   './',
   './index.html',
@@ -18,13 +25,21 @@ const ASSETS = [
   `./phrases-data.js?v=${CACHE_VERSION}`
 ];
 
+const MAP_OPTIONAL_ASSETS = [
+  `./map-data.js?v=${CACHE_VERSION}`,
+  `./map-core.js?v=${CACHE_VERSION}`
+];
+
 const STATIC_ASSETS = ['./icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     Promise.all([
       caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)),
-      caches.open(STATIC_CACHE).then((c) => c.addAll(STATIC_ASSETS))
+      caches.open(STATIC_CACHE).then((c) => c.addAll(STATIC_ASSETS)),
+      caches.open(MAP_ASSETS_CACHE).then((c) =>
+        Promise.allSettled(MAP_OPTIONAL_ASSETS.map((u) => c.add(u)))
+      )
     ])
   );
 });
@@ -36,7 +51,7 @@ self.addEventListener('message', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
-  const keep = new Set([CACHE_NAME, STATIC_CACHE, IMG_CORS_CACHE, IMG_OPAQUE_CACHE]);
+  const keep = new Set([CACHE_NAME, MAP_ASSETS_CACHE, MAP_TILES_CACHE, STATIC_CACHE, IMG_CORS_CACHE, IMG_OPAQUE_CACHE]);
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(keys.filter((k) => !keep.has(k)).map((k) => caches.delete(k))))
@@ -44,12 +59,13 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-async function trimCache(cacheName, maxItems) {
+async function trimCache(cacheName, maxItems, targetItems) {
   try {
     const cache = await caches.open(cacheName);
     const keys = await cache.keys();
     if (keys.length > maxItems) {
-      await Promise.all(keys.slice(0, keys.length - maxItems).map((k) => cache.delete(k)));
+      const dropCount = keys.length - (targetItems || maxItems);
+      await Promise.all(keys.slice(0, dropCount).map((k) => cache.delete(k)));
     }
   } catch (e) {}
 }
@@ -69,12 +85,66 @@ function fetchWithTimeout(req, ms) {
   });
 }
 
+function isMapTileHost(hostname) {
+  return hostname.endsWith('.basemaps.cartocdn.com') ||
+    hostname === 'tile.openstreetmap.org' ||
+    hostname === 'server.arcgisonline.com';
+}
+
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
 
-  // External images: CORS cache for Wikimedia (0 opaque quota padding), strict 25-item cap for opaque
+  // External origins
   if (url.origin !== self.location.origin) {
+    // 1) Leaflet CDN (jsDelivr): Cache-First with strict CORS 200 guard (prevents SRI deadlock)
+    if (url.hostname === 'cdn.jsdelivr.net' && url.pathname.includes('/leaflet@')) {
+      event.respondWith((async () => {
+        const cache = await caches.open(MAP_ASSETS_CACHE);
+        const cached = await cache.match(event.request);
+        if (cached && cached.type === 'cors' && cached.status === 200) return cached;
+        if (cached) await cache.delete(event.request);
+        try {
+          const res = await fetch(new Request(event.request.url, { mode: 'cors', credentials: 'omit' }));
+          if (res && res.type === 'cors' && res.status === 200 && !res.redirected) {
+            event.waitUntil(cache.put(event.request, res.clone()));
+          }
+          return res;
+        } catch (e) {
+          return new Response('', { status: 504, statusText: 'Offline CDN' });
+        }
+      })());
+      return;
+    }
+
+    // 2) Map Tiles: Cache-First in dedicated aloha-map-tiles-v1, CORS 200 image/* <150KB only, Deferred Batch FIFO
+    if (isMapTileHost(url.hostname)) {
+      event.respondWith((async () => {
+        const cache = await caches.open(MAP_TILES_CACHE);
+        const cached = await cache.match(event.request);
+        if (cached) return cached;
+        try {
+          const res = await fetch(new Request(event.request.url, { mode: 'cors', credentials: 'omit' }));
+          const ct = (res.headers.get('content-type') || '').toLowerCase();
+          const cl = Number(res.headers.get('content-length') || 0);
+          if (res && res.type === 'cors' && res.status === 200 && !res.redirected && ct.startsWith('image/') && (!cl || cl < 153600)) {
+            const clone = res.clone();
+            tilePutCount++;
+            const shouldTrim = tilePutCount >= 25;
+            if (shouldTrim) tilePutCount = 0;
+            event.waitUntil(
+              cache.put(event.request, clone).then(() => shouldTrim ? trimCache(MAP_TILES_CACHE, MAP_TILES_CAP, MAP_TILES_TARGET) : null)
+            );
+          }
+          return res;
+        } catch (e) {
+          return new Response('', { status: 404, statusText: 'Offline Tile' });
+        }
+      })());
+      return;
+    }
+
+    // 3) External gallery images (existing v50 CORS/Opaque logic with tighter 15-item opaque cap)
     if (event.request.destination === 'image') {
       const isWiki = url.hostname === 'commons.wikimedia.org' || url.hostname === 'upload.wikimedia.org';
       event.respondWith((async () => {
@@ -86,7 +156,6 @@ self.addEventListener('fetch', (event) => {
           cached = await fallbackCache.match(event.request);
         }
         if (cached) return cached;
-
         try {
           let res;
           if (isWiki) {
@@ -117,7 +186,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Navigation (index.html): Network-First with 2.5s timeout -> Cache Fallback (fresh on reload, instant offline)
+  // Navigation (index.html): Network-First with 2.5s timeout -> Cache Fallback
   if (event.request.mode === 'navigate') {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
@@ -133,10 +202,11 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Same-origin static/data assets: Stale-While-Revalidate (keep icons in STATIC_CACHE only)
+  // Same-origin static/data assets: Stale-While-Revalidate
   const isStaticIcon = /\/icon-(192|512)\.png$/.test(url.pathname);
+  const isMapAsset = /\/map-(data|core)\.js$/.test(url.pathname);
   event.respondWith((async () => {
-    const targetCacheName = isStaticIcon ? STATIC_CACHE : CACHE_NAME;
+    const targetCacheName = isStaticIcon ? STATIC_CACHE : (isMapAsset ? MAP_ASSETS_CACHE : CACHE_NAME);
     const cached = await caches.match(event.request);
     const cache = await caches.open(targetCacheName);
     const networkPromise = fetch(event.request).then((res) => {
@@ -152,3 +222,4 @@ self.addEventListener('fetch', (event) => {
     return netRes || new Response('Offline', { status: 503, statusText: 'Offline' });
   })());
 });
+/* EOF: sw.js | VER: v51 */
