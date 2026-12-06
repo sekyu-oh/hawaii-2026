@@ -1,4 +1,4 @@
-/* FILE: map-core.js | VER: v52 */
+/* FILE: map-core.js | VER: v53 */
 (function () {
   'use strict';
 
@@ -44,6 +44,7 @@
   let map = null;
   let canvasRenderer = null;
   let baseTileLayer = null;
+  let satLabelLayer = null;
   let underlayGroup = null;
   let routeGroup = null;
   let markerGroup = null;
@@ -62,6 +63,8 @@
     activeDriveId: 'east_72',
     activeDayDate: '12/14',
     satMode: false,
+    driveExtras: false,
+    boundsOnly: false,
     showWalkRings: false,
     selectedId: null,
     forcedId: null,
@@ -128,6 +131,35 @@
     const speedMpm = meters < 5000 ? 330 : 700;
     const driveMin = Math.max(3, Math.round(roadM / speedMpm) + 3);
     return `${distStr} · 차량 약 ${driveMin}분`;
+  }
+
+  
+  function minDistToRouteM(lat, lng, coords) {
+    if (!coords || !coords.length) return Infinity;
+    let best = Infinity;
+    for (let i = 0; i < coords.length; i++) {
+      const d = haversineM(lat, lng, coords[i][0], coords[i][1]);
+      if (d < best) best = d;
+      if (i + 1 < coords.length) {
+        const midLat = (coords[i][0] + coords[i + 1][0]) * 0.5;
+        const midLng = (coords[i][1] + coords[i + 1][1]) * 0.5;
+        const dm = haversineM(lat, lng, midLat, midLng);
+        if (dm < best) best = dm;
+      }
+    }
+    return best;
+  }
+
+  function getFilteredSortedList() {
+    const origin = getRefOrigin();
+    const b = (ui.boundsOnly && map) ? map.getBounds() : null;
+    return allRecords.filter((r) => {
+      if (!matchesFilter(r, ui.filter)) return false;
+      if (b && r.cat !== 'anchor' && !b.contains([r.lat, r.lng])) return false;
+      return true;
+    }).sort((a, bRec) =>
+      haversineM(origin.lat, origin.lng, a.lat, a.lng) - haversineM(origin.lat, origin.lng, bRec.lat, bRec.lng)
+    );
   }
 
   function getRefOrigin() {
@@ -317,7 +349,12 @@
     }
     if (filterId === 'drive') {
       const rt = getActiveDriveRoute();
-      return rt ? rt.stops.includes(rec.id) : true;
+      if (!rt) return true;
+      if (rt.stops.includes(rec.id)) return true;
+      if (ui.driveExtras && (rec.cat === 'dining' || rec.restroomGrade === 'A')) {
+        return minDistToRouteM(rec.lat, rec.lng, rt.coords) <= 1600;
+      }
+      return false;
     }
     if (filterId === 'schedule') {
       const stops = getDayScheduleStops(ui.activeDayDate);
@@ -374,7 +411,10 @@
         '</div>' +
         '<div id="hmap-layer-pop" class="hmap-layer-pop" style="display:none;"></div>' +
         '<div id="hmap-bottom-dock" class="hmap-bottom-dock">' +
-          '<button type="button" id="hmap-list-btn" class="hmap-list-pill">📋 목록 보기</button>' +
+          '<div class="hmap-dock-row">' +
+            '<button type="button" id="hmap-bounds-btn" class="hmap-list-pill">🗺️ 이 지역만</button>' +
+            '<button type="button" id="hmap-list-btn" class="hmap-list-pill">📋 목록 보기</button>' +
+          '</div>' +
           '<div id="hmap-emerg-bar" class="hmap-emerg-bar">' +
             '<button type="button" id="hmap-emerg-wc" class="hmap-emerg-btn wc">🚻 화장실 최단</button>' +
             '<button type="button" id="hmap-emerg-rain" class="hmap-emerg-btn rain">☔ 비·더위 피신</button>' +
@@ -430,6 +470,10 @@
       map.removeLayer(baseTileLayer);
       baseTileLayer = null;
     }
+    if (satLabelLayer) {
+      map.removeLayer(satLabelLayer);
+      satLabelLayer = null;
+    }
 
     const theme = host.getTheme();
     const cartoKey = getCartoKey();
@@ -448,7 +492,7 @@
     if (ui.satMode) {
       url = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
       opts.maxNativeZoom = 18;
-      opts.attribution = 'Source: Esri, Maxar';
+      opts.attribution = 'Source: Esri, Maxar · Labels © CARTO';
     } else if (cartoKey && !forceOsmFallback) {
       const style = theme.darkMode ? 'dark_all' : 'rastertiles/voyager';
       url = `https://{s}.basemaps.cartocdn.com/${style}/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(cartoKey)}`;
@@ -485,6 +529,13 @@
       }
     });
     baseTileLayer.addTo(map);
+    if (ui.satMode && cartoKey && !forceOsmFallback) {
+      satLabelLayer = L.tileLayer(
+        `https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(cartoKey)}`,
+        { subdomains: 'abcd', maxZoom: 18, maxNativeZoom: 19, keepBuffer: 1, updateWhenZooming: false, updateWhenIdle: true, crossOrigin: true, opacity: 0.95 }
+      );
+      satLabelLayer.addTo(map);
+    }
   }
 
   function showStatusPill(msg) {
@@ -574,9 +625,21 @@
     if (ui.filter === 'drive') {
       const routes = mapData.driveRoutes || [];
       subEl.style.display = 'flex';
-      subEl.innerHTML = routes.map((rt) =>
-        `<button type="button" class="hmap-sub-btn ${ui.activeDriveId === rt.id ? 'active' : ''}" data-drv="${esc(rt.id)}">${esc(rt.name)}</button>`
-      ).join('');
+      subEl.innerHTML =
+        `<button type="button" class="hmap-sub-btn extra ${ui.driveExtras ? 'active' : ''}" id="hmap-drv-extras">🍽️·🚻 주변 함께보기</button>` +
+        routes.map((rt) =>
+          `<button type="button" class="hmap-sub-btn ${ui.activeDriveId === rt.id ? 'active' : ''}" data-drv="${esc(rt.id)}">${esc(rt.name)}</button>`
+        ).join('');
+      const exBtn = subEl.querySelector('#hmap-drv-extras');
+      if (exBtn) {
+        exBtn.addEventListener('click', () => {
+          ui.driveExtras = !ui.driveExtras;
+          renderSubbar();
+          renderMarkers();
+          updateListPill();
+          showStatusPill(ui.driveExtras ? '드라이브 경로 1.6km 이내 맛집·A급 화장실 함께 표시' : '드라이브 기본 경유지만 표시');
+        });
+      }
       subEl.querySelectorAll('[data-drv]').forEach((b) => {
         b.addEventListener('click', () => {
           ui.activeDriveId = b.dataset.drv;
@@ -671,9 +734,15 @@
 
   function updateListPill() {
     const btn = rootEl && rootEl.querySelector('#hmap-list-btn');
-    if (!btn) return;
-    const cnt = allRecords.filter((r) => matchesFilter(r, ui.filter)).length;
-    btn.textContent = `📋 목록 보기 (${cnt})`;
+    if (btn) {
+      const cnt = getFilteredSortedList().length;
+      btn.textContent = `📋 목록 보기 (${cnt})`;
+    }
+    const bBtn = rootEl && rootEl.querySelector('#hmap-bounds-btn');
+    if (bBtn) {
+      bBtn.classList.toggle('is-on', ui.boundsOnly);
+      bBtn.textContent = ui.boundsOnly ? '🗺️ 이 지역만 ON' : '🗺️ 이 지역만';
+    }
   }
 
   function renderMarkers() {
@@ -819,6 +888,8 @@
           `<div class="hmap-card-sub">${esc(origin.label)} 기준 ${esc(formatDistAndTime(distM))}${rec.area ? ' · ' + esc(rec.area) : ''}</div>` +
         '</div>' +
         '<div class="hmap-card-head-acts">' +
+          '<button type="button" class="hmap-ico-btn" id="hmap-card-prev" aria-label="이전 장소">‹</button>' +
+          '<button type="button" class="hmap-ico-btn" id="hmap-card-next" aria-label="다음 장소">›</button>' +
           `<button type="button" class="hmap-ico-btn ${fav ? 'on' : ''}" id="hmap-card-fav" aria-label="찜하기">${fav ? '★' : '☆'}</button>` +
           '<button type="button" class="hmap-ico-btn" id="hmap-card-close" aria-label="닫기">✕</button>' +
         '</div>' +
@@ -835,6 +906,30 @@
     syncBottomDockVisibility();
 
     card.querySelector('#hmap-card-close').addEventListener('click', closeCard);
+    const stepPreview = (delta) => {
+      const list = getFilteredSortedList();
+      if (list.length < 2) return;
+      const curIdx = list.findIndex((r) => r.id === rec.id);
+      const nextIdx = curIdx === -1 ? 0 : (curIdx + delta + list.length) % list.length;
+      const nextRec = list[nextIdx];
+      if (nextRec) {
+        if (map) map.flyTo([nextRec.lat, nextRec.lng], Math.max(map.getZoom(), 15), { duration: 0.3 });
+        openPreviewCard(nextRec);
+      }
+    };
+    const prevBtn = card.querySelector('#hmap-card-prev');
+    const nextBtn = card.querySelector('#hmap-card-next');
+    if (prevBtn) prevBtn.addEventListener('click', () => stepPreview(-1));
+    if (nextBtn) nextBtn.addEventListener('click', () => stepPreview(1));
+    let swX = 0, swY = 0;
+    card.ontouchstart = (e) => { if (e.touches.length === 1) { swX = e.touches[0].clientX; swY = e.touches[0].clientY; } };
+    card.ontouchend = (e) => {
+      if (!swX || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - swX;
+      const dy = e.changedTouches[0].clientY - swY;
+      swX = 0;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) stepPreview(dx < 0 ? 1 : -1);
+    };
     const favBtn = card.querySelector('#hmap-card-fav');
     favBtn.addEventListener('click', () => {
       const nowOn = host.toggleFav(favTitle);
@@ -1094,7 +1189,7 @@
       '<div class="hmap-pop-title">지도 레이어 · 편의 설정</div>' +
       '<div class="hmap-pop-grid">' +
         `<button type="button" class="hmap-pop-btn ${!ui.satMode ? 'on' : ''}" data-la="street">🗺️ CARTO 일반</button>` +
-        `<button type="button" class="hmap-pop-btn ${ui.satMode ? 'on' : ''}" data-la="sat">🛰️ 위성 지도</button>` +
+        `<button type="button" class="hmap-pop-btn ${ui.satMode ? 'on' : ''}" data-la="sat">🛰️ 위성+지명</button>` +
         `<button type="button" class="hmap-pop-btn ${theme.sunMode ? 'on' : ''}" data-la="sun">☀️ 야외 고대비</button>` +
         `<button type="button" class="hmap-pop-btn ${ui.showWalkRings ? 'on' : ''}" data-la="rings">👶 도보 5·10·15분</button>` +
         '<button type="button" class="hmap-pop-btn" data-la="hilton">🎓 학회장(힐튼)</button>' +
@@ -1261,16 +1356,22 @@
     rootEl.querySelector('#hmap-btn-gps').addEventListener('click', handleGpsClick);
     rootEl.querySelector('#hmap-btn-home').addEventListener('click', handleHomeWalkClick);
     rootEl.querySelector('#hmap-btn-layer').addEventListener('click', () => toggleLayerPop());
+    rootEl.querySelector('#hmap-bounds-btn').addEventListener('click', () => {
+      ui.boundsOnly = !ui.boundsOnly;
+      updateListPill();
+      showStatusPill(ui.boundsOnly ? '현재 보고 있는 지도 화면 안의 장소만 목록에 표시' : '오아후 전체 기준으로 목록 표시');
+    });
     rootEl.querySelector('#hmap-list-btn').addEventListener('click', () => {
-      if (ui.filter === 'drive') {
+      if (ui.filter === 'drive' && !ui.driveExtras) {
         const rt = getActiveDriveRoute();
         if (rt) openDriveSummaryCard(rt);
       } else if (ui.filter === 'schedule') {
         openDayListCard(ui.activeDayDate);
       } else {
         const curLabel = (QUICK_FILTERS.find((f) => f.id === ui.filter) || {}).label || '전체';
-        const items = allRecords.filter((r) => matchesFilter(r, ui.filter));
-        openPlaceListCard(`${curLabel} 목록 (${items.length}곳)`, items);
+        const items = getFilteredSortedList();
+        const scopeTxt = ui.boundsOnly ? '현재 화면 ' : '';
+        openPlaceListCard(`${scopeTxt}${curLabel} 목록 (${items.length}곳)`, items);
       }
     });
     rootEl.querySelector('#hmap-emerg-wc').addEventListener('click', () => openEmergency('wc'));
@@ -1339,7 +1440,7 @@
       });
       map.on('moveend zoomend', () => {
         clearTimeout(moveTimer);
-        moveTimer = setTimeout(() => { renderMarkers(); }, 150);
+        moveTimer = setTimeout(() => { renderMarkers(); updateListPill(); }, 150);
       });
       map.on('click', () => {
         if (ui.layerMenuOpen) toggleLayerPop(false);
@@ -1425,4 +1526,4 @@
     destroy
   });
 })();
-/* EOF: map-core.js | VER: v52 */
+/* EOF: map-core.js | VER: v53 */
