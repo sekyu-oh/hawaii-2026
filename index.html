@@ -2863,12 +2863,12 @@ body.dark-mode #btn-top { background: #0d9488; color: #ffffff; }
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v48.2"></script>
+<script src="schedule-data.js?v=v49"></script>
 <script>
 (function () {
-  const DATA_VER = 'v48.2';
-  const APP_VER = 'v48.2';
-  const APP_UPDATED = '2026.12.06 10:20';
+  const DATA_VER = 'v49';
+  const APP_VER = 'v49';
+  const APP_UPDATED = '2026.12.06 11:00';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
   const S = window.SCHEDULE_DATA;
@@ -5831,6 +5831,7 @@ body.dark-mode #btn-top { background: #0d9488; color: #ffffff; }
     return list.filter((it) => {
       if (a !== '전체' && (it.area || '') !== a) return false;
       if (f === '일정 포함') return scheduledTitles.has(it.title || '') || /확정/.test(it.badge || '');
+      if (f === '잠깐 들르기') return !!it.quickStop;
       if (f === '유모차OK') return !!it.stroller;
       if (f === '우천 실내') return !!it.indoor;
       return true;
@@ -5849,9 +5850,9 @@ body.dark-mode #btn-top { background: #0d9488; color: #ffffff; }
   function renderExplore() {
     const expFilters = state.exploreSub === 'momKids'
       ? ['전체', '유모차OK', '우천 실내']
-      : ['전체', '일정 포함', '유모차OK', '우천 실내'];
+      : ['전체', '일정 포함', '잠깐 들르기', '유모차OK', '우천 실내'];
     if (!expFilters.includes(state.expFilter)) state.expFilter = '전체';
-    const qfBar = `<div class="qfilter-strip" id="explore-qfilter">${expFilters.map((f) => `<button type="button" class="qfilter-btn ${state.expFilter === f ? 'active' : ''}" data-ef="${f}">${f === '일정 포함' ? '📅 일정 포함' : f === '유모차OK' ? '🍼 유모차OK' : f === '우천 실내' ? '☔ 우천 실내' : '전체'}</button>`).join('')}</div>`;
+    const qfBar = `<div class="qfilter-strip" id="explore-qfilter">${expFilters.map((f) => `<button type="button" class="qfilter-btn ${state.expFilter === f ? 'active' : ''}" data-ef="${f}">${f === '일정 포함' ? '📅 일정 포함' : f === '잠깐 들르기' ? '🚗 잠깐 들르기' : f === '유모차OK' ? '🍼 유모차OK' : f === '우천 실내' ? '☔ 우천 실내' : '전체'}</button>`).join('')}</div>`;
     let body = '';
     let activeMom = T.momKids;
     let activeFam = T.familyCourses;
