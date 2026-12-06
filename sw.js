@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v47';
+const CACHE_VERSION = 'v48';
 const CACHE_NAME = `aloha-2026-${CACHE_VERSION}`;
 const STATIC_CACHE = 'aloha-static-v1';
 const IMG_CORS_CACHE = 'aloha-img-cors-v1';
