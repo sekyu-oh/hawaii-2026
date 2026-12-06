@@ -3195,6 +3195,25 @@ body.sun-mode #map-shell .hmap-card { background: #fff; border: 2px solid #111; 
   background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
 }
 #map-shell .hmap-off-main { flex: 1; min-width: 0; font-size: 13px; }
+
+/* v55 dark/sun parity */
+body.dark-mode #map-shell .leaflet-control-attribution { background: rgba(15,23,42,0.82) !important; color: #94a3b8 !important; }
+body.dark-mode #map-shell .leaflet-control-attribution a { color: #7dd3fc !important; }
+body.dark-mode #map-shell .hmap-sub-btn { background: rgba(15,35,45,0.95); color: #7dd3fc; border-color: #1e4b5c; }
+body.dark-mode #map-shell .hmap-sub-btn.active { background: var(--ocean); color: #fff; border-color: var(--ocean); }
+body.dark-mode #map-shell .hmap-sub-btn.extra { background: rgba(66,42,12,0.95); color: #fcd34d; border-color: #b45309; }
+body.dark-mode #map-shell .hmap-sub-btn.extra.active { background: #d97706; color: #fff; border-color: #d97706; }
+body.dark-mode #map-shell .hmap-xmas-note { background: rgba(20,55,34,0.95); color: #86efac; border-color: #166534; }
+body.dark-mode #map-shell .hmap-b.ok { background: rgba(22,101,52,0.35); color: #86efac; }
+body.dark-mode #map-shell .hmap-b.warn { background: rgba(146,64,14,0.38); color: #fcd34d; }
+body.dark-mode #map-shell .hmap-b.err { background: rgba(153,27,27,0.38); color: #fca5a5; }
+body.dark-mode #map-shell .hmap-alert { background: rgba(127,29,29,0.4); color: #fecaca; }
+body.dark-mode #map-shell .hmap-ico-btn.on { background: rgba(180,83,9,0.35); border-color: #f59e0b; color: #fcd34d; }
+body.dark-mode #map-shell .hmap-off-banner { background: rgba(146,64,14,0.35); color: #fcd34d; }
+body.sun-mode #map-shell .hmap-sub-btn,
+body.sun-mode #map-shell .hmap-list-pill { background: #fff; color: #000; border: 1.5px solid #111; }
+body.sun-mode #map-shell .hmap-sub-btn.active,
+body.sun-mode #map-shell .hmap-list-pill.is-on { background: var(--ocean); color: #fff; border-color: #111; }
 /* === V51_MAP_CSS_END === */
 </style>
 </head>
@@ -3287,12 +3306,12 @@ body.sun-mode #map-shell .hmap-card { background: #fff; border: 2px solid #111; 
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v54"></script>
+<script src="schedule-data.js?v=v55"></script>
 <script>
 (function () {
-  const DATA_VER = 'v54';
-  const APP_VER = 'v54';
-  const APP_UPDATED = '2026.12.06 14:35';
+  const DATA_VER = 'v55';
+  const APP_VER = 'v55';
+  const APP_UPDATED = '2026.12.06 14:55';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
   const S = window.SCHEDULE_DATA;
@@ -4168,6 +4187,8 @@ body.sun-mode #map-shell .hmap-card { background: #fff; border: 2px solid #111; 
       fn();
     } else if (sheetIsOpen) {
       closeSheet(true);
+    } else if (state.tab === 'map' && safeMapCall('hasOpenPopup')) {
+      safeMapCall('closePopup', true);
     }
   });
 
@@ -4180,6 +4201,7 @@ body.sun-mode #map-shell .hmap-card { background: #fff; border: 2px solid #111; 
       return;
     }
     if (e.key === 'Escape' && sheetIsOpen) { closeSheet(false); return; }
+    if (e.key === 'Escape' && state.tab === 'map' && safeMapCall('hasOpenPopup')) { safeMapCall('closePopup', false); return; }
     const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
     const typing = tag === 'input' || tag === 'textarea' || (document.activeElement && document.activeElement.isContentEditable);
     if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') || (!typing && !sheetIsOpen && !lbOverlay.classList.contains('open') && e.key === '/')) {
