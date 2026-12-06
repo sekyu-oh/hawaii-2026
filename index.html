@@ -3216,6 +3216,168 @@ body.sun-mode #map-shell .hmap-list-pill { background: #fff; color: #000; border
 body.sun-mode #map-shell .hmap-sub-btn.active,
 body.sun-mode #map-shell .hmap-list-pill.is-on { background: var(--ocean); color: #fff; border-color: #111; }
 /* === V51_MAP_CSS_END === */
+/* === V57_PC_MODE_CSS_START === */
+.pc-toggle-btn { display: none; }
+.pc-card-grid { display: block; }
+
+@media (min-width: 1024px) {
+  .pc-toggle-btn { display: inline-flex; }
+
+  /* Topbar desktop polish */
+  body.pc-mode .topbar {
+    height: 56px;
+    padding: 0 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  body.pc-mode .topbar-title { font-size: 17px; }
+  body.pc-mode .topbar-sub { font-size: 12px; }
+
+  /* Transform bottom 7-tab .bnav into Left Fixed Navigation Rail (220px) */
+  body.pc-mode .bnav {
+    top: 56px;
+    bottom: 0;
+    left: 0;
+    right: auto;
+    width: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 16px 12px;
+    border-top: none;
+    border-right: 1px solid var(--border);
+    background: var(--surface);
+    overflow-y: auto;
+  }
+  body.pc-mode .bnav-btn {
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    border-radius: 11px;
+    color: var(--ink-2);
+  }
+  body.pc-mode .bnav-btn:hover {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+  body.pc-mode .bnav-btn svg { width: 19px; height: 19px; flex-shrink: 0; }
+  body.pc-mode .bnav-btn.active {
+    background: var(--ocean-soft);
+    color: var(--ocean);
+    font-weight: 800;
+  }
+  body.pc-mode .bnav-btn.active::before {
+    top: 22%;
+    bottom: 22%;
+    left: 0;
+    right: auto;
+    width: 3.5px;
+    height: auto;
+    border-radius: 0 4px 4px 0;
+  }
+
+  /* Wide Desktop Content Canvas */
+  body.pc-mode .shell {
+    margin-left: 220px;
+    margin-right: 0;
+    max-width: min(1380px, calc(100% - 220px));
+    padding: 20px 30px 56px;
+  }
+  body.pc-mode .pc-card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+  }
+  body.pc-mode .pc-card-grid .e-card {
+    margin-bottom: 0;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+  body.pc-mode .pc-card-grid .e-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+    border-color: var(--ocean);
+  }
+  @media (min-width: 1440px) {
+    body.pc-mode .pc-card-grid:not(.is-shop) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* Desktop Right-Side Slide-Over Drawer for #sheet-bg */
+  body.pc-mode .sheet-bg {
+    align-items: stretch;
+    justify-content: flex-end;
+  }
+  body.pc-mode .sheet-shell {
+    width: 540px;
+    max-width: 90vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 18px 0 0 18px;
+    border-left: 1px solid var(--border);
+    transform: translate3d(100%, 0, 0);
+  }
+  body.pc-mode .sheet-bg.open .sheet-shell {
+    transform: translate3d(0, 0, 0);
+  }
+  body.pc-mode .sheet-drag-zone { display: none; }
+  body.pc-mode .sheet-scroll { padding: 18px 22px 28px; }
+
+  /* Desktop Pro Split-Screen Map (#map-shell) */
+  body.pc-mode .map-shell {
+    top: 56px;
+    left: 220px;
+    right: 0;
+    bottom: 0;
+  }
+  body.pc-mode #map-shell .hmap-top {
+    top: 14px;
+    left: 14px;
+    right: auto;
+    width: 390px;
+    max-width: calc(100% - 80px);
+  }
+  body.pc-mode #map-shell .hmap-chips {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    max-height: 76px;
+    overflow-y: auto;
+  }
+  body.pc-mode #map-shell .hmap-card {
+    left: 14px;
+    right: auto;
+    bottom: 14px;
+    width: 390px;
+    max-height: calc(100% - 178px);
+    border-radius: 16px;
+  }
+  body.pc-mode #map-shell .hmap-drag-zone { display: none; }
+  body.pc-mode #map-shell .hmap-bottom-dock {
+    left: 416px;
+    right: 64px;
+    bottom: 22px;
+  }
+  body.pc-mode #map-shell .hmap-offline-view {
+    left: 14px;
+    top: 130px;
+    bottom: 14px;
+    right: auto;
+    width: 390px;
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+  }
+  body.pc-mode #btn-top { right: 28px; bottom: 28px; }
+  body.pc-mode .toast { left: calc(50% + 110px); }
+}
+/* === V57_PC_MODE_CSS_END === */
 </style>
 </head>
 <body>
@@ -3225,6 +3387,7 @@ body.sun-mode #map-shell .hmap-list-pill.is-on { background: var(--ocean); color
       <span class="topbar-sub">12.14–27 · 2510호</span>
     </div>
     <div class="topbar-actions">
+      <button type="button" id="btn-pc-mode" class="icon-pill pc-toggle-btn" aria-label="PC 모드 전환" title="PC/모바일 레이아웃 전환">🖥️ PC</button>
       <button type="button" id="btn-pass" class="icon-pill primary" aria-label="현장 도우미 및 실전 영어">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         도우미
@@ -3307,12 +3470,12 @@ body.sun-mode #map-shell .hmap-list-pill.is-on { background: var(--ocean); color
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v56"></script>
+<script src="schedule-data.js?v=v57"></script>
 <script>
 (function () {
-  const DATA_VER = 'v56';
-  const APP_VER = 'v56';
-  const APP_UPDATED = '2026.12.06 15:05';
+  const DATA_VER = 'v57';
+  const APP_VER = 'v57';
+  const APP_UPDATED = '2026.12.06 15:45';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
   const S = window.SCHEDULE_DATA;
@@ -3473,6 +3636,7 @@ body.sun-mode #map-shell .hmap-list-pill.is-on { background: var(--ocean); color
     ttsRate: 0.9,
     sunMode: !!loadStore('hawaii2026_sun_mode', false),
     darkMode: !!loadStore('hawaii2026_dark_mode', false),
+    pcMode: loadStore('hawaii2026_pc_mode', true) !== false,
     recentSearch: loadStore('hawaii2026_recent_search', []),
     customPacking: loadStore('hawaii2026_custom_packing', []),
     packOnlyTodo: false,
@@ -5991,7 +6155,7 @@ body.sun-mode #map-shell .hmap-list-pill.is-on { background: var(--ocean); color
   function renderCards(list, key) {
     const isShopKey = (key === 'instant' || key === 'groceries' || key === 'gifts' || key === 'mustBuys' || key === 'storeMode');
     const isExpKey = (key === 'familyCourses' || key === 'momKids');
-    return list.map((item, idx) => {
+    const cardsHtml = list.map((item, idx) => {
       const itemTitle = item.title || item.name || '';
       const sid = stableCardId(itemTitle);
       const tid = sid;
@@ -6055,6 +6219,7 @@ body.sun-mode #map-shell .hmap-list-pill.is-on { background: var(--ocean); color
       </div>
       `;
     }).join('');
+    return `<div class="pc-card-grid ${isShopKey ? 'is-shop' : ''}">${cardsHtml}</div>`;
   }
 
   function bindCards(mapObj) {
@@ -7198,6 +7363,41 @@ body.sun-mode #map-shell .hmap-list-pill.is-on { background: var(--ocean); color
       render();
     });
   });
+
+  
+  /* === V57_PC_MODE_START === */
+  function syncPcModeUI() {
+    const isWide = window.innerWidth >= 1024;
+    const active = isWide && !!state.pcMode;
+    document.body.classList.toggle('pc-mode', active);
+    const btn = document.getElementById('btn-pc-mode');
+    if (btn) {
+      btn.textContent = state.pcMode ? '📱 모바일뷰' : '🖥️ PC모드';
+      btn.setAttribute('aria-pressed', state.pcMode ? 'true' : 'false');
+    }
+  }
+  syncPcModeUI();
+  let pcResizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(pcResizeTimer);
+    pcResizeTimer = setTimeout(() => {
+      syncPcModeUI();
+      if (state.tab === 'map' && mapInitialized) safeMapCall('mount', {});
+    }, 150);
+  });
+  const pcModeBtn = document.getElementById('btn-pc-mode');
+  if (pcModeBtn) {
+    pcModeBtn.addEventListener('click', () => {
+      state.pcMode = !state.pcMode;
+      saveStore('hawaii2026_pc_mode', state.pcMode);
+      syncPcModeUI();
+      if (state.tab === 'map' && mapInitialized) {
+        setTimeout(() => safeMapCall('mount', {}), 80);
+      }
+      showToast(state.pcMode ? '🖥️ 데스크탑(PC) 모드로 전환했어요' : '📱 모바일 레이아웃으로 전환했어요');
+    });
+  }
+  /* === V57_PC_MODE_END === */
 
   document.getElementById('btn-pass').addEventListener('click', openPassWallet);
   document.getElementById('btn-calc').addEventListener('click', () => openCalcModal('tip'));
