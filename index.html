@@ -3595,6 +3595,28 @@ body.dark-mode .b-pill.kid { background: rgba(7,89,133,0.35); color: #7dd3fc; }
 }
 .beach-act-btn.pri { background: var(--ocean); color: #fff; border-color: var(--ocean); }
 
+
+/* === V68_READABILITY_CSS === */
+.card, .card-bullets li, .sheet-body, .beach-card, .beach-tbl, .detail-tbl {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  font-variant-numeric: tabular-nums;
+}
+.beach-card { scroll-margin-top: 120px; }
+.beach-tbl tbody tr:nth-child(even) td,
+.sheet-body table tbody tr:nth-child(even) td {
+  background: rgba(15, 23, 42, 0.028);
+}
+body.dark-mode .beach-tbl tbody tr:nth-child(even) td,
+body.dark-mode .sheet-body table tbody tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.035);
+}
+.sheet-body table th, .sheet-body table td {
+  padding: 8px 10px;
+  line-height: 1.48;
+}
+.card-bullets li { line-height: 1.48; }
+
 /* === V57_PC_MODE_CSS_END === */
 </style>
 </head>
@@ -3688,11 +3710,11 @@ body.dark-mode .b-pill.kid { background: rgba(7,89,133,0.35); color: #7dd3fc; }
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v67"></script>
+<script src="schedule-data.js?v=v68"></script>
 <script>
 (function () {
-  const DATA_VER = 'v67';
-  const APP_VER = 'v67';
+  const DATA_VER = 'v68';
+  const APP_VER = 'v68';
   const APP_UPDATED = '2026.12.06 16:14';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
@@ -5810,7 +5832,7 @@ body.dark-mode .b-pill.kid { background: rgba(7,89,133,0.35); color: #7dd3fc; }
       [
         ['학회(엄마+아이)', T.momKids || [], 'explore', 'exploreSub', 'momKids'],
         ['가족 코스', T.familyCourses || [], 'explore', 'exploreSub', 'familyCourses'],
-        ['해변 비교', (T.beaches || []).map((b) => ({ title: b.name + ' (' + b.en + ')', review: b.features + ' ' + b.decSafety + ' ' + b.price, badge: b.area + ' · ' + b.kidFit })), 'explore', 'exploreSub', 'beaches'],
+        ['해변 비교', (T.beaches || []).map((b) => ({ title: b.name + ' (' + b.en + ')', badge: b.area + ' · 12월 ' + b.decSafety + ' · 아이 ' + b.kidFit, img: b.img, mapUrl: b.mapUrl, fee: b.price, review: b.features, bullets: ['👍 장점: ' + b.pros.join(' / '), '⚠️ 단점: ' + b.cons.join(' / '), '💰 가격: ' + b.price, '🚿 편의시설: ' + b.facilities], details: [b.fame + ' (' + b.fameScore.toFixed(1) + ') · ' + b.fameNote, b.features] })), 'explore', 'exploreSub', 'beaches'],
         ['12월 행사', T.events || [], 'explore', 'exploreSub', 'events'],
         ['맛집', T.restaurants || [], 'dining', null, null],
         ['렌터카·주유', (T.drivingCards || []).slice(0, 2), 'driving', 'driveSub', 'hertz'],
@@ -5825,7 +5847,9 @@ body.dark-mode .b-pill.kid { background: rgba(7,89,133,0.35); color: #7dd3fc; }
         arr.forEach((it) => {
           const tblTxt = (it.table && it.table.rows) ? it.table.rows.map((r) => r.join(' ')).join(' ') : '';
           const hay = (it.title || it.name || '') + ' ' + (it.area || '') + ' ' + (it.group || '') + ' ' + (it.review || '') + ' ' + (it.bullets || []).join(' ') + ' ' + (it.details || []).join(' ') + ' ' + tblTxt;
-          if (hay.toLowerCase().includes(kw)) {
+          const hayLow = hay.toLowerCase();
+          const kwNoSp = kw.replace(/\s+/g, '');
+          if (hayLow.includes(kw) || (kwNoSp && hayLow.replace(/\s+/g, '').includes(kwNoSp))) {
             hits.push({
               cat: label,
               title: it.title || it.name,
@@ -5900,7 +5924,7 @@ body.dark-mode .b-pill.kid { background: rgba(7,89,133,0.35); color: #7dd3fc; }
           <div class="e-sub">${hlMatch(h.sub, raw)}</div>
         </div>
       `).join('');
-      res.querySelectorAll('[data-sh]').forEach((el) => el.addEventListener('click', () => shown[Number(el.dataset.sh)].action()));
+      res.querySelectorAll('[data-sh]').forEach((el) => el.addEventListener('click', () => { if (inp) inp.blur(); shown[Number(el.dataset.sh)].action(); }));
       res.querySelectorAll('[data-shj]').forEach((el) => el.addEventListener('click', (e) => {
         e.stopPropagation();
         shown[Number(el.dataset.shj)].jump();
