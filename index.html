@@ -60,6 +60,8 @@ a { color: var(--ocean); text-decoration: none; }
 }
 .seg-bar.cols-4 { grid-template-columns: repeat(4, 1fr); }
 .seg-bar.cols-4 .seg-item { font-size: 12px; padding: 8px 2px; }
+.seg-bar.cols-5 { grid-template-columns: repeat(5, 1fr); }
+.seg-bar.cols-5 .seg-item { font-size: 12px; padding: 8px 2px; white-space: nowrap; }
 .seg-item.active { background: var(--surface); color: var(--ocean); box-shadow: var(--shadow); }
 .chip-strip {
   display: flex;
@@ -3527,6 +3529,71 @@ body.sun-mode #map-shell .hmap-list-pill.is-on { background: var(--ocean); color
   }
 }
 
+
+/* === V65_BEACH_COMPARE_CSS === */
+.beach-table-wrap {
+  overflow-x: auto; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; margin: 10px 0 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+.beach-tbl { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 520px; }
+.beach-tbl th {
+  background: var(--surface-2); color: var(--ink-2); font-weight: 800;
+  text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+.beach-tbl td {
+  padding: 8px 10px; border-bottom: 1px solid var(--border); color: var(--ink); vertical-align: middle;
+}
+.beach-tbl tr:last-child td { border-bottom: none; }
+.beach-tbl tbody tr { cursor: pointer; transition: background .12s; }
+.beach-tbl tbody tr:hover { background: rgba(11,110,117,0.06); }
+.b-pill {
+  display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 800; white-space: nowrap;
+}
+.b-pill.safe { background: #dcfce7; color: #166534; }
+.b-pill.caution { background: #fef3c7; color: #92400e; }
+.b-pill.danger { background: #fee2e2; color: #b91c1c; }
+.b-pill.kid { background: #e0f2fe; color: #075985; }
+body.dark-mode .b-pill.safe { background: rgba(22,101,52,0.35); color: #86efac; }
+body.dark-mode .b-pill.caution { background: rgba(146,64,14,0.35); color: #fcd34d; }
+body.dark-mode .b-pill.danger { background: rgba(185,28,28,0.35); color: #fca5a5; }
+body.dark-mode .b-pill.kid { background: rgba(7,89,133,0.35); color: #7dd3fc; }
+
+.beach-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 1024px) {
+  body.pc-mode .beach-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+}
+.beach-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  overflow: hidden; box-shadow: 0 3px 12px rgba(0,0,0,0.05); display: flex; flex-direction: column;
+}
+.beach-img-wrap { position: relative; width: 100%; height: 180px; background: var(--surface-2); overflow: hidden; cursor: zoom-in; }
+.beach-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.beach-area-tag {
+  position: absolute; top: 10px; left: 10px; background: rgba(15,23,42,0.82); color: #fff;
+  padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800;
+}
+.beach-fame-tag {
+  position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,0.92); color: #b45309;
+  padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 800;
+}
+.beach-body { padding: 13px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.beach-head { display: flex; flex-direction: column; gap: 2px; }
+.beach-title { font-size: 16px; font-weight: 800; color: var(--ink); margin: 0; }
+.beach-en { font-size: 11.5px; color: var(--ink-2); }
+.beach-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+.beach-meta { font-size: 12px; color: var(--ink-2); line-height: 1.45; }
+.beach-pc-box { display: grid; grid-template-columns: 1fr; gap: 6px; font-size: 12px; line-height: 1.45; }
+.beach-pro { background: rgba(16,185,129,0.08); border-radius: 10px; padding: 8px 10px; color: var(--ink); }
+.beach-con { background: rgba(239,68,68,0.07); border-radius: 10px; padding: 8px 10px; color: var(--ink); }
+.beach-feat { font-size: 12.5px; color: var(--ink); line-height: 1.5; padding-top: 2px; }
+.beach-acts { display: flex; gap: 8px; margin-top: auto; padding-top: 6px; }
+.beach-act-btn {
+  flex: 1; text-align: center; text-decoration: none; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--ink); border-radius: 10px; padding: 8px 10px;
+  font-size: 12px; font-weight: 800; cursor: pointer;
+}
+.beach-act-btn.pri { background: var(--ocean); color: #fff; border-color: var(--ocean); }
+
 /* === V57_PC_MODE_CSS_END === */
 </style>
 </head>
@@ -3620,11 +3687,11 @@ body.sun-mode #map-shell .hmap-list-pill.is-on { background: var(--ocean); color
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v64"></script>
+<script src="schedule-data.js?v=v65"></script>
 <script>
 (function () {
-  const DATA_VER = 'v64';
-  const APP_VER = 'v64';
+  const DATA_VER = 'v65';
+  const APP_VER = 'v65';
   const APP_UPDATED = '2026.12.06 16:14';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
@@ -3766,6 +3833,7 @@ body.sun-mode #map-shell .hmap-list-pill.is-on { background: var(--ocean); color
     calMode: 'grid',
     activeDate: initialActiveDate,
     exploreSub: 'familyCourses',
+    beachFilter: '전체',
     guideSub: 'domesticPkg',
     guideOpen: { 'dp-hana': true, 'gb-lp': true, 'db-carmore4': true, 'gt-trafalgar': true },
     cardTblClosed: {},
@@ -5741,6 +5809,7 @@ body.sun-mode #map-shell .hmap-list-pill.is-on { background: var(--ocean); color
       [
         ['학회(엄마+아이)', T.momKids || [], 'explore', 'exploreSub', 'momKids'],
         ['가족 코스', T.familyCourses || [], 'explore', 'exploreSub', 'familyCourses'],
+        ['해변 비교', (T.beaches || []).map((b) => ({ title: b.name + ' (' + b.en + ')', review: b.features + ' ' + b.decSafety + ' ' + b.price, badge: b.area + ' · ' + b.kidFit })), 'explore', 'exploreSub', 'beaches'],
         ['12월 행사', T.events || [], 'explore', 'exploreSub', 'events'],
         ['맛집', T.restaurants || [], 'dining', null, null],
         ['렌터카·주유', (T.drivingCards || []).slice(0, 2), 'driving', 'driveSub', 'hertz'],
@@ -6753,6 +6822,74 @@ body.sun-mode #map-shell .hmap-list-pill.is-on { background: var(--ocean); color
         </div>
         ${activeFam.length ? renderCards(activeFam, 'familyCourses') : renderExploreEmpty()}
       `;
+    } else if (state.exploreSub === 'beaches') {
+      const allB = T.beaches || [];
+      const bCats = ['전체', '유아 최상·수영OK', '와이키키·남부', '동부', '서부', '노스쇼어(관람)'];
+      const filteredB = allB.filter((b) => {
+        if (state.beachFilter === '전체') return true;
+        if (state.beachFilter === '유아 최상·수영OK') return b.decLevel === 'safe';
+        if (state.beachFilter === '노스쇼어(관람)') return b.area === '노스쇼어';
+        return b.area === state.beachFilter;
+      });
+      body = `
+        <div class="notice-strip warn"><strong>12월 겨울 파도 안전 기준:</strong> 남부·서부 라군은 잔잔해 만 5세·2세 물놀이 최상! <strong>노스쇼어 4곳·샌디 비치</strong>는 겨울 빅웨이브로 <strong>입수 금지(관람 전용)</strong>입니다.</div>
+        <div class="chip-strip" id="beach-filter-strip">
+          ${bCats.map((c) => `<button type="button" class="chip-btn ${state.beachFilter === c ? 'active' : ''}" data-bflt="${c}">${c}</button>`).join('')}
+        </div>
+        <div class="beach-table-wrap">
+          <table class="beach-tbl">
+            <thead>
+              <tr><th>해변명</th><th>권역</th><th>유명도</th><th>12월 안전도</th><th>아이 적합</th><th>입장·주차</th></tr>
+            </thead>
+            <tbody>
+              ${filteredB.map((b) => `
+                <tr data-bscroll="${b.id}">
+                  <td><strong>${esc(b.name)}</strong></td>
+                  <td>${esc(b.area)}</td>
+                  <td style="color:#b45309;white-space:nowrap;">${esc(b.fame)}</td>
+                  <td><span class="b-pill ${b.decLevel}">${esc(b.decSafety)}</span></td>
+                  <td><span class="b-pill kid">${esc(b.kidFit)}</span></td>
+                  <td>${esc(b.price.split('·')[0].trim())}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+        <div class="beach-grid">
+          ${filteredB.map((b) => `
+            <article class="beach-card" id="bcard-${b.id}">
+              <div class="beach-img-wrap" data-blb="${esc(b.img)}" data-blbcap="${esc(b.name + ' · ' + b.en)}">
+                <img src="${esc(b.img)}" alt="${esc(b.name)}" loading="lazy" referrerpolicy="no-referrer">
+                <span class="beach-area-tag">${esc(b.area)}</span>
+                <span class="beach-fame-tag">${esc(b.fame)} ${b.fameScore.toFixed(1)}</span>
+              </div>
+              <div class="beach-body">
+                <div class="beach-head">
+                  <h3 class="beach-title">${esc(b.name)}</h3>
+                  <div class="beach-en">${esc(b.en)} · ${esc(b.fameNote)}</div>
+                </div>
+                <div class="beach-pills">
+                  <span class="b-pill ${b.decLevel}">12월: ${esc(b.decSafety)}</span>
+                  <span class="b-pill kid">만 5세·2세: ${esc(b.kidFit)}</span>
+                </div>
+                <div class="beach-meta">
+                  <div><strong>💰 가격:</strong> ${esc(b.price)}</div>
+                  <div><strong>🚿 편의시설:</strong> ${esc(b.facilities)}</div>
+                </div>
+                <div class="beach-pc-box">
+                  <div class="beach-pro"><strong>👍 장점:</strong> ${b.pros.map(esc).join(' / ')}</div>
+                  <div class="beach-con"><strong>⚠️ 단점:</strong> ${b.cons.map(esc).join(' / ')}</div>
+                </div>
+                <div class="beach-feat"><strong>✨ 특징:</strong> ${esc(b.features)}</div>
+                <div class="beach-acts">
+                  <button type="button" class="beach-act-btn pri" data-bmap="${esc(b.name)}">🗺️ 앱 지도</button>
+                  <a class="beach-act-btn" href="${esc(b.mapUrl)}" target="_blank" rel="noopener">📍 구글맵 ↗</a>
+                </div>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      `;
     } else if (state.exploreSub === 'guidebook') {
       body = renderGuidebookBody();
     } else {
@@ -6760,17 +6897,34 @@ body.sun-mode #map-shell .hmap-list-pill.is-on { background: var(--ocean); color
     }
 
     shell.innerHTML = `
-      <div class="seg-bar cols-4">
-        <button class="seg-item ${state.exploreSub === 'familyCourses' ? 'active' : ''}" data-esub="familyCourses">가족 코스 (${T.familyCourses.length})</button>
-        <button class="seg-item ${state.exploreSub === 'momKids' ? 'active' : ''}" data-esub="momKids">학회 기간 (${T.momKids.length})</button>
-        <button class="seg-item ${state.exploreSub === 'events' ? 'active' : ''}" data-esub="events">12월 행사 (${T.events.length})</button>
-        <button class="seg-item ${state.exploreSub === 'guidebook' ? 'active' : ''}" data-esub="guidebook">가이드북</button>
+      <div class="seg-bar cols-5">
+        <button class="seg-item ${state.exploreSub === 'familyCourses' ? 'active' : ''}" data-esub="familyCourses">가족</button>
+        <button class="seg-item ${state.exploreSub === 'momKids' ? 'active' : ''}" data-esub="momKids">학회</button>
+        <button class="seg-item ${state.exploreSub === 'beaches' ? 'active' : ''}" data-esub="beaches">해변</button>
+        <button class="seg-item ${state.exploreSub === 'events' ? 'active' : ''}" data-esub="events">행사</button>
+        <button class="seg-item ${state.exploreSub === 'guidebook' ? 'active' : ''}" data-esub="guidebook">패키지</button>
       </div>
       ${body}
     `;
     shell.querySelectorAll('[data-esub]').forEach((b) => b.addEventListener('click', () => {
       state.exploreSub = b.dataset.esub; render();
     }));
+    if (state.exploreSub === 'beaches') {
+      shell.querySelectorAll('[data-bflt]').forEach((b) => b.addEventListener('click', () => {
+        state.beachFilter = b.dataset.bflt; render();
+      }));
+      shell.querySelectorAll('[data-bscroll]').forEach((tr) => tr.addEventListener('click', () => {
+        const target = document.getElementById('bcard-' + tr.dataset.bscroll);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }));
+      shell.querySelectorAll('[data-bmap]').forEach((btn) => btn.addEventListener('click', () => {
+        if (typeof openPlaceOnAppMap === 'function') openPlaceOnAppMap(btn.dataset.bmap, '해변 비교');
+      }));
+      shell.querySelectorAll('[data-blb]').forEach((el) => el.addEventListener('click', () => {
+        if (typeof openLightbox === 'function') openLightbox([{ src: el.dataset.blb, cap: el.dataset.blbcap }], 0);
+      }));
+      return;
+    }
     if (state.exploreSub === 'guidebook') {
       const gbBar = document.getElementById('gb-subbar');
       bindStripScroll(gbBar, 'gbSubbar');
@@ -7107,7 +7261,7 @@ body.sun-mode #map-shell .hmap-list-pill.is-on { background: var(--ocean); color
     const gifts = shop.gifts || [];
     const mustBuys = shop.mustBuys || [];
 
-    const instantCats = ['전체', '코스트코', '로컬·유기농 마트', '한·일식·도보권'];
+    const instantCats = ['전체', '도시락', '코스트코', '로컬·유기농 마트', '한·일식·도보권'];
     const grocCats = ['전체', '하와이 과일', 'BBQ·풀키친·마트'];
     const giftCats = ['전체', '대상별', '과자·초콜릿', '커피·주류·소스', '검역·면세'];
     const dealCats = ['전체', '가족 추억 기념', '하와이 한정', '아울렛·뷰티·마트'];
