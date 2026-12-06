@@ -2916,7 +2916,6 @@ body.dark-mode .modal-fav-btn.on { background: rgba(245, 158, 11, 0.22); border-
 }
 body.map-tab-active #app-shell,
 body.map-tab-active #btn-top { display: none !important; }
-body.map-tab-active #btn-search { display: none !important; }
 
 #map-shell .hmap-wrap { position: relative; width: 100%; height: 100%; }
 #map-shell .hmap-canvas { width: 100%; height: 100%; touch-action: none; background: #cfe3e8; }
@@ -3074,6 +3073,19 @@ body.dark-mode #map-shell .hmap-list-pill { background: rgba(22,27,34,0.97); col
 #map-shell .hmap-emerg-btn.rain { background: #0284c7; }
 
 /* Bottom Preview / List / Drive / Emergency Card */
+#map-shell .hmap-drag-zone {
+  display: flex; justify-content: center; align-items: center;
+  padding: 2px 0 10px; margin: -6px -14px 2px; cursor: grab; touch-action: none;
+}
+#map-shell .hmap-drag-bar {
+  width: 40px; height: 4.5px; border-radius: 99px; background: var(--border);
+}
+#map-shell .hmap-pop-regions { margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--border); }
+#map-shell .hmap-reg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+#map-shell .hmap-reg-btn {
+  border: 1px solid var(--border); background: var(--bg); color: var(--ink);
+  border-radius: 8px; padding: 6px 5px; font-size: 11px; font-weight: 700; cursor: pointer;
+}
 #map-shell .hmap-card {
   position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 510;
   background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
@@ -3275,12 +3287,12 @@ body.sun-mode #map-shell .hmap-card { background: #fff; border: 2px solid #111; 
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v53"></script>
+<script src="schedule-data.js?v=v54"></script>
 <script>
 (function () {
-  const DATA_VER = 'v53';
-  const APP_VER = 'v53';
-  const APP_UPDATED = '2026.12.06 13:55';
+  const DATA_VER = 'v54';
+  const APP_VER = 'v54';
+  const APP_UPDATED = '2026.12.06 14:35';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
   const S = window.SCHEDULE_DATA;
