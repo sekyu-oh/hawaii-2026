@@ -3563,6 +3563,7 @@ body.dark-mode .b-pill.kid { background: rgba(7,89,133,0.35); color: #7dd3fc; }
   body.pc-mode .beach-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 }
 .beach-card {
+  cursor: pointer;
   background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
   overflow: hidden; box-shadow: 0 3px 12px rgba(0,0,0,0.05); display: flex; flex-direction: column;
 }
@@ -3687,11 +3688,11 @@ body.dark-mode .b-pill.kid { background: rgba(7,89,133,0.35); color: #7dd3fc; }
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v66"></script>
+<script src="schedule-data.js?v=v67"></script>
 <script>
 (function () {
-  const DATA_VER = 'v66';
-  const APP_VER = 'v66';
+  const DATA_VER = 'v67';
+  const APP_VER = 'v67';
   const APP_UPDATED = '2026.12.06 16:14';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
@@ -6910,6 +6911,40 @@ body.dark-mode .b-pill.kid { background: rgba(7,89,133,0.35); color: #7dd3fc; }
       state.exploreSub = b.dataset.esub; render();
     }));
     if (state.exploreSub === 'beaches') {
+      const openBeachSheet = (b) => {
+        if (!b) return;
+        const bodyHtml = `
+          <div style="margin:-6px -2px 12px;border-radius:14px;overflow:hidden;cursor:zoom-in;" id="bsh-hero">
+            <img src="${esc(b.img)}" alt="${esc(b.name)}" style="width:100%;max-height:240px;object-fit:cover;display:block;" referrerpolicy="no-referrer">
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+            <span class="b-pill ${b.decLevel}">12월: ${esc(b.decSafety)}</span>
+            <span class="b-pill kid">만 5세·2세: ${esc(b.kidFit)}</span>
+            <span class="b-pill" style="background:#fef3c7;color:#92400e;">${esc(b.fame)} ${b.fameScore.toFixed(1)}</span>
+          </div>
+          <p style="margin:0 0 10px;font-size:13.5px;line-height:1.6;color:var(--ink);">${esc(b.features)}</p>
+          <div style="background:var(--surface-2);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.55;margin-bottom:10px;">
+            <div><strong>📍 권역:</strong> ${esc(b.area)} · ${esc(b.fameNote)}</div>
+            <div><strong>💰 입장·주차:</strong> ${esc(b.price)}</div>
+            <div><strong>🚿 편의시설:</strong> ${esc(b.facilities)}</div>
+          </div>
+          <div class="beach-pro" style="margin-bottom:8px;font-size:12.5px;"><strong>👍 장점:</strong><br>• ${b.pros.map(esc).join('<br>• ')}</div>
+          <div class="beach-con" style="margin-bottom:14px;font-size:12.5px;"><strong>⚠️ 단점·주의:</strong><br>• ${b.cons.map(esc).join('<br>• ')}</div>
+          <div class="beach-acts">
+            <button type="button" class="beach-act-btn pri" id="bsh-app-map">🗺️ 앱 지도에서 보기</button>
+            <a class="beach-act-btn" href="${esc(b.mapUrl)}" target="_blank" rel="noopener">📍 Google 지도 ↗</a>
+          </div>
+        `;
+        openSheet(bodyHtml, { title: b.name, sub: b.en });
+        const hero = document.getElementById('bsh-hero');
+        if (hero) hero.addEventListener('click', () => openLightbox([{ src: b.img, cap: b.name + ' · ' + b.en }], 0));
+        const appBtn = document.getElementById('bsh-app-map');
+        if (appBtn) appBtn.addEventListener('click', () => {
+          closeSheet();
+          openMapWithFocus(b.name, 'explore', '해변 비교');
+        });
+      };
+
       shell.querySelectorAll('[data-bflt]').forEach((b) => b.addEventListener('click', () => {
         state.beachFilter = b.dataset.bflt; render();
       }));
@@ -6917,11 +6952,19 @@ body.dark-mode .b-pill.kid { background: rgba(7,89,133,0.35); color: #7dd3fc; }
         const target = document.getElementById('bcard-' + tr.dataset.bscroll);
         if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }));
-      shell.querySelectorAll('[data-bmap]').forEach((btn) => btn.addEventListener('click', () => {
-        if (typeof openPlaceOnAppMap === 'function') openPlaceOnAppMap(btn.dataset.bmap, '해변 비교');
+      shell.querySelectorAll('[data-bmap]').forEach((btn) => btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openMapWithFocus(btn.dataset.bmap, 'explore', '해변 비교');
       }));
-      shell.querySelectorAll('[data-blb]').forEach((el) => el.addEventListener('click', () => {
+      shell.querySelectorAll('[data-blb]').forEach((el) => el.addEventListener('click', (e) => {
+        e.stopPropagation();
         if (typeof openLightbox === 'function') openLightbox([{ src: el.dataset.blb, cap: el.dataset.blbcap }], 0);
+      }));
+      shell.querySelectorAll('.beach-card').forEach((card) => card.addEventListener('click', (e) => {
+        if (e.target.closest('a, button, [data-blb]')) return;
+        const bid = (card.id || '').replace('bcard-', '');
+        const found = (T.beaches || []).find((x) => x.id === bid);
+        if (found) openBeachSheet(found);
       }));
       return;
     }
