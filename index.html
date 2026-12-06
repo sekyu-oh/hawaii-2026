@@ -3617,6 +3617,122 @@ body.dark-mode .sheet-body table tbody tr:nth-child(even) td {
 }
 .card-bullets li { line-height: 1.48; }
 
+
+/* === V69_RESPONSIVE_CARD_TABLE_CSS === */
+.rtbl-head-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;
+}
+.rtbl-head-bar .sec-head { margin-bottom: 0; flex: 1; min-width: 0; }
+.rtbl-seg {
+  display: inline-flex; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 2px; flex-shrink: 0;
+}
+.rtbl-seg button {
+  border: none; background: transparent; color: var(--ink-2); font-size: 11px; font-weight: 700;
+  padding: 3px 9px; border-radius: 6px; cursor: pointer; white-space: nowrap;
+}
+.rtbl-seg button.on {
+  background: var(--ocean); color: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+}
+
+/* Stacked Semantic Card View (Default on Mobile & 4+ col PC Drawer) */
+.rtbl-wrap[data-view="card"] .tbl-wrap {
+  overflow: visible; border: none; background: transparent; box-shadow: none; padding: 0;
+}
+.rtbl-wrap[data-view="card"] table,
+.rtbl-wrap[data-view="card"] tbody {
+  display: flex; flex-direction: column; gap: 10px; width: 100%; border: none; background: transparent;
+}
+.rtbl-wrap[data-view="card"] thead { display: none; }
+.rtbl-wrap[data-view="card"] tbody tr {
+  display: flex; flex-direction: column; width: 100%;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 13px;
+  overflow: hidden; box-shadow: 0 2px 8px rgba(15,23,42,0.05);
+}
+.rtbl-wrap[data-view="card"] tbody tr:nth-child(even) td { background: transparent; }
+.rtbl-wrap[data-view="card"] td {
+  display: block; width: 100%; border: none !important; padding: 0;
+  word-break: keep-all; overflow-wrap: break-word; font-variant-numeric: tabular-nums;
+}
+.rtbl-wrap[data-view="card"] td[data-role="title"] {
+  padding: 10px 13px; background: var(--surface-2) !important;
+  font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.38;
+  border-bottom: 1px solid var(--border) !important;
+}
+.rtbl-wrap[data-view="card"] td[data-role="kv"] {
+  display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 8px; align-items: baseline;
+  padding: 8px 13px; font-size: 13px; line-height: 1.5; color: var(--ink);
+  border-top: 1px solid rgba(15,23,42,0.06) !important;
+}
+.rtbl-wrap[data-view="card"] td[data-role="kv"]::before {
+  content: attr(data-label); font-size: 11.5px; font-weight: 700; color: var(--ink-2);
+}
+.rtbl-wrap[data-view="card"] td[data-role="wide"] {
+  display: flex; flex-direction: column; gap: 3px;
+  padding: 9px 13px; font-size: 13px; line-height: 1.52; color: var(--ink);
+  background: rgba(11,110,117,0.05) !important;
+  border-top: 1px solid rgba(15,23,42,0.06) !important;
+}
+.rtbl-wrap[data-view="card"] td[data-role="wide"]::before {
+  content: attr(data-label); font-size: 11px; font-weight: 800; color: var(--ocean);
+}
+.rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"] {
+  background: #fffbeb !important; border-left: 3.5px solid #d97706 !important;
+}
+.rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]::before {
+  color: #b45309;
+}
+
+body.dark-mode .rtbl-wrap[data-view="card"] tbody tr { background: #161b22; border-color: #30363d; }
+body.dark-mode .rtbl-wrap[data-view="card"] td[data-role="kv"] { border-top-color: #21262d !important; }
+body.dark-mode .rtbl-wrap[data-view="card"] td[data-role="wide"] { background: rgba(45,212,191,0.07) !important; border-top-color: #21262d !important; }
+body.dark-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"] { background: rgba(245,158,11,0.12) !important; border-left-color: #f59e0b !important; }
+body.dark-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]::before { color: #fcd34d; }
+body.sun-mode .rtbl-wrap[data-view="card"] tbody tr { background: #fff; border: 1.5px solid #111; }
+body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"] { background: #fef9c3 !important; border-left: 4px solid #000 !important; color: #000; }
+body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]::before { color: #000; }
+
+/* Inline Expandable Table inside Cards on Mobile (<= 767px) -> Auto Stacked Cards! */
+@media (max-width: 767px) {
+  .e-inline-tbl.is-rtbl table,
+  .e-inline-tbl.is-rtbl tbody {
+    display: flex; flex-direction: column; gap: 8px; width: 100%; border: none; background: transparent;
+  }
+  .e-inline-tbl.is-rtbl thead { display: none; }
+  .e-inline-tbl.is-rtbl tbody tr {
+    display: flex; flex-direction: column; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 11px; overflow: hidden;
+  }
+  .e-inline-tbl.is-rtbl td {
+    display: block; width: 100%; border: none !important; padding: 0;
+    word-break: keep-all; overflow-wrap: break-word;
+  }
+  .e-inline-tbl.is-rtbl td.shop-chk-cell {
+    display: flex; align-items: center; gap: 6px; padding: 7px 11px 0; background: var(--surface-2);
+  }
+  .e-inline-tbl.is-rtbl td[data-role="title"] {
+    padding: 8px 11px; background: var(--surface-2); font-size: 13.5px; font-weight: 800;
+    border-bottom: 1px solid var(--border) !important;
+  }
+  .e-inline-tbl.is-rtbl td[data-role="kv"] {
+    display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 6px; padding: 6px 11px; font-size: 12.5px; line-height: 1.45;
+  }
+  .e-inline-tbl.is-rtbl td[data-role="kv"]::before {
+    content: attr(data-label); font-size: 11px; font-weight: 700; color: var(--ink-2);
+  }
+  .e-inline-tbl.is-rtbl td[data-role="wide"] {
+    display: flex; flex-direction: column; gap: 2px; padding: 7px 11px; font-size: 12.5px; line-height: 1.48;
+    background: rgba(11,110,117,0.045); border-top: 1px solid rgba(15,23,42,0.06) !important;
+  }
+  .e-inline-tbl.is-rtbl td[data-role="wide"]::before {
+    content: attr(data-label); font-size: 10.5px; font-weight: 800; color: var(--ocean);
+  }
+  .e-inline-tbl.is-rtbl td[data-role="wide"][data-tone="tip"] {
+    background: #fffbeb; border-left: 3px solid #d97706 !important;
+  }
+  .e-inline-tbl.is-rtbl td[data-role="wide"][data-tone="tip"]::before { color: #b45309; }
+}
+
 /* === V57_PC_MODE_CSS_END === */
 </style>
 </head>
@@ -3710,11 +3826,11 @@ body.dark-mode .sheet-body table tbody tr:nth-child(even) td {
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v68"></script>
+<script src="schedule-data.js?v=v69"></script>
 <script>
 (function () {
-  const DATA_VER = 'v68';
-  const APP_VER = 'v68';
+  const DATA_VER = 'v69';
+  const APP_VER = 'v69';
   const APP_UPDATED = '2026.12.06 16:14';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
@@ -4902,6 +5018,13 @@ body.dark-mode .sheet-body table tbody tr:nth-child(even) td {
     const inp = document.getElementById('in-sheet-val');
     setTimeout(() => { if (inp) inp.focus(); }, 80);
     document.getElementById('sheet-close').addEventListener('click', () => closeSheet(false));
+    document.querySelectorAll('.rtbl-wrap [data-rtbl-view]').forEach((vb) => vb.addEventListener('click', () => {
+      const wrap = vb.closest('.rtbl-wrap');
+      if (!wrap) return;
+      const v = vb.dataset.rtblView;
+      wrap.dataset.view = v;
+      wrap.querySelectorAll('[data-rtbl-view]').forEach((b) => b.classList.toggle('on', b.dataset.rtblView === v));
+    }));
     const bk = document.getElementById('in-sheet-back');
     if (bk && backFn) bk.addEventListener('click', () => backFn());
     const submit = () => {
@@ -6059,6 +6182,42 @@ body.dark-mode .sheet-body table tbody tr:nth-child(even) td {
     }
   }
 
+  function classifyColRole(headers, ci) {
+    if (ci === 0) return { role: 'title', tone: '' };
+    const h = String(headers[ci] || '');
+    const isTip = /팁|안전|주의|아이|보관|주의사항/.test(h);
+    const isWide = isTip || /순서|조리|활용|비고|설명|특징|조합/.test(h) || (ci === headers.length - 1 && headers.length >= 3);
+    return { role: isWide ? 'wide' : 'kv', tone: isTip ? 'tip' : '' };
+  }
+
+  function renderModalResponsiveTable(tbl) {
+    const headers = tbl.headers || [];
+    const rows = tbl.rows || [];
+    const defaultView = (window.innerWidth <= 767 || headers.length >= 4) ? 'card' : 'table';
+    return `
+      <div class="sec-box rtbl-wrap" data-view="${defaultView}">
+        <div class="rtbl-head-bar">
+          <div class="sec-head">${esc(tbl.title || '품목별 상세 가격 & 가이드')}</div>
+          <div class="rtbl-seg" role="group" aria-label="표시 방식">
+            <button type="button" class="${defaultView === 'card' ? 'on' : ''}" data-rtbl-view="card">카드</button>
+            <button type="button" class="${defaultView === 'table' ? 'on' : ''}" data-rtbl-view="table">표</button>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr>${headers.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead>
+            <tbody>
+              ${rows.map((r) => `<tr>${r.map((c, ci) => {
+                const meta = classifyColRole(headers, ci);
+                return `<td data-label="${esc(headers[ci] || '')}" data-role="${meta.role}"${meta.tone ? ` data-tone="${meta.tone}"` : ''}>${ci === 0 ? `<strong>${fmt(c)}</strong>` : fmt(c)}</td>`;
+              }).join('')}</tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
   function renderInfoModal(item, opts) {
     const fromEvent = opts && opts.fromEvent;
     const fromSub = opts && opts.sub;
@@ -6084,7 +6243,7 @@ body.dark-mode .sheet-body table tbody tr:nth-child(even) td {
         </div>
       ` : ''}
       ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-head">핵심 포인트</div>${renderStructList(item.bullets)}</div>` : ''}
-      ${(item.table && item.table.rows && item.table.rows.length) ? `<div class="sec-box"><div class="sec-head">${esc(item.table.title || '품목별 상세 가격 & 가이드')}</div><div class="tbl-wrap"><table><thead><tr>${item.table.headers.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${item.table.rows.map((r) => `<tr>${r.map((c, ci) => `<td>${ci === 0 ? `<strong>${fmt(c)}</strong>` : fmt(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>` : ''}
+      ${(item.table && item.table.rows && item.table.rows.length) ? renderModalResponsiveTable(item.table) : ''}
       ${(item.details && item.details.length) ? `<div class="sec-box ${item.warn ? 'warn' : ''}"><div class="sec-head">${item.warn ? '상세 주의사항' : '상세 가이드'}</div>${renderStructList(item.details)}</div>` : ''}
       ${item.review ? `<div class="sec-box is-review"><div class="sec-head">추천 이유 · 한줄 후기</div><div style="font-size:13px;line-height:1.55;">${fmt(item.review)}</div></div>` : ''}${(item.gallery && item.gallery.length) ? `<div class="sec-box"><div class="gal-head-row"><div class="sec-head" id="gal-head-lbl">참고 사진 (${item.gallery.length}장 · ${state.galGridMode ? '모아보기' : '좌우 스와이프'})</div>${item.gallery.length >= 2 ? `<button type="button" class="gal-mode-btn" id="gal-mode-toggle">${state.galGridMode ? '↔ 스와이프' : '⊞ 모아보기'}</button>` : ''}</div><div class="gal-strip ${state.galGridMode ? 'is-grid' : ''}" id="detail-gal-strip">${item.gallery.map((g, idx) => `<div class="gal-card" data-gal-idx="${idx}"><img class="gal-img" src="${esc(g.src)}" alt="${esc(g.cap || item.title || item.name)}" loading="${idx === 0 ? 'eager' : 'lazy'}" ${idx === 0 ? 'fetchpriority="high"' : ''} decoding="async" referrerpolicy="no-referrer" data-fb="gal"><div class="gal-meta"><span>${esc(g.cap || '')}</span><span class="gal-idx">${idx + 1} / ${item.gallery.length}</span></div></div>`).join('')}</div></div>` : ''}
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
@@ -6444,14 +6603,14 @@ body.dark-mode .sheet-body table tbody tr:nth-child(even) td {
             <span class="e-tbl-title">📊 ${esc(item.table.title || '품목별 상세 가격표')}${/\d+종/.test(item.table.title || '') ? '' : ` (${item.table.rows.length}종)`}</span>
             <span class="e-tbl-act">${isTblOpen ? '접기 ▲' : '펼치기 ▼'}</span>
           </button>
-          <div class="e-inline-tbl ${isTblOpen ? '' : 'is-hidden'}" data-tbl-box="${tid}">
+          <div class="e-inline-tbl is-rtbl ${isTblOpen ? '' : 'is-hidden'}" data-tbl-box="${tid}">
             <table>
               <thead><tr>${isCheckableTbl ? '<th class="shop-chk-cell">✓</th>' : ''}${item.table.headers.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead>
               <tbody>${item.table.rows.map((r, ri) => {
                 const skey = `${sid}::${ri}::${r[0]}`;
                 const legacyKey = `${itemTitle}::${r[0]}`;
                 const checked = !!(isCheckableTbl && (state.shopChecks[skey] || state.shopChecks[legacyKey]));
-                return `<tr class="${checked ? 'shop-done' : ''}">${isCheckableTbl ? `<td class="shop-chk-cell"><label class="shop-chk-lbl"><input type="checkbox" data-schk="${esc(skey)}" data-lkey="${esc(legacyKey)}" ${checked ? 'checked' : ''}></label></td>` : ''}${r.map((c, ci) => `<td>${ci === 0 ? `<strong>${fmt(c)}</strong>` : fmt(c)}</td>`).join('')}</tr>`;
+                return `<tr class="${checked ? 'shop-done' : ''}">${isCheckableTbl ? `<td class="shop-chk-cell"><label class="shop-chk-lbl"><input type="checkbox" data-schk="${esc(skey)}" data-lkey="${esc(legacyKey)}" ${checked ? 'checked' : ''}></label></td>` : ''}${r.map((c, ci) => { const m = classifyColRole(item.table.headers, ci); return `<td data-label="${esc(item.table.headers[ci] || '')}" data-role="${m.role}"${m.tone ? ` data-tone="${m.tone}"` : ''}>${ci === 0 ? `<strong>${fmt(c)}</strong>` : fmt(c)}</td>`; }).join('')}</tr>`;
               }).join('')}</tbody>
             </table>
           </div>
