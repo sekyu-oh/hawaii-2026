@@ -3653,8 +3653,8 @@
     fee: '라면 $4.69–$8.99 · 한식 국 $4.99–$15.99 · 유부초밥 키트 $6.99–$8.99',
     img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Korean_cuisine-Mandu_and_kimchi-01.jpg?width=800',
     gallery: [
-      'https://commons.wikimedia.org/wiki/Special:FilePath/Korean_cuisine-Mandu_and_kimchi-01.jpg?width=800',
-      'https://commons.wikimedia.org/wiki/Special:FilePath/Inarizushi.jpg?width=800'
+      { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Korean_cuisine-Mandu_and_kimchi-01.jpg?width=800', cap: '오아후 한인마트 한식·라면·국 간편식' },
+      { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Inarizushi.jpg?width=800', cap: '유부초밥 키트 & 완성 이나리' }
     ],
     imgQuery: 'Korean ramen non spicy seaweed soup inarizushi Hawaii mart',
     officialUrl: 'https://www.hmart.com/instant---quick-food/instant-soup---stew---porridge',
@@ -3696,8 +3696,8 @@
     fee: '코스트코 비비고 햇반 12입 $8.99–$12.99 (14박 3–4박스 추천)',
     img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Inarizushi.jpg?width=800',
     gallery: [
-      'https://commons.wikimedia.org/wiki/Special:FilePath/Inarizushi.jpg?width=800',
-      'https://commons.wikimedia.org/wiki/Special:FilePath/Spam_musubi.jpg?width=800'
+      { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Inarizushi.jpg?width=800', cap: '햇반 10분 완성 유부초밥' },
+      { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Spam_musubi.jpg?width=800', cap: '저염 스팸·계란 무스비' }
     ],
     imgQuery: 'Bibigo sticky white rice inari sushi spam musubi bento',
     officialUrl: 'https://www.waikikimarkethawaii.com/',
@@ -3737,8 +3737,8 @@
     fee: '즉석 무스비 $1.95–$4.58 · 벤토 $3.99–$10.99 · 코스트코 치킨 $4.99',
     img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Spam_musubi.jpg?width=800',
     gallery: [
-      'https://commons.wikimedia.org/wiki/Special:FilePath/Spam_musubi.jpg?width=800',
-      'https://commons.wikimedia.org/wiki/Special:FilePath/Costco_rotisserie_chicken_packaging.jpg?width=800'
+      { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Spam_musubi.jpg?width=800', cap: '하와이 즉석 무스비·벤토' },
+      { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Costco_rotisserie_chicken_packaging.jpg?width=800', cap: '코스트코 로티세리 치킨($4.99)' }
     ],
     imgQuery: 'Hawaii schedule picnic bento Foodland poke 7-eleven musubi',
     officialUrl: 'https://7elevenhawaii.com/hawaii-treats/bento/',
@@ -3781,8 +3781,8 @@
     fee: '현지 보냉백: 월마트 $5.99–$17.86 · 타겟 $20–$29.99 · ABC $10.99–$24.99',
     img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Costco_rotisserie_chicken_packaging.jpg?width=800',
     gallery: [
-      'https://commons.wikimedia.org/wiki/Special:FilePath/Costco_rotisserie_chicken_packaging.jpg?width=800',
-      'https://commons.wikimedia.org/wiki/Special:FilePath/Inarizushi.jpg?width=800'
+      { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Costco_rotisserie_chicken_packaging.jpg?width=800', cap: '코스트코·월마트·타겟 보냉 준비' },
+      { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Inarizushi.jpg?width=800', cap: '보냉백 + 얼린 생수병 보관' }
     ],
     imgQuery: 'soft cooler bag ice pack picnic lunchbox Hawaii beach',
     officialUrl: 'https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/danger-zone-40f-140f',
