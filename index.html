@@ -2863,12 +2863,12 @@ body.dark-mode #btn-top { background: #0d9488; color: #ffffff; }
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v47"></script>
+<script src="schedule-data.js?v=v48"></script>
 <script>
 (function () {
-  const DATA_VER = 'v47';
-  const APP_VER = 'v47';
-  const APP_UPDATED = '2026.12.05 21:40';
+  const DATA_VER = 'v48';
+  const APP_VER = 'v48';
+  const APP_UPDATED = '2026.12.06 09:15';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
   const S = window.SCHEDULE_DATA;
@@ -3015,6 +3015,7 @@ body.dark-mode #btn-top { background: #0d9488; color: #ffffff; }
     shopMode: 'cat',
     shopStore: '코스트코',
     shopChecks: loadStore('hawaii2026_shop_checks', {}),
+    expArea: '전체',
     expFilter: '전체',
     dinGenre: '전체',
     dinFilter: '전체',
@@ -5823,10 +5824,12 @@ body.dark-mode #btn-top { background: #0d9488; color: #ffffff; }
     `;
   }
 
-  function filterExploreList(list) {
+  function filterExploreList(list, useArea) {
     const f = state.expFilter || '전체';
-    if (f === '전체') return list;
+    const a = useArea ? (state.expArea || '전체') : '전체';
+    if (f === '전체' && a === '전체') return list;
     return list.filter((it) => {
+      if (a !== '전체' && (it.area || '') !== a) return false;
       if (f === '일정 포함') return scheduledTitles.has(it.title || '') || /확정/.test(it.badge || '');
       if (f === '유모차OK') return !!it.stroller;
       if (f === '우천 실내') return !!it.indoor;
@@ -5860,10 +5863,21 @@ body.dark-mode #btn-top { background: #0d9488; color: #ffffff; }
         ${activeMom.length ? renderCards(activeMom, 'momKids') : renderExploreEmpty()}
       `;
     } else if (state.exploreSub === 'familyCourses') {
-      activeFam = filterExploreList(T.familyCourses);
+      const expAreas = ['전체', '와이키키·시내', '동부·카일루아', '노스쇼어·북부', '중부·서부'];
+      activeFam = filterExploreList(T.familyCourses, true);
+      const hasExpFilter = (state.expArea !== '전체' || state.expFilter !== '전체');
       body = `
         <div class="notice-strip warn"><strong>12/25 성탄절 체크:</strong> 유료 관광지는 대부분 휴무입니다. 성탄절 당일은 <strong>카일루아 비치·마카푸우 등대</strong>를 추천합니다.</div>
-        ${qfBar}
+        <div class="sticky-filter-dock">
+          <div class="chip-strip" id="explore-area-chips" style="margin-bottom:5px;">
+            ${expAreas.map((a) => `<button class="chip-btn ${state.expArea === a ? 'active' : ''}" data-earea="${a}">${a}</button>`).join('')}
+          </div>
+          ${qfBar.replace('class="qfilter-strip"', 'class="qfilter-strip" style="margin-bottom:0;"')}
+        </div>
+        <div class="filter-meta-bar">
+          <span>검색된 코스 <strong>${activeFam.length}곳</strong> / 전체 ${T.familyCourses.length}곳</span>
+          ${hasExpFilter ? '<button type="button" class="filter-reset-mini" id="btn-exp-reset-top">필터 초기화 ✕</button>' : ''}
+        </div>
         ${activeFam.length ? renderCards(activeFam, 'familyCourses') : renderExploreEmpty()}
       `;
     } else if (state.exploreSub === 'guidebook') {
@@ -5876,7 +5890,7 @@ body.dark-mode #btn-top { background: #0d9488; color: #ffffff; }
       <div class="seg-bar cols-4">
         <button class="seg-item ${state.exploreSub === 'familyCourses' ? 'active' : ''}" data-esub="familyCourses">가족 코스 (${T.familyCourses.length})</button>
         <button class="seg-item ${state.exploreSub === 'momKids' ? 'active' : ''}" data-esub="momKids">학회 기간 (${T.momKids.length})</button>
-        <button class="seg-item ${state.exploreSub === 'events' ? 'active' : ''}" data-esub="events">12월 행사</button>
+        <button class="seg-item ${state.exploreSub === 'events' ? 'active' : ''}" data-esub="events">12월 행사 (${T.events.length})</button>
         <button class="seg-item ${state.exploreSub === 'guidebook' ? 'active' : ''}" data-esub="guidebook">가이드북</button>
       </div>
       ${body}
@@ -5915,9 +5929,12 @@ body.dark-mode #btn-top { background: #0d9488; color: #ffffff; }
         });
       }
     } else {
+      shell.querySelectorAll('[data-earea]').forEach((b) => b.addEventListener('click', () => { state.expArea = b.dataset.earea; render(); }));
       shell.querySelectorAll('[data-ef]').forEach((b) => b.addEventListener('click', () => { state.expFilter = b.dataset.ef; render(); }));
+      const expRstTop = document.getElementById('btn-exp-reset-top');
+      if (expRstTop) expRstTop.addEventListener('click', () => { state.expArea = '전체'; state.expFilter = '전체'; render(); });
       const expRst = document.getElementById('btn-exp-reset');
-      if (expRst) expRst.addEventListener('click', () => { state.expFilter = '전체'; render(); });
+      if (expRst) expRst.addEventListener('click', () => { state.expArea = '전체'; state.expFilter = '전체'; render(); });
       bindCards({ momKids: activeMom, familyCourses: activeFam, events: T.events });
     }
   }
