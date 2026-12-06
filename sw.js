@@ -1,11 +1,11 @@
-/* FILE: sw.js | VER: v61 */
-const CACHE_VERSION = 'v61';
+/* FILE: sw.js | VER: v62 */
+const CACHE_VERSION = 'v62';
 const CACHE_NAME = `aloha-2026-${CACHE_VERSION}`;
 const MAP_ASSETS_CACHE = `aloha-map-assets-${CACHE_VERSION}`;
 const MAP_TILES_CACHE = 'aloha-map-tiles-v3';
 const STATIC_CACHE = 'aloha-static-v1';
 const IMG_CORS_CACHE = 'aloha-img-cors-v1';
-const IMG_OPAQUE_CACHE = 'aloha-img-opaque-v1';
+const IMG_OPAQUE_CACHE = 'aloha-img-opaque-v2';
 const MAX_CORS_IMGS = 150;
 const MAX_OPAQUE_IMGS = 15;
 const MAP_TILES_TARGET = 260;
@@ -33,6 +33,7 @@ const MAP_OPTIONAL_ASSETS = [
 const STATIC_ASSETS = ['./icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
+  self.skipWaiting();
   event.waitUntil(
     Promise.all([
       caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)),
@@ -86,8 +87,11 @@ function fetchWithTimeout(req, ms) {
 }
 
 function isMapTileHost(hostname) {
-  return hostname.endsWith('.basemaps.cartocdn.com') ||
+  return hostname === 'basemaps.cartocdn.com' ||
+    hostname.endsWith('.basemaps.cartocdn.com') ||
+    hostname.endsWith('.cartocdn.com') ||
     hostname === 'tile.openstreetmap.org' ||
+    hostname.endsWith('.tile.openstreetmap.org') ||
     hostname === 'server.arcgisonline.com';
 }
 
@@ -200,4 +204,4 @@ self.addEventListener('fetch', (event) => {
     return netRes || new Response('Offline', { status: 503, statusText: 'Offline' });
   })());
 });
-/* EOF: sw.js | VER: v61 */
+/* EOF: sw.js | VER: v62 */
