@@ -1727,7 +1727,7 @@
     "cat": "아이·병원",
     "ko": "아이가 급해요! 제일 가까운 화장실이 어디예요?",
     "en": "My child really needs the restroom! Where's the closest one?",
-    "tip": "기저귀 뗀 만 2세와 외출 시 0순위 필수 문장!",
+    "tip": "배변 훈련을 마친 만 2세와 외출 시 0순위 필수 문장!",
     "tags": "아이 화장실 급해요 만2세 restroom"
   },
   {
@@ -2127,7 +2127,7 @@
     "cat": "아이·병원",
     "ko": "아이용 일회용 변기 시트 커버 있나요?",
     "en": "Do you have disposable toilet seat covers?",
-    "tip": "기저귀 뗀 만 2세와 타깃·약국에서 찾을 때.",
+    "tip": "배변 훈련을 마친 만 2세와 타깃·약국에서 찾을 때.",
     "tags": "아이 화장실 변기커버 일회용"
   },
   {
