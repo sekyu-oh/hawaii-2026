@@ -1,9 +1,9 @@
-/* FILE: map-core.js | VER: v62 */
+/* FILE: map-core.js | VER: v63 */
 (function () {
   'use strict';
 
   // === OPTION A: CARTO API KEY (Referer-restricted to sekyu-oh.github.io) ===
-  const DEFAULT_CARTO_KEY = 'Cb1_5lqc_1_b1c8abcda0e967a920c481a3';
+  const DEFAULT_CARTO_KEY = 'cb1_5lqc_1_b1c8abcda0e967a920c481a3';
   const CARTO_KEY_STORAGE = 'hawaii_map_carto_key';
 
   const LEAFLET_CSS = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';
@@ -57,7 +57,7 @@
   let forceOsmFallback = false;
   let tileProvider = 'auto'; // 'auto' | 'carto' | 'esri' | 'osm'
   let cartoProbeState = 'pending'; // 'pending' | 'ok' | 'blocked'
-  const CARTO_TILE_BUST = '62';
+  const CARTO_TILE_BUST = '63';
   let cartoRetryEpoch = 0;
   let cartoProbeSeq = 0;
   let cartoKeyOpen = false;
@@ -67,7 +67,7 @@
   function updateDiag(patch) {
     try {
       window.__MAP_DIAG__ = Object.assign(window.__MAP_DIAG__ || {
-        version: 'v62',
+        version: 'v63',
         activeProvider: 'INIT',
         cartoProbeState: 'pending',
         fallbackReason: 'NONE',
@@ -79,7 +79,7 @@
       }, patch);
     } catch (e) {}
   }
-  updateDiag({ version: 'v62' });
+  updateDiag({ version: 'v63' });
   let offlineUnderlayVisible = false;
   let mapHistPushed = false;
 
@@ -104,10 +104,22 @@
     emergencyIdx: 0
   };
 
+  function normalizeCartoKey(raw) {
+    const s = String(raw || '').trim();
+    if (!s) return '';
+    return /^cb1_/i.test(s) ? s.toLowerCase() : s;
+  }
+
   function getCartoKey() {
     try {
       const saved = localStorage.getItem(CARTO_KEY_STORAGE);
-      if (saved && saved.trim()) return saved.trim();
+      if (saved && saved.trim()) {
+        const fixed = normalizeCartoKey(saved);
+        if (fixed !== saved) {
+          try { localStorage.setItem(CARTO_KEY_STORAGE, fixed); } catch (e) {}
+        }
+        return fixed;
+      }
     } catch (e) {}
     return DEFAULT_CARTO_KEY;
   }
@@ -321,8 +333,9 @@
   }
 
   function setCartoKey(val) {
+    const fixed = normalizeCartoKey(val);
     try {
-      if (val && val.trim()) localStorage.setItem(CARTO_KEY_STORAGE, val.trim());
+      if (fixed) localStorage.setItem(CARTO_KEY_STORAGE, fixed);
       else localStorage.removeItem(CARTO_KEY_STORAGE);
     } catch (e) {}
     forceOsmFallback = false;
@@ -2082,4 +2095,4 @@
     destroy
   });
 })();
-/* EOF: map-core.js | VER: v62 */
+/* EOF: map-core.js | VER: v63 */
