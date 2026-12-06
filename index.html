@@ -2777,6 +2777,105 @@ body.dark-mode .skel-block {
 body.dark-mode .toast { background: #e2e8f0; color: #0f172a; }
 body.dark-mode #btn-top { background: #0d9488; color: #ffffff; }
 
+
+/* === V50_PRO_CSS_START === */
+:focus-visible { outline: 2px solid var(--ocean); outline-offset: 2px; border-radius: 6px; }
+.topbar { transition: box-shadow 0.2s ease, background-color 0.2s ease; }
+.topbar.is-scrolled { box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08); }
+body.sun-mode .topbar.is-scrolled { box-shadow: 0 2px 0 #94a3b8; }
+body.dark-mode .topbar.is-scrolled { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45); }
+
+@keyframes v50TabIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.shell.v50-tab-in { animation: v50TabIn 0.16s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .shell.v50-tab-in { animation: none; }
+}
+
+.e-card.is-compact {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 205px;
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.e-card.clickable:active { transform: scale(0.992); }
+.e-head { position: relative; }
+
+.fav-star-btn {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface-2, #f8fafc);
+  color: #94a3b8;
+  font-size: 16px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  margin-left: auto;
+  transition: transform 0.14s ease, background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+.fav-star-btn:active { transform: scale(0.88); }
+.fav-star-btn.on {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #d97706;
+}
+body.sun-mode .fav-star-btn { border-width: 1.5px; border-color: #64748b; background: #ffffff; color: #475569; }
+body.sun-mode .fav-star-btn.on { background: #fef08a; border-color: #b45309; color: #92400e; }
+body.dark-mode .fav-star-btn { background: #1e293b; border-color: #334155; color: #64748b; }
+body.dark-mode .fav-star-btn.on { background: rgba(245, 158, 11, 0.2); border-color: #f59e0b; color: #fbbf24; }
+
+.tag.quickstop {
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+}
+body.sun-mode .tag.quickstop { background: #e0f2fe; color: #0c4a6e; border: 1.5px solid #0284c7; }
+body.dark-mode .tag.quickstop { background: rgba(14, 165, 233, 0.18); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35); }
+
+.qf-cnt {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 5px;
+  min-width: 16px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  background: rgba(15, 23, 42, 0.08);
+  color: inherit;
+  line-height: 1.45;
+  text-align: center;
+}
+.qfilter-btn.active .qf-cnt { background: rgba(255, 255, 255, 0.24); color: #ffffff; }
+body.sun-mode .qf-cnt { background: rgba(15, 23, 42, 0.14); }
+body.dark-mode .qf-cnt { background: rgba(255, 255, 255, 0.12); }
+body.dark-mode .qfilter-btn.active .qf-cnt { background: rgba(15, 23, 42, 0.28); }
+
+.modal-fav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-2, #f8fafc);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.modal-fav-btn.on { background: #fef3c7; border-color: #f59e0b; color: #b45309; }
+body.dark-mode .modal-fav-btn { background: #1e293b; border-color: #334155; color: #cbd5e1; }
+body.dark-mode .modal-fav-btn.on { background: rgba(245, 158, 11, 0.22); border-color: #f59e0b; color: #fbbf24; }
+/* === V50_PRO_CSS_END === */
+
 </style>
 </head>
 <body>
@@ -2863,12 +2962,12 @@ body.dark-mode #btn-top { background: #0d9488; color: #ffffff; }
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v49"></script>
+<script src="schedule-data.js?v=v50"></script>
 <script>
 (function () {
-  const DATA_VER = 'v49';
-  const APP_VER = 'v49';
-  const APP_UPDATED = '2026.12.06 11:00';
+  const DATA_VER = 'v50';
+  const APP_VER = 'v50';
+  const APP_UPDATED = '2026.12.06 11:25';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
   const S = window.SCHEDULE_DATA;
@@ -3021,6 +3120,7 @@ body.dark-mode #btn-top { background: #0d9488; color: #ffffff; }
     dinFilter: '전체',
     krwRate: Number(loadStore('hawaii2026_krw_rate', 1400)) || 1400,
     phraseStars: loadStore('hawaii2026_phrase_stars', {}),
+    favs: loadStore('hawaii2026_favs', {}),
     phraseCat: '전체',
     phraseQuery: '',
     phraseLimit: 40,
@@ -3060,6 +3160,25 @@ body.dark-mode #btn-top { background: #0d9488; color: #ffffff; }
   // Non-purchasable reference tables in Shopping (hide cart checkbox)
   const NON_CHECK_TABLE_RE = /검역|금지|폐점|대상별 최적 선물|10대 마트 총정리|7대 과일 구매처/;
 
+  function isFav(title) {
+    return !!(title && state.favs && state.favs[title]);
+  }
+  function toggleFav(title) {
+    if (!title) return false;
+    if (state.favs[title]) {
+      delete state.favs[title];
+      saveStore('hawaii2026_favs', state.favs);
+      haptic(8);
+      showToast('찜 목록에서 해제했어요');
+      return false;
+    } else {
+      state.favs[title] = true;
+      saveStore('hawaii2026_favs', state.favs);
+      haptic(12);
+      showToast('⭐ 찜 목록에 저장했어요');
+      return true;
+    }
+  }
   function stableCardId(title) {
     return 't_' + String(title || '').replace(/[^a-zA-Z0-9가-힣]/g, '').slice(0, 28);
   }
@@ -3734,7 +3853,13 @@ body.dark-mode #btn-top { background: #0d9488; color: #ffffff; }
       else if (e.key === 'ArrowRight') animateSlide(1, 220);
       return;
     }
-    if (e.key === 'Escape' && sheetIsOpen) closeSheet(false);
+    if (e.key === 'Escape' && sheetIsOpen) { closeSheet(false); return; }
+    const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+    const typing = tag === 'input' || tag === 'textarea' || (document.activeElement && document.activeElement.isContentEditable);
+    if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') || (!typing && !sheetIsOpen && !lbOverlay.classList.contains('open') && e.key === '/')) {
+      e.preventDefault();
+      openSearchSheet();
+    }
   });
 
   // Native-physics Bottom Sheet Drag (dedicated top drag zone + seamless scroll-to-drag handoff)
@@ -4930,6 +5055,10 @@ body.dark-mode #btn-top { background: #0d9488; color: #ffffff; }
       const kw = raw.toLowerCase();
       if (clr) clr.style.display = raw ? '' : 'none';
       if (!kw) {
+        const favKeys = Object.keys(state.favs || {});
+        const favHtml = favKeys.length
+          ? `<div style="margin-top:8px;"><div class="e-sub" style="margin-bottom:6px;font-weight:700;">⭐ 내가 찜한 장소 (${favKeys.length})</div><div class="fam-shoe-strip">${favKeys.slice(0, 12).map((q) => `<button type="button" class="fam-shoe-btn" data-sq="${esc(q)}">★ ${esc(q.length > 18 ? q.slice(0, 18) + '…' : q)}</button>`).join('')}</div></div>`
+          : '';
         const recHtml = state.recentSearch.length
           ? `<div style="margin-top:10px;"><div class="e-sub" style="margin-bottom:6px;font-weight:700;">최근 검색어</div><div class="fam-shoe-strip">${state.recentSearch.map((q) => `<button type="button" class="fam-shoe-btn" data-sq="${esc(q)}">${esc(q)}</button>`).join('')}</div></div>`
           : '';
@@ -5184,6 +5313,7 @@ body.dark-mode #btn-top { background: #0d9488; color: #ffffff; }
         </div>
         <div style="display:flex;gap:6px;flex-shrink:0;">
           ${fromEvent ? '<button class="btn soft" id="sheet-back-ev">← 일정</button>' : ''}
+          <button type="button" class="modal-fav-btn ${isFav(item.title || item.name) ? 'on' : ''}" id="sheet-fav-btn" aria-pressed="${isFav(item.title || item.name) ? 'true' : 'false'}">${isFav(item.title || item.name) ? '★ 찜됨' : '☆ 찜'}</button>
           <button class="btn" id="sheet-close">닫기</button>
         </div>
       </div>
@@ -5201,12 +5331,42 @@ body.dark-mode #btn-top { background: #0d9488; color: #ffffff; }
       ${item.review ? `<div class="sec-box is-review"><div class="sec-head">추천 이유 · 한줄 후기</div><div style="font-size:13px;line-height:1.55;">${fmt(item.review)}</div></div>` : ''}${(item.gallery && item.gallery.length) ? `<div class="sec-box"><div class="gal-head-row"><div class="sec-head" id="gal-head-lbl">참고 사진 (${item.gallery.length}장 · ${state.galGridMode ? '모아보기' : '좌우 스와이프'})</div>${item.gallery.length >= 2 ? `<button type="button" class="gal-mode-btn" id="gal-mode-toggle">${state.galGridMode ? '↔ 스와이프' : '⊞ 모아보기'}</button>` : ''}</div><div class="gal-strip ${state.galGridMode ? 'is-grid' : ''}" id="detail-gal-strip">${item.gallery.map((g, idx) => `<div class="gal-card" data-gal-idx="${idx}"><img class="gal-img" src="${esc(g.src)}" alt="${esc(g.cap || item.title || item.name)}" loading="${idx === 0 ? 'eager' : 'lazy'}" ${idx === 0 ? 'fetchpriority="high"' : ''} decoding="async" referrerpolicy="no-referrer" data-fb="gal"><div class="gal-meta"><span>${esc(g.cap || '')}</span><span class="gal-idx">${idx + 1} / ${item.gallery.length}</span></div></div>`).join('')}</div></div>` : ''}
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
         ${item.mapUrl ? `<a class="btn ocean" href="${esc(item.mapUrl)}" target="_blank" rel="noopener noreferrer">Google 지도 열기 ↗</a>` : ''}
+        <button type="button" class="btn soft" id="sheet-copy-info">📋 정보 복사</button>
         ${item.officialUrl ? `<a class="btn soft" href="${esc(item.officialUrl)}" target="_blank" rel="noopener noreferrer">공식 사이트 ↗</a>` : ''}
         ${item.imgQuery ? `<a class="btn soft" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(item.imgQuery)}" target="_blank" rel="noopener noreferrer">구글 이미지 더보기 ↗</a>` : ''}
         ${fromSub ? `<button class="btn soft" id="sheet-go-explore">탐험 탭에서 보기 →</button>` : ''}
       </div>
     `, { pushSub: !!fromEvent, onBack: fromEvent ? () => renderEventModal(fromEvent) : null });
     document.getElementById('sheet-close').addEventListener('click', () => closeSheet(false));
+    const mFavBtn = document.getElementById('sheet-fav-btn');
+    if (mFavBtn) {
+      const mTitle = item.title || item.name || '';
+      mFavBtn.addEventListener('click', () => {
+        const nowOn = toggleFav(mTitle);
+        mFavBtn.classList.toggle('on', nowOn);
+        mFavBtn.textContent = nowOn ? '★ 찜됨' : '☆ 찜';
+        mFavBtn.setAttribute('aria-pressed', nowOn ? 'true' : 'false');
+        const cardBtn = shell.querySelector(`[data-fav-title="${CSS.escape(mTitle)}"]`);
+        if (cardBtn) {
+          cardBtn.classList.toggle('on', nowOn);
+          cardBtn.textContent = nowOn ? '★' : '☆';
+          cardBtn.setAttribute('aria-pressed', nowOn ? 'true' : 'false');
+        }
+        if (state.expFilter === '찜한 곳' || state.dinFilter === '찜한 곳') render();
+      });
+    }
+    const mCopyBtn = document.getElementById('sheet-copy-info');
+    if (mCopyBtn) {
+      mCopyBtn.addEventListener('click', () => {
+        const lines = [
+          '🌺 ' + (item.title || item.name || ''),
+          (item.hours || item.when) ? '🕒 ' + (item.hours || item.when) : '',
+          item.familyCost ? '👨‍👩‍👧‍👦 ' + item.familyCost : (item.fee ? '💵 ' + item.fee : ''),
+          item.mapUrl ? '🗺️ ' + item.mapUrl : ''
+        ].filter(Boolean);
+        copyText(lines.join('\n'), '가족 공유용 정보가 복사되었습니다');
+      });
+    }
     const galList = (item.gallery && item.gallery.length) ? item.gallery : (item.img ? [{ src: item.img, cap: item.title || item.name || '' }] : []);
     sheetBody.querySelectorAll('[data-gal-idx]').forEach((el) => el.addEventListener('click', () => {
       openLightbox(galList, Number(el.dataset.galIdx));
@@ -5501,11 +5661,13 @@ body.dark-mode #btn-top { background: #0d9488; color: #ffffff; }
             <div class="tag-row">
               ${isExpKey ? (isInSched ? `<span class="tag sched-in" ${schedEv ? `data-rev-ev="${esc(schedEv.id)}" style="cursor:pointer;"` : ''}>📅 ${schedEv ? schedEv.date + ' 일정 →' : '일정 포함'}</span>` : '<span class="tag sched-opt">선택 후보</span>') : ''}
               ${item.badge ? `<span class="tag ${item.warn ? 'coral' : ''}">${esc(item.badge)}</span>` : ''}
+              ${item.quickStop ? '<span class="tag quickstop">🚗 잠깐 들르기</span>' : ''}
               ${item.area ? `<span class="tag sand">${esc(item.area)}</span>` : ''}
             </div>
             <h3 class="e-title">${esc(itemTitle)}</h3>
             ${(item.hours || item.when) ? `<div class="e-sub">${fmt(item.hours || item.when)}</div>` : ''}
           </div>
+          ${(isExpKey || key === 'restaurants' || key === 'events') ? `<button type="button" class="fav-star-btn ${isFav(itemTitle) ? 'on' : ''}" data-fav-title="${esc(itemTitle)}" aria-label="${isFav(itemTitle) ? '찜 해제' : '찜하기'}" aria-pressed="${isFav(itemTitle) ? 'true' : 'false'}">${isFav(itemTitle) ? '★' : '☆'}</button>` : ''}
         </div>
         ${item.familyCost ? `<div class="fam-cost-pill">👨‍👩‍👧‍👦 ${esc(item.familyCost)}</div>` : ''}
         ${renderCompactBullets(item.bullets || [], 2)}
@@ -5568,8 +5730,26 @@ body.dark-mode #btn-top { background: #0d9488; color: #ffffff; }
       const act = btn.querySelector('.e-tbl-act');
       if (act) act.textContent = nowOpen ? '접기 ▲' : '펼치기 ▼';
     }));
+    shell.querySelectorAll('[data-fav-title]').forEach((btn) => btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const title = btn.dataset.favTitle;
+      const nowOn = toggleFav(title);
+      btn.classList.toggle('on', nowOn);
+      btn.textContent = nowOn ? '★' : '☆';
+      btn.setAttribute('aria-pressed', nowOn ? 'true' : 'false');
+      btn.setAttribute('aria-label', nowOn ? '찜 해제' : '찜하기');
+      if (state.expFilter === '찜한 곳' || state.dinFilter === '찜한 곳') render();
+      else {
+        const favCntEl = shell.querySelector('[data-fav-chip-cnt]');
+        if (favCntEl) {
+          const scope = state.tab === 'dining' ? T.restaurants : (state.exploreSub === 'momKids' ? T.momKids : T.familyCourses);
+          const cnt = scope.filter((x) => isFav(x.title || x.name || '')).length;
+          favCntEl.textContent = String(cnt);
+        }
+      }
+    }));
     shell.querySelectorAll('[data-ckey]').forEach((el) => el.addEventListener('click', (e) => {
-      if (e.target.closest('.e-inline-tbl, a[href]')) return;
+      if (e.target.closest('.e-inline-tbl, a[href], .fav-star-btn')) return;
       const item = mapObj[el.dataset.ckey][Number(el.dataset.cidx)];
       if (item) renderInfoModal(item);
     }));
@@ -5830,6 +6010,7 @@ body.dark-mode #btn-top { background: #0d9488; color: #ffffff; }
     if (f === '전체' && a === '전체') return list;
     return list.filter((it) => {
       if (a !== '전체' && (it.area || '') !== a) return false;
+      if (f === '찜한 곳') return isFav(it.title || it.name || '');
       if (f === '일정 포함') return scheduledTitles.has(it.title || '') || /확정/.test(it.badge || '');
       if (f === '잠깐 들르기') return !!it.quickStop;
       if (f === '유모차OK') return !!it.stroller;
@@ -5849,10 +6030,26 @@ body.dark-mode #btn-top { background: #0d9488; color: #ffffff; }
 
   function renderExplore() {
     const expFilters = state.exploreSub === 'momKids'
-      ? ['전체', '유모차OK', '우천 실내']
-      : ['전체', '일정 포함', '잠깐 들르기', '유모차OK', '우천 실내'];
+      ? ['전체', '찜한 곳', '유모차OK', '우천 실내']
+      : ['전체', '찜한 곳', '일정 포함', '잠깐 들르기', '유모차OK', '우천 실내'];
     if (!expFilters.includes(state.expFilter)) state.expFilter = '전체';
-    const qfBar = `<div class="qfilter-strip" id="explore-qfilter">${expFilters.map((f) => `<button type="button" class="qfilter-btn ${state.expFilter === f ? 'active' : ''}" data-ef="${f}">${f === '일정 포함' ? '📅 일정 포함' : f === '잠깐 들르기' ? '🚗 잠깐 들르기' : f === '유모차OK' ? '🍼 유모차OK' : f === '우천 실내' ? '☔ 우천 실내' : '전체'}</button>`).join('')}</div>`;
+    const expScope = state.exploreSub === 'momKids'
+      ? T.momKids
+      : T.familyCourses.filter((it) => state.expArea === '전체' || (it.area || '') === state.expArea);
+    const countExpFilter = (f) => {
+      if (f === '전체') return expScope.length;
+      if (f === '찜한 곳') return expScope.filter((it) => isFav(it.title || '')).length;
+      if (f === '일정 포함') return expScope.filter((it) => scheduledTitles.has(it.title || '') || /확정/.test(it.badge || '')).length;
+      if (f === '잠깐 들르기') return expScope.filter((it) => !!it.quickStop).length;
+      if (f === '유모차OK') return expScope.filter((it) => !!it.stroller).length;
+      if (f === '우천 실내') return expScope.filter((it) => !!it.indoor).length;
+      return expScope.length;
+    };
+    const qfBar = `<div class="qfilter-strip" id="explore-qfilter">${expFilters.map((f) => {
+      const lbl = f === '찜한 곳' ? '⭐ 찜한 곳' : f === '일정 포함' ? '📅 일정 포함' : f === '잠깐 들르기' ? '🚗 잠깐 들르기' : f === '유모차OK' ? '🍼 유모차OK' : f === '우천 실내' ? '☔ 우천 실내' : '전체';
+      const cnt = countExpFilter(f);
+      return `<button type="button" class="qfilter-btn ${state.expFilter === f ? 'active' : ''}" data-ef="${f}" aria-pressed="${state.expFilter === f ? 'true' : 'false'}">${lbl}<span class="qf-cnt" ${f === '찜한 곳' ? 'data-fav-chip-cnt="1"' : ''}>${cnt}</span></button>`;
+    }).join('')}</div>`;
     let body = '';
     let activeMom = T.momKids;
     let activeFam = T.familyCourses;
@@ -5930,8 +6127,12 @@ body.dark-mode #btn-top { background: #0d9488; color: #ffffff; }
         });
       }
     } else {
-      shell.querySelectorAll('[data-earea]').forEach((b) => b.addEventListener('click', () => { state.expArea = b.dataset.earea; render(); }));
-      shell.querySelectorAll('[data-ef]').forEach((b) => b.addEventListener('click', () => { state.expFilter = b.dataset.ef; render(); }));
+      const eAreaStrip = document.getElementById('explore-area-chips');
+      if (eAreaStrip) bindStripScroll(eAreaStrip, 'explore-area-chips');
+      const eQfStrip = document.getElementById('explore-qfilter');
+      if (eQfStrip) bindStripScroll(eQfStrip, 'explore-qfilter');
+      shell.querySelectorAll('[data-earea]').forEach((b) => b.addEventListener('click', () => { if (eAreaStrip) state.stripScrolls['explore-area-chips'] = eAreaStrip.scrollLeft; state.expArea = b.dataset.earea; render(); }));
+      shell.querySelectorAll('[data-ef]').forEach((b) => b.addEventListener('click', () => { if (eQfStrip) state.stripScrolls['explore-qfilter'] = eQfStrip.scrollLeft; state.expFilter = b.dataset.ef; render(); }));
       const expRstTop = document.getElementById('btn-exp-reset-top');
       if (expRstTop) expRstTop.addEventListener('click', () => { state.expArea = '전체'; state.expFilter = '전체'; render(); });
       const expRst = document.getElementById('btn-exp-reset');
@@ -5954,12 +6155,24 @@ body.dark-mode #btn-top { background: #0d9488; color: #ffffff; }
       { id: '브런치·카페', label: '🥞 브런치·카페' },
       { id: '베이커리·디저트', label: '🍩 베이커리·디저트' }
     ];
-    const dinFilters = ['전체', '아이·아기의자', '포장·노팁', '무료주차'];
-
-    const list = T.restaurants.filter((r) => {
+    const dinFilters = ['전체', '찜한 곳', '아이·아기의자', '포장·노팁', '무료주차'];
+    const dinScope = T.restaurants.filter((r) => {
       if (state.diningArea !== '전체' && r.area !== state.diningArea) return false;
       if (state.dinGenre !== '전체' && getDiningGenre(r) !== state.dinGenre) return false;
+      return true;
+    });
+    const countDinFilter = (f) => {
+      if (f === '전체') return dinScope.length;
+      if (f === '찜한 곳') return dinScope.filter((r) => isFav(r.name || r.title || '')).length;
+      if (f === '아이·아기의자') return dinScope.filter((r) => !!r.highchair).length;
+      if (f === '포장·노팁') return dinScope.filter((r) => !!r.takeout).length;
+      if (f === '무료주차') return dinScope.filter((r) => !!r.parking).length;
+      return dinScope.length;
+    };
+
+    const list = dinScope.filter((r) => {
       if (state.dinFilter !== '전체') {
+        if (state.dinFilter === '찜한 곳' && !isFav(r.name || r.title || '')) return false;
         if (state.dinFilter === '아이·아기의자' && !r.highchair) return false;
         if (state.dinFilter === '포장·노팁' && !r.takeout) return false;
         if (state.dinFilter === '무료주차' && !r.parking) return false;
@@ -5978,7 +6191,10 @@ body.dark-mode #btn-top { background: #0d9488; color: #ffffff; }
           ${genres.map((g) => `<button class="chip-btn ${state.dinGenre === g.id ? 'active' : ''}" data-dgenre="${g.id}">${g.label}</button>`).join('')}
         </div>
         <div class="qfilter-strip dining-qf-row" id="dining-qfilter" style="margin-bottom:0;">
-          ${dinFilters.map((f) => `<button type="button" class="qfilter-btn ${state.dinFilter === f ? 'active' : ''}" data-df="${f}">${f === '아이·아기의자' ? '👶 아기의자·실내' : f === '포장·노팁' ? '🥡 포장·노팁' : f === '무료주차' ? '🅿️ 무료주차' : '전체 조건'}</button>`).join('')}
+          ${dinFilters.map((f) => {
+            const lbl = f === '찜한 곳' ? '⭐ 찜한 곳' : f === '아이·아기의자' ? '👶 아기의자·실내' : f === '포장·노팁' ? '🥡 포장·노팁' : f === '무료주차' ? '🅿️ 무료주차' : '전체';
+            return `<button type="button" class="qfilter-btn ${state.dinFilter === f ? 'active' : ''}" data-df="${f}" aria-pressed="${state.dinFilter === f ? 'true' : 'false'}">${lbl}<span class="qf-cnt" ${f === '찜한 곳' ? 'data-fav-chip-cnt="1"' : ''}>${countDinFilter(f)}</span></button>`;
+          }).join('')}
         </div>
       </div>
       <div class="filter-meta-bar">
@@ -5997,6 +6213,8 @@ body.dark-mode #btn-top { background: #0d9488; color: #ffffff; }
     if (dStrip) bindStripScroll(dStrip, 'dining-chips');
     const gStrip = document.getElementById('dining-genre-chips');
     if (gStrip) bindStripScroll(gStrip, 'dining-genre-chips');
+    const dqStrip = document.getElementById('dining-qfilter');
+    if (dqStrip) bindStripScroll(dqStrip, 'dining-qfilter');
 
     shell.querySelectorAll('[data-area]').forEach((b) => b.addEventListener('click', () => {
       if (dStrip) state.stripScrolls['dining-chips'] = dStrip.scrollLeft;
@@ -6379,6 +6597,7 @@ body.dark-mode #btn-top { background: #0d9488; color: #ffffff; }
     document.querySelectorAll('.bnav-btn').forEach((b) => {
       const isAct = b.dataset.tab === state.tab;
       b.classList.toggle('active', isAct);
+      b.setAttribute('aria-current', isAct ? 'page' : 'false');
       b.setAttribute('role', 'tab');
       b.setAttribute('aria-selected', isAct ? 'true' : 'false');
     });
@@ -6477,7 +6696,10 @@ body.dark-mode #btn-top { background: #0d9488; color: #ffffff; }
   if (topBtn) {
     let topShown = false;
     window.addEventListener('scroll', () => {
-      const shouldShow = window.scrollY > 360;
+      const y = window.scrollY;
+      const tb = document.querySelector('.topbar');
+      if (tb) tb.classList.toggle('is-scrolled', y > 8);
+      const shouldShow = y > 360;
       if (shouldShow !== topShown) {
         topShown = shouldShow;
         topBtn.classList.toggle('show', shouldShow);
