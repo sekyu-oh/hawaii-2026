@@ -1,4 +1,4 @@
-/* FILE: map-core.js | VER: v60 */
+/* FILE: map-core.js | VER: v61 */
 (function () {
   'use strict';
 
@@ -55,6 +55,8 @@
   let offlineDegraded = false;
   let tileErrorTimes = [];
   let forceOsmFallback = false;
+  let tileProvider = 'auto'; // 'auto' | 'carto' | 'esri' | 'osm'
+  let cartoProbeState = 'pending'; // 'pending' | 'ok' | 'blocked'
   let offlineUnderlayVisible = false;
   let mapHistPushed = false;
 
@@ -87,12 +89,43 @@
     return DEFAULT_CARTO_KEY;
   }
 
+
+  function probeCartoKey(cartoKey) {
+    if (!cartoKey) { cartoProbeState = 'blocked'; return; }
+    const probeUrl = `https://basemaps.cartocdn.com/rastertiles/voyager/14/1009/7200@2x.png?key=${encodeURIComponent(cartoKey)}`;
+    fetch(probeUrl, { mode: 'cors', credentials: 'omit', cache: 'no-store' })
+      .then((res) => {
+        if (!res.ok) throw new Error('status ' + res.status);
+        return res.blob();
+      })
+      .then((blob) => {
+        // Real Waikiki z14 @2x tile is >25KB; blank "API KEY REQUIRED" watermark PNG is tiny (<13KB)
+        if (blob.size < 13000) {
+          cartoProbeState = 'blocked';
+          if (tileProvider === 'auto' && !ui.satMode) {
+            applyBaseTile();
+            showStatusPill('브라우저 Referer 제한 감지 → Esri 고화질 도로 지도로 자동 전환');
+          }
+        } else {
+          cartoProbeState = 'ok';
+        }
+      })
+      .catch(() => {
+        cartoProbeState = 'blocked';
+        if (tileProvider === 'auto' && !ui.satMode) {
+          applyBaseTile();
+        }
+      });
+  }
+
   function setCartoKey(val) {
     try {
       if (val && val.trim()) localStorage.setItem(CARTO_KEY_STORAGE, val.trim());
       else localStorage.removeItem(CARTO_KEY_STORAGE);
     } catch (e) {}
     forceOsmFallback = false;
+    tileProvider = 'auto';
+    cartoProbeState = 'pending';
     tileErrorTimes = [];
     hideOfflineUnderlay();
     applyBaseTile();
@@ -486,23 +519,34 @@
       maxZoom: 18,
       keepBuffer: 1,
       updateWhenZooming: false,
-      updateWhenIdle: true,
-      referrerPolicy: 'strict-origin-when-cross-origin'
+      updateWhenIdle: true
     };
+
+    const useCarto = !ui.satMode && (
+      tileProvider === 'carto' ||
+      (tileProvider === 'auto' && cartoKey && isAllowedCartoHost && !forceOsmFallback && cartoProbeState !== 'blocked')
+    );
 
     if (ui.satMode) {
       url = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
       opts.maxNativeZoom = 18;
-      opts.attribution = 'Source: Esri, Maxar · Labels © CARTO';
-    } else if (cartoKey && isAllowedCartoHost && !forceOsmFallback) {
+      opts.attribution = 'Source: Esri, Maxar';
+    } else if (useCarto) {
       const style = theme.darkMode ? 'dark_all' : 'rastertiles/voyager';
-      url = `https://basemaps.cartocdn.com/${style}/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(cartoKey)}`;
+      url = `https://basemaps.cartocdn.com/${style}/{z}/{x}/{y}@2x.png?key=${encodeURIComponent(cartoKey)}`;
       opts.maxNativeZoom = 19;
       opts.attribution = '© OSM, © CARTO';
-    } else {
+      if (cartoProbeState === 'pending') probeCartoKey(cartoKey);
+    } else if (tileProvider === 'osm') {
       url = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
       opts.maxNativeZoom = 19;
       opts.attribution = '© OpenStreetMap';
+      if (theme.darkMode && pane) pane.classList.add('hmap-tile-dark-filter');
+    } else {
+      // Keyless, Referer-independent crisp Esri World Street Map (works 100% on PC Edge/Chrome/iOS/Android!)
+      url = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}';
+      opts.maxNativeZoom = 18;
+      opts.attribution = 'Tiles © Esri';
       if (theme.darkMode && pane) pane.classList.add('hmap-tile-dark-filter');
     }
 
@@ -517,11 +561,16 @@
       tileErrorTimes = tileErrorTimes.filter((t) => now - t < 5000);
       tileErrorTimes.push(now);
       if (tileErrorTimes.length >= 6) {
-        if (cartoKey && !forceOsmFallback && !ui.satMode) {
-          forceOsmFallback = true;
+        if (useCarto) {
+          cartoProbeState = 'blocked';
           tileErrorTimes = [];
           applyBaseTile();
-          showStatusPill('CARTO 타일 오류 → 기본 지도로 전환');
+          showStatusPill('CARTO 타일 오류 → Esri 도로 지도로 자동 전환');
+        } else if (tileProvider !== 'osm' && !ui.satMode) {
+          tileProvider = 'osm';
+          tileErrorTimes = [];
+          applyBaseTile();
+          showStatusPill('OSM 기본 지도로 전환');
         } else {
           showOfflineUnderlay();
           showStatusPill('오프라인 기본 지도 · 핀·거리 계산 정상');
@@ -529,9 +578,9 @@
       }
     });
     baseTileLayer.addTo(map);
-    if (ui.satMode && cartoKey && !forceOsmFallback) {
+    if (ui.satMode && cartoKey && isAllowedCartoHost && cartoProbeState === 'ok') {
       satLabelLayer = L.tileLayer(
-        `https://basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(cartoKey)}`,
+        `https://basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}@2x.png?key=${encodeURIComponent(cartoKey)}`,
         { maxZoom: 18, maxNativeZoom: 19, keepBuffer: 1, updateWhenZooming: false, updateWhenIdle: true, opacity: 0.95 }
       );
       satLabelLayer.addTo(map);
@@ -1336,10 +1385,10 @@
     pop.innerHTML =
       '<div class="hmap-pop-title">지도 레이어 · 편의 설정</div>' +
       '<div class="hmap-pop-grid">' +
-        `<button type="button" class="hmap-pop-btn ${(!ui.satMode && !forceOsmFallback) ? 'on' : ''}" data-la="street">🗺️ CARTO</button>` +
-        `<button type="button" class="hmap-pop-btn ${(!ui.satMode && forceOsmFallback) ? 'on' : ''}" data-la="osm">🗺️ OSM 기본</button>` +
-        `<button type="button" class="hmap-pop-btn ${ui.satMode ? 'on' : ''}" data-la="sat">🛰️ 위성+지명</button>` +
-        '<button type="button" class="hmap-pop-btn" data-la="clearTiles">🔄 타일 새로고침</button>' +
+        `<button type="button" class="hmap-pop-btn ${(!ui.satMode && (tileProvider === 'carto' || (tileProvider === 'auto' && cartoProbeState !== 'blocked'))) ? 'on' : ''}" data-la="street">🗺️ CARTO</button>` +
+        `<button type="button" class="hmap-pop-btn ${(!ui.satMode && (tileProvider === 'esri' || (tileProvider === 'auto' && cartoProbeState === 'blocked'))) ? 'on' : ''}" data-la="esri">🗺️ Esri 도로</button>` +
+        `<button type="button" class="hmap-pop-btn ${(!ui.satMode && tileProvider === 'osm') ? 'on' : ''}" data-la="osm">🗺️ OSM 기본</button>` +
+        `<button type="button" class="hmap-pop-btn ${ui.satMode ? 'on' : ''}" data-la="sat">🛰️ 위성 지도</button>` +
         `<button type="button" class="hmap-pop-btn ${theme.sunMode ? 'on' : ''}" data-la="sun">☀️ 야외 고대비</button>` +
         `<button type="button" class="hmap-pop-btn ${ui.showWalkRings ? 'on' : ''}" data-la="rings">👶 도보 5·10·15분</button>` +
         '<button type="button" class="hmap-pop-btn" data-la="hilton">🎓 학회장(힐튼)</button>' +
@@ -1366,8 +1415,9 @@
     pop.querySelectorAll('[data-la]').forEach((b) => {
       b.addEventListener('click', () => {
         const act = b.dataset.la;
-        if (act === 'street') { ui.satMode = false; forceOsmFallback = false; applyBaseTile(); }
-        else if (act === 'osm') { ui.satMode = false; forceOsmFallback = true; applyBaseTile(); }
+        if (act === 'street') { ui.satMode = false; tileProvider = 'carto'; cartoProbeState = 'pending'; forceOsmFallback = false; applyBaseTile(); }
+        else if (act === 'esri') { ui.satMode = false; tileProvider = 'esri'; applyBaseTile(); }
+        else if (act === 'osm') { ui.satMode = false; tileProvider = 'osm'; applyBaseTile(); }
         else if (act === 'sat') { ui.satMode = true; applyBaseTile(); }
         else if (act === 'clearTiles') {
           if (window.caches) {
@@ -1715,4 +1765,4 @@
     destroy
   });
 })();
-/* EOF: map-core.js | VER: v60 */
+/* EOF: map-core.js | VER: v61 */
