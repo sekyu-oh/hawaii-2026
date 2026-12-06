@@ -1,22 +1,36 @@
 /**
- * Hawaii 2026 PWA — map-routing.js (VER: v72)
- * Zero-Build Vanilla ES6+ / Leaflet 1.9.4 / Offline-First 실제 도로 경로 엔진
+ * Hawaii 2026 PWA — map-routing.js (VER: v72.1)
+ * Zero-Build Vanilla ES6+ / Leaflet 1.9.4 / Offline-First
  *
- * 특징:
- * 1. 기존 map-core.js(CARTO 키, referrerPolicy, __MAP_DIAG__, PC [420, pad]) 무손상 호환
- * 2. Leaflet L.polyline 자동 업그레이드 훅: 직선 경로(2–25개 경유지)를 OSRM 실제 도로 폴리라인으로 자동 변환
- * 3. localStorage 영구 오프라인 캐시 + Wi-Fi 일괄 사전 저장
- * 4. v71 .hmap-gmaps-box 연동 + 1-tap Google Maps 다중 경유지 딥링크(9개 초과 자동 분할)
- * 5. 경로 주변 탐색(300m/1km/2km: 화장실·마트·주차·실내) + 12월 일몰(17:55) ETA·40분 휴식 체크
+ * 핵심 기능:
+ * 1. 기존 map-core.js(CARTO 키, referrerPolicy, __MAP_DIAG__, PC [420, pad]) 무손상 연동
+ * 2. 핀 중심 1-Tap 동선 & 경유지 탐색기:
+ *    - 바텀 시트(장소 상세)에 [🛣️ 가는 길 + 주변 스팟] 버튼 자동 주입
+ *    - 한국 등 오아후 외 지역(150km 초과) 접속 시 숙소(Aston Sunset) 기준 거리·시간 자동 보정
+ *    - 실제 OSRM 도로 경로 렌더링 + localStorage 영구 오프라인 캐시
+ *    - [가는 길 경유지(경로 1km)] / [근처 유명 스팟(목적지 5km)] 2탭 + 카테고리 필터(탐험/맛집·마트/화장실·주차)
+ *    - [+ 경유 추가] 원탭 시 순서 자동 삽입 + 도로 재계산 + 12월 일몰(17:55) & 40분 연속 주행 체크
+ *    - [⭐ 조합 저장]으로 12/19 등 날짜별 후보 코스 저장·불러오기
+ *    - 다중 경유지 포함 Google Maps 1-Tap 길안내 딥링크
+ * 3. 기존 직선 L.polyline(드라이브/일정동선) 자동 실제 도로 업그레이드 훅
  */
 (function (global) {
   'use strict';
 
-  const VER = 'v72';
+  const VER = 'v72.1';
   const CACHE_PREFIX = 'hawaii_road_v72_';
-  const CACHE_MAX = 60;
+  const COMBO_STORAGE_KEY = 'hawaii_v72_saved_combos';
+  const CACHE_MAX = 80;
   const OSRM_BASE = 'https://router.project-osrm.org/route/v1';
-  const OSRM_TIMEOUT_MS = 4000;
+  const OSRM_TIMEOUT_MS = 4200;
+
+  // 숙소 기준 좌표 (Aston Waikiki Sunset 2510호)
+  const HOME_ANCHOR = Object.freeze({
+    id: 'aston_waikiki_sunset',
+    name: '숙소(Aston Sunset)',
+    lat: 21.274359,
+    lng: -157.820539
+  });
 
   // 오아후 국소 평면 투영 상수 (중심 위도 21.45° 기준, 오차 < 0.1%)
   const OAHU_REF_LAT = 21.45;
@@ -29,102 +43,86 @@
   const DEC_GOLDEN_MIN = 17 * 60 + 15;
 
   /* -----------------------------------------------------------------------
-   * 1. 구글맵 실측 검증 완료 핵심 코스 메타데이터
+   * 1. 경량 스타일 주입 (기존 Aloha 2026 틸/화이트 톤 + 다크/선모드 대응)
    * ----------------------------------------------------------------------- */
-  const VERIFIED_ROUTES = Object.freeze({
-    east_oahu: {
-      id: 'east_oahu',
-      name: '동부 해안 6스팟 핵심 드라이브',
-      travelMode: 'driving',
-      roads: ['Kūhiō Ave', 'Diamond Head Rd', 'HI-72', 'Kailua Rd', 'HI-61 S', 'HI-83 N'],
-      oneWayDistMi: 43.1,
-      oneWayDurMin: 88,
-      returnDurMin: 37,
-      returnNote: '복귀 추천: HI-63 S Likelike (37분 최단) / 유아 멀미 최소 I-H-3 W (41분)',
-      stops: [
-        { id: 'aston_waikiki_sunset', name: '숙소(Aston Sunset)', lat: 21.274359, lng: -157.820539, stayMin: 0, legDurMin: 0 },
-        { id: 'diamond_head', name: '다이아몬드헤드', lat: 21.263798, lng: -157.804094, stayMin: 90, legDurMin: 8, road: 'Diamond Head Rd' },
-        { id: 'hanauma_bay', name: '하나우마베이', lat: 21.271301, lng: -157.694901, stayMin: 120, legDurMin: 16, road: 'HI-72' },
-        { id: 'kailua_beach', name: '카일루아 비치', lat: 21.397396, lng: -157.727218, stayMin: 90, legDurMin: 30, road: 'HI-72 → Keolu Dr' },
-        { id: 'hoomaluhia', name: '호오말루히아 식물원', lat: 21.387168, lng: -157.803824, stayMin: 60, legDurMin: 15, road: 'HI-61 S → HI-83 N' },
-        { id: 'kualoa_ranch', name: '쿠알로아 랜치', lat: 21.518663, lng: -157.853346, stayMin: 120, legDurMin: 18, road: 'HI-83 W' }
-      ],
-      alerts: [
-        '12/13(일) 호놀룰루 마라톤 HI-72 통제 — 동부 일정 금지',
-        '하나우마베이 월·화 휴무 / 주차 현금 $3 전용',
-        '호오말루히아 15:30 최종 진입 / 16:00 폐장',
-        '숙소 귀가: Kūhiō Ave → Paoakalani Ave 일방통행 · 6ft(183cm) 제한 · 전면주차 필수'
-      ]
-    },
-    north_shore: {
-      id: 'north_shore',
-      name: '노스쇼어 일주 드라이브 (12월 빅스웰)',
-      travelMode: 'driving',
-      roads: ['I-H-1 W', 'I-H-2 N', 'HI-99 N', 'HI-83 E', 'HI-63 S'],
-      oneWayDistMi: 49.1,
-      oneWayDurMin: 78,
-      returnDurMin: 66,
-      returnNote: '주간(16:30 전) 동부 HI-83+HI-63 추천(66분) / 일몰 후는 H-2 복귀(65분) 안전',
-      stops: [
-        { id: 'aston_waikiki_sunset', name: '숙소(Aston Sunset)', lat: 21.274359, lng: -157.820539, stayMin: 0, legDurMin: 0 },
-        { id: 'dole_plantation', name: '돌 플랜테이션', lat: 21.526052, lng: -158.037648, stayMin: 60, legDurMin: 36, road: 'H-1 W → H-2 N' },
-        { id: 'haleiwa_town', name: '할레이바 타운', lat: 21.592800, lng: -158.103400, stayMin: 75, legDurMin: 11, road: 'HI-99 N' },
-        { id: 'laniakea_beach', name: '라니아케아(거북이)', lat: 21.617205, lng: -158.087341, stayMin: 25, legDurMin: 4, road: 'HI-83 E' },
-        { id: 'waimea_bay', name: '와이메아 베이', lat: 21.639827, lng: -158.063359, stayMin: 30, legDurMin: 5, road: 'HI-83 E' },
-        { id: 'sharks_cove', name: '샤크스 코브', lat: 21.649978, lng: -158.062823, stayMin: 20, legDurMin: 7, road: 'HI-83 E' },
-        { id: 'kahuku_shrimp', name: '카후쿠 지오바니', lat: 21.677350, lng: -157.948704, stayMin: 60, legDurMin: 16, road: 'HI-83 E' }
-      ],
-      alerts: [
-        '12월 와이메아·샤크스 코브 10–30ft 빅스웰: 입수 금지, 해변 관람 전용',
-        '라니아케아 상습 병목(도로 이설 2028년 연기) — 만차 시 무정차 통과',
-        '할레이바·샤크스 코브·라니아케아 차량 내 빈 가방 포함 귀중품 완전 제거'
-      ]
-    },
-    west_central: {
-      id: 'west_central',
-      name: '서부·중부 (진주만·아울렛·카폴레이·코올리나)',
-      travelMode: 'driving',
-      roads: ['I-H-1 W', 'I-H-201 W', 'HI-99', 'HI-93 W', 'I-H-1 E'],
-      oneWayDistMi: 31.6,
-      oneWayDurMin: 53,
-      returnDurMin: 38,
-      returnNote: '코올리나 복귀: 평일 16:30 피크(45–75분) 회피 → 19:00 이후 출발 시 38분',
-      stops: [
-        { id: 'aston_waikiki_sunset', name: '숙소(Aston Sunset)', lat: 21.274359, lng: -157.820539, stayMin: 0, legDurMin: 0 },
-        { id: 'pearl_harbor', name: '진주만 기념관', lat: 21.367599, lng: -157.938858, stayMin: 120, legDurMin: 21, road: 'H-1 W → H-201 W' },
-        { id: 'waikele_outlets', name: '와이켈레 아울렛', lat: 21.402280, lng: -158.006757, stayMin: 120, legDurMin: 13, road: 'HI-99 W → H-1 W' },
-        { id: 'costco_kapolei', name: '카폴레이 코스트코', lat: 21.326744, lng: -158.087603, stayMin: 60, legDurMin: 11, road: 'H-1 W Exit 1' },
-        { id: 'koolina_aulani', name: '코올리나 라군', lat: 21.339328, lng: -158.123529, stayMin: 120, legDurMin: 8, road: 'HI-93 W' }
-      ],
-      alerts: [
-        '평일 15:00–18:30 H-1 서행 극심 정체 — 서쪽 이동은 14:30 전 완료 권장',
-        '4인 가족은 H-1 2인+ HOV 차로 이용 가능'
-      ]
-    },
-    mom_kids_walk: {
-      id: 'mom_kids_walk',
-      name: '엄마+아이 동부 도보·유모차 (핀 최적화)',
-      travelMode: 'walking',
-      roads: ['Paoakalani Ave', 'Kalākaua Ave', 'Kapahulu Ave'],
-      oneWayDistMi: 1.0,
-      oneWayDurMin: 32,
-      returnDurMin: 20,
-      returnNote: '유아 동반(×1.45배) 기준 31–33분 · Waikiki Wall 핀 보정으로 480m 단축',
-      stops: [
-        { id: 'aston_waikiki_sunset', name: '숙소(Aston Sunset)', lat: 21.274359, lng: -157.820539, stayMin: 0, legDurMin: 0 },
-        { id: 'waikiki_wall', name: '쿠히오 방파제(Waikiki Wall)', lat: 21.271388, lng: -157.823012, stayMin: 60, legDurMin: 11, road: 'Paoakalani Ave' },
-        { id: 'honolulu_zoo', name: '호놀룰루 동물원', lat: 21.271090, lng: -157.821478, stayMin: 120, legDurMin: 4, road: 'Kapahulu Ave' },
-        { id: 'waikiki_aquarium', name: '와이키키 아쿠아리움', lat: 21.265812, lng: -157.821645, stayMin: 60, legDurMin: 17, road: 'Kalākaua Ave' }
-      ],
-      alerts: [
-        '전 구간 평지 포장도로 — 유모차 이동 쾌적',
-        '서부(힐튼 방면) 이동 시 Fort DeRussy 보드워크 경유 및 로열하와이안 B동 2층 기저귀 교환대 활용'
-      ]
-    }
-  });
+  function injectStyles() {
+    if (document.getElementById('hmap-v72-style')) return;
+    const style = document.createElement('style');
+    style.id = 'hmap-v72-style';
+    style.textContent = `
+      .hmap-v72-trigger {
+        width: 100%; margin-top: 8px; padding: 10px 12px; border-radius: 12px;
+        border: 1.5px solid #0d7377; background: #f0fdfa; color: #0f5257;
+        font-size: 13px; font-weight: 700; cursor: pointer;
+        display: flex; align-items: center; justify-content: center; gap: 6px;
+        transition: all 0.16s ease;
+      }
+      .hmap-v72-trigger.active { background: #0d7377; color: #ffffff; }
+      .hmap-v72-panel {
+        margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(148,163,184,0.3);
+        display: flex; flex-direction: column; gap: 8px; font-size: 12px;
+      }
+      .hmap-v72-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+      .hmap-v72-tabs { display: flex; gap: 6px; }
+      .hmap-v72-tab {
+        flex: 1; padding: 7px 8px; border-radius: 10px; border: 1px solid rgba(148,163,184,0.35);
+        background: rgba(148,163,184,0.1); color: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+      }
+      .hmap-v72-tab.active { background: #0d7377; color: #fff; border-color: #0d7377; }
+      .hmap-v72-chips { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+      .hmap-v72-chips::-webkit-scrollbar { display: none; }
+      .hmap-v72-chip {
+        padding: 4px 9px; border-radius: 999px; border: 1px solid rgba(148,163,184,0.4);
+        background: transparent; color: inherit; font-size: 11px; font-weight: 600;
+        white-space: nowrap; cursor: pointer;
+      }
+      .hmap-v72-chip.active { background: #1e293b; color: #fff; border-color: #1e293b; }
+      .hmap-v72-cards {
+        display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 4px;
+        scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+      }
+      .hmap-v72-card {
+        min-width: 172px; max-width: 196px; flex: 0 0 auto; scroll-snap-align: start;
+        padding: 9px 10px; border-radius: 12px; border: 1px solid rgba(148,163,184,0.35);
+        background: rgba(255,255,255,0.85); color: #0f172a;
+        display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+      }
+      .hmap-v72-card-title { font-size: 12px; font-weight: 700; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .hmap-v72-card-meta { font-size: 11px; color: #475569; line-height: 1.35; }
+      .hmap-v72-add-btn {
+        width: 100%; padding: 6px 8px; border-radius: 8px; border: 1px solid #0d7377;
+        background: #ffffff; color: #0d7377; font-size: 11px; font-weight: 700; cursor: pointer;
+      }
+      .hmap-v72-add-btn.added { background: #0d7377; color: #ffffff; }
+      .hmap-v72-alert {
+        padding: 6px 9px; border-radius: 9px; font-size: 11px; font-weight: 600; line-height: 1.35;
+      }
+      .hmap-v72-alert.safe { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+      .hmap-v72-alert.warn { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+      .hmap-v72-alert.alert { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+      .hmap-v72-mini-btn {
+        padding: 5px 9px; border-radius: 8px; border: 1px solid rgba(148,163,184,0.45);
+        background: transparent; color: inherit; font-size: 11px; font-weight: 700; cursor: pointer;
+      }
+      .hmap-v72-pin-badge {
+        display: flex; align-items: center; justify-content: center;
+        width: 24px; height: 24px; border-radius: 999px;
+        font-size: 11px; font-weight: 800; color: #fff;
+        border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.32);
+      }
+      [data-theme="dark"] .hmap-v72-trigger { background: #134e4a; color: #ccfbf1; border-color: #2dd4bf; }
+      [data-theme="dark"] .hmap-v72-trigger.active { background: #14b8a6; color: #042f2e; }
+      [data-theme="dark"] .hmap-v72-card { background: #1e293b; color: #f8fafc; border-color: #334155; }
+      [data-theme="dark"] .hmap-v72-card-meta { color: #cbd5e1; }
+      [data-theme="dark"] .hmap-v72-add-btn { background: #0f172a; color: #5eead4; border-color: #2dd4bf; }
+      [data-theme="dark"] .hmap-v72-add-btn.added { background: #14b8a6; color: #042f2e; }
+      [data-theme="dark"] .hmap-v72-chip.active { background: #38bdf8; color: #0f172a; border-color: #38bdf8; }
+    `;
+    document.head.appendChild(style);
+  }
 
   /* -----------------------------------------------------------------------
-   * 2. Google Encoded Polyline 디코더
+   * 2. Encoded Polyline 디코더 + OSRM 3-Tier 라우팅 + 오프라인 캐시
    * ----------------------------------------------------------------------- */
   function decodePolyline(str, precision) {
     if (!str || typeof str !== 'string') return [];
@@ -143,9 +141,6 @@
     return out;
   }
 
-  /* -----------------------------------------------------------------------
-   * 3. 3-Tier 하이브리드 라우팅 + localStorage LRU 오프라인 캐시
-   * ----------------------------------------------------------------------- */
   function makeCacheKey(stops, mode) {
     const sig = stops.map((s) => `${Number(s.lat).toFixed(4)},${Number(s.lng).toFixed(4)}`).join('|');
     return `${CACHE_PREFIX}${mode}_${sig}`;
@@ -171,20 +166,10 @@
     } catch (_) {}
   }
 
-  async function resolveRealRoadRoute(stops, mode, opts) {
+  async function resolveRealRoadRoute(stops, mode) {
     const travelMode = mode === 'walking' ? 'walking' : 'driving';
     if (!Array.isArray(stops) || stops.length < 2) {
-      return { coords: [], legs: [], source: 'empty', isRealRoad: false };
-    }
-
-    if (opts && opts.prebakedEncoded) {
-      return {
-        coords: decodePolyline(opts.prebakedEncoded, 5),
-        encodedPath: opts.prebakedEncoded,
-        legs: opts.prebakedLegs || [],
-        source: 'prebaked_offline',
-        isRealRoad: true
-      };
+      return { coords: [], legs: [], roads: [], totalDistM: 0, totalDurSec: 0, source: 'empty', isRealRoad: false };
     }
 
     const cacheKey = makeCacheKey(stops, travelMode);
@@ -194,8 +179,9 @@
         coords: decodePolyline(cached.encodedPath, 5),
         encodedPath: cached.encodedPath,
         legs: cached.legs || [],
-        totalDistM: cached.totalDistM,
-        totalDurSec: cached.totalDurSec,
+        roads: cached.roads || [],
+        totalDistM: cached.totalDistM || 0,
+        totalDurSec: cached.totalDurSec || 0,
         source: 'cached_osrm',
         isRealRoad: true
       };
@@ -215,11 +201,15 @@
           const data = await res.json();
           if (data && data.code === 'Ok' && data.routes && data.routes[0]) {
             const r = data.routes[0];
+            const allRoads = [];
             const legs = (r.legs || []).map((leg, idx) => {
-              const roads = [];
+              const rList = [];
               (leg.steps || []).forEach((st) => {
                 const nm = (st.ref || st.name || '').trim();
-                if (nm && roads[roads.length - 1] !== nm) roads.push(nm);
+                if (nm && nm !== '-' && rList[rList.length - 1] !== nm) {
+                  rList.push(nm);
+                  if (!allRoads.includes(nm) && allRoads.length < 6) allRoads.push(nm);
+                }
               });
               return {
                 index: idx,
@@ -227,12 +217,13 @@
                 to: stops[idx + 1] ? stops[idx + 1].name : `#${idx + 2}`,
                 distanceM: Math.round(leg.distance),
                 durationMin: Math.max(1, Math.round(leg.duration / 60)),
-                roads: roads.slice(0, 4)
+                roads: rList.slice(0, 3)
               };
             });
             const payload = {
               encodedPath: r.geometry,
               legs,
+              roads: allRoads,
               totalDistM: Math.round(r.distance),
               totalDurSec: Math.round(r.duration)
             };
@@ -245,43 +236,33 @@
       }
     }
 
+    // 오프라인 폴백: 직선 거리 × 1.35 추정
+    let estDistM = 0;
+    for (let i = 0; i < stops.length - 1; i++) {
+      estDistM += haversineM(stops[i].lat, stops[i].lng, stops[i + 1].lat, stops[i + 1].lng) * 1.35;
+    }
     return {
       coords: stops.map((s) => [s.lat, s.lng]),
       legs: [],
+      roads: [],
+      totalDistM: Math.round(estDistM),
+      totalDurSec: Math.round((estDistM / 1000) * 90),
       source: 'offline_fallback_geodesic',
       isRealRoad: false
     };
   }
 
   /* -----------------------------------------------------------------------
-   * 4. Google Maps 다중 경유지 내비게이션 딥링크 (9개 초과 자동 분할)
+   * 3. 공간 연산: 오아후 평면 투영 + 경로 주변(Corridor) + 목적지 근처 스팟 탐색
    * ----------------------------------------------------------------------- */
-  function buildGoogleMapsLinks(stops, mode, useGpsOrigin) {
-    const travelmode = mode === 'walking' ? 'walking' : 'driving';
-    if (!Array.isArray(stops) || stops.length < 2) return [];
-    const fmt = (s) => `${Number(s.lat).toFixed(6)},${Number(s.lng).toFixed(6)}`;
-    const MAX_CHUNK = 11;
-    const chunks = [];
-    for (let i = 0; i < stops.length - 1; i += MAX_CHUNK - 1) {
-      const sl = stops.slice(i, Math.min(i + MAX_CHUNK, stops.length));
-      if (sl.length >= 2) chunks.push(sl);
-      if (i + MAX_CHUNK >= stops.length) break;
-    }
-    return chunks.map((ch, idx) => {
-      const p = new URLSearchParams({ api: '1', travelmode });
-      if (!(idx === 0 && useGpsOrigin)) p.set('origin', fmt(ch[0]));
-      p.set('destination', fmt(ch[ch.length - 1]));
-      if (ch.length > 2) p.set('waypoints', ch.slice(1, -1).map(fmt).join('|'));
-      return {
-        label: chunks.length > 1 ? `Google 지도 내비 (${idx + 1}/${chunks.length})` : 'Google 지도 추천 경로 열기',
-        url: `https://www.google.com/maps/dir/?${p.toString()}`
-      };
-    });
+  function haversineM(lat1, lng1, lat2, lng2) {
+    const R = 6371000;
+    const dLat = ((lat2 - lat1) * Math.PI) / 180;
+    const dLng = ((lng2 - lng1) * Math.PI) / 180;
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos((lat1 * Math.PI) / 180) * Math.cos((lat2 * Math.PI) / 180) * Math.sin(dLng / 2) ** 2;
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   }
 
-  /* -----------------------------------------------------------------------
-   * 5. 경로 주변 탐색(Corridor) + 일몰(17:55) ETA 계산기
-   * ----------------------------------------------------------------------- */
   function projectOahu(lat, lng) {
     return { x: (lng - OAHU_REF_LNG) * M_PER_LNG, y: (lat - OAHU_REF_LAT) * M_PER_LAT };
   }
@@ -300,28 +281,64 @@
         cumDist[i] = cumDist[i - 1] + segLen[i - 1];
       }
     }
-    return { pts, cumDist, segLen, bbox: { minX, maxX, minY, maxY } };
+    return { pts, cumDist, segLen, totalDistM: cumDist[pts.length - 1] || 0, bbox: { minX, maxX, minY, maxY } };
   }
 
-  function searchCorridorPlaces(routeCoords, maxRadiusM, preset) {
+  function matchesCategoryFilter(pl, catFilter) {
+    if (!catFilter || catFilter === 'all') return true;
+    const c = pl.cat || '';
+    if (catFilter === 'explore') return ['explore', 'quickStop', 'momKids', 'event'].includes(c);
+    if (catFilter === 'food') return ['dining', 'mart'].includes(c);
+    if (catFilter === 'utility') return c === 'parking' || ['S', 'A'].includes(pl.restroomGrade) || Boolean(pl.shower);
+    return true;
+  }
+
+  function findCorridorAndNearbySpots(routeCoords, destPlace, excludeIds, catFilter) {
     const placesObj = global.HAWAII_MAP_DATA && global.HAWAII_MAP_DATA.places;
-    if (!placesObj || !routeCoords || routeCoords.length < 2) return [];
+    if (!placesObj || !routeCoords || routeCoords.length < 2) return { corridor: [], nearby: [] };
+
     const idx = buildRouteIndex(routeCoords);
-    const rMax = maxRadiusM || 1000;
-    const out = [];
+    const CORRIDOR_RADIUS_M = 1200;
+    const NEARBY_RADIUS_M = 5000;
+    const corridor = [];
+    const nearby = [];
 
     Object.keys(placesObj).forEach((id) => {
+      if (excludeIds.has(id)) return;
       const pl = placesObj[id];
       if (!pl || typeof pl.lat !== 'number' || typeof pl.lng !== 'number') return;
-      if (preset === 'restroom' && !(['S', 'A'].includes(pl.restroomGrade) || pl.shower)) return;
-      if (preset === 'food' && !['dining', 'mart', 'quickStop'].includes(pl.cat)) return;
-      if (preset === 'parking' && pl.cat !== 'parking') return;
-      if (preset === 'indoor' && !(Array.isArray(pl.tags) && pl.tags.some((t) => /indoor|실내|mall|마트/i.test(t)))) return;
+      if (!matchesCategoryFilter(pl, catFilter)) return;
 
+      const distToDestM = haversineM(pl.lat, pl.lng, destPlace.lat, destPlace.lng);
       const p = projectOahu(pl.lat, pl.lng);
-      if (p.x < idx.bbox.minX - rMax || p.x > idx.bbox.maxX + rMax || p.y < idx.bbox.minY - rMax || p.y > idx.bbox.maxY + rMax) return;
 
-      let bestSq = rMax * rMax, bestCross = 0, found = false;
+      // 1) 목적지 근처 스팟 (반경 5km 이내)
+      if (distToDestM <= NEARBY_RADIUS_M) {
+        nearby.push({
+          id,
+          name: pl.name || id,
+          lat: pl.lat,
+          lng: pl.lng,
+          cat: pl.cat || 'explore',
+          distM: Math.round(distToDestM),
+          driveMin: Math.max(1, Math.round((distToDestM * 1.3) / 650)),
+          restroomGrade: pl.restroomGrade || '',
+          shower: Boolean(pl.shower),
+          alongRouteM: idx.totalDistM
+        });
+      }
+
+      // 2) 가는 길 경유지 (실제 도로선 양옆 1.2km 이내, 출발·도착 700m 초근접 중복 제외)
+      if (p.x < idx.bbox.minX - CORRIDOR_RADIUS_M || p.x > idx.bbox.maxX + CORRIDOR_RADIUS_M ||
+          p.y < idx.bbox.minY - CORRIDOR_RADIUS_M || p.y > idx.bbox.maxY + CORRIDOR_RADIUS_M) {
+        return;
+      }
+
+      let bestSq = CORRIDOR_RADIUS_M * CORRIDOR_RADIUS_M;
+      let bestAlong = 0;
+      let bestCross = 0;
+      let found = false;
+
       for (let i = 0; i < idx.pts.length - 1; i++) {
         const a = idx.pts[i], b = idx.pts[i + 1];
         const abx = b.x - a.x, aby = b.y - a.y;
@@ -332,115 +349,558 @@
         const dSq = dx * dx + dy * dy;
         if (dSq <= bestSq) {
           bestSq = dSq;
+          bestAlong = idx.cumDist[i] + t * idx.segLen[i];
           bestCross = abx * (p.y - a.y) - aby * (p.x - a.x);
           found = true;
         }
       }
-      if (!found) return;
-      const distM = Math.round(Math.sqrt(bestSq));
-      const side = bestCross < 0 ? 'right' : 'left';
-      const extraDistM = Math.round((distM * 2 * (side === 'left' ? 1.45 : 1.25)) / 50) * 50;
-      const extraMin = Math.max(1, Math.round(extraDistM / 583 + (side === 'left' ? 3.0 : 1.5)));
-      out.push({ id, name: pl.name || id, cat: pl.cat, distM, side, extraDistM, extraMin, restroomGrade: pl.restroomGrade, shower: pl.shower });
+
+      if (found && bestAlong > 600 && bestAlong < Math.max(800, idx.totalDistM - 600)) {
+        const minDistM = Math.round(Math.sqrt(bestSq));
+        const side = bestCross < 0 ? 'right' : 'left';
+        const extraDistM = Math.round((minDistM * 2 * (side === 'left' ? 1.45 : 1.25)) / 50) * 50;
+        const extraMin = Math.max(1, Math.round(extraDistM / 583 + (side === 'left' ? 3.0 : 1.5)));
+        corridor.push({
+          id,
+          name: pl.name || id,
+          lat: pl.lat,
+          lng: pl.lng,
+          cat: pl.cat || 'explore',
+          distM: minDistM,
+          side,
+          extraDistM,
+          extraMin,
+          alongRouteM: Math.round(bestAlong),
+          restroomGrade: pl.restroomGrade || '',
+          shower: Boolean(pl.shower)
+        });
+      }
     });
 
-    return out.sort((a, b) => a.distM - b.distM).slice(0, 12);
-  }
+    corridor.sort((a, b) => a.alongRouteM - b.alongRouteM);
+    nearby.sort((a, b) => a.distM - b.distM);
 
-  function computeTimeline(stops, startHHMM, returnDurMin) {
-    const [hh, mm] = String(startHHMM || '08:00').split(':').map(Number);
-    let cur = (hh || 8) * 60 + (mm || 0);
-    const fmt = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
-    const items = stops.map((s, i) => {
-      const drv = i === 0 ? 0 : (s.legDurMin || 15);
-      cur += drv;
-      const arrive = fmt(cur);
-      const stay = s.stayMin || 0;
-      cur += stay;
-      return { order: i + 1, name: s.name, drv, arrive, stay, depart: fmt(cur), breakWarn: drv >= 40 };
-    });
-    const retMin = cur + (returnDurMin || 0);
-    let status = 'SAFE';
-    let label = `일몰(17:55) 전 여유 복귀 (${fmt(retMin)})`;
-    if (retMin > DEC_SUNSET_MIN) {
-      status = 'ALERT';
-      label = `일몰 초과 +${retMin - DEC_SUNSET_MIN}분 (${fmt(retMin)}) — 체류 단축 권장`;
-    } else if (retMin > DEC_GOLDEN_MIN) {
-      status = 'WARN';
-      label = `골든아워 복귀 (${fmt(retMin)}) — 해안도로 서행 권장`;
-    }
-    return { items, returnTime: fmt(retMin), status, label };
+    return { corridor: corridor.slice(0, 14), nearby: nearby.slice(0, 12) };
   }
 
   /* -----------------------------------------------------------------------
-   * 6. Leaflet L.polyline 자동 실제 도로 업그레이드 훅 (map-core.js 무수정 연동)
+   * 4. Google Maps 다중 경유지 딥링크 + 조합 저장 + 일몰 안전 평가
    * ----------------------------------------------------------------------- */
-  let _hookInstalled = false;
-  let _lastUpgradedCoords = [];
+  function buildGoogleMapsLinks(stops, mode) {
+    const travelmode = mode === 'walking' ? 'walking' : 'driving';
+    if (!Array.isArray(stops) || stops.length < 2) return [];
+    const fmt = (s) => `${Number(s.lat).toFixed(6)},${Number(s.lng).toFixed(6)}`;
+    const MAX_CHUNK = 11;
+    const chunks = [];
+    for (let i = 0; i < stops.length - 1; i += MAX_CHUNK - 1) {
+      const sl = stops.slice(i, Math.min(i + MAX_CHUNK, stops.length));
+      if (sl.length >= 2) chunks.push(sl);
+      if (i + MAX_CHUNK >= stops.length) break;
+    }
+    return chunks.map((ch, idx) => {
+      const p = new URLSearchParams({ api: '1', travelmode });
+      p.set('origin', fmt(ch[0]));
+      p.set('destination', fmt(ch[ch.length - 1]));
+      if (ch.length > 2) p.set('waypoints', ch.slice(1, -1).map(fmt).join('|'));
+      return {
+        label: chunks.length > 1 ? `Google 다중 길안내 (${idx + 1}/${chunks.length})` : `Google 길안내 (${stops.length}곳 연결)`,
+        url: `https://www.google.com/maps/dir/?${p.toString()}`
+      };
+    });
+  }
 
-  function installLeafletAutoUpgrade() {
-    if (_hookInstalled || !global.L || typeof global.L.polyline !== 'function') return false;
-    const origPolyline = global.L.polyline;
+  function evaluateDriveSafety(totalDurMin, stopCount) {
+    // 09:00 출발 + 경유지당 평균 45분 체류 + 왕복 주행 가정
+    const stayMin = Math.max(0, (stopCount - 1) * 45);
+    const estReturnMin = 9 * 60 + totalDurMin * 2 + stayMin;
+    const hh = String(Math.floor(estReturnMin / 60) % 24).padStart(2, '0');
+    const mm = String(estReturnMin % 60).padStart(2, '0');
+    const needsBreak = totalDurMin >= 40;
 
-    global.L.polyline = function (latlngs, options) {
-      const poly = origPolyline.call(this, latlngs, options);
-      try {
-        const opts = options || {};
-        if (!opts._v72Upgraded && Array.isArray(latlngs) && latlngs.length >= 2 && latlngs.length <= 25) {
-          const stops = latlngs.map((pt) => {
-            if (Array.isArray(pt)) return { lat: Number(pt[0]), lng: Number(pt[1]) };
-            if (pt && typeof pt.lat === 'number') return { lat: pt.lat, lng: pt.lng };
-            return null;
-          }).filter((p) => p && !isNaN(p.lat) && !isNaN(p.lng));
-
-          // 오아후 범위 내 2개 이상 경유지 직선 경로만 실제 도로로 업그레이드
-          if (stops.length >= 2 && stops[0].lat > 21.1 && stops[0].lat < 21.8) {
-            const isWalk = Boolean(opts.dashArray) && stops.length <= 8;
-            resolveRealRoadRoute(stops, isWalk ? 'walking' : 'driving').then((res) => {
-              if (res && res.isRealRoad && res.coords && res.coords.length > stops.length) {
-                poly.setLatLngs(res.coords);
-                _lastUpgradedCoords = res.coords;
-              }
-            }).catch(() => {});
-          }
-        }
-      } catch (_) {}
-      return poly;
+    if (estReturnMin > DEC_SUNSET_MIN) {
+      return {
+        cls: 'alert',
+        text: `🌅 09:00 출발 기준 왕복 귀가 약 ${hh}:${mm} (12월 일몰 17:55 초과)${needsBreak ? ' · 🚻 40분+ 연속주행 중간 화장실 권장' : ''}`
+      };
+    }
+    if (estReturnMin > DEC_GOLDEN_MIN || needsBreak) {
+      return {
+        cls: 'warn',
+        text: `${needsBreak ? '🚻 편도 40분+ 연속주행(유아 화장실 체크 권장) · ' : ''}🌅 예상 복귀 약 ${hh}:${mm} (일몰 17:55 전)`
+      };
+    }
+    return {
+      cls: 'safe',
+      text: `☀️ 여유 일정 (09:00 출발 시 예상 복귀 약 ${hh}:${mm} · 일몰 17:55 전 안전)`
     };
+  }
+
+  function loadSavedCombos() {
+    try { return JSON.parse(global.localStorage.getItem(COMBO_STORAGE_KEY) || '[]') || []; }
+    catch (_) { return []; }
+  }
+
+  function saveCombo(destName, stops) {
+    const list = loadSavedCombos();
+    const label = `${destName}${stops.length > 2 ? ` 외 ${stops.length - 2}곳` : ''}`;
+    list.unshift({
+      id: 'c_' + Date.now(),
+      label,
+      stops: stops.map((s) => ({ id: s.id, name: s.name, lat: s.lat, lng: s.lng })),
+      savedAt: new Date().toLocaleDateString('ko-KR')
+    });
+    try { global.localStorage.setItem(COMBO_STORAGE_KEY, JSON.stringify(list.slice(0, 12))); } catch (_) {}
+    return list;
+  }
+
+  function deleteCombo(comboId) {
+    const next = loadSavedCombos().filter((c) => c.id !== comboId);
+    try { global.localStorage.setItem(COMBO_STORAGE_KEY, JSON.stringify(next)); } catch (_) {}
+    return next;
+  }
+
+  /* -----------------------------------------------------------------------
+   * 5. Leaflet 맵 인스턴스 캡처 + 직선 폴리라인 자동 실제 도로 업그레이드 훅
+   * ----------------------------------------------------------------------- */
+  let _leafletMap = null;
+  let _overlayGroup = null;
+  let _hookInstalled = false;
+
+  // 현재 활성 핀 탐색 상태
+  const state = {
+    active: false,
+    destPlace: null,
+    waypoints: [],
+    activeTab: 'corridor',
+    catFilter: 'explore',
+    lastRoute: null,
+    corridorSpots: [],
+    nearbySpots: []
+  };
+
+  function clearV72Overlay() {
+    if (_overlayGroup) {
+      try { _overlayGroup.clearLayers(); } catch (_) {}
+    }
+    state.active = false;
+    state.waypoints = [];
+  }
+
+  function getTheme() {
+    return document.documentElement.getAttribute('data-theme') || 'light';
+  }
+
+  function drawV72OverlayOnMap(stops, routeRes, highlightSpots) {
+    if (!_leafletMap || !global.L) return;
+    if (!_overlayGroup) {
+      _overlayGroup = global.L.layerGroup().addTo(_leafletMap);
+    }
+    _overlayGroup.clearLayers();
+
+    const L = global.L;
+    const isDark = getTheme() === 'dark';
+    const isReal = routeRes && routeRes.isRealRoad;
+    const coords = (routeRes && routeRes.coords) || stops.map((s) => [s.lat, s.lng]);
+
+    // 1) 이중 스트로크 실제 도로 폴리라인
+    L.polyline(coords, {
+      color: isDark ? '#0f172a' : '#ffffff',
+      weight: 8,
+      opacity: 0.92,
+      lineCap: 'round',
+      lineJoin: 'round',
+      _v72Upgraded: true
+    }).addTo(_overlayGroup);
+
+    const inner = L.polyline(coords, {
+      color: isReal ? (isDark ? '#38bdf8' : '#0d7377') : '#64748b',
+      weight: 5,
+      opacity: 0.96,
+      dashArray: isReal ? null : '6, 8',
+      lineCap: 'round',
+      lineJoin: 'round',
+      _v72Upgraded: true
+    }).addTo(_overlayGroup);
+
+    // 2) 출발·경유·도착 번호 배지 마커
+    stops.forEach((st, idx) => {
+      const isStart = idx === 0;
+      const isEnd = idx === stops.length - 1;
+      const bg = isStart ? '#0f172a' : (isEnd ? '#dc2626' : '#0d7377');
+      const txt = isStart ? '🏠' : (isEnd ? '🏁' : String(idx));
+      const icon = L.divIcon({
+        className: '',
+        html: `<div class="hmap-v72-pin-badge" style="background:${bg}">${txt}</div>`,
+        iconSize: [24, 24],
+        iconAnchor: [12, 12]
+      });
+      L.marker([st.lat, st.lng], { icon, interactive: true })
+        .bindTooltip(st.name, { direction: 'top', offset: [0, -10] })
+        .addTo(_overlayGroup);
+    });
+
+    // 3) 가는 길 경유지(주황) / 근처 유명 스팟(보라) 강조 핀
+    (highlightSpots || []).slice(0, 8).forEach((sp) => {
+      const color = state.activeTab === 'corridor' ? '#f59e0b' : '#7c3aed';
+      const icon = L.divIcon({
+        className: '',
+        html: `<div class="hmap-v72-pin-badge" style="background:${color};width:18px;height:18px;font-size:10px;">★</div>`,
+        iconSize: [18, 18],
+        iconAnchor: [9, 9]
+      });
+      L.marker([sp.lat, sp.lng], { icon })
+        .bindTooltip(`${sp.name} (${sp.extraMin ? `+${sp.extraMin}분` : `차 ${sp.driveMin}분`})`, { direction: 'top', offset: [0, -8] })
+        .addTo(_overlayGroup);
+    });
+
+    // PC 사이드바(420px) 패딩 유지하며 경로 전체 fitBounds
+    try {
+      const isPc = global.innerWidth >= 900;
+      _leafletMap.fitBounds(inner.getBounds(), {
+        paddingTopLeft: isPc ? [420, 48] : [32, 64],
+        paddingBottomRight: [32, isPc ? 48 : 260],
+        maxZoom: 14
+      });
+    } catch (_) {}
+  }
+
+  function installLeafletHooks() {
+    if (_hookInstalled || !global.L) return false;
+    const L = global.L;
+
+    // 1) Leaflet map 인스턴스 자동 캡처
+    if (typeof L.map === 'function') {
+      const origMap = L.map;
+      L.map = function () {
+        const m = origMap.apply(this, arguments);
+        _leafletMap = m;
+        return m;
+      };
+    }
+
+    // 2) 기존 map-core.js 직선 경로(2–25개 경유지) 자동 실제 도로 업그레이드
+    if (typeof L.polyline === 'function') {
+      const origPoly = L.polyline;
+      L.polyline = function (latlngs, options) {
+        const poly = origPoly.call(this, latlngs, options);
+        try {
+          const opts = options || {};
+          if (!opts._v72Upgraded && Array.isArray(latlngs) && latlngs.length >= 2 && latlngs.length <= 25) {
+            const stops = latlngs.map((pt) => {
+              if (Array.isArray(pt)) return { lat: Number(pt[0]), lng: Number(pt[1]) };
+              if (pt && typeof pt.lat === 'number') return { lat: pt.lat, lng: pt.lng };
+              return null;
+            }).filter((p) => p && !isNaN(p.lat) && !isNaN(p.lng));
+
+            if (stops.length >= 2 && stops[0].lat > 21.1 && stops[0].lat < 21.8) {
+              const isWalk = Boolean(opts.dashArray) && stops.length <= 8;
+              resolveRealRoadRoute(stops, isWalk ? 'walking' : 'driving').then((res) => {
+                if (res && res.isRealRoad && res.coords && res.coords.length > stops.length) {
+                  poly.setLatLngs(res.coords);
+                }
+              }).catch(() => {});
+            }
+          }
+        } catch (_) {}
+        return poly;
+      };
+    }
 
     _hookInstalled = true;
     return true;
   }
 
   /* -----------------------------------------------------------------------
-   * 7. Wi-Fi 사전 일괄 저장 (오프라인 대비)
+   * 6. 바텀 시트(openPreviewCard) 자동 감지 & v72 UI 주입
    * ----------------------------------------------------------------------- */
-  async function prefetchAllVerifiedRoutes() {
-    const list = Object.values(VERIFIED_ROUTES);
-    let ok = 0;
-    for (const r of list) {
-      const res = await resolveRealRoadRoute(r.stops, r.travelMode);
-      if (res && res.isRealRoad) ok++;
-      await new Promise((done) => setTimeout(done, 350));
+  function matchPlaceByTitle(titleText) {
+    const placesObj = global.HAWAII_MAP_DATA && global.HAWAII_MAP_DATA.places;
+    if (!placesObj || !titleText) return null;
+    const norm = titleText.replace(/\s+/g, '').toLowerCase();
+    for (const id of Object.keys(placesObj)) {
+      const pl = placesObj[id];
+      if (!pl || !pl.name) continue;
+      const pNorm = pl.name.replace(/\s+/g, '').toLowerCase();
+      if (norm.includes(pNorm) || pNorm.includes(norm)) {
+        return { id, ...pl };
+      }
     }
-    return { total: list.length, cached: ok };
+    return null;
   }
 
-  // Leaflet 동적 로드 감시 (map-core.js가 CDN에서 Leaflet 로드 완료 시 즉시 훅 연결)
-  const _watchTimer = setInterval(() => {
-    if (installLeafletAutoUpgrade()) clearInterval(_watchTimer);
-  }, 400);
-  setTimeout(() => clearInterval(_watchTimer), 30000);
+  function fixKoreaDistanceText(sheetEl, place) {
+    if (!sheetEl || !place) return;
+    const nodes = sheetEl.querySelectorAll('div, p, span');
+    for (const el of nodes) {
+      if (el.children.length > 0) continue;
+      const txt = (el.textContent || '').trim();
+      const m = txt.match(/내\s*위치\s*([\d.,]+)\s*km/);
+      if (m && parseFloat(m[1].replace(/,/g, '')) > 150) {
+        const dM = haversineM(HOME_ANCHOR.lat, HOME_ANCHOR.lng, place.lat, place.lng) * 1.28;
+        const km = (dM / 1000).toFixed(1);
+        const min = Math.max(2, Math.round((dM / 1000) * 1.45));
+        el.textContent = `🏠 숙소(Aston Sunset) 기준 약 ${km}km · 차량 약 ${min}분`;
+        break;
+      }
+    }
+  }
+
+  function buildOrderedStops() {
+    if (!state.destPlace) return [];
+    const mid = [...state.waypoints].sort((a, b) => (a.alongRouteM || 0) - (b.alongRouteM || 0));
+    return [HOME_ANCHOR, ...mid, state.destPlace];
+  }
+
+  async function refreshV72Panel(panelEl) {
+    if (!panelEl || !state.destPlace) return;
+    const stops = buildOrderedStops();
+    panelEl.innerHTML = `<div style="padding:10px;text-align:center;opacity:0.75;">🛣️ 실제 도로 경로 및 주변 스팟 계산 중...</div>`;
+
+    const routeRes = await resolveRealRoadRoute(stops, 'driving');
+    state.lastRoute = routeRes;
+
+    const excludeIds = new Set(stops.map((s) => s.id));
+    const found = findCorridorAndNearbySpots(routeRes.coords, state.destPlace, excludeIds, state.catFilter);
+    state.corridorSpots = found.corridor;
+    state.nearbySpots = found.nearby;
+
+    const activeList = state.activeTab === 'corridor' ? found.corridor : found.nearby;
+    drawV72OverlayOnMap(stops, routeRes, activeList);
+
+    const km = (routeRes.totalDistM / 1000).toFixed(1);
+    const durMin = Math.max(1, Math.round(routeRes.totalDurSec / 60));
+    const links = buildGoogleMapsLinks(stops, 'driving');
+    const safety = evaluateDriveSafety(durMin, stops.length);
+    const savedCombos = loadSavedCombos();
+
+    const roadPillsHtml = (routeRes.roads || []).slice(0, 4)
+      .map((r) => `<span class="hmap-road-pill">${r}</span>`)
+      .join('');
+
+    const pathStr = stops.map((s, i) => `${i === 0 ? '🏠' : (i === stops.length - 1 ? '🏁' : i)}${s.name}`).join(' → ');
+
+    const cardsHtml = activeList.length
+      ? activeList.map((sp) => {
+          const isAdded = state.waypoints.some((w) => w.id === sp.id);
+          const metaLine = state.activeTab === 'corridor'
+            ? `우회 약 +${sp.extraMin}분 (+${sp.extraDistM}m) · ${sp.side === 'right' ? '오른쪽 진입' : '반대편 차선'}`
+            : `목적지에서 차 약 ${sp.driveMin}분 (${(sp.distM / 1000).toFixed(1)}km)`;
+          const tags = [
+            sp.restroomGrade ? `🚽${sp.restroomGrade}` : '',
+            sp.shower ? '🚿샤워' : ''
+          ].filter(Boolean).join(' ');
+
+          return `
+            <div class="hmap-v72-card">
+              <div>
+                <div class="hmap-v72-card-title" title="${sp.name}">${sp.name}</div>
+                <div class="hmap-v72-card-meta">${metaLine}${tags ? `<br>${tags}` : ''}</div>
+              </div>
+              <button type="button" class="hmap-v72-add-btn ${isAdded ? 'added' : ''}" data-wp-id="${sp.id}">
+                ${isAdded ? '✓ 경유지 포함됨 (해제)' : '+ 경유 추가'}
+              </button>
+            </div>
+          `;
+        }).join('')
+      : `<div style="padding:10px;opacity:0.7;font-size:11px;">현재 필터 조건에 맞는 스팟이 없습니다. 위 필터를 [전체]로 바꿔보세요.</div>`;
+
+    panelEl.innerHTML = `
+      <div class="hmap-gmaps-box">
+        <div class="hmap-gmaps-top">
+          <span class="hmap-gmaps-lbl">${routeRes.isRealRoad ? '실제 도로 경로' : '오프라인 추정 경로'} · ${stops.length}곳</span>
+          <div>${roadPillsHtml}</div>
+        </div>
+        <div class="hmap-gmaps-path">${pathStr}</div>
+        <div class="hmap-gmaps-meta">편도 약 ${km}km · 순수 주행 약 ${durMin}분</div>
+        <div class="hmap-v72-row" style="margin-top:6px;">
+          <a class="hmap-gmaps-btn" style="flex:1;text-align:center;" href="${links[0] ? links[0].url : '#'}" target="_blank" rel="noopener noreferrer">
+            ${links[0] ? links[0].label : 'Google 길안내'} ↗
+          </a>
+          <button type="button" class="hmap-v72-mini-btn" id="hmap-v72-save-combo">⭐ 조합 저장</button>
+        </div>
+      </div>
+
+      <div class="hmap-v72-alert ${safety.cls}">${safety.text}</div>
+
+      <div class="hmap-v72-tabs">
+        <button type="button" class="hmap-v72-tab ${state.activeTab === 'corridor' ? 'active' : ''}" data-v72-tab="corridor">
+          🛣️ 가는 길 경유지 (${found.corridor.length})
+        </button>
+        <button type="button" class="hmap-v72-tab ${state.activeTab === 'nearby' ? 'active' : ''}" data-v72-tab="nearby">
+          📍 근처 유명 스팟 (${found.nearby.length})
+        </button>
+      </div>
+
+      <div class="hmap-v72-chips">
+        ${[
+          ['explore', '🌴 탐험·들르기'],
+          ['food', '🍽️ 맛집·마트'],
+          ['utility', '🚽 화장실·주차'],
+          ['all', '전체']
+        ].map(([k, lbl]) => `<button type="button" class="hmap-v72-chip ${state.catFilter === k ? 'active' : ''}" data-v72-cat="${k}">${lbl}</button>`).join('')}
+      </div>
+
+      <div class="hmap-v72-cards">${cardsHtml}</div>
+
+      ${savedCombos.length ? `
+        <div class="hmap-v72-chips" style="padding-top:2px;">
+          <span style="font-size:11px;font-weight:700;opacity:0.75;align-self:center;">저장됨:</span>
+          ${savedCombos.slice(0, 4).map((c) => `
+            <button type="button" class="hmap-v72-chip" data-load-combo="${c.id}">⭐ ${c.label}</button>
+          `).join('')}
+        </div>
+      ` : ''}
+    `;
+
+    // 이벤트 바인딩
+    panelEl.querySelectorAll('[data-v72-tab]').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.activeTab = b.getAttribute('data-v72-tab');
+        refreshV72Panel(panelEl);
+      });
+    });
+
+    panelEl.querySelectorAll('[data-v72-cat]').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.catFilter = b.getAttribute('data-v72-cat');
+        refreshV72Panel(panelEl);
+      });
+    });
+
+    panelEl.querySelectorAll('[data-wp-id]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const wpId = b.getAttribute('data-wp-id');
+        const existsIdx = state.waypoints.findIndex((w) => w.id === wpId);
+        if (existsIdx >= 0) {
+          state.waypoints.splice(existsIdx, 1);
+        } else {
+          const allCandidates = [...state.corridorSpots, ...state.nearbySpots];
+          const picked = allCandidates.find((x) => x.id === wpId);
+          if (picked) state.waypoints.push(picked);
+        }
+        refreshV72Panel(panelEl);
+      });
+    });
+
+    const saveBtn = panelEl.querySelector('#hmap-v72-save-combo');
+    if (saveBtn) {
+      saveBtn.addEventListener('click', () => {
+        saveCombo(state.destPlace.name, buildOrderedStops());
+        saveBtn.textContent = '✓ 저장 완료!';
+        setTimeout(() => refreshV72Panel(panelEl), 600);
+      });
+    }
+
+    panelEl.querySelectorAll('[data-load-combo]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const cid = b.getAttribute('data-load-combo');
+        const foundCombo = loadSavedCombos().find((c) => c.id === cid);
+        if (foundCombo && foundCombo.stops && foundCombo.stops.length >= 2) {
+          state.destPlace = foundCombo.stops[foundCombo.stops.length - 1];
+          state.waypoints = foundCombo.stops.slice(1, -1);
+          refreshV72Panel(panelEl);
+        }
+      });
+    });
+  }
+
+  function enhanceBottomSheetIfPresent() {
+    // 기존 map-core.js 바텀 시트(공유복사 / Google 길안내 버튼이 들어 있는 컨테이너) 탐색
+    const buttons = Array.from(document.querySelectorAll('button, a'));
+    const shareBtn = buttons.find((el) => /공유복사/.test(el.textContent || ''));
+    if (!shareBtn) {
+      if (state.active) clearV72Overlay();
+      return;
+    }
+
+    const sheetEl = shareBtn.closest('[class*="sheet"], [class*="card"], [id*="sheet"], [id*="card"]') || shareBtn.parentElement.parentElement;
+    if (!sheetEl) return;
+
+    // 장소 제목 추출
+    const heading = sheetEl.querySelector('h2, h3, h4, [class*="title"], strong');
+    const titleText = heading ? (heading.textContent || '').trim() : '';
+    const place = matchPlaceByTitle(titleText);
+    if (!place) return;
+
+    // 한국 등 150km 밖 접속 시 거리 자동 보정
+    fixKoreaDistanceText(sheetEl, place);
+
+    // 다른 핀으로 바뀌었으면 기존 오버레이 초기화
+    if (state.destPlace && state.destPlace.id !== place.id) {
+      clearV72Overlay();
+    }
+
+    if (sheetEl.querySelector('#hmap-v72-trigger')) return;
+
+    injectStyles();
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.id = 'hmap-v72-trigger';
+    trigger.className = 'hmap-v72-trigger';
+    trigger.innerHTML = '<span>🛣️</span><span>가는 길 실제도로 + 주변 스팟 보기</span>';
+
+    const panel = document.createElement('div');
+    panel.id = 'hmap-v72-panel';
+    panel.className = 'hmap-v72-panel';
+    panel.style.display = 'none';
+
+    shareBtn.insertAdjacentElement('afterend', trigger);
+    trigger.insertAdjacentElement('afterend', panel);
+
+    trigger.addEventListener('click', () => {
+      if (state.active) {
+        clearV72Overlay();
+        trigger.classList.remove('active');
+        trigger.innerHTML = '<span>🛣️</span><span>가는 길 실제도로 + 주변 스팟 보기</span>';
+        panel.style.display = 'none';
+      } else {
+        state.active = true;
+        state.destPlace = place;
+        state.waypoints = [];
+        trigger.classList.add('active');
+        trigger.innerHTML = '<span>✕</span><span>가는 길 · 주변 스팟 닫기</span>';
+        panel.style.display = 'flex';
+        refreshV72Panel(panel);
+      }
+    });
+  }
+
+  // Leaflet 로드 감시 + 바텀 시트 DOM 감시 시작
+  const _leafletWatch = setInterval(() => {
+    if (installLeafletHooks()) clearInterval(_leafletWatch);
+  }, 350);
+  setTimeout(() => clearInterval(_leafletWatch), 30000);
+
+  if (typeof MutationObserver !== 'undefined' && typeof document !== 'undefined') {
+    let _raf = null;
+    const obs = new MutationObserver(() => {
+      if (_raf) return;
+      _raf = requestAnimationFrame(() => {
+        _raf = null;
+        enhanceBottomSheetIfPresent();
+      });
+    });
+    const startObs = () => {
+      if (document.body) obs.observe(document.body, { childList: true, subtree: true });
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', startObs);
+    } else {
+      startObs();
+    }
+  }
 
   global.HawaiiRoadEngine = Object.freeze({
     VERSION: VER,
-    VERIFIED_ROUTES,
+    HOME_ANCHOR,
     decodePolyline,
     resolveRealRoadRoute,
     buildGoogleMapsLinks,
-    searchCorridorPlaces,
-    computeTimeline,
-    prefetchAllVerifiedRoutes,
-    getLastRoadCoords: () => _lastUpgradedCoords
+    findCorridorAndNearbySpots,
+    evaluateDriveSafety,
+    loadSavedCombos,
+    saveCombo,
+    deleteCombo,
+    clearOverlay: clearV72Overlay
   });
 })(window);
