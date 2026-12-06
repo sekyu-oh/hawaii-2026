@@ -1972,7 +1972,7 @@
       "⏰ 17:00경 도착해 토요일 홀리데이 공연을 먼저 보고 17:30 산타 포토 줄에 서면 대기 지루함 최소화.",
       "👶 1층 야외 로열 그로브 잔디라 유모차 접근이 편하고 만 2세 아이가 잠시 걸어 다니기 좋습니다."
     ],
-    "details": "인기 무료 행사라 마감 시간 전에 대기열이 조기 종료될 수 있으니 17:00–17:15 도착을 권장합니다."
+    "details": ["인기 무료 행사라 마감 시간 전에 대기열이 조기 종료될 수 있으니 17:00–17:15 도착을 권장합니다."]
   },
   {
     "title": "모올렐로 스튜디오 크리스마스 스펙태큘러 (무료 인공눈·라이트 쇼)",
@@ -1981,7 +1981,7 @@
     "badge": "12/18–22 · 하와이 인공눈 6분 쇼",
     "hours": "스노우&라이트 쇼 금·토 20:15·21:00 / 일(12/20) 19:15·20:00 (12/21–22 연장)",
     "fee": "야외 원더랜드·인공눈 쇼·산타 포토 무료 (뮤지컬·스모어 별도)",
-    "img": "https://upload.wikimedia.org/wikipedia/commons/4/45/Honolulu_City_Lights.jpg",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Honolulu_City_Lights.jpg?width=800",
     "imgQuery": "Honolulu Christmas snow light show family event",
     "officialUrl": "https://moolelostudios.square.site/christmasspectacular",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sacred+Hearts+Academy+Honolulu",
@@ -1991,7 +1991,7 @@
       "🎅 야외 원더랜드(개인 카메라 산타 포토, 북극 편지쓰기, 스노우 쇼) 전면 무료 입장.",
       "🚗 숙소에서 차로 약 10분(카이무키), 저녁 식사 후 가볍게 다녀오기 좋습니다."
     ],
-    "details": "오리지널 크리스마스 뮤지컬 관람은 별도 유료 티켓이 필요하며, 야외 눈 쇼와 포토존만 무료로 즐겨도 아이들 만족도가 매우 높습니다."
+    "details": ["오리지널 크리스마스 뮤지컬 관람은 별도 유료 티켓이 필요하며, 야외 눈 쇼와 포토존만 무료로 즐겨도 아이들 만족도가 매우 높습니다."]
   },
   {
     "title": "와이키키 비치 워크 홀리데이 멜레 2026 (12/19–25 매일 횃불 훌라)",
@@ -2000,7 +2000,7 @@
     "badge": "12/19–25 매일 18:00 · 7일 연속 특별공연",
     "hours": "2026-12-19(토)–12-25(금) 매일 18:00–19:00",
     "fee": "무료",
-    "img": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Waikiki_Beach_Walk.jpg",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Waikiki_Beach_Walk.jpg?width=800",
     "imgQuery": "Waikiki Beach Walk Holiday Mele hula show",
     "officialUrl": "https://www.waikikibeachwalk.com/Events-And-News/December2026/Holiday-Mele-2026.htm",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Waikiki+Beach+Walk+Plaza",
@@ -2009,7 +2009,7 @@
       "🔥 딱 1시간(18:00–19:00) 진행이라 저녁 식사 전후 아이 컨디션에 무리 없이 관람 가능.",
       "👶 야외 광장 가장자리에 유모차를 세워두고 편하게 볼 수 있고, 12/25 성탄절 저녁에도 정상 진행!"
     ],
-    "details": "야드하우스·루스 크리스 등 주변 레스토랑 및 12/25 힐튼 불꽃놀이(19:45) 동선과 자연스럽게 이어집니다."
+    "details": ["야드하우스·루스 크리스 등 주변 레스토랑 및 12/25 힐튼 불꽃놀이(19:45) 동선과 자연스럽게 이어집니다."]
   },
   {
     "title": "워드 빌리지 알로하 프라이데이 홀리데이 뮤직 & 데코 (12/18 금)",
@@ -2027,7 +2027,7 @@
       "🎵 학회 마지막 날 12/18(금) 17:00–19:00 아빠와 합류해 들르거나 힐튼 불꽃놀이(19:45) 전 워밍업으로 딱!",
       "🌿 공원 내 인조잔디·클라이밍 놀이터·그늘 쉼터 완비 + 바로 옆 홀푸즈 마켓 장보기 연계 최적."
     ],
-    "details": "워드 빌리지 주차장 무료 이용 가능하며 카카아코 H마트와도 차로 3분 거리입니다."
+    "details": ["워드 빌리지 주차장 무료 이용 가능하며 카카아코 H마트와도 차로 3분 거리입니다."]
   }
 ]);
   appendUnique(window.TIPS_DATA.familyCourses, [
@@ -2041,7 +2041,7 @@
     "hours": "수 13:00 / 토 12:00·15:00 / 일 13:00·15:00 (약 2시간, 12/25 휴무)",
     "fee": "1인 $20 (연령별 $13–$20, 만 2세 미만 무릎 무료) · 장난감 기차 박물관 무료",
     "familyCost": "4인 약 $60–$80",
-    "img": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Hawaiian_Railway_Society_train.jpg",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Hawaiian_Railway_Society.jpg?width=800",
     "imgQuery": "Hawaiian Railway Society Ewa Beach train Oahu",
     "officialUrl": "https://www.hawaiianrailway.com/",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Hawaiian+Railway+Society+Ewa+Beach",
@@ -2051,7 +2051,7 @@
       "🍦 일요일 13:00 편 제외 전 운행편이 코올리나에 잠시 정차해 아이스크림·간식 타임 제공.",
       "🚻 중요: 열차 내 화장실이 없으므로 출발 30분 전 도착해 역 화장실 이용 + 무료 장난감 기차 박물관 관람 필수!"
     ],
-    "details": "코올리나 라군 물놀이 일정과 같은 서부권으로 묶으면 이동 효율이 뛰어납니다."
+    "details": ["코올리나 라군 물놀이 일정과 같은 서부권으로 묶으면 이동 효율이 뛰어납니다."]
   },
   {
     "title": "케이키 킹덤 호놀룰루 (Keiki Kingdom · 최대 실내 키즈카페)",
@@ -2073,7 +2073,7 @@
       "🧦 방문 전 홈페이지 온라인 면책동의서(Waiver) 사전 작성 + 전용 그립 양말($3) 착용 필수.",
       "🅿️ 무료 주차 완비로 스콜(우천) 날이나 오후 강렬한 햇볕을 피해 아이 체력을 빼기에 최고입니다."
     ],
-    "details": "1460 S Beretania St 위치로 알라모아나·돈키호테 장보기 동선과 5분 거리입니다."
+    "details": ["1460 S Beretania St 위치로 알라모아나·돈키호테 장보기 동선과 5분 거리입니다."]
   },
   {
     "title": "알로하 스타디움 스왑밋 & 마켓플레이스 (오아후 최대 노천 마켓)",
@@ -2085,7 +2085,7 @@
     "hours": "수·토 08:00–15:00 / 일 06:30–15:00 (월·화·목·금 휴무)",
     "fee": "12세 이상 $2 · 11세 이하 무료 · 주차 무료",
     "familyCost": "4인 $4",
-    "img": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Aloha_Stadium_Swap_Meet.jpg",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Aloha_Stadium_Swap_Meet.jpg?width=800",
     "imgQuery": "Aloha Stadium Swap Meet Marketplace Oahu",
     "officialUrl": "https://alohastadium.hawaii.gov/aloha-stadium-swap-meet-marketplace/",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Aloha+Stadium+Swap+Meet",
@@ -2095,7 +2095,7 @@
       "🍼 전 구간 평지 아스팔트라 유모차 이동이 매우 편하고, 푸드트럭 파인애플 스무디·쉐이브 아이스로 당 충전 가능.",
       "💵 소액 현금을 챙기면 여러 벌 구매 시 흥정이 수월합니다."
     ],
-    "details": "진주만 국립 기념관 바로 옆이라 같은 오전 동선으로 묶기 좋습니다."
+    "details": ["진주만 국립 기념관 바로 옆이라 같은 오전 동선으로 묶기 좋습니다."]
   },
   {
     "title": "코코 크레이터 식물원 (Koko Crater · 무료 사막·선인장 분화구)",
@@ -2107,7 +2107,7 @@
     "hours": "매일 07:00–18:00 (12/25 휴무)",
     "fee": "무료 (주차 무료 · 입구 보안요원 상주)",
     "familyCost": "4인 $0",
-    "img": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Koko_Crater_Botanical_Garden.jpg",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Koko_Crater_Botanical_Garden.jpg?width=800",
     "imgQuery": "Koko Crater Botanical Garden cactus plumeria Oahu",
     "officialUrl": "https://www.honolulu.gov/dpr/honolulu-botanical-gardens/koko-crater-botanical-garden/",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Koko+Crater+Botanical+Garden",
@@ -2117,7 +2117,7 @@
       "💧 매점·식수대 없고 간이 화장실만 있으므로 물·간식·모자·운동화·아기띠(비포장 자갈길이라 유모차 불편) 준비!",
       "🗺️ 하나우마 베이·샌디 비치·코코 마리나와 5–10분 거리라 동부 드라이브에 가볍게 추가하기 좋습니다."
     ],
-    "details": "호오말루히아·포스터(열대우림)와 전혀 다른 건조 사막 식생이라 색다른 가족 사진 명소입니다."
+    "details": ["호오말루히아·포스터(열대우림)와 전혀 다른 건조 사막 식생이라 색다른 가족 사진 명소입니다."]
   }
 ]);
   appendUnique(window.TIPS_DATA.momKids, [
@@ -2137,7 +2137,7 @@
       "📅 2026년 6월부터 토요일(18:30–19:30) 단독 운영 → 여행 중 12/19(토) 또는 12/26(토) 방문!",
       "🧺 비치타월 깔고 앉아 아이들이 자유롭게 움직여도 전혀 눈치 보이지 않으며 18:00경 앞자리 선점 추천."
     ],
-    "details": "기상 악화 시 취소될 수 있으며, 쿠히오 비치 오후 물놀이 직후 저녁 일정으로 이어가기 완벽합니다."
+    "details": ["기상 악화 시 취소될 수 있으며, 쿠히오 비치 오후 물놀이 직후 저녁 일정으로 이어가기 완벽합니다."]
   },
   {
     "title": "와이키키 마켓 (Waikiki Market · 도보 8분 로컬 대형 마트)",
@@ -2146,7 +2146,7 @@
     "badge": "숙소 도보 8분 · 포케·유부초밥·우천 OK",
     "hours": "매일 06:00–22:00",
     "fee": "입장 무료 (식료품·델리 구매 / 주차 2시간 $4)",
-    "img": "https://upload.wikimedia.org/wikipedia/commons/5/59/Spam_musubi.jpg",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Spam_musubi.jpg?width=800",
     "imgQuery": "Waikiki Market Lilia Waikiki poke deli grocery",
     "officialUrl": "https://www.waikikimarkethawaii.com/",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Waikiki+Market+2380+Kuhio+Ave",
@@ -2155,7 +2155,7 @@
       "🍱 학회 기간(12/15–18) 차 없이 엄마 혼자 아이 둘 점심·간식·저녁 장보기를 해결하는 1순위 거점.",
       "☔ 냉방이 시원하고 2층 매장이 넓어 한낮 더위나 갑작스러운 스콜 피신처로도 훌륭합니다."
     ],
-    "details": "2380 Kuhio Ave 2층 위치, 바로 옆 타겟 와이키키와 묶어 도보 장보기 코스로 최고입니다."
+    "details": ["2380 Kuhio Ave 2층 위치, 바로 옆 타겟 와이키키와 묶어 도보 장보기 코스로 최고입니다."]
   },
   {
     "title": "모아나 서프라이더 반얀트리 코트야드 & 12월 진저브레드 로비",
@@ -2164,7 +2164,7 @@
     "badge": "숙소 도보 10분 · 무료 트리·진저브레드 전시",
     "hours": "로비·코트야드 상시 개방 (홀리데이 전시 11월 말–12월 말)",
     "fee": "무료 관람 (카페 이용 시 별도)",
-    "img": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Moana_Surfrider_Hotel_Waikiki.jpg",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Moana_Surfrider_Hotel.jpg?width=800",
     "imgQuery": "Moana Surfrider Waikiki banyan courtyard gingerbread house",
     "officialUrl": "https://www.marriott.com/en-us/hotels/hnlwi-moana-surfrider-a-westin-resort-and-spa-waikiki-beach/experiences/holidays/",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Moana+Surfrider+Waikiki+Beach",
@@ -2173,7 +2173,7 @@
       "🎄 12월 한정: 로비 대형 트리 + 모아나 서프라이더 진저브레드 하우스 + 산타 우체통 무료 구경!",
       "🪑 앞쪽 베란다 흰색 흔들의자와 안쪽 반얀트리 그늘에서 아이와 잠시 쉬어가기 좋습니다."
     ],
-    "details": "로열 하와이안 센터·인터내셔널 마켓 플레이스에서 도보 3분 거리라 학회 기간 오후 산책 코스로 자연스럽게 연결됩니다."
+    "details": ["로열 하와이안 센터·인터내셔널 마켓 플레이스에서 도보 3분 거리라 학회 기간 오후 산책 코스로 자연스럽게 연결됩니다."]
   }
 ]);
 })();
