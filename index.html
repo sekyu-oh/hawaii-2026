@@ -3734,7 +3734,87 @@ body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]
 }
 
 /* === V57_PC_MODE_CSS_END === */
-</style>
+
+    /* v71 Google Maps Recommended Route Box inside Map Sheet */
+    .hmap-gmaps-box {
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 6px 0 10px;
+    }
+    .hmap-gmaps-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .hmap-gmaps-lbl {
+      font-size: 12px;
+      font-weight: 800;
+      color: #1d4ed8;
+    }
+    .hmap-road-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .hmap-road-pill.ok {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .hmap-road-pill.loading {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+    .hmap-gmaps-path {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #0f172a;
+      line-height: 1.4;
+    }
+    .hmap-gmaps-meta {
+      font-size: 11.5px;
+      color: #475569;
+      margin-top: 2px;
+    }
+    .hmap-gmaps-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      background: #1a73e8;
+      color: #ffffff !important;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .hmap-gmaps-btn:active { opacity: 0.88; }
+    body.dark-mode .hmap-gmaps-box {
+      background: #132033;
+      border-color: #1e3a5f;
+    }
+    body.dark-mode .hmap-gmaps-lbl { color: #93c5fd; }
+    body.dark-mode .hmap-gmaps-path { color: #f1f5f9; }
+    body.dark-mode .hmap-gmaps-meta { color: #94a3b8; }
+    body.dark-mode .hmap-road-pill { background: #1e293b; color: #cbd5e1; }
+    body.dark-mode .hmap-road-pill.ok { background: #14532d; color: #bbf7d0; }
+    body.sun-mode .hmap-gmaps-box {
+      background: #ffffff;
+      border: 2px solid #000000;
+    }
+    body.sun-mode .hmap-gmaps-lbl, body.sun-mode .hmap-gmaps-path, body.sun-mode .hmap-gmaps-meta { color: #000000; }
+    body.sun-mode .hmap-gmaps-btn { background: #000000; color: #ffffff !important; }
+
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -3826,11 +3906,11 @@ body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v70"></script>
+<script src="schedule-data.js?v=v71"></script>
 <script>
 (function () {
-  const DATA_VER = 'v70';
-  const APP_VER = 'v70';
+  const DATA_VER = 'v71';
+  const APP_VER = 'v71';
   const APP_UPDATED = '2026.12.06 16:14';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
