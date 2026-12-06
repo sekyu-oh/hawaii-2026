@@ -3652,7 +3652,8 @@
     badge: '8대 마트 교차검증 · 만 5세·2세 맞춤',
     hours: 'H마트(08–22) · 돈키호테(24시간) · 타겟 와이키키(07–23) · 와이키키 마켓(06–22)',
     fee: '라면 번들 $4.69–$8.99 · 한식 국 파우치 $4.99–$15.99 · 유부초밥 키트 $6.99–$8.99',
-    img: 'https://upload.wikimedia.org/wikipedia/commons/6/67/Inarizushi.jpg',
+    img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Korean_cuisine-Mandu_and_kimchi-01.jpg?width=800',
+    gallery: ['https://commons.wikimedia.org/wiki/Special:FilePath/Korean_cuisine-Mandu_and_kimchi-01.jpg?width=800', 'https://commons.wikimedia.org/wiki/Special:FilePath/Inarizushi.jpg?width=800'],
     imgQuery: 'Korean ramen non spicy seaweed soup inarizushi Hawaii mart',
     officialUrl: 'https://www.hmart.com/instant---quick-food/instant-soup---stew---porridge',
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=H+Mart+Kakaako+Honolulu+HI',
@@ -3664,6 +3665,7 @@
       '🛒 2510호 최적 장보기 3단계: ① 도착일 도보 타겟 와이키키 + 와이키키 마켓(생수·완성 유부초밥) → ② 알라모아나 클러스터(팔라마 + 돈키호테 + 월마트) → ③ 코스트코 이와일리 + 귀갓길 H마트 카카아코.'
     ],
     table: {
+      title: '8대 마트 라면(순한맛)·한식 국·유부초밥 비교 (8종)',
       headers: ['품목 구분', '추천 제품 (2026 현지 확인)', '주요 판매 마트', '2026 예상가 (USD)'],
       rows: [
         ['안 매운 라면(아이용)', '진라면 순한맛 · 사리곰탕 · 짜파게티 · 안성탕면', 'H마트 카카아코 · 팔라마 마켓', '$4.69–$8.99 (4–5입)'],
@@ -3676,7 +3678,7 @@
         ['완성 유부초밥', 'Inari Factory(2개 $5) · 일본식 이나리 팩 (코스트코 비권장)', '돈키호테 · 니지야 · 와이키키 마켓', '$4.50–$7.99']
       ]
     },
-    details: '하와이 매장은 본토 대비 약 10–25% 높으며, 12월 25일(금)은 코스트코·타겟·월마트·니지야 휴무이므로 12/23 이전에 라면·국·유부초밥 재료를 확보해 두세요.'
+    details: ['하와이 매장은 해상 물류비 영향으로 본토 대비 약 10–25% 높게 형성됩니다.', '12월 25일(금)은 코스트코·타겟·월마트·니지야가 휴무이므로 12/23 이전에 라면·국·유부초밥 재료를 미리 확보하세요.', '만 2세 아이에게는 미역국·사골곰탕에 생수를 약간 섞어 염도를 낮춰주면 더욱 안전합니다.']
   });
 
   // Card 2: 나들이·해변 홈메이드 도시락 (도시락 카테고리)
@@ -3686,7 +3688,8 @@
     badge: '유부초밥·무스비·꼬마김밥 · 아이 맞춤',
     hours: '전날 밤 5분 재료 세팅 → 아침 10–15분 조립·포장',
     fee: '4인 가족 1회 약 $8–$15 (외식 대비 70% 이상 절약)',
-    img: 'https://upload.wikimedia.org/wikipedia/commons/6/67/Inarizushi.jpg',
+    img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Inarizushi.jpg?width=800',
+    gallery: ['https://commons.wikimedia.org/wiki/Special:FilePath/Inarizushi.jpg?width=800', 'https://commons.wikimedia.org/wiki/Special:FilePath/Spam_musubi.jpg?width=800'],
     imgQuery: 'homemade inari sushi spam musubi kimbap picnic bento',
     officialUrl: 'https://www.waikikimarkethawaii.com/',
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=Don+Quijote+Honolulu+801+Kaheka+St',
@@ -3698,6 +3701,7 @@
       '🍇 아이 간식 팩 주의: 만 2세용 포도는 질식 예방을 위해 반드시 세로 4등분해서 소분하고, 랩 주먹밥·꼬마김밥은 칼질 없이 한 손으로 먹기 좋습니다.'
     ],
     table: {
+      title: '2510호 10–15분 홈메이드 도시락 6종 비교',
       headers: ['도시락 메뉴', '10–15분 초간단 조리법', '재료 구매처', '현장·아이 팁'],
       rows: [
         ['유부초밥', '햇반/갓 지은 밥 + 배합초·후레이크 → 조미유부 채움', 'H마트 · 팔라마 · 돈키호테', '식초 천연 방부 · 야외 나들이 최강'],
@@ -3708,7 +3712,7 @@
         ['과일·치즈·요거트 팩', '파인애플·딸기·포도(4등분) + 스트링치즈 + 파우치 요거트', '코스트코 · 와이키키 마켓', '만 2세 포도 세로 4등분 필수 · 보냉백 보관']
       ]
     },
-    details: '전날 밤 5분 루틴: 밥솥 취사 예약, 계란지단 부치기, 과일 세척·손질만 미리 끝내두세요. 뜨거운 밥·스팸은 식탁에서 5분 한 김 식힌 뒤 뚜껑을 닫아야 결로와 세균 증식을 막을 수 있습니다.'
+    details: ['전날 밤 5분 루틴: 밥솥 취사 예약, 계란지단 부치기, 과일 세척·손질만 미리 끝내두세요.', '뜨거운 밥·스팸은 식탁에서 5분 한 김 식힌 뒤 뚜껑을 닫아야 내부 결로와 세균 증식을 막을 수 있습니다.', '와이키키 마켓(도보 8분, 매일 06–22시)과 돈키호테(24시간)에서 부족한 재료를 언제든 보충할 수 있습니다.']
   });
 
   // Card 3: 현지 마트 즉석 도시락 & 보냉가방·도시락통 필수 가이드 (도시락 카테고리)
@@ -3718,7 +3722,8 @@
     badge: '보냉 필수(25–28°C) · 한국 vs 현지 구매',
     hours: '돈키호테(24시간) · 세븐일레븐(24시간) · 와이키키 마켓(06–22)',
     fee: '즉석 도시락 $1.95–$14 · 현지 보냉백 $5.99–$29.99',
-    img: 'https://upload.wikimedia.org/wikipedia/commons/5/59/Spam_musubi.jpg',
+    img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Spam_musubi.jpg?width=800',
+    gallery: ['https://commons.wikimedia.org/wiki/Special:FilePath/Spam_musubi.jpg?width=800', 'https://commons.wikimedia.org/wiki/Special:FilePath/Costco_rotisserie_chicken_packaging.jpg?width=800'],
     imgQuery: 'Hawaii bento spam musubi cooler bag beach picnic',
     officialUrl: 'https://7elevenhawaii.com/hawaii-treats/bento/',
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=Foodland+Farms+Ala+Moana+Honolulu',
@@ -3730,6 +3735,7 @@
       '🛍️ 현지 구매 추천: 월마트 보냉 토트($5.99–$17.86), 타겟 16–26캔 쿨러백($20–$29.99), 코스트코 Titan 아이스월 쿨러백(장거리 종일용), ABC 스토어 하와이 패턴 런치백($10.99)·접이식 쿨러($18.99–$24.99).'
     ],
     table: {
+      title: '마트 즉석 도시락 & 보냉가방·도시락통 8종 비교',
       headers: ['구분 / 매장', '추천 도시락 · 보냉 품목', '2026 현지 예상가', '활용 팁 및 주의사항'],
       rows: [
         ['코스트코 (Iwilei)', '로티세리 치킨 · 터키 롤러 · 치킨 크루아상 · 아히 포케', '치킨 $4.99 · 롤러 $6.99/lb · 포케 $21.99/lb', '4인 2–3끼 해결 · 포케는 강한 보냉 필수'],
@@ -3742,6 +3748,6 @@
         ['일회용 도시락통·지퍼백', 'Ziploc/Glad 일회용 통 · 갤런/쿼트 지퍼백 · 물티슈', '각 $3–$10 (월마트·타겟·코스트코)', '해변 모래 묻은 용기 설거지 부담 ZERO!']
       ]
     },
-    details: 'USDA 식품안전 기준: 4.4°C–60°C 구간에서는 세균이 20분마다 2배 증식합니다. 얼린 생수병을 바닥에 깔고 포케·요거트·샌드위치를 올린 뒤 맨 위에 타월로 덮어 공기층을 줄이면 반나절 이상 안전합니다.'
+    details: ['USDA 식품안전 기준: 4.4°C–60°C 구간에서는 세균이 20분마다 2배 증식하므로 32°C 이상에서는 1시간 내 섭취·보냉이 필수입니다.', '얼린 500ml 생수병을 바닥에 깔고 포케·요거트·샌드위치를 올린 뒤 맨 위에 타월로 덮어 공기층을 줄이면 반나절 이상 시원합니다.', '메인 쿨러백(음료·얼린 생수)과 서브 런치백(아이 간식·과일) 2분할 운영 시 더운 공기 유입을 최소화할 수 있습니다.']
   });
 })();
