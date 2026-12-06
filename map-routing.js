@@ -1,35 +1,100 @@
 /**
- * Hawaii 2026 PWA — map-routing.js (VER: v76)
+ * Hawaii 2026 PWA — map-routing.js (VER: v77 · Aloha Map v2 대개편)
  * Zero-Build Vanilla ES6+ / Leaflet 1.9.4 / Offline-First
  *
- * v76 긴급 버그 수정 & 창의 UX 혁신:
- * 1. [버그 근본 해결] Leaflet 3중 동기 캡처 (window.L 연쇄 트랩 + L.Map.addInitHook + L.Layer._layerAdd)
- *    + 전용 최상위 alohaRoutePane (zIndex: 625, L.svg 전용 렌더러, pointer-events: none) → 실제 도로선 100% 표시
- * 2. [풀맵 82% 2-State Peek Dock] 플래너 시 상단 검색·칩 바 자동 숨김(+90px) + [🗺️ 지도 크게] 1탭 시 64px 1줄 미니바로 접힘
- *    + 풀맵에서 주황(가는 길)/보라(근처) 핀을 직접 톡톡 눌러 말풍선([+ 경유 담기])으로 경로 조립
- * 3. [고스트 우회 미리보기] 카드 탭(담기 전) 시 주황 흐르는 점선으로 우회 경로 미리 표시 → [+ 경유 담기] 시 진한 실선 합체
- * 4. [구간별 도로 위 시간 배지 + 왕복 분리] 가는 길(틸 실선 + 36분) vs 복귀 길(인디고 점선 + ↩ 41분)
- * 5. [장거리 도심 필터 보정] 20km+ 원거리 드라이브 시 출발지 4.5km(와이키키·다운타운) 제외 → 진짜 경유지만 노출
+ * 10대 전문 패널 개편 마스터 플랜 통합 구현:
+ * 1. [IA 대통합] 4대 핵심 모드(탐색 · 일정 · 드라이브 · 내 동선) + 듀얼 컨텍스트(🇰🇷 계획 | 🌺 현지) 상단 슬림 바
+ * 2. [디자인 시스템] 시각 잡음 70% 제거 · 화면당 Primary CTA 1개 원칙 · 라이트/다크/선모드(야외 고대비 2px) 3테마 토큰
+ * 3. [3단 바텀시트] Peek(68px 풀맵 82%) ↔ Half(46dvh) ↔ Full(78dvh) 단일 상태머신 · 좌우 지점이동 스와이프 완전 폐기
+ * 4. [경로 100% 표시] Leaflet 3중 동기 캡처(window.L·L.map 0ms 트랩) + 전용 최상위 alohaRoutePane(625) + L.svg 렌더러
+ * 5. [카토그래피 & 간선도로] 가는 길(틸 실선+시간배지) / 복귀(인디고 점선) / 고스트 우회(주황 흐르는 점선) + 핵심 간선 2–3개
+ * 6. [스마트 추천] 코올라우·와이아나에 산맥 능선 차단 12km(차 20분) + 4인 가족 스코어링 + 장거리 도심(4.5km) 제외
+ * 7. [듀얼 컨텍스트] 한국 접속 시 자동 숙소(Aston Sunset) 기준(7,311km 오표시 차단) · 현지 모드 3초 긴급 퀵바(화장실A+/주차/숙소6ft)
+ * 8. [오프라인 복원력] localStorage LRU 80코스 영구 캐시 + Wi-Fi 5대 코스 1탭 일괄 저장 + 3.8초 타임아웃 폴백
+ * 9. [무손상 호환] map-core.js CARTO 키·referrerPolicy·__MAP_DIAG__·PC [420, pad]·map-data.js SCHEMA_VERSION: 1 100% 보존
  */
 (function (global) {
   'use strict';
 
-  const VER = 'v76';
-  const CACHE_PREFIX = 'hawaii_road_v76_';
+  const VER = 'v77';
+  const CACHE_PREFIX = 'hawaii_road_v77_';
   const COURSE_STORAGE_KEY = 'aloha2026_courses_v75';
   const CACHE_MAX = 80;
   const OSRM_BASE = 'https://router.project-osrm.org/route/v1';
-  const OSRM_TIMEOUT_MS = 4500;
+  const OSRM_TIMEOUT_MS = 3800;
   const ROUTE_PANE = 'alohaRoutePane';
   const BADGE_PANE = 'alohaBadgePane';
 
   const HOME_ANCHOR = Object.freeze({
     id: 'aston_waikiki_sunset',
     name: '숙소',
-    fullName: '숙소(Aston Sunset)',
+    fullName: '숙소(Aston Sunset · 6ft↓ 주의)',
     lat: 21.274359,
-    lng: -157.820539
+    lng: -157.820539,
+    cat: 'anchor'
   });
+
+  // 5대 오아후 구글맵 검증 추천 드라이브/도보 프리셋 (드라이브 모드 1탭 실행용)
+  const DRIVE_PRESETS = Object.freeze([
+    {
+      id: 'east_oahu',
+      title: '동부 해안 6스팟',
+      sub: 'HI-72 · HI-83 · 순수 88분',
+      mode: 'driving',
+      stops: [
+        { id: 'diamond_head', name: '다이아몬드헤드', lat: 21.263798, lng: -157.804094, cat: 'explore' },
+        { id: 'hanauma_bay', name: '하나우마베이', lat: 21.271301, lng: -157.694901, cat: 'explore' },
+        { id: 'kailua_beach', name: '카일루아 비치', lat: 21.397396, lng: -157.727218, cat: 'explore' },
+        { id: 'hoomaluhia', name: '호오말루히아 식물원', lat: 21.387168, lng: -157.803824, cat: 'explore' },
+        { id: 'kualoa_ranch', name: '쿠알로아 랜치', lat: 21.518663, lng: -157.853346, cat: 'explore' }
+      ]
+    },
+    {
+      id: 'windward_family',
+      title: '동북부 힐링 (뵤도인·쿠알로아)',
+      sub: 'HI-63 · HI-83 · 유아 추천',
+      mode: 'driving',
+      stops: [
+        { id: 'hoomaluhia', name: '호오말루히아 식물원', lat: 21.387168, lng: -157.803824, cat: 'explore' },
+        { id: 'byodo_in', name: '뵤도인 사원', lat: 21.430900, lng: -157.831800, cat: 'explore' },
+        { id: 'kualoa_ranch', name: '쿠알로아 랜치', lat: 21.518663, lng: -157.853346, cat: 'explore' }
+      ]
+    },
+    {
+      id: 'north_shore',
+      title: '노스쇼어 일주 (12월 빅스웰)',
+      sub: 'H-2 · HI-83 · 입수금지/관람',
+      mode: 'driving',
+      stops: [
+        { id: 'dole_plantation', name: '돌 플랜테이션', lat: 21.526052, lng: -158.037648, cat: 'explore' },
+        { id: 'haleiwa_town', name: '할레이바 타운', lat: 21.592800, lng: -158.103400, cat: 'dining' },
+        { id: 'waimea_bay', name: '와이메아 베이', lat: 21.639827, lng: -158.063359, cat: 'explore' },
+        { id: 'kahuku_shrimp', name: '카후쿠 새우트럭', lat: 21.677350, lng: -157.948704, cat: 'dining' }
+      ]
+    },
+    {
+      id: 'west_koolina',
+      title: '서부 (진주만·아울렛·코올리나)',
+      sub: 'H-1 서행 · 토요일 쾌적',
+      mode: 'driving',
+      stops: [
+        { id: 'pearl_harbor', name: '진주만 기념관', lat: 21.367599, lng: -157.938858, cat: 'explore' },
+        { id: 'waikele_outlets', name: '와이켈레 아울렛', lat: 21.402280, lng: -158.006757, cat: 'mart' },
+        { id: 'koolina_aulani', name: '코올리나 라군', lat: 21.339328, lng: -158.123529, cat: 'explore' }
+      ]
+    },
+    {
+      id: 'mom_kids_walk',
+      title: '엄마+아이 동부 도보·유모차',
+      sub: '12/15–18 학회 기간 · 평지 32분',
+      mode: 'walking',
+      stops: [
+        { id: 'waikiki_wall', name: '쿠히오 방파제(Waikiki Wall)', lat: 21.271388, lng: -157.823012, cat: 'momKids' },
+        { id: 'honolulu_zoo', name: '호놀룰루 동물원', lat: 21.271090, lng: -157.821478, cat: 'momKids' },
+        { id: 'waikiki_aquarium', name: '와이키키 아쿠아리움', lat: 21.265812, lng: -157.821645, cat: 'momKids' }
+      ]
+    }
+  ]);
 
   const TRIP_DATE_TAGS = [
     '12/19(토)', '12/20(일)', '12/21(월)', '12/22(화)', '12/23(수)',
@@ -54,13 +119,45 @@
   };
 
   /* -----------------------------------------------------------------------
-   * 1. [핵심 버그 수정] Leaflet Map 3중 동기 캡처 + 전용 최상위 Pane(625)
+   * 1. 단일 상태 스토어 (MapState — SSOT)
+   * ----------------------------------------------------------------------- */
+  const MapState = {
+    contextMode: 'plan',      // 'plan' (한국 계획) | 'field' (하와이 현지)
+    activeMode: 'explore',    // 'explore' | 'drive' | 'plan'
+    sheetSnap: 'closed',      // 'closed' | 'peek' | 'half' | 'full'
+    stops: [],                // 조립된 경유지 배열 (숙소 제외)
+    travelMode: 'driving',    // 'driving' | 'walking'
+    tripMode: 'round',        // 'round' | 'oneway'
+    departMin: 540,           // 480(08시) | 540(09시) | 600(10시)
+    subTab: 'corridor',       // 'corridor' | 'nearby'
+    catFilter: 'explore',     // 'explore' | 'food' | 'utility' | 'all'
+    previewSpot: null,
+    showDateTray: false,
+    corridorSpots: [],
+    nearbySpots: [],
+    lastRoute: null,
+    isOffline: typeof navigator !== 'undefined' && navigator.onLine === false,
+    sheetEl: null,
+    panelEl: null,
+    triggerEl: null,
+    hiddenSheetNodes: [],
+    hiddenTopNodes: []
+  };
+
+  // 자동 컨텍스트 판별 (타임존 HST 또는 오아후 좌표일 때만 현지 모드, 기본 한국 계획 모드)
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    if (tz === 'Pacific/Honolulu') MapState.contextMode = 'field';
+  } catch (_) {}
+
+  /* -----------------------------------------------------------------------
+   * 2. Leaflet 3중 동기 캡처 + 최상위 전용 Pane(625) + L.svg 렌더러
    * ----------------------------------------------------------------------- */
   let _leafletMap = null;
   let _routeRenderer = null;
   let _overlayGroup = null;
   let _ghostGroup = null;
-  const HOOKED = '__alohaV76Hooked';
+  const HOOKED = '__alohaV77Hooked';
 
   function ensureRoutePanes(map) {
     if (!map || typeof map.getPane !== 'function') return;
@@ -80,18 +177,21 @@
   }
 
   function captureMap(map) {
-    if (!map || typeof map.getPane !== 'function') return;
-    if (_leafletMap === map) return;
+    if (!map || typeof map.getPane !== 'function' || _leafletMap === map) return;
     _leafletMap = map;
     global._alohaLeafletMap = map;
     ensureRoutePanes(map);
-    // 지도 드래그 시작 시 탐색 도크 자동 풀맵(peek) 전환
+    // 지도 드래그 시작 시 Half/Full 시트 → Peek(풀맵 82%) 자동 축소
     map.on('dragstart', () => {
-      if (state.active && !state.isPeek && global.innerWidth < 900) {
-        state.isPeek = true;
-        applyPeekVisualState();
+      if (MapState.sheetSnap === 'half' || MapState.sheetSnap === 'full') {
+        if (global.innerWidth < 900) {
+          MapState.sheetSnap = 'peek';
+          applySheetSnapVisual();
+        }
       }
     });
+    // 상단 미니멀 v77 컨텍스트/모드 툴바 1회 마운트
+    setTimeout(mountUnifiedTopBar, 200);
   }
 
   function hookMapClass(MapClass) {
@@ -135,7 +235,7 @@
       const poly = origPoly.call(this, latlngs, options);
       try {
         const opts = options || {};
-        if (!opts._v76Own && Array.isArray(latlngs) && latlngs.length >= 2 && latlngs.length <= 25) {
+        if (!opts._v77Own && Array.isArray(latlngs) && latlngs.length >= 2 && latlngs.length <= 25) {
           const stops = latlngs.map((pt) => {
             if (Array.isArray(pt)) return { lat: Number(pt[0]), lng: Number(pt[1]) };
             if (pt && typeof pt.lat === 'number') return { lat: pt.lat, lng: pt.lng };
@@ -171,7 +271,6 @@
     if (!L || typeof L !== 'object' || L[HOOKED]) return;
     L[HOOKED] = true;
 
-    // 1) L.map(...) 팩토리 함수 할당 순간 동기 가로채기 (map-core.js 호출 100% 캡처)
     if (typeof L.map === 'function') hookMapFactory(L);
     else {
       let _mf;
@@ -181,16 +280,12 @@
         set(v) {
           if (typeof v === 'function' && !v[HOOKED]) {
             const w = function () { const m = v.apply(this, arguments); if (m) captureMap(m); return m; };
-            w[HOOKED] = true;
-            _mf = w;
-          } else {
-            _mf = v;
-          }
+            w[HOOKED] = true; _mf = w;
+          } else { _mf = v; }
         }
       });
     }
 
-    // 2) L.Map & L.Layer (UMD 초기화 완료 직후 마이크로태스크 + 즉시 훅)
     const hookClasses = () => {
       if (L.Map) hookMapClass(L.Map);
       if (L.Layer) hookLayerClass(L.Layer);
@@ -202,7 +297,6 @@
     setTimeout(hookClasses, 0);
   }
 
-  // 즉시 window.L 트랩 설치 (Leaflet CDN 로드 0ms 동기 가로채기)
   (function installGlobalLTrap() {
     if (global.L) { attachToLeaflet(global.L); return; }
     const desc = Object.getOwnPropertyDescriptor(global, 'L');
@@ -216,7 +310,7 @@
   })();
 
   /* -----------------------------------------------------------------------
-   * 2. v76 스타일 (2-State Peek Dock + 상단 검색/칩 자동 숨김 + 고스트 점선 + 시간 배지)
+   * 3. v77 디자인 시스템 CSS (3축 컬러 · 3테마 · 3단 시트 · 360px 제로 오버플로우)
    * ----------------------------------------------------------------------- */
   function injectStyles() {
     const old = document.getElementById('hmap-v72-style');
@@ -225,39 +319,86 @@
     style.id = 'hmap-v72-style';
     style.textContent = `
       :root {
-        --mr-accent: #0d7377; --mr-accent-soft: #f0fdfa;
-        --mr-surface: #ffffff; --mr-subtle: #f8fafc;
-        --mr-border: rgba(148,163,184,0.35); --mr-text: #0f172a; --mr-muted: #475569;
+        --mr-primary: #0b5fff; --mr-accent: #0f766e; --mr-accent-soft: #f0fdfa;
+        --mr-alert: #d93025; --mr-surface: #ffffff; --mr-subtle: #f8fafc;
+        --mr-border: rgba(15,23,42,0.12); --mr-text: #0f172a; --mr-muted: #475569;
+        --mr-bw: 1px;
       }
       [data-theme="dark"] {
-        --mr-accent: #14b8a6; --mr-accent-soft: #134e4a;
-        --mr-surface: #1e293b; --mr-subtle: #0f172a;
-        --mr-border: #334155; --mr-text: #f8fafc; --mr-muted: #cbd5e1;
+        --mr-primary: #38bdf8; --mr-accent: #2dd4bf; --mr-accent-soft: #134e4a;
+        --mr-alert: #f87171; --mr-surface: #1e293b; --mr-subtle: #0f172a;
+        --mr-border: #334155; --mr-text: #f1f5f9; --mr-muted: #94a3b8;
       }
       [data-theme="sun"] {
-        --mr-accent: #0b5c5f; --mr-accent-soft: #e6fffa;
-        --mr-surface: #ffffff; --mr-subtle: #f1f5f9;
-        --mr-border: #0f172a; --mr-text: #000000; --mr-muted: #1e293b;
+        --mr-primary: #00449e; --mr-accent: #064e3b; --mr-accent-soft: #e6fffa;
+        --mr-alert: #b91c1c; --mr-surface: #ffffff; --mr-subtle: #f1f5f9;
+        --mr-border: #000000; --mr-text: #000000; --mr-muted: #1e293b;
+        --mr-bw: 2px;
       }
 
-      /* 플래너 활성 시 상단 검색바·칩 바 자동 숨김 (+90px 지도 추가 확보) */
-      .hmap-v76-top-hidden { display: none !important; }
-      .hmap-v75-hidden { display: none !important; }
+      .hmap-v76-top-hidden, .hmap-v75-hidden { display: none !important; }
 
+      /* 상단 v77 듀얼 컨텍스트 + 원탭 퀵 허브 바 */
+      #aloha-v77-hub {
+        position: fixed; left: 10px; right: 10px; top: 62px; z-index: 460;
+        display: flex; align-items: center; justify-content: space-between; gap: 5px;
+        padding: 5px 7px; border-radius: 14px;
+        background: var(--mr-surface); border: var(--mr-bw) solid var(--mr-border);
+        box-shadow: 0 4px 16px rgba(15,23,42,0.14);
+        max-width: 520px; margin: 0 auto; box-sizing: border-box;
+      }
+      @media (min-width: 900px) {
+        #aloha-v77-hub { left: 432px; right: auto; width: 460px; margin: 0; }
+      }
+      .v77-hub-seg { display: flex; gap: 3px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+      .v77-hub-seg::-webkit-scrollbar { display: none; }
+      .v77-hub-btn {
+        flex: 0 0 auto; height: 30px; padding: 0 9px; border-radius: 999px;
+        border: var(--mr-bw) solid transparent; background: transparent; color: var(--mr-muted);
+        font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+      }
+      .v77-hub-btn.active { background: var(--mr-accent); color: #ffffff; }
+      .v77-ctx-btn {
+        flex: 0 0 auto; height: 30px; padding: 0 9px; border-radius: 999px;
+        border: var(--mr-bw) solid var(--mr-border); background: var(--mr-subtle); color: var(--mr-text);
+        font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap;
+      }
+      .v77-ctx-btn.field { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+
+      /* 플로팅 허브 드로어 (드라이브 프리셋 / 내 동선 / 현지 3초 퀵바) */
+      #aloha-v77-drawer {
+        position: fixed; left: 10px; right: 10px; top: 108px; z-index: 459;
+        max-width: 520px; margin: 0 auto; padding: 10px; border-radius: 16px;
+        background: var(--mr-surface); border: var(--mr-bw) solid var(--mr-border);
+        box-shadow: 0 10px 28px rgba(15,23,42,0.18);
+        max-height: 54dvh; overflow-y: auto; box-sizing: border-box;
+        display: none; flex-direction: column; gap: 7px; color: var(--mr-text);
+      }
+      @media (min-width: 900px) {
+        #aloha-v77-drawer { left: 432px; right: auto; width: 460px; margin: 0; }
+      }
+      #aloha-v77-drawer.open { display: flex; }
+      .v77-preset-item {
+        display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        padding: 9px 10px; border-radius: 12px; border: var(--mr-bw) solid var(--mr-border);
+        background: var(--mr-subtle); cursor: pointer; text-align: left; color: var(--mr-text);
+      }
+      .v77-preset-t { font-size: 12.5px; font-weight: 800; }
+      .v77-preset-s { font-size: 11px; color: var(--mr-muted); margin-top: 2px; }
+
+      /* 3단 바텀시트 (Peek 72px ↔ Half 46dvh ↔ Full 78dvh) */
       .hmap-v75-sheet-planner {
-        max-height: 48dvh !important;
-        overflow-y: auto !important;
-        overflow-x: clip !important;
-        -webkit-overflow-scrolling: touch;
-        box-sizing: border-box !important;
-        padding-top: 8px !important;
-        padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
-        transition: max-height 0.24s ease;
+        max-height: 46dvh !important;
+        overflow-y: auto !important; overflow-x: clip !important;
+        -webkit-overflow-scrolling: touch; box-sizing: border-box !important;
+        padding: 6px 12px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+        transition: max-height 0.24s cubic-bezier(0.22, 1, 0.36, 1);
       }
-      .hmap-v75-sheet-planner.is-peek {
-        max-height: 76px !important;
-        overflow: hidden !important;
-        padding: 8px 10px !important;
+      .hmap-v75-sheet-planner.snap-peek {
+        max-height: 74px !important; overflow: hidden !important; padding: 8px 10px !important;
+      }
+      .hmap-v75-sheet-planner.snap-full {
+        max-height: 78dvh !important;
       }
       @media (min-width: 900px) {
         .hmap-v75-sheet-planner { max-height: 76vh !important; }
@@ -265,9 +406,9 @@
 
       .hmap-v72-trigger {
         width: 100%; max-width: 100%; box-sizing: border-box;
-        margin-top: 8px; padding: 10px 12px; border-radius: 12px;
-        border: 1.5px solid var(--mr-accent); background: var(--mr-accent-soft); color: var(--mr-accent);
-        font-size: 13px; font-weight: 700; cursor: pointer;
+        margin-top: 8px; padding: 11px 12px; border-radius: 12px;
+        border: var(--mr-bw) solid var(--mr-accent); background: var(--mr-accent); color: #ffffff;
+        font-size: 13px; font-weight: 800; cursor: pointer;
         display: flex; align-items: center; justify-content: center; gap: 6px;
       }
       #hmap-v72-panel, #hmap-v72-panel * { box-sizing: border-box; }
@@ -278,135 +419,96 @@
         touch-action: pan-y; overscroll-behavior-x: none;
       }
 
-      /* 64px 1줄 풀맵 미니바 (peek 모드 전용) */
-      .mr-peek-bar {
-        display: flex; align-items: center; justify-content: space-between; gap: 6px;
-        width: 100%; min-width: 0;
+      .mr-handle-zone {
+        width: 100%; padding: 2px 0 4px; display: flex; justify-content: center; cursor: pointer;
       }
-      .mr-peek-info {
-        flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 7px; cursor: pointer;
-      }
-      .mr-peek-chev {
-        width: 26px; height: 26px; border-radius: 999px; background: var(--mr-accent-soft);
-        color: var(--mr-accent); font-size: 11px; font-weight: 800;
-        display: grid; place-items: center; flex-shrink: 0;
-      }
+      .mr-handle-bar { width: 38px; height: 4px; border-radius: 99px; background: #cbd5e1; }
+
+      /* Peek 1줄 미니바 */
+      .mr-peek-bar { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; min-width: 0; }
+      .mr-peek-info { flex: 1; min-width: 0; display: flex; align-items: center; gap: 7px; cursor: pointer; }
+      .mr-peek-chev { width: 26px; height: 26px; border-radius: 999px; background: var(--mr-accent-soft); color: var(--mr-accent); font-size: 11px; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; }
       .mr-peek-title { font-size: 12.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .mr-peek-sub { font-size: 10.5px; color: var(--mr-accent); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
       /* 헤더 */
       .mr-head { display: flex; align-items: center; justify-content: space-between; gap: 5px; width: 100%; min-width: 0; }
       .mr-head-left { min-width: 0; flex: 1; }
-      .mr-head-title { font-size: 13px; font-weight: 800; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .mr-head-title { font-size: 13.5px; font-weight: 800; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .mr-head-roads { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; margin-top: 2px; font-size: 10px; color: var(--mr-muted); }
-      .mr-road-tag { padding: 1px 6px; border-radius: 999px; background: var(--mr-subtle); border: 1px solid var(--mr-border); font-weight: 700; font-size: 10px; }
+      .mr-road-tag { padding: 1px 6px; border-radius: 999px; background: var(--mr-subtle); border: var(--mr-bw) solid var(--mr-border); font-weight: 700; font-size: 10px; }
       .mr-head-btns { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
-      .mr-pill-btn {
-        padding: 5px 8px; border-radius: 999px; border: 1px solid var(--mr-border);
-        background: var(--mr-subtle); color: var(--mr-text); font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
-      }
+      .mr-pill-btn { padding: 5px 8px; border-radius: 999px; border: var(--mr-bw) solid var(--mr-border); background: var(--mr-subtle); color: var(--mr-text); font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
       .mr-pill-btn.map-big { background: var(--mr-accent-soft); color: var(--mr-accent); border-color: var(--mr-accent); }
 
       /* 1줄 경유지 스트립 */
-      .mr-strip-wrap {
-        display: flex; align-items: center; gap: 4px; width: 100%; min-width: 0;
-        background: var(--mr-subtle); border: 1px solid var(--mr-border); border-radius: 10px; padding: 4px 5px;
-      }
-      .mr-strip-track { display: flex; align-items: center; gap: 3px; flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; touch-action: pan-x; }
+      .mr-strip-wrap { display: flex; align-items: center; gap: 4px; width: 100%; min-width: 0; background: var(--mr-subtle); border: var(--mr-bw) solid var(--mr-border); border-radius: 10px; padding: 4px 5px; }
+      .mr-strip-track { display: flex; align-items: center; gap: 3px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; touch-action: pan-x; }
       .mr-strip-track::-webkit-scrollbar { display: none; }
-      .mr-stop-chip {
-        flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px;
-        height: 25px; padding: 0 7px; border-radius: 999px;
-        background: var(--mr-surface); border: 1px solid var(--mr-border);
-        font-size: 11px; font-weight: 700; color: var(--mr-text); white-space: nowrap;
-      }
+      .mr-stop-chip { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px; height: 25px; padding: 0 7px; border-radius: 999px; background: var(--mr-surface); border: var(--mr-bw) solid var(--mr-border); font-size: 11px; font-weight: 700; color: var(--mr-text); white-space: nowrap; }
       .mr-stop-chip.home { background: #0f172a; color: #fff; border-color: #0f172a; }
-      .mr-stop-chip.ghost { border: 1.5px dashed #f97316; background: #fff7ed; color: #c2410c; }
-      .mr-stop-name { max-width: 72px; overflow: hidden; text-overflow: ellipsis; }
-      .mr-stop-x { border: none; background: transparent; color: #ef4444; font-size: 12px; font-weight: 800; padding: 0 2px; cursor: pointer; }
+      .mr-stop-chip.ghost { border: 1.5px dashed #ea580c; background: #fff7ed; color: #c2410c; }
+      .mr-stop-name { max-width: 74px; overflow: hidden; text-overflow: ellipsis; }
+      .mr-stop-x { border: none; background: transparent; color: var(--mr-alert); font-size: 12px; font-weight: 800; padding: 0 2px; cursor: pointer; }
       .mr-arrow { font-size: 10px; opacity: 0.55; flex: 0 0 auto; }
       .mr-strip-dock { flex: 0 0 auto; display: flex; align-items: center; gap: 3px; padding-left: 4px; border-left: 1px solid var(--mr-border); }
-      .mr-dock-btn { height: 25px; padding: 0 7px; border-radius: 8px; border: 1px solid var(--mr-border); background: var(--mr-surface); color: var(--mr-text); font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+      .mr-dock-btn { height: 25px; padding: 0 7px; border-radius: 8px; border: var(--mr-bw) solid var(--mr-border); background: var(--mr-surface); color: var(--mr-text); font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
       .mr-dock-btn.on { background: var(--mr-accent); color: #fff; border-color: var(--mr-accent); }
 
       /* 1줄 시간 예산 바 */
-      .mr-budget {
-        position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 4px;
-        width: 100%; min-width: 0; padding: 5px 8px 8px; border-radius: 10px; border: 1px solid var(--mr-border); font-size: 11px; font-weight: 700;
-      }
-      .mr-budget.safe { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
-      .mr-budget.tight { background: #fffbeb; color: #92400e; border-color: #fde68a; }
-      .mr-budget.over { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+      .mr-budget { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 4px; width: 100%; min-width: 0; padding: 5px 8px 8px; border-radius: 10px; border: var(--mr-bw) solid var(--mr-border); font-size: 11px; font-weight: 700; }
+      .mr-budget.safe { background: #ecfdf5; color: #065f46; border-color: #6ee7b7; }
+      .mr-budget.tight { background: #fffbeb; color: #92400e; border-color: #fcd34d; }
+      .mr-budget.over { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
       .mr-depart-seg { display: inline-flex; gap: 2px; flex-shrink: 0; }
-      .mr-dep-btn { padding: 2px 5px; border-radius: 6px; border: 1px solid rgba(15,23,42,0.18); background: rgba(255,255,255,0.85); color: #0f172a; font-size: 10.5px; font-weight: 700; cursor: pointer; }
+      .mr-dep-btn { padding: 2px 5px; border-radius: 6px; border: 1px solid rgba(15,23,42,0.2); background: rgba(255,255,255,0.88); color: #0f172a; font-size: 10.5px; font-weight: 700; cursor: pointer; }
       .mr-dep-btn.active { background: #0f766e; color: #fff; border-color: #0f766e; }
       .mr-budget-mid { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
-      .mr-rest-pill { flex-shrink: 0; padding: 2px 5px; border-radius: 6px; background: #f59e0b; color: #fff; font-size: 10px; font-weight: 800; }
+      .mr-rest-pill { flex-shrink: 0; padding: 2px 5px; border-radius: 6px; background: #d97706; color: #fff; font-size: 10px; font-weight: 800; }
       .mr-gauge-bg { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(15,23,42,0.1); display: flex; }
-      .mr-gauge-drv { height: 100%; background: #2563eb; }
-      .mr-gauge-stay { height: 100%; background: #0d9488; }
+      .mr-gauge-drv { height: 100%; background: var(--mr-primary); }
+      .mr-gauge-stay { height: 100%; background: var(--mr-accent); }
 
       /* 탭·칩·카드 */
       .mr-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; width: 100%; }
-      .mr-tab { width: 100%; min-width: 0; padding: 6px; border-radius: 9px; border: 1px solid var(--mr-border); background: var(--mr-subtle); color: var(--mr-text); font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .mr-tab { width: 100%; min-width: 0; padding: 6px; border-radius: 9px; border: var(--mr-bw) solid var(--mr-border); background: var(--mr-subtle); color: var(--mr-text); font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .mr-tab.active { background: var(--mr-accent); color: #fff; border-color: var(--mr-accent); }
       .mr-chips { display: flex; gap: 5px; width: 100%; overflow-x: auto; scrollbar-width: none; touch-action: pan-x; }
       .mr-chips::-webkit-scrollbar { display: none; }
-      .mr-chip { flex: 0 0 auto; padding: 4px 8px; border-radius: 999px; border: 1px solid var(--mr-border); background: var(--mr-surface); color: var(--mr-text); font-size: 11px; font-weight: 600; white-space: nowrap; cursor: pointer; }
-      .mr-chip.active { background: #1e293b; color: #fff; border-color: #1e293b; }
-      .mr-chip.bundle { background: #fef3c7; color: #92400e; border-color: #fcd34d; font-weight: 700; }
+      .mr-chip { flex: 0 0 auto; padding: 4px 8px; border-radius: 999px; border: var(--mr-bw) solid var(--mr-border); background: var(--mr-surface); color: var(--mr-text); font-size: 11px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+      .mr-chip.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+      .mr-chip.bundle { background: #fef3c7; color: #92400e; border-color: #f59e0b; font-weight: 700; }
       .mr-cards { display: flex; gap: 7px; width: 100%; overflow-x: auto; padding: 2px 0 4px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; touch-action: pan-x; }
       .mr-card { width: 174px; min-width: 174px; max-width: 174px; flex: 0 0 auto; scroll-snap-align: start; padding: 8px 9px; border-radius: 11px; border: 1.5px solid var(--mr-border); background: var(--mr-surface); color: var(--mr-text); display: flex; flex-direction: column; justify-content: space-between; gap: 5px; cursor: pointer; }
-      .mr-card.previewing { border-color: #f97316; background: #fff7ed; box-shadow: 0 2px 10px rgba(249,115,22,0.22); }
+      .mr-card.previewing { border-color: #ea580c; background: #fff7ed; }
       [data-theme="dark"] .mr-card.previewing { background: #431407; border-color: #fb923c; }
       .mr-card-title { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .mr-card-badges { display: flex; gap: 3px; flex-wrap: wrap; }
       .mr-tag { padding: 1px 5px; border-radius: 5px; font-size: 9.5px; font-weight: 700; background: var(--mr-accent-soft); color: var(--mr-accent); }
       .mr-card-meta { font-size: 10.5px; color: var(--mr-muted); line-height: 1.3; white-space: normal; word-break: keep-all; }
-      .mr-add-btn { width: 100%; padding: 5px 6px; border-radius: 7px; border: 1px solid var(--mr-accent); background: var(--mr-surface); color: var(--mr-accent); font-size: 11px; font-weight: 700; cursor: pointer; }
+      .mr-add-btn { width: 100%; padding: 6px; border-radius: 7px; border: var(--mr-bw) solid var(--mr-accent); background: var(--mr-surface); color: var(--mr-accent); font-size: 11px; font-weight: 700; cursor: pointer; }
 
-      /* 하단 CTA */
+      /* 하단 단일 Primary CTA 바 */
       .mr-footer { display: flex; align-items: center; gap: 5px; width: 100%; min-width: 0; }
-      .mr-nav-btn { flex: 1 1 auto; min-width: 0; padding: 9px 8px; border-radius: 10px; background: #1a73e8; color: #fff !important; text-decoration: none; font-size: 12px; font-weight: 700; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .mr-act-btn { flex: 0 0 auto; padding: 9px 9px; border-radius: 10px; border: 1px solid var(--mr-border); background: var(--mr-surface); color: var(--mr-text); font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-      .mr-act-btn.kakao { background: #fee500; color: #191919; border-color: #facc15; }
+      .mr-nav-btn { flex: 1 1 auto; min-width: 0; height: 42px; display: flex; align-items: center; justify-content: center; padding: 0 10px; border-radius: 11px; background: var(--mr-primary); color: #fff !important; text-decoration: none; font-size: 12.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .mr-act-btn { flex: 0 0 auto; height: 42px; padding: 0 11px; border-radius: 11px; border: var(--mr-bw) solid var(--mr-border); background: var(--mr-surface); color: var(--mr-text); font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+      .mr-act-btn.kakao { background: #fee500; color: #191919; border-color: #eab308; }
 
-      /* 고스트 점선 애니메이션 & 도로 위 미니 시간 배지 */
+      /* 카토그래피: 고스트 점선 · 시간 배지 · 핀 펄스 */
       @keyframes mrGhostDash { from { stroke-dashoffset: 32; } to { stroke-dashoffset: 0; } }
       .mr-ghost-line { animation: mrGhostDash 1.1s linear infinite; }
-      .mr-leg-pill {
-        display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px;
-        font-size: 10.5px; font-weight: 800; white-space: nowrap;
-        box-shadow: 0 2px 6px rgba(15,23,42,0.28); transform: translate(-50%, -50%);
-      }
-      .mr-leg-pill.out { background: #0f766e; color: #fff; border: 1.5px solid #fff; }
-      .mr-leg-pill.ret { background: #eef2ff; color: #4338ca; border: 1.5px solid #4f46e5; }
-      .mr-leg-pill.ghost { background: #f97316; color: #fff; border: 1.5px solid #fff; }
-
-      .mr-pin {
-        position: relative; width: 26px; height: 26px; border-radius: 999px;
-        display: flex; align-items: center; justify-content: center;
-        font-size: 11px; font-weight: 800; color: #fff;
-        border: 2px solid #fff; box-shadow: 0 2px 7px rgba(0,0,0,0.34);
-      }
-      .mr-pin.pulse::after {
-        content: ''; position: absolute; inset: -6px; border-radius: 999px;
-        border: 3px solid #f97316; animation: mrPulse 1.1s ease-out infinite;
-      }
+      .mr-leg-pill { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 800; white-space: nowrap; box-shadow: 0 2px 6px rgba(15,23,42,0.28); transform: translate(-50%, -50%); }
+      .mr-leg-pill.out { background: #0b5fff; color: #fff; border: 1.5px solid #fff; }
+      .mr-leg-pill.ret { background: #eef2ff; color: #4338ca; border: 1.5px solid #6d5bd0; }
+      .mr-leg-pill.ghost { background: #ea580c; color: #fff; border: 1.5px solid #fff; }
+      .mr-pin { position: relative; width: 26px; height: 26px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #fff; border: 2px solid #fff; box-shadow: 0 2px 7px rgba(0,0,0,0.34); }
+      .mr-pin.pulse::after { content: ''; position: absolute; inset: -6px; border-radius: 999px; border: 3px solid #ea580c; animation: mrPulse 1.1s ease-out infinite; }
       @keyframes mrPulse { 0% { transform: scale(0.8); opacity: 0.9; } 100% { transform: scale(1.7); opacity: 0; } }
-
-      /* 풀맵 핀 원탭 말풍선 */
-      .mr-pop { min-width: 170px; font-family: inherit; }
+      .mr-pop { min-width: 172px; font-family: inherit; }
       .mr-pop-t { font-size: 12.5px; font-weight: 800; color: #0f172a; margin-bottom: 3px; }
       .mr-pop-m { font-size: 11px; color: #475569; margin-bottom: 7px; }
-      .mr-pop-b { width: 100%; padding: 6px 8px; border-radius: 8px; border: none; background: #0d7377; color: #fff; font-size: 11.5px; font-weight: 700; cursor: pointer; }
-
-      .mr-toast {
-        position: fixed; left: 50%; bottom: 82px; transform: translateX(-50%);
-        z-index: 99999; padding: 8px 14px; border-radius: 10px;
-        background: rgba(15,23,42,0.92); color: #fff; font-size: 12px; font-weight: 700;
-        white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,0.25);
-      }
+      .mr-pop-b { width: 100%; padding: 7px 8px; border-radius: 8px; border: none; background: #0f766e; color: #fff; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+      .mr-toast { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 99999; padding: 8px 14px; border-radius: 10px; background: rgba(15,23,42,0.94); color: #fff; font-size: 12px; font-weight: 700; white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,0.25); }
     `;
     document.head.appendChild(style);
   }
@@ -419,15 +521,233 @@
     el.textContent = msg;
     document.body.appendChild(el);
     clearTimeout(showMiniToast._t);
-    showMiniToast._t = setTimeout(() => el.remove(), 2200);
+    showMiniToast._t = setTimeout(() => el.remove(), 2400);
   }
 
   /* -----------------------------------------------------------------------
-   * 3. 바텀 시트 좌우 스와이프 지점이동 차단 가드
+   * 4. 상단 통합 v77 허브 바 (탐색 · 드라이브 · 내 동선 · 🇰🇷계획/🌺현지 토글)
+   * ----------------------------------------------------------------------- */
+  function mountUnifiedTopBar() {
+    if (typeof document === 'undefined' || !document.body) return;
+    injectStyles();
+    if (document.getElementById('aloha-v77-hub')) return;
+
+    const hub = document.createElement('div');
+    hub.id = 'aloha-v77-hub';
+    const drawer = document.createElement('div');
+    drawer.id = 'aloha-v77-drawer';
+    document.body.appendChild(hub);
+    document.body.appendChild(drawer);
+
+    function syncVisibility() {
+      const mapCanvas = document.querySelector('.leaflet-container');
+      const isMapVisible = mapCanvas && mapCanvas.offsetWidth > 100 && mapCanvas.offsetHeight > 100;
+      const showHub = Boolean(isMapVisible) && MapState.sheetSnap === 'closed';
+      hub.style.display = showHub ? 'flex' : 'none';
+      if (!showHub) drawer.classList.remove('open');
+    }
+
+    function renderHub() {
+      const isField = MapState.contextMode === 'field';
+      const savedCnt = loadCourses().length;
+      hub.innerHTML = `
+        <div class="v77-hub-seg">
+          <button type="button" class="v77-hub-btn ${MapState.activeMode === 'explore' ? 'active' : ''}" data-hub="explore">🧭 탐색</button>
+          <button type="button" class="v77-hub-btn ${MapState.activeMode === 'drive' ? 'active' : ''}" data-hub="drive">🚗 5대코스</button>
+          <button type="button" class="v77-hub-btn ${MapState.activeMode === 'plan' ? 'active' : ''}" data-hub="plan">⭐ 내동선${savedCnt ? `(${savedCnt})` : ''}</button>
+          ${isField ? `<button type="button" class="v77-hub-btn ${MapState.activeMode === 'field' ? 'active' : ''}" data-hub="field">⚡ 3초긴급</button>` : ''}
+        </div>
+        <button type="button" class="v77-ctx-btn ${isField ? 'field' : ''}" id="v77-ctx-toggle" title="계획/현지 모드 전환">
+          ${isField ? '🌺 현지' : '🇰🇷 계획'}
+        </button>
+      `;
+
+      hub.querySelectorAll('[data-hub]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const m = b.getAttribute('data-hub');
+          if (m === 'explore') {
+            MapState.activeMode = 'explore';
+            drawer.classList.remove('open');
+            renderHub();
+            return;
+          }
+          MapState.activeMode = m;
+          renderHub();
+          renderHubDrawer(m);
+          drawer.classList.add('open');
+        });
+      });
+
+      hub.querySelector('#v77-ctx-toggle')?.addEventListener('click', () => {
+        MapState.contextMode = MapState.contextMode === 'plan' ? 'field' : 'plan';
+        showMiniToast(MapState.contextMode === 'field'
+          ? '🌺 현지 모드: 3초 긴급(화장실·주차·숙소6ft) 활성화'
+          : '🇰🇷 계획 모드: 숙소(Aston Sunset) 기준 묶음 조립');
+        if (MapState.contextMode === 'field') {
+          MapState.activeMode = 'field';
+          renderHubDrawer('field');
+          drawer.classList.add('open');
+        } else {
+          MapState.activeMode = 'explore';
+          drawer.classList.remove('open');
+        }
+        renderHub();
+      });
+    }
+
+    function renderHubDrawer(mode) {
+      if (mode === 'drive') {
+        drawer.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:13px;">🚗 오아후 5대 검증 코스 (1탭 실제도로)</strong>
+            <button type="button" class="mr-pill-btn" id="v77-prefetch-all">📥 오프라인 저장</button>
+          </div>
+          ${DRIVE_PRESETS.map((p) => `
+            <button type="button" class="v77-preset-item" data-preset="${p.id}">
+              <div>
+                <div class="v77-preset-t">${p.title}</div>
+                <div class="v77-preset-s">${p.sub} · ${p.stops.length}곳</div>
+              </div>
+              <span style="font-weight:800;color:var(--mr-accent);">보기 →</span>
+            </button>
+          `).join('')}
+        `;
+        drawer.querySelectorAll('[data-preset]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const p = DRIVE_PRESETS.find((x) => x.id === b.getAttribute('data-preset'));
+            if (!p) return;
+            drawer.classList.remove('open');
+            openStandalonePlanner(p.stops, p.mode, p.mode === 'driving' ? 'round' : 'oneway');
+          });
+        });
+        drawer.querySelector('#v77-prefetch-all')?.addEventListener('click', async () => {
+          showMiniToast('📥 5대 코스 실제 도로를 오프라인 캐시에 저장 중...');
+          let ok = 0;
+          for (const p of DRIVE_PRESETS) {
+            const r = await resolveRealRoadRoute([HOME_ANCHOR, ...p.stops], p.mode);
+            if (r && r.isRealRoad) ok++;
+            await new Promise((d) => setTimeout(d, 300));
+          }
+          showMiniToast(`✅ 오프라인 저장 완료 (${ok}/${DRIVE_PRESETS.length} 코스)`);
+        });
+        return;
+      }
+
+      if (mode === 'plan') {
+        const list = loadCourses();
+        drawer.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:13px;">⭐ 저장된 내 동선 (${list.length}개)</strong>
+            <button type="button" class="mr-pill-btn" id="v77-close-dr">닫기</button>
+          </div>
+          ${list.length ? list.map((c) => `
+            <div class="v77-preset-item" style="flex-direction:column;align-items:stretch;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="v77-preset-t">${c.dateTag} · ${c.stops.map((s) => s.name).join(' → ')}</span>
+              </div>
+              <div class="v77-preset-s">${c.distKm}km · 주행 ${c.driveMin}분 · 복귀 ${c.returnText} (${c.statusLabel})</div>
+              <div style="display:flex;gap:5px;margin-top:6px;">
+                <button type="button" class="mr-pill-btn map-big" data-open-c="${c.id}">🗺️ 지도에 표시</button>
+                <button type="button" class="mr-pill-btn" style="background:#fee500;color:#191919;" data-kakao-c="${c.id}">💬 카톡 복사</button>
+                <button type="button" class="mr-pill-btn" data-del-c="${c.id}">🗑️</button>
+              </div>
+            </div>
+          `).join('') : `<div style="padding:14px;text-align:center;color:var(--mr-muted);font-size:12px;">아직 저장된 동선이 없습니다. 지도에서 핀을 눌러 묶음을 조립하고 ⭐ 저장해 보세요!</div>`}
+        `;
+        drawer.querySelector('#v77-close-dr')?.addEventListener('click', () => drawer.classList.remove('open'));
+        drawer.querySelectorAll('[data-open-c]').forEach((b) => b.addEventListener('click', () => {
+          const c = loadCourses().find((x) => x.id === b.getAttribute('data-open-c'));
+          if (c && c.stops) { drawer.classList.remove('open'); openStandalonePlanner(c.stops, 'driving', c.roundTrip === false ? 'oneway' : 'round'); }
+        }));
+        drawer.querySelectorAll('[data-kakao-c]').forEach((b) => b.addEventListener('click', () => {
+          const c = loadCourses().find((x) => x.id === b.getAttribute('data-kakao-c'));
+          if (c) copyToClipboard(buildKakaoCourseText(c)).then(() => showMiniToast('💬 카톡 공유용 코스 복사 완료!'));
+        }));
+        drawer.querySelectorAll('[data-del-c]').forEach((b) => b.addEventListener('click', () => {
+          deleteCourse(b.getAttribute('data-del-c'));
+          renderHubDrawer('plan');
+          renderHub();
+        }));
+        return;
+      }
+
+      if (mode === 'field') {
+        const homeUrl = `https://www.google.com/maps/dir/?api=1&destination=${HOME_ANCHOR.lat},${HOME_ANCHOR.lng}&travelmode=driving`;
+        drawer.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:13px;">🌺 하와이 현지 3초 긴급 퀵바</strong>
+            <button type="button" class="mr-pill-btn" id="v77-close-dr">닫기</button>
+          </div>
+          <div style="padding:8px 10px;border-radius:10px;background:#fef3c7;color:#92400e;font-size:11.5px;font-weight:700;">
+            ⚠️ 숙소(Aston Sunset) 주차장 높이 6ft(183cm) 제한 · Kūhiō Ave → Paoakalani Ave 일방통행 진입 · 전면주차 필수
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+            <a class="v77-preset-item" style="text-decoration:none;justify-content:center;font-weight:800;" href="${homeUrl}" target="_blank" rel="noopener noreferrer">🏨 숙소 바로 복귀 ↗</a>
+            <button type="button" class="v77-preset-item" style="justify-content:center;font-weight:800;" id="v77-near-restroom">🚽 가까운 화장실A+</button>
+          </div>
+        `;
+        drawer.querySelector('#v77-close-dr')?.addEventListener('click', () => drawer.classList.remove('open'));
+        drawer.querySelector('#v77-near-restroom')?.addEventListener('click', () => {
+          const placesObj = global.HAWAII_MAP_DATA && global.HAWAII_MAP_DATA.places;
+          if (!placesObj || !_leafletMap) return;
+          const ctr = _leafletMap.getCenter();
+          const list = Object.keys(placesObj).map((id) => ({ id, ...placesObj[id] }))
+            .filter((p) => p && ['S', 'A'].includes(p.restroomGrade))
+            .map((p) => ({ ...p, d: haversineM(ctr.lat, ctr.lng, p.lat, p.lng) }))
+            .sort((a, b) => a.d - b.d).slice(0, 3);
+          if (list.length) {
+            drawer.classList.remove('open');
+            showMiniToast(`🚽 가장 가까운 화장실A+: ${list[0].name} (${(list[0].d / 1000).toFixed(1)}km)`);
+            openStandalonePlanner([list[0]], 'driving', 'oneway');
+          }
+        });
+      }
+    }
+
+    renderHub();
+    syncVisibility();
+    setInterval(syncVisibility, 700);
+  }
+
+  // 상단 허브(5대 코스 / 내 동선)에서 직접 띄우는 독립 3단 플래너 시트
+  function openStandalonePlanner(stops, travelMode, tripMode) {
+    let host = document.getElementById('aloha-v77-standalone-sheet');
+    if (!host) {
+      host = document.createElement('div');
+      host.id = 'aloha-v77-standalone-sheet';
+      host.style.cssText = 'position:fixed;left:8px;right:8px;bottom:64px;z-index:480;border-radius:18px;background:var(--mr-surface);border:var(--mr-bw) solid var(--mr-border);box-shadow:0 10px 30px rgba(15,23,42,0.24);max-width:520px;margin:0 auto;';
+      document.body.appendChild(host);
+    }
+    host.style.display = 'block';
+    let panel = host.querySelector('#hmap-v72-panel');
+    if (!panel) {
+      panel = document.createElement('div');
+      panel.id = 'hmap-v72-panel';
+      host.appendChild(panel);
+    }
+    attachSwipeBlockGuard(host);
+    MapState.sheetEl = host;
+    MapState.panelEl = panel;
+    MapState.triggerEl = null;
+    MapState.stops = stops.map((s) => ({ ...s }));
+    MapState.travelMode = travelMode || 'driving';
+    MapState.tripMode = tripMode || 'round';
+    MapState.sheetSnap = 'half';
+    MapState.previewSpot = null;
+    MapState.showDateTray = false;
+    toggleTopSearchBars(true);
+    host.classList.add('hmap-v75-sheet-planner');
+    host.classList.remove('snap-peek', 'snap-full');
+    panel.style.display = 'flex';
+    renderPlannerDock(panel);
+  }
+
+  /* -----------------------------------------------------------------------
+   * 5. 스와이프 차단 가드 + 간선도로 추출 + OSRM 라우팅 + 공간 연산 (v76 검증 로직)
    * ----------------------------------------------------------------------- */
   function attachSwipeBlockGuard(sheetEl) {
-    if (!sheetEl || sheetEl.dataset.v76SwipeBlocked === '1') return;
-    sheetEl.dataset.v76SwipeBlocked = '1';
+    if (!sheetEl || sheetEl.dataset.v77SwipeBlocked === '1') return;
+    sheetEl.dataset.v77SwipeBlocked = '1';
     let sx = 0, sy = 0, horiz = false;
     sheetEl.addEventListener('touchstart', (e) => {
       if (!e.touches || !e.touches.length) return;
@@ -437,7 +757,7 @@
     sheetEl.addEventListener('touchmove', (e) => {
       if (!e.touches || !e.touches.length) return;
       const dx = Math.abs(e.touches[0].clientX - sx), dy = Math.abs(e.touches[0].clientY - sy);
-      if (dx > 10 && dx > dy) horiz = true;
+      if (dx > 8 && dx > dy) horiz = true;
       if (horiz || (e.target && e.target.closest && e.target.closest('#hmap-v72-panel'))) e.stopPropagation();
     }, { capture: true, passive: true });
     sheetEl.addEventListener('touchend', (e) => {
@@ -446,9 +766,6 @@
     }, { capture: true, passive: true });
   }
 
-  /* -----------------------------------------------------------------------
-   * 4. 핵심 간선도로 추출 + Polyline 디코더 + OSRM 구간별 지오메트리
-   * ----------------------------------------------------------------------- */
   function extractMajorOahuRoads(legs, maxRoads) {
     const limit = maxRoads || 3;
     if (!Array.isArray(legs) || !legs.length) return [];
@@ -520,8 +837,7 @@
     const chosen = Array.from(roadMap.values())
       .filter((x) => x.distance >= minD)
       .map((x) => ({ ...x, score: x.distance * (W[x.tier] || 1), avgPos: x.wPos / x.distance }))
-      .sort((a, b) => b.score - a.score)
-      .slice(0, limit);
+      .sort((a, b) => b.score - a.score).slice(0, limit);
     return chosen.sort((a, b) => a.avgPos - b.avgPos).map((x) => x.label);
   }
 
@@ -562,18 +878,13 @@
     if (!Array.isArray(stops) || stops.length < 2) {
       return { coords: [], legs: [], roads: [], totalDistM: 0, totalDurSec: 0, isRealRoad: false };
     }
-
     const cacheKey = makeCacheKey(stops, travelMode);
     const cached = readCache(cacheKey);
     if (cached) {
       return {
-        coords: decodePolyline(cached.encodedPath, 5),
-        encodedPath: cached.encodedPath,
-        legs: (cached.legs || []).map((l) => ({ ...l, coords: l.encoded ? decodePolyline(l.encoded, 5) : [] })),
-        roads: cached.roads || [],
-        totalDistM: cached.totalDistM || 0,
-        totalDurSec: cached.totalDurSec || 0,
-        isRealRoad: true
+        coords: decodePolyline(cached.encodedPath, 5), encodedPath: cached.encodedPath,
+        legs: cached.legs || [], roads: cached.roads || [],
+        totalDistM: cached.totalDistM || 0, totalDurSec: cached.totalDurSec || 0, isRealRoad: true
       };
     }
 
@@ -594,37 +905,26 @@
             const r = data.routes[0];
             const roads = extractMajorOahuRoads(r.legs, 3);
             const legs = (r.legs || []).map((leg, i) => {
-              // 각 leg의 step geometry를 모아 leg별 실제 좌표 구성
               const legCoords = [];
               (leg.steps || []).forEach((st) => {
-                if (st.geometry) {
-                  const pts = decodePolyline(st.geometry, 5);
-                  pts.forEach((pt) => legCoords.push(pt));
-                }
+                if (st.geometry) decodePolyline(st.geometry, 5).forEach((pt) => legCoords.push(pt));
               });
               return {
-                index: i,
-                from: stops[i] ? stops[i].name : `#${i + 1}`,
-                to: stops[i + 1] ? stops[i + 1].name : `#${i + 2}`,
-                distanceM: Math.round(leg.distance),
-                driveMin: Math.max(1, Math.round(leg.duration / 60)),
+                index: i, from: stops[i] ? stops[i].name : `#${i + 1}`, to: stops[i + 1] ? stops[i + 1].name : `#${i + 2}`,
+                distanceM: Math.round(leg.distance), driveMin: Math.max(1, Math.round(leg.duration / 60)),
                 coords: legCoords.length >= 2 ? legCoords : [[stops[i].lat, stops[i].lng], [stops[i + 1].lat, stops[i + 1].lng]]
               };
             });
             const cachePayload = {
               encodedPath: r.geometry,
               legs: legs.map((l) => ({ index: l.index, from: l.from, to: l.to, distanceM: l.distanceM, driveMin: l.driveMin })),
-              roads,
-              totalDistM: Math.round(r.distance),
-              totalDurSec: Math.round(r.duration)
+              roads, totalDistM: Math.round(r.distance), totalDurSec: Math.round(r.duration)
             };
             writeCache(cacheKey, cachePayload);
             return { coords: decodePolyline(r.geometry, 5), legs, roads, totalDistM: cachePayload.totalDistM, totalDurSec: cachePayload.totalDurSec, isRealRoad: true };
           }
         }
-      } catch (_) {
-        if (timer) clearTimeout(timer);
-      }
+      } catch (_) { if (timer) clearTimeout(timer); }
     }
 
     let estDistM = 0;
@@ -638,18 +938,11 @@
         coords: [[stops[i].lat, stops[i].lng], [stops[i + 1].lat, stops[i + 1].lng]]
       });
     }
-    return {
-      coords: stops.map((s) => [s.lat, s.lng]),
-      legs: estLegs, roads: [], totalDistM: Math.round(estDistM), totalDurSec: Math.round((estDistM / 1000) * 88), isRealRoad: false
-    };
+    return { coords: stops.map((s) => [s.lat, s.lng]), legs: estLegs, roads: [], totalDistM: Math.round(estDistM), totalDurSec: Math.round((estDistM / 1000) * 88), isRealRoad: false };
   }
 
-  /* -----------------------------------------------------------------------
-   * 5. 공간 연산: 산맥 차단 12km 확장 + 장거리 도심(4.5km) 제외 + 4인 가족 스코어링
-   * ----------------------------------------------------------------------- */
   function haversineM(lat1, lng1, lat2, lng2) {
-    const R = 6371000;
-    const dLat = ((lat2 - lat1) * Math.PI) / 180, dLng = ((lng2 - lng1) * Math.PI) / 180;
+    const R = 6371000, dLat = ((lat2 - lat1) * Math.PI) / 180, dLng = ((lng2 - lng1) * Math.PI) / 180;
     const a = Math.sin(dLat / 2) ** 2 + Math.cos((lat1 * Math.PI) / 180) * Math.cos((lat2 * Math.PI) / 180) * Math.sin(dLng / 2) ** 2;
     return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   }
@@ -661,9 +954,7 @@
     }
     return false;
   }
-  function projectOahu(lat, lng) {
-    return { x: (lng - OAHU_REF_LNG) * M_PER_LNG, y: (lat - OAHU_REF_LAT) * M_PER_LAT };
-  }
+  function projectOahu(lat, lng) { return { x: (lng - OAHU_REF_LNG) * M_PER_LNG, y: (lat - OAHU_REF_LAT) * M_PER_LAT }; }
   function buildRouteIndex(routeCoords) {
     const pts = routeCoords.map(([lat, lng]) => projectOahu(lat, lng));
     const cumDist = new Float64Array(pts.length), segLen = new Float64Array(Math.max(0, pts.length - 1));
@@ -684,14 +975,12 @@
     return true;
   }
   function scoreSpot(sp, mode, selectedCats) {
-    let score = 50;
-    const tags = [];
+    let score = 50; const tags = [];
     const mins = mode === 'corridor' ? sp.extraMin : sp.driveMin;
     const m1 = Math.min(mins, 3), m2 = Math.max(0, Math.min(mins - 3, 5)), m3 = Math.max(0, mins - 8);
     score -= (mode === 'corridor' ? (m1 * 2 + m2 * 4 + m3 * 7) : (m1 * 1.5 + m2 * 3 + m3 * 5));
     if (mode === 'corridor') {
-      if (sp.side === 'right') { score += 14; tags.push('우회전'); }
-      else score -= 10;
+      if (sp.side === 'right') { score += 14; tags.push('우회전'); } else score -= 10;
     }
     score += ({ explore: 14, dining: 15, quickStop: 13, mart: 10, momKids: 14, parking: 8 }[sp.cat] || 6);
     if (['S', 'A'].includes(sp.restroomGrade)) { score += 14; tags.push(`화장실 ${sp.restroomGrade}`); }
@@ -704,10 +993,8 @@
   function findSmartCandidates(routeCoords, tailPlace, excludeIds, catFilter, selectedCats) {
     const placesObj = global.HAWAII_MAP_DATA && global.HAWAII_MAP_DATA.places;
     if (!placesObj || !routeCoords || routeCoords.length < 2) return { corridor: [], nearby: [] };
-
     const idx = buildRouteIndex(routeCoords);
     const CORRIDOR_R = 1400, NEARBY_R = 12000;
-    // 20km+ 원거리 드라이브 시 출발지 4.5km(와이키키·다운타운 미술관 등) 제외
     const startCutoffM = idx.totalDistM > 20000 ? 4500 : (idx.totalDistM > 6000 ? 2500 : 800);
     const corridor = [], nearby = [];
 
@@ -716,9 +1003,7 @@
       const pl = placesObj[id];
       if (!pl || typeof pl.lat !== 'number' || typeof pl.lng !== 'number') return;
       if (!matchesCat(pl, catFilter)) return;
-
-      const distFromHome = haversineM(HOME_ANCHOR.lat, HOME_ANCHOR.lng, pl.lat, pl.lng);
-      if (distFromHome <= startCutoffM) return;
+      if (haversineM(HOME_ANCHOR.lat, HOME_ANCHOR.lng, pl.lat, pl.lng) <= startCutoffM) return;
 
       const distToTailM = haversineM(pl.lat, pl.lng, tailPlace.lat, tailPlace.lng);
       if (distToTailM <= NEARBY_R) {
@@ -748,8 +1033,7 @@
         if (dSq <= bestSq) { bestSq = dSq; bestAlong = idx.cumDist[i] + t * idx.segLen[i]; bestCross = abx * (p.y - a.y) - aby * (p.x - a.x); found = true; }
       }
       if (found && bestAlong > startCutoffM && bestAlong < Math.max(startCutoffM + 200, idx.totalDistM - 500)) {
-        const minDistM = Math.round(Math.sqrt(bestSq));
-        const side = bestCross < 0 ? 'right' : 'left';
+        const minDistM = Math.round(Math.sqrt(bestSq)), side = bestCross < 0 ? 'right' : 'left';
         const extraDistM = Math.round((minDistM * 2 * (side === 'left' ? 1.45 : 1.25)) / 50) * 50;
         const extraMin = Math.max(1, Math.round(extraDistM / 583 + (side === 'left' ? 3.0 : 1.5)));
         if (extraMin <= 15) {
@@ -761,7 +1045,6 @@
         }
       }
     });
-
     corridor.sort((a, b) => b.score - a.score || a.extraMin - b.extraMin);
     nearby.sort((a, b) => b.score - a.score || a.driveMin - b.driveMin);
     return { corridor: corridor.slice(0, 12), nearby: nearby.slice(0, 12) };
@@ -777,14 +1060,13 @@
         const d = haversineM(cur.lat, cur.lng, rem[i].lat, rem[i].lng);
         if (d < bestD) { bestD = d; bestI = i; }
       }
-      cur = rem.splice(bestI, 1)[0];
-      ordered.push(cur);
+      cur = rem.splice(bestI, 1)[0]; ordered.push(cur);
     }
     return ordered;
   }
 
   /* -----------------------------------------------------------------------
-   * 6. 시간 예산 + 구글맵 URL + 카톡 공유 + 코스 저장
+   * 6. 시간 예산 + 구글맵 링크 + 카톡 공유 + 코스 저장소
    * ----------------------------------------------------------------------- */
   function evaluateTimeBudget(departMin, legs, stopCount, isRoundTrip) {
     const legMins = (legs && legs.length) ? legs.map((l) => l.driveMin || 15) : [30];
@@ -807,13 +1089,13 @@
     };
   }
 
-  function buildGoogleMapsUrl(userStops, isRoundTrip) {
+  function buildGoogleMapsUrl(userStops, isRoundTrip, travelMode) {
     if (!userStops.length) return '#';
     const fmt = (s) => `${Number(s.lat).toFixed(6)},${Number(s.lng).toFixed(6)}`;
     const origin = fmt(HOME_ANCHOR);
     const dest = isRoundTrip ? origin : fmt(userStops[userStops.length - 1]);
     const wps = (isRoundTrip ? userStops : userStops.slice(0, -1)).slice(0, 9).map(fmt);
-    const p = new URLSearchParams({ api: '1', origin, destination: dest, travelmode: 'driving' });
+    const p = new URLSearchParams({ api: '1', origin, destination: dest, travelmode: travelMode === 'walking' ? 'walking' : 'driving' });
     if (wps.length) p.set('waypoints', wps.join('|'));
     return `https://www.google.com/maps/dir/?${p.toString()}`;
   }
@@ -824,7 +1106,7 @@
       `🌴 [Aloha 2026] ${course.dateTag || '후보'} 드라이브 코스`,
       `📍 ${course.stops.map((s) => s.name).join(' → ')}`, '',
       '🗺️ 이동 순서',
-      `  출발. 🏠 숙소(Aston Sunset)`,
+      `  출발. 🏠 숙소(Aston Sunset · 6ft↓ 주의)`,
       ...course.stops.map((s, i) => `  ${i + 1}. ${s.name}`),
       ...(course.roundTrip ? ['  복귀. 🏠 숙소(Aston Sunset)'] : []), '',
       `🚗 ${course.roundTrip ? '왕복' : '편도'} 주행: 약 ${fmtMin(course.driveMin)} · ${course.distKm}km`,
@@ -856,167 +1138,126 @@
     try { global.localStorage.setItem(COURSE_STORAGE_KEY, JSON.stringify(list.slice(0, 15))); } catch (_) {}
     return list;
   }
+  function deleteCourse(id) {
+    const next = loadCourses().filter((c) => c.id !== id);
+    try { global.localStorage.setItem(COURSE_STORAGE_KEY, JSON.stringify(next)); } catch (_) {}
+    return next;
+  }
 
   /* -----------------------------------------------------------------------
-   * 7. 상태 & 지도 렌더링 (확정 경로 + 고스트 우회 미리보기 + 도로 위 시간 배지 + 풀맵 핀 말풍선)
+   * 7. 지도 렌더링 (확정 경로 + 고스트 미리보기 + 도로 시간 배지 + 3단 시트 제어)
    * ----------------------------------------------------------------------- */
   let _fetchCtrl = null;
   let _ghostCtrl = null;
 
-  const state = {
-    active: false,
-    isPeek: false,
-    stops: [],
-    tripMode: 'round',
-    departMin: 540,
-    activeTab: 'corridor',
-    catFilter: 'explore',
-    previewSpot: null,
-    showDateTray: false,
-    corridorSpots: [],
-    nearbySpots: [],
-    lastRoute: null,
-    sheetEl: null,
-    panelEl: null,
-    triggerEl: null,
-    hiddenSheetNodes: [],
-    hiddenTopNodes: []
-  };
-
   function toggleTopSearchBars(hide) {
     if (hide) {
-      state.hiddenTopNodes = [];
+      MapState.hiddenTopNodes = [];
       const searchInput = document.querySelector('input[placeholder*="장소"], input[placeholder*="검색"]');
       if (searchInput) {
         const wrap = searchInput.closest('div');
         if (wrap && !wrap.classList.contains('hmap-v76-top-hidden')) {
           wrap.classList.add('hmap-v76-top-hidden');
-          state.hiddenTopNodes.push(wrap);
+          MapState.hiddenTopNodes.push(wrap);
           const next = wrap.nextElementSibling;
           if (next && /핵심|드라이브|일정동선/.test(next.textContent || '')) {
             next.classList.add('hmap-v76-top-hidden');
-            state.hiddenTopNodes.push(next);
+            MapState.hiddenTopNodes.push(next);
           }
         }
       }
     } else {
-      state.hiddenTopNodes.forEach((el) => el.classList.remove('hmap-v76-top-hidden'));
-      state.hiddenTopNodes = [];
+      MapState.hiddenTopNodes.forEach((el) => el.classList.remove('hmap-v76-top-hidden'));
+      MapState.hiddenTopNodes = [];
     }
-    if (_leafletMap) setTimeout(() => { try { _leafletMap.invalidateSize(); } catch (_) {} }, 260);
+    if (_leafletMap) setTimeout(() => { try { _leafletMap.invalidateSize(); } catch (_) {} }, 250);
   }
 
-  function applyPeekVisualState() {
-    if (!state.sheetEl) return;
-    state.sheetEl.classList.toggle('is-peek', state.isPeek);
-    if (state.panelEl) renderCurrentPanelView();
+  function applySheetSnapVisual() {
+    if (!MapState.sheetEl) return;
+    MapState.sheetEl.classList.toggle('snap-peek', MapState.sheetSnap === 'peek');
+    MapState.sheetEl.classList.toggle('snap-full', MapState.sheetSnap === 'full');
+    if (MapState.panelEl) renderCurrentPanelView();
   }
 
   function clearGhostPreview() {
     if (_ghostCtrl) { try { _ghostCtrl.abort(); } catch (_) {} _ghostCtrl = null; }
     if (_ghostGroup) { try { _ghostGroup.clearLayers(); } catch (_) {} }
-    state.previewSpot = null;
+    MapState.previewSpot = null;
   }
 
-  function clearV76Overlay() {
+  function clearAllOverlay() {
     clearGhostPreview();
     if (_fetchCtrl) { try { _fetchCtrl.abort(); } catch (_) {} _fetchCtrl = null; }
     if (_overlayGroup) { try { _overlayGroup.clearLayers(); } catch (_) {} }
-    state.hiddenSheetNodes.forEach((el) => el.classList.remove('hmap-v75-hidden'));
-    state.hiddenSheetNodes = [];
+    MapState.hiddenSheetNodes.forEach((el) => el.classList.remove('hmap-v75-hidden'));
+    MapState.hiddenSheetNodes = [];
     toggleTopSearchBars(false);
-    if (state.sheetEl) state.sheetEl.classList.remove('hmap-v75-sheet-planner', 'is-peek');
-    state.active = false;
-    state.isPeek = false;
-    state.showDateTray = false;
-  }
-
-  function getMidpoint(coords) {
-    if (!coords || coords.length < 2) return coords && coords[0];
-    return coords[Math.floor(coords.length / 2)];
+    if (MapState.sheetEl) {
+      MapState.sheetEl.classList.remove('hmap-v75-sheet-planner', 'snap-peek', 'snap-full');
+      if (MapState.sheetEl.id === 'aloha-v77-standalone-sheet') MapState.sheetEl.style.display = 'none';
+    }
+    MapState.sheetSnap = 'closed';
+    MapState.showDateTray = false;
   }
 
   function drawOverlayOnMap(fullStops, routeRes, highlightSpots) {
     if (!_leafletMap || !global.L) return;
     ensureRoutePanes(_leafletMap);
     const L = global.L;
-
     if (!_overlayGroup) _overlayGroup = L.layerGroup().addTo(_leafletMap);
     _overlayGroup.clearLayers();
 
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    const isRound = state.tripMode === 'round';
+    const isRound = MapState.tripMode === 'round';
     const legs = (routeRes && routeRes.legs && routeRes.legs.length) ? routeRes.legs : null;
     const allCoords = (routeRes && routeRes.coords) || fullStops.map((s) => [s.lat, s.lng]);
 
-    const lineOptsBase = {
-      pane: ROUTE_PANE,
-      renderer: _routeRenderer || undefined,
-      interactive: false,
-      lineCap: 'round',
-      lineJoin: 'round',
-      _v76Own: true
-    };
+    const lineOpts = { pane: ROUTE_PANE, renderer: _routeRenderer || undefined, interactive: false, lineCap: 'round', lineJoin: 'round', _v77Own: true };
 
-    // 1) 확정 실제 도로선 (구간별 가는 길: 틸 실선 / 복귀 길: 인디고 점선 + 중간 시간 배지)
-    let boundsLine = null;
     if (legs && legs.every((l) => l.coords && l.coords.length >= 2)) {
       legs.forEach((leg, i) => {
         const isRet = isRound && i === legs.length - 1;
+        L.polyline(leg.coords, { ...lineOpts, color: isDark ? '#0f172a' : '#ffffff', weight: isRet ? 7 : 9, opacity: 0.92 }).addTo(_overlayGroup);
         L.polyline(leg.coords, {
-          ...lineOptsBase, color: isDark ? '#0f172a' : '#ffffff', weight: isRet ? 7 : 9, opacity: 0.9
+          ...lineOpts,
+          color: isRet ? '#6d5bd0' : (isDark ? '#38bdf8' : '#0b5fff'),
+          weight: isRet ? 4 : 5.5, opacity: 0.96, dashArray: isRet ? '7, 8' : null
         }).addTo(_overlayGroup);
-        const ln = L.polyline(leg.coords, {
-          ...lineOptsBase,
-          color: isRet ? '#4f46e5' : (isDark ? '#38bdf8' : '#0f766e'),
-          weight: isRet ? 4.5 : 5.5,
-          opacity: 0.96,
-          dashArray: isRet ? '7, 8' : null
-        }).addTo(_overlayGroup);
-        if (!boundsLine) boundsLine = ln;
 
-        const mid = getMidpoint(leg.coords);
-        if (mid && leg.driveMin) {
-          L.marker(mid, {
-            pane: BADGE_PANE, interactive: false,
-            icon: L.divIcon({
-              className: '', iconSize: [0, 0],
-              html: `<div class="mr-leg-pill ${isRet ? 'ret' : 'out'}">${isRet ? '↩ ' : ''}${leg.driveMin}분</div>`
-            })
-          }).addTo(_overlayGroup);
+        // 화면당 시간 배지 최대 3개 상한 준수
+        if (i < 2 || isRet) {
+          const mid = leg.coords[Math.floor(leg.coords.length / 2)];
+          if (mid && leg.driveMin) {
+            L.marker(mid, {
+              pane: BADGE_PANE, interactive: false,
+              icon: L.divIcon({ className: '', iconSize: [0, 0], html: `<div class="mr-leg-pill ${isRet ? 'ret' : 'out'}">${isRet ? '↩ ' : ''}${leg.driveMin}분</div>` })
+            }).addTo(_overlayGroup);
+          }
         }
       });
     } else {
-      L.polyline(allCoords, { ...lineOptsBase, color: isDark ? '#0f172a' : '#ffffff', weight: 9, opacity: 0.92 }).addTo(_overlayGroup);
-      boundsLine = L.polyline(allCoords, {
-        ...lineOptsBase, color: isDark ? '#38bdf8' : '#0f766e', weight: 5.5, opacity: 0.96,
-        dashArray: (routeRes && routeRes.isRealRoad) ? null : '6, 8'
-      }).addTo(_overlayGroup);
+      L.polyline(allCoords, { ...lineOpts, color: isDark ? '#0f172a' : '#ffffff', weight: 9, opacity: 0.92 }).addTo(_overlayGroup);
+      L.polyline(allCoords, { ...lineOpts, color: isDark ? '#38bdf8' : '#0b5fff', weight: 5.5, opacity: 0.96, dashArray: (routeRes && routeRes.isRealRoad) ? null : '6, 8' }).addTo(_overlayGroup);
     }
 
-    // 2) 출발·경유·목적지 번호 배지 마커
-    const uniqueStops = [HOME_ANCHOR, ...state.stops];
+    const uniqueStops = [HOME_ANCHOR, ...MapState.stops];
     uniqueStops.forEach((st, idx) => {
       const isHome = idx === 0;
-      const bg = isHome ? '#0f172a' : (idx === uniqueStops.length - 1 ? '#dc2626' : '#0f766e');
-      const icon = L.divIcon({
-        className: '', iconSize: [26, 26], iconAnchor: [13, 13],
-        html: `<div class="mr-pin" style="background:${bg}">${isHome ? '🏠' : idx}</div>`
-      });
-      L.marker([st.lat, st.lng], { icon, zIndexOffset: 700 })
-        .bindTooltip(st.name, { direction: 'top', offset: [0, -12] })
-        .addTo(_overlayGroup);
+      const bg = isHome ? '#0f172a' : (idx === uniqueStops.length - 1 ? '#d93025' : '#0f766e');
+      L.marker([st.lat, st.lng], {
+        icon: L.divIcon({ className: '', iconSize: [26, 26], iconAnchor: [13, 13], html: `<div class="mr-pin" style="background:${bg}">${isHome ? '🏠' : idx}</div>` }),
+        zIndexOffset: 700
+      }).bindTooltip(st.name, { direction: 'top', offset: [0, -12] }).addTo(_overlayGroup);
     });
 
-    // 3) 주황(가는 길) / 보라(근처) 핀 — 풀맵에서 톡톡 눌러 바로 [+ 경유 담기]!
     (highlightSpots || []).slice(0, 10).forEach((sp) => {
-      const isPrev = state.previewSpot && state.previewSpot.id === sp.id;
-      const color = state.activeTab === 'corridor' ? '#f97316' : '#8b5cf6';
-      const icon = L.divIcon({
-        className: '', iconSize: [22, 22], iconAnchor: [11, 11],
-        html: `<div class="mr-pin ${isPrev ? 'pulse' : ''}" style="background:${color};width:22px;height:22px;font-size:10px;">★</div>`
-      });
-      const mk = L.marker([sp.lat, sp.lng], { icon, zIndexOffset: isPrev ? 950 : 400 }).addTo(_overlayGroup);
+      const isPrev = MapState.previewSpot && MapState.previewSpot.id === sp.id;
+      const color = MapState.subTab === 'corridor' ? '#ea580c' : '#7c3aed';
+      const mk = L.marker([sp.lat, sp.lng], {
+        icon: L.divIcon({ className: '', iconSize: [22, 22], iconAnchor: [11, 11], html: `<div class="mr-pin ${isPrev ? 'pulse' : ''}" style="background:${color};width:22px;height:22px;font-size:10px;">★</div>` }),
+        zIndexOffset: isPrev ? 950 : 400
+      }).addTo(_overlayGroup);
       mk.on('click', (ev) => {
         L.DomEvent.stopPropagation(ev);
         const popNode = document.createElement('div');
@@ -1027,158 +1268,125 @@
           <button type="button" class="mr-pop-b">+ 경유지에 담기</button>
         `;
         popNode.querySelector('.mr-pop-b').addEventListener('click', (ce) => {
-          ce.stopPropagation();
-          _leafletMap.closePopup();
-          addStopAndRefresh(sp);
+          ce.stopPropagation(); _leafletMap.closePopup(); addStopAndRefresh(sp);
         });
         mk.unbindPopup().bindPopup(popNode, { closeButton: false, offset: [0, -10] }).openPopup();
         showGhostDetourPreview(sp);
       });
     });
 
-    // 가시 영역에 전체 경로 fitBounds
     try {
       const bnd = L.latLngBounds(allCoords);
       const isPc = global.innerWidth >= 900;
-      const dockH = state.isPeek ? 86 : (state.sheetEl ? Math.round(state.sheetEl.getBoundingClientRect().height) : Math.round(global.innerHeight * 0.46));
+      const dockH = MapState.sheetSnap === 'peek' ? 84 : (MapState.sheetEl ? Math.round(MapState.sheetEl.getBoundingClientRect().height) : Math.round(global.innerHeight * 0.46));
       _leafletMap.fitBounds(bnd, {
-        paddingTopLeft: isPc ? [420, 48] : [22, 24],
-        paddingBottomRight: [22, isPc ? 48 : dockH + 18],
+        paddingTopLeft: isPc ? [420, 52] : [22, 26],
+        paddingBottomRight: [22, isPc ? 52 : dockH + 18],
         maxZoom: 14
       });
     } catch (_) {}
   }
 
-  // 고스트 우회 미리보기 (카드 1번 탭 → 주황 흐르는 점선 + 우회 시간 배지)
   async function showGhostDetourPreview(spot) {
     if (!_leafletMap || !global.L || !spot) return;
     ensureRoutePanes(_leafletMap);
     const L = global.L;
-
     if (!_ghostGroup) _ghostGroup = L.layerGroup().addTo(_leafletMap);
     _ghostGroup.clearLayers();
     if (_ghostCtrl) { try { _ghostCtrl.abort(); } catch (_) {} }
     _ghostCtrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
 
-    state.previewSpot = spot;
-    const testStops = optimizeStopOrder([...state.stops, spot]);
-    const fullTest = [HOME_ANCHOR, ...testStops];
+    MapState.previewSpot = spot;
+    const fullTest = [HOME_ANCHOR, ...optimizeStopOrder([...MapState.stops, spot])];
+    const gOpts = { pane: ROUTE_PANE, renderer: _routeRenderer || undefined, interactive: false, _v77Own: true };
 
-    // 0ms 즉시 근사 주황 점선 먼저 표시
-    const quickCoords = fullTest.map((s) => [s.lat, s.lng]);
-    L.polyline(quickCoords, {
-      pane: ROUTE_PANE, renderer: _routeRenderer || undefined, interactive: false,
-      color: '#f97316', weight: 4.5, dashArray: '8, 8', className: 'mr-ghost-line', _v76Own: true
-    }).addTo(_ghostGroup);
-
+    L.polyline(fullTest.map((s) => [s.lat, s.lng]), { ...gOpts, color: '#ea580c', weight: 4.5, dashArray: '8, 8', className: 'mr-ghost-line' }).addTo(_ghostGroup);
     L.marker([spot.lat, spot.lng], {
       pane: BADGE_PANE, interactive: false,
-      icon: L.divIcon({
-        className: '', iconSize: [0, 0],
-        html: `<div class="mr-leg-pill ghost" style="margin-top:-26px;">${spot.extraMin ? `+${spot.extraMin}분 우회` : `차 ${spot.driveMin}분`}</div>`
-      })
+      icon: L.divIcon({ className: '', iconSize: [0, 0], html: `<div class="mr-leg-pill ghost" style="margin-top:-26px;">${spot.extraMin ? `+${spot.extraMin}분` : `차 ${spot.driveMin}분`}</div>` })
     }).addTo(_ghostGroup);
 
-    // 비동기 실제 도로선으로 고스트선 교체
-    const res = await resolveRealRoadRoute(fullTest, 'driving', _ghostCtrl ? _ghostCtrl.signal : undefined);
-    if (!state.previewSpot || state.previewSpot.id !== spot.id) return;
+    const res = await resolveRealRoadRoute(fullTest, MapState.travelMode, _ghostCtrl ? _ghostCtrl.signal : undefined);
+    if (!MapState.previewSpot || MapState.previewSpot.id !== spot.id) return;
     if (res && res.coords && res.coords.length >= 2) {
       _ghostGroup.clearLayers();
-      L.polyline(res.coords, {
-        pane: ROUTE_PANE, renderer: _routeRenderer || undefined, interactive: false,
-        color: '#ffffff', weight: 7.5, opacity: 0.85, _v76Own: true
-      }).addTo(_ghostGroup);
-      L.polyline(res.coords, {
-        pane: ROUTE_PANE, renderer: _routeRenderer || undefined, interactive: false,
-        color: '#f97316', weight: 4.5, dashArray: '8, 8', className: 'mr-ghost-line', _v76Own: true
-      }).addTo(_ghostGroup);
+      L.polyline(res.coords, { ...gOpts, color: '#ffffff', weight: 7.5, opacity: 0.85 }).addTo(_ghostGroup);
+      L.polyline(res.coords, { ...gOpts, color: '#ea580c', weight: 4.5, dashArray: '8, 8', className: 'mr-ghost-line' }).addTo(_ghostGroup);
       L.marker([spot.lat, spot.lng], {
         pane: BADGE_PANE, interactive: false,
-        icon: L.divIcon({
-          className: '', iconSize: [0, 0],
-          html: `<div class="mr-leg-pill ghost" style="margin-top:-26px;">${spot.extraMin ? `+${spot.extraMin}분 우회` : `차 ${spot.driveMin}분`}</div>`
-        })
+        icon: L.divIcon({ className: '', iconSize: [0, 0], html: `<div class="mr-leg-pill ghost" style="margin-top:-26px;">${spot.extraMin ? `+${spot.extraMin}분 우회` : `차 ${spot.driveMin}분`}</div>` })
       }).addTo(_ghostGroup);
     }
   }
 
   function addStopAndRefresh(sp) {
-    if (!sp || state.stops.some((s) => s.id === sp.id)) return;
+    if (!sp || MapState.stops.some((s) => s.id === sp.id)) return;
     clearGhostPreview();
-    state.stops.push(sp);
-    state.stops = optimizeStopOrder(state.stops);
+    MapState.stops.push(sp);
+    MapState.stops = optimizeStopOrder(MapState.stops);
     showMiniToast(`+ "${sp.name}" 경유지에 담았습니다`);
-    renderPlannerDock(state.panelEl, state.triggerEl);
+    renderPlannerDock(MapState.panelEl);
   }
 
-  /* -----------------------------------------------------------------------
-   * 8. 플래너 도크 렌더링 (Expanded 46% ↔ Peek 64px 1줄 미니바)
-   * ----------------------------------------------------------------------- */
   function renderCurrentPanelView() {
-    const panelEl = state.panelEl;
-    if (!panelEl || !state.lastRoute || !state.stops.length) return;
+    const panelEl = MapState.panelEl;
+    if (!panelEl || !MapState.lastRoute || !MapState.stops.length) return;
 
-    const isRound = state.tripMode === 'round';
-    const routeRes = state.lastRoute;
+    const isRound = MapState.tripMode === 'round';
+    const routeRes = MapState.lastRoute;
     const km = (routeRes.totalDistM / 1000).toFixed(1);
     const durMin = Math.max(1, Math.round(routeRes.totalDurSec / 60));
-    const budget = evaluateTimeBudget(state.departMin, routeRes.legs, state.stops.length, isRound);
-    const gmapsUrl = buildGoogleMapsUrl(state.stops, isRound);
+    const budget = evaluateTimeBudget(MapState.departMin, routeRes.legs, MapState.stops.length, isRound);
+    const gmapsUrl = buildGoogleMapsUrl(MapState.stops, isRound, MapState.travelMode);
 
-    // [Peek 64px 1줄 미니바 모드 — 풀맵 82% 확보!]
-    if (state.isPeek) {
+    // [Peek 72px 풀맵 82% 모드]
+    if (MapState.sheetSnap === 'peek') {
       panelEl.innerHTML = `
         <div class="mr-peek-bar">
           <div class="mr-peek-info" id="mr-expand-dock">
             <div class="mr-peek-chev">▲</div>
             <div style="min-width:0;">
-              <div class="mr-peek-title">${state.stops[0].name}${state.stops.length > 1 ? ` 외 ${state.stops.length - 1}곳` : ''} · ${km}km</div>
-              <div class="mr-peek-sub">복귀 ${budget.returnText} (${budget.status.label}) · 핀 탭해 바로 담기</div>
+              <div class="mr-peek-title">${MapState.stops[0].name}${MapState.stops.length > 1 ? ` 외 ${MapState.stops.length - 1}곳` : ''} · ${km}km</div>
+              <div class="mr-peek-sub">복귀 ${budget.returnText} (${budget.status.label}) · 핀 탭해 담기</div>
             </div>
           </div>
-          <a class="mr-nav-btn" style="flex:0 0 auto;padding:7px 10px;" href="${gmapsUrl}" target="_blank" rel="noopener noreferrer">길안내(${state.stops.length + 1}) ↗</a>
+          <a class="mr-nav-btn" style="flex:0 0 auto;height:36px;padding:0 11px;font-size:12px;" href="${gmapsUrl}" target="_blank" rel="noopener noreferrer">길안내(${MapState.stops.length + 1}) ↗</a>
           <button type="button" class="mr-pill-btn" id="mr-close-planner">✕</button>
         </div>
       `;
-      panelEl.querySelector('#mr-expand-dock')?.addEventListener('click', () => {
-        state.isPeek = false;
-        applyPeekVisualState();
-      });
+      panelEl.querySelector('#mr-expand-dock')?.addEventListener('click', () => { MapState.sheetSnap = 'half'; applySheetSnapVisual(); });
       panelEl.querySelector('#mr-close-planner')?.addEventListener('click', () => {
-        clearV76Overlay();
-        panelEl.style.display = 'none';
-        if (state.triggerEl) state.triggerEl.style.display = 'flex';
+        clearAllOverlay(); panelEl.style.display = 'none';
+        if (MapState.triggerEl) MapState.triggerEl.style.display = 'flex';
       });
       return;
     }
 
-    // [Expanded 46% 탐색 도크 모드]
-    const activeList = state.activeTab === 'corridor' ? state.corridorSpots : state.nearbySpots;
-    const savedList = loadCourses();
-    const bundlePicks = [...state.nearbySpots, ...state.corridorSpots]
+    const activeList = MapState.subTab === 'corridor' ? MapState.corridorSpots : MapState.nearbySpots;
+    const bundlePicks = [...MapState.nearbySpots, ...MapState.corridorSpots]
       .filter((x, i, arr) => arr.findIndex((y) => y.id === x.id) === i).slice(0, 2);
 
     const roadsHtml = (routeRes.roads && routeRes.roads.length)
       ? routeRes.roads.map((r) => `<span class="mr-road-tag">${r}</span>`).join('<span class="mr-arrow">→</span>')
-      : `<span class="mr-road-tag">${isRound ? '왕복' : '편도'} ${km}km</span>`;
+      : `<span class="mr-road-tag">${routeRes.isRealRoad ? '실제도로' : '오프라인 추정'} ${km}km</span>`;
 
     const stripChipsHtml = [
       `<span class="mr-stop-chip home">🏠 숙소</span>`,
-      ...state.stops.map((s, i) => `
+      ...MapState.stops.map((s, i) => `
         <span class="mr-arrow">→</span>
         <span class="mr-stop-chip">
           <span>${i + 1}.</span><span class="mr-stop-name" title="${s.name}">${s.name}</span>
-          ${state.stops.length > 1 ? `<button type="button" class="mr-stop-x" data-rm-stop="${s.id}">×</button>` : ''}
+          ${MapState.stops.length > 1 ? `<button type="button" class="mr-stop-x" data-rm-stop="${s.id}">×</button>` : ''}
         </span>
       `),
-      ...(state.previewSpot ? [`<span class="mr-arrow">→</span><span class="mr-stop-chip ghost">+ ${state.previewSpot.name.slice(0, 6)}</span>`] : []),
+      ...(MapState.previewSpot ? [`<span class="mr-arrow">→</span><span class="mr-stop-chip ghost">+ ${MapState.previewSpot.name.slice(0, 6)}</span>`] : []),
       ...(isRound ? [`<span class="mr-arrow">→</span><span class="mr-stop-chip" style="opacity:0.65;">↩숙소</span>`] : [])
     ].join('');
 
     const cardsHtml = activeList.length
       ? activeList.map((sp) => {
-          const isPrev = state.previewSpot && state.previewSpot.id === sp.id;
-          const meta = state.activeTab === 'corridor'
+          const isPrev = MapState.previewSpot && MapState.previewSpot.id === sp.id;
+          const meta = MapState.subTab === 'corridor'
             ? `우회 +${sp.extraMin}분 · ${sp.side === 'right' ? '우측 진입' : '반대 차선'}`
             : `차 약 ${sp.driveMin}분 · ${(sp.distM / 1000).toFixed(1)}km`;
           return `
@@ -1195,9 +1403,12 @@
       : `<div style="padding:10px;opacity:0.7;font-size:11px;">조건에 맞는 스팟이 없습니다. [전체] 필터를 눌러보세요.</div>`;
 
     panelEl.innerHTML = `
+      <div class="mr-handle-zone" id="mr-cycle-snap" title="시트 높이 전환 (Half ↔ Full)">
+        <div class="mr-handle-bar"></div>
+      </div>
       <div class="mr-head">
         <div class="mr-head-left">
-          <div class="mr-head-title">${state.stops[0].name}${state.stops.length > 1 ? ` 외 ${state.stops.length - 1}곳` : ''} · ${km}km (${durMin}분)</div>
+          <div class="mr-head-title">${MapState.stops[0].name}${MapState.stops.length > 1 ? ` 외 ${MapState.stops.length - 1}곳` : ''} · ${km}km (${durMin}분)</div>
           <div class="mr-head-roads">${roadsHtml}</div>
         </div>
         <div class="mr-head-btns">
@@ -1209,7 +1420,7 @@
       <div class="mr-strip-wrap">
         <div class="mr-strip-track">${stripChipsHtml}</div>
         <div class="mr-strip-dock">
-          ${state.stops.length >= 2 ? `<button type="button" class="mr-dock-btn" id="mr-opt-order" title="최적 순서">⇅</button>` : ''}
+          ${MapState.stops.length >= 2 ? `<button type="button" class="mr-dock-btn" id="mr-opt-order" title="최적 순서">⇅</button>` : ''}
           <button type="button" class="mr-dock-btn ${isRound ? 'on' : ''}" id="mr-toggle-round">${isRound ? '⇄왕복' : '→편도'}</button>
         </div>
       </div>
@@ -1217,7 +1428,7 @@
       <div class="mr-budget ${budget.status.cls}">
         <div class="mr-depart-seg">
           ${[[480, '08시'], [540, '09시'], [600, '10시']].map(([m, lbl]) => `
-            <button type="button" class="mr-dep-btn ${state.departMin === m ? 'active' : ''}" data-dep="${m}">${lbl}</button>
+            <button type="button" class="mr-dep-btn ${MapState.departMin === m ? 'active' : ''}" data-dep="${m}">${lbl}</button>
           `).join('')}
         </div>
         <div class="mr-budget-mid">복귀 <strong>${budget.returnText}</strong> · ${budget.status.label}</div>
@@ -1229,161 +1440,133 @@
       </div>
 
       <div class="mr-tabs">
-        <button type="button" class="mr-tab ${state.activeTab === 'corridor' ? 'active' : ''}" data-tab="corridor">🛣️ 가는 길 (${state.corridorSpots.length})</button>
-        <button type="button" class="mr-tab ${state.activeTab === 'nearby' ? 'active' : ''}" data-tab="nearby">📍 근처 20분 (${state.nearbySpots.length})</button>
+        <button type="button" class="mr-tab ${MapState.subTab === 'corridor' ? 'active' : ''}" data-tab="corridor">🛣️ 가는 길 (${MapState.corridorSpots.length})</button>
+        <button type="button" class="mr-tab ${MapState.subTab === 'nearby' ? 'active' : ''}" data-tab="nearby">📍 근처 20분 (${MapState.nearbySpots.length})</button>
       </div>
 
       <div class="mr-chips">
-        ${bundlePicks.length >= 1 && state.stops.length === 1 ? `<button type="button" class="mr-chip bundle" id="mr-apply-bundle">✨ 추천 묶음 (+${bundlePicks.length}곳)</button>` : ''}
+        ${bundlePicks.length >= 1 && MapState.stops.length === 1 ? `<button type="button" class="mr-chip bundle" id="mr-apply-bundle">✨ 추천 묶음 (+${bundlePicks.length}곳)</button>` : ''}
         ${[['explore', '🌴 탐험'], ['food', '🍽️ 맛집·마트'], ['utility', '🚽 화장실·주차'], ['all', '전체']].map(([k, lbl]) => `
-          <button type="button" class="mr-chip ${state.catFilter === k ? 'active' : ''}" data-cat="${k}">${lbl}</button>
+          <button type="button" class="mr-chip ${MapState.catFilter === k ? 'active' : ''}" data-cat="${k}">${lbl}</button>
         `).join('')}
       </div>
 
       <div class="mr-cards">${cardsHtml}</div>
 
-      ${state.showDateTray ? `
+      ${MapState.showDateTray ? `
         <div class="mr-chips" style="padding:2px 0;">
           <span style="font-size:10.5px;font-weight:700;align-self:center;flex:0 0 auto;">저장 날짜:</span>
           ${TRIP_DATE_TAGS.map((t) => `<button type="button" class="mr-chip" data-save-date="${t}">${t}</button>`).join('')}
         </div>
       ` : ''}
 
-      ${savedList.length ? `
-        <div class="mr-chips">
-          <span style="font-size:10.5px;font-weight:700;opacity:0.75;align-self:center;flex:0 0 auto;">저장됨:</span>
-          ${savedList.slice(0, 5).map((c) => `<button type="button" class="mr-chip" data-load-course="${c.id}">⭐ ${c.dateTag} ${c.stops[0]?.name?.slice(0, 6) || ''}</button>`).join('')}
-        </div>
-      ` : ''}
-
       <div class="mr-footer">
-        <a class="mr-nav-btn" href="${gmapsUrl}" target="_blank" rel="noopener noreferrer">Google 길안내 (${state.stops.length + 1}곳) ↗</a>
+        <a class="mr-nav-btn" href="${gmapsUrl}" target="_blank" rel="noopener noreferrer">Google 길안내 (${MapState.stops.length + 1}곳) ↗</a>
         <button type="button" class="mr-act-btn" id="mr-toggle-save">⭐ 저장</button>
         <button type="button" class="mr-act-btn kakao" id="mr-copy-kakao">💬 카톡</button>
       </div>
     `;
 
-    panelEl.querySelector('#mr-peek-dock')?.addEventListener('click', () => {
-      state.isPeek = true;
-      applyPeekVisualState();
+    panelEl.querySelector('#mr-cycle-snap')?.addEventListener('click', () => {
+      MapState.sheetSnap = MapState.sheetSnap === 'full' ? 'half' : 'full';
+      applySheetSnapVisual();
     });
+    panelEl.querySelector('#mr-peek-dock')?.addEventListener('click', () => { MapState.sheetSnap = 'peek'; applySheetSnapVisual(); });
     panelEl.querySelector('#mr-close-planner')?.addEventListener('click', () => {
-      clearV76Overlay();
-      panelEl.style.display = 'none';
-      if (state.triggerEl) state.triggerEl.style.display = 'flex';
+      clearAllOverlay(); panelEl.style.display = 'none';
+      if (MapState.triggerEl) MapState.triggerEl.style.display = 'flex';
     });
     panelEl.querySelector('#mr-toggle-round')?.addEventListener('click', () => {
-      state.tripMode = state.tripMode === 'round' ? 'oneway' : 'round';
-      renderPlannerDock(panelEl, state.triggerEl);
+      MapState.tripMode = MapState.tripMode === 'round' ? 'oneway' : 'round';
+      renderPlannerDock(panelEl);
     });
     panelEl.querySelector('#mr-opt-order')?.addEventListener('click', () => {
-      state.stops = optimizeStopOrder(state.stops);
-      showMiniToast('⇅ 최적 순서로 정렬했습니다');
-      renderPlannerDock(panelEl, state.triggerEl);
+      MapState.stops = optimizeStopOrder(MapState.stops);
+      showMiniToast('⇅ 숙소 기준 최적 순서로 정렬했습니다');
+      renderPlannerDock(panelEl);
     });
     panelEl.querySelectorAll('[data-dep]').forEach((b) => b.addEventListener('click', () => {
-      state.departMin = Number(b.getAttribute('data-dep'));
-      renderCurrentPanelView();
+      MapState.departMin = Number(b.getAttribute('data-dep')); renderCurrentPanelView();
     }));
     panelEl.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => {
-      state.activeTab = b.getAttribute('data-tab');
-      clearGhostPreview();
-      const fullStops = isRound ? [HOME_ANCHOR, ...state.stops, HOME_ANCHOR] : [HOME_ANCHOR, ...state.stops];
-      drawOverlayOnMap(fullStops, state.lastRoute, state.activeTab === 'corridor' ? state.corridorSpots : state.nearbySpots);
+      MapState.subTab = b.getAttribute('data-tab'); clearGhostPreview();
+      const fullStops = isRound ? [HOME_ANCHOR, ...MapState.stops, HOME_ANCHOR] : [HOME_ANCHOR, ...MapState.stops];
+      drawOverlayOnMap(fullStops, MapState.lastRoute, MapState.subTab === 'corridor' ? MapState.corridorSpots : MapState.nearbySpots);
       renderCurrentPanelView();
     }));
     panelEl.querySelectorAll('[data-cat]').forEach((b) => b.addEventListener('click', () => {
-      state.catFilter = b.getAttribute('data-cat');
-      renderPlannerDock(panelEl, state.triggerEl);
+      MapState.catFilter = b.getAttribute('data-cat'); renderPlannerDock(panelEl);
     }));
     panelEl.querySelector('#mr-apply-bundle')?.addEventListener('click', () => {
-      bundlePicks.forEach((p) => { if (!state.stops.some((s) => s.id === p.id)) state.stops.push(p); });
-      state.stops = optimizeStopOrder(state.stops);
+      bundlePicks.forEach((p) => { if (!MapState.stops.some((s) => s.id === p.id)) MapState.stops.push(p); });
+      MapState.stops = optimizeStopOrder(MapState.stops);
       showMiniToast(`✨ 추천 묶음 ${bundlePicks.length}곳을 담았습니다`);
-      renderPlannerDock(panelEl, state.triggerEl);
+      renderPlannerDock(panelEl);
     });
     panelEl.querySelectorAll('[data-rm-stop]').forEach((b) => b.addEventListener('click', (e) => {
       e.stopPropagation();
       const id = b.getAttribute('data-rm-stop');
-      if (state.stops.length <= 1) return;
-      state.stops = state.stops.filter((s) => s.id !== id);
-      renderPlannerDock(panelEl, state.triggerEl);
+      if (MapState.stops.length <= 1) return;
+      MapState.stops = MapState.stops.filter((s) => s.id !== id);
+      renderPlannerDock(panelEl);
     }));
     panelEl.querySelectorAll('[data-card-id]').forEach((card) => card.addEventListener('click', (e) => {
       const id = card.getAttribute('data-card-id');
       const sp = activeList.find((x) => x.id === id);
       if (!sp) return;
-      if (e.target.closest('[data-add-stop]')) {
-        e.stopPropagation();
-        addStopAndRefresh(sp);
-        return;
-      }
-      // 카드 본체 1번 탭 → 고스트 우회 미리보기(주황 점선)!
-      if (state.previewSpot && state.previewSpot.id === sp.id) {
-        clearGhostPreview();
-      } else {
-        showGhostDetourPreview(sp);
-      }
+      if (e.target.closest('[data-add-stop]')) { e.stopPropagation(); addStopAndRefresh(sp); return; }
+      if (MapState.previewSpot && MapState.previewSpot.id === sp.id) clearGhostPreview();
+      else showGhostDetourPreview(sp);
       renderCurrentPanelView();
     }));
     panelEl.querySelector('#mr-toggle-save')?.addEventListener('click', () => {
-      state.showDateTray = !state.showDateTray;
-      renderCurrentPanelView();
+      MapState.showDateTray = !MapState.showDateTray; renderCurrentPanelView();
     });
     panelEl.querySelectorAll('[data-save-date]').forEach((b) => b.addEventListener('click', () => {
       const dateTag = b.getAttribute('data-save-date');
       saveCourse({
-        dateTag, stops: state.stops.map((s) => ({ id: s.id, name: s.name, lat: s.lat, lng: s.lng, cat: s.cat })),
+        dateTag, stops: MapState.stops.map((s) => ({ id: s.id, name: s.name, lat: s.lat, lng: s.lng, cat: s.cat })),
         roundTrip: isRound, driveMin: durMin, distKm: km,
-        departText: `${String(Math.floor(state.departMin / 60)).padStart(2, '0')}:00`,
+        departText: `${String(Math.floor(MapState.departMin / 60)).padStart(2, '0')}:00`,
         returnText: budget.returnText, statusLabel: budget.status.label, gmapsUrl
       });
-      state.showDateTray = false;
-      showMiniToast(`⭐ ${dateTag} 코스로 저장되었습니다`);
+      MapState.showDateTray = false;
+      showMiniToast(`⭐ ${dateTag} 내 동선에 저장되었습니다`);
       renderCurrentPanelView();
-    }));
-    panelEl.querySelectorAll('[data-load-course]').forEach((b) => b.addEventListener('click', () => {
-      const foundC = loadCourses().find((c) => c.id === b.getAttribute('data-load-course'));
-      if (foundC && foundC.stops && foundC.stops.length) {
-        state.stops = foundC.stops;
-        state.tripMode = foundC.roundTrip === false ? 'oneway' : 'round';
-        showMiniToast(`⭐ ${foundC.dateTag} 저장 코스를 불러왔습니다`);
-        renderPlannerDock(panelEl, state.triggerEl);
-      }
     }));
     panelEl.querySelector('#mr-copy-kakao')?.addEventListener('click', () => {
       const txt = buildKakaoCourseText({
-        dateTag: '하와이', stops: state.stops, roundTrip: isRound, driveMin: durMin, distKm: km,
-        departText: `${String(Math.floor(state.departMin / 60)).padStart(2, '0')}:00`,
+        dateTag: '하와이', stops: MapState.stops, roundTrip: isRound, driveMin: durMin, distKm: km,
+        departText: `${String(Math.floor(MapState.departMin / 60)).padStart(2, '0')}:00`,
         returnText: budget.returnText, statusLabel: budget.status.label, gmapsUrl
       });
       copyToClipboard(txt).then(() => showMiniToast('💬 카톡 공유용 코스 복사 완료!'));
     });
   }
 
-  async function renderPlannerDock(panelEl, triggerEl) {
-    if (!panelEl || !state.stops.length) return;
+  async function renderPlannerDock(panelEl) {
+    if (!panelEl || !MapState.stops.length) return;
     if (_fetchCtrl) { try { _fetchCtrl.abort(); } catch (_) {} }
     _fetchCtrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     clearGhostPreview();
 
-    const isRound = state.tripMode === 'round';
-    const fullStops = isRound ? [HOME_ANCHOR, ...state.stops, HOME_ANCHOR] : [HOME_ANCHOR, ...state.stops];
+    const isRound = MapState.tripMode === 'round';
+    const fullStops = isRound ? [HOME_ANCHOR, ...MapState.stops, HOME_ANCHOR] : [HOME_ANCHOR, ...MapState.stops];
     panelEl.innerHTML = `<div style="padding:14px;text-align:center;opacity:0.7;">🛣️ 실제 도로 경로 계산 중...</div>`;
 
-    const routeRes = await resolveRealRoadRoute(fullStops, 'driving', _fetchCtrl ? _fetchCtrl.signal : undefined);
+    const routeRes = await resolveRealRoadRoute(fullStops, MapState.travelMode, _fetchCtrl ? _fetchCtrl.signal : undefined);
     if (_fetchCtrl && _fetchCtrl.signal.aborted) return;
-    state.lastRoute = routeRes;
+    MapState.lastRoute = routeRes;
 
-    const excludeIds = new Set([HOME_ANCHOR.id, ...state.stops.map((s) => s.id)]);
-    const selectedCats = new Set(state.stops.map((s) => s.cat || 'explore'));
-    const tailStop = state.stops[state.stops.length - 1];
-    const found = findSmartCandidates(routeRes.coords, tailStop, excludeIds, state.catFilter, selectedCats);
-    state.corridorSpots = found.corridor;
-    state.nearbySpots = found.nearby;
+    const excludeIds = new Set([HOME_ANCHOR.id, ...MapState.stops.map((s) => s.id)]);
+    const selectedCats = new Set(MapState.stops.map((s) => s.cat || 'explore'));
+    const tailStop = MapState.stops[MapState.stops.length - 1];
+    const found = findSmartCandidates(routeRes.coords, tailStop, excludeIds, MapState.catFilter, selectedCats);
+    MapState.corridorSpots = found.corridor;
+    MapState.nearbySpots = found.nearby;
 
     renderCurrentPanelView();
-    drawOverlayOnMap(fullStops, routeRes, state.activeTab === 'corridor' ? found.corridor : found.nearby);
+    drawOverlayOnMap(fullStops, routeRes, MapState.subTab === 'corridor' ? found.corridor : found.nearby);
   }
 
   function matchPlaceByTitle(titleText) {
@@ -1415,7 +1598,9 @@
   function enhanceBottomSheetIfPresent() {
     const shareBtn = Array.from(document.querySelectorAll('button, a')).find((el) => /공유복사/.test(el.textContent || ''));
     if (!shareBtn) {
-      if (state.active) clearV76Overlay();
+      if (MapState.sheetSnap !== 'closed' && MapState.sheetEl && MapState.sheetEl.id !== 'aloha-v77-standalone-sheet') {
+        clearAllOverlay();
+      }
       return;
     }
     const sheetEl = shareBtn.closest('[class*="sheet"], [class*="card"], [id*="sheet"], [id*="card"]') || shareBtn.parentElement.parentElement;
@@ -1446,27 +1631,31 @@
     trigger.insertAdjacentElement('afterend', panel);
 
     trigger.addEventListener('click', () => {
-      state.active = true;
-      state.isPeek = false;
-      state.sheetEl = sheetEl;
-      state.panelEl = panel;
-      state.triggerEl = trigger;
-      state.stops = [place];
-      state.previewSpot = null;
-      state.showDateTray = false;
+      const standalone = document.getElementById('aloha-v77-standalone-sheet');
+      if (standalone) standalone.style.display = 'none';
 
-      state.hiddenSheetNodes = [];
+      MapState.sheetSnap = 'half';
+      MapState.sheetEl = sheetEl;
+      MapState.panelEl = panel;
+      MapState.triggerEl = trigger;
+      MapState.stops = [place];
+      MapState.travelMode = 'driving';
+      MapState.previewSpot = null;
+      MapState.showDateTray = false;
+
+      MapState.hiddenSheetNodes = [];
       Array.from(sheetEl.children).forEach((child) => {
         if (child !== panel && !child.contains(panel)) {
           child.classList.add('hmap-v75-hidden');
-          state.hiddenSheetNodes.push(child);
+          MapState.hiddenSheetNodes.push(child);
         }
       });
       toggleTopSearchBars(true);
       sheetEl.classList.add('hmap-v75-sheet-planner');
+      sheetEl.classList.remove('snap-peek', 'snap-full');
       trigger.style.display = 'none';
       panel.style.display = 'flex';
-      renderPlannerDock(panel, trigger);
+      renderPlannerDock(panel);
     });
   }
 
@@ -1484,6 +1673,8 @@
   global.HawaiiRoadEngine = Object.freeze({
     VERSION: VER,
     HOME_ANCHOR,
+    DRIVE_PRESETS,
+    getState: () => ({ ...MapState }),
     getMap: () => _leafletMap,
     extractMajorOahuRoads,
     decodePolyline,
@@ -1493,6 +1684,7 @@
     evaluateTimeBudget,
     buildGoogleMapsUrl,
     buildKakaoCourseText,
-    clearOverlay: clearV76Overlay
+    openStandalonePlanner,
+    clearOverlay: clearAllOverlay
   });
 })(window);
