@@ -1,4 +1,4 @@
-/* FILE: map-core.js | VER: v54 */
+/* FILE: map-core.js | VER: v55 */
 (function () {
   'use strict';
 
@@ -56,6 +56,7 @@
   let tileErrorTimes = [];
   let forceOsmFallback = false;
   let offlineUnderlayVisible = false;
+  let mapHistPushed = false;
 
   const ui = {
     filter: 'default',
@@ -922,19 +923,59 @@
 
   const DRAG_HANDLE_HTML = '<div class="hmap-drag-zone" aria-label="아래로 내려서 닫기"><div class="hmap-drag-bar"></div></div>';
 
-  function closeCard() {
+  
+  function pushMapHistory() {
+    if (!mapHistPushed) {
+      try { history.pushState({ alohaModal: 'map-popup' }, ''); mapHistPushed = true; } catch (e) {}
+    }
+  }
+
+  function popMapHistory(fromPop) {
+    if (!fromPop && mapHistPushed) {
+      mapHistPushed = false;
+      try { history.back(); } catch (e) {}
+    } else {
+      mapHistPushed = false;
+    }
+  }
+
+  function hasOpenPopup() {
+    return !!(ui.layerMenuOpen || ui.sheetMode !== 'closed');
+  }
+
+  function closePopup(fromPop) {
+    if (ui.layerMenuOpen) {
+      toggleLayerPop(false, fromPop);
+      return true;
+    }
+    if (ui.sheetMode !== 'closed') {
+      closeCard(fromPop);
+      return true;
+    }
+    return false;
+  }
+
+  function closeCard(fromPop) {
+    const wasOpen = ui.sheetMode !== 'closed';
     ui.sheetMode = 'closed';
     ui.selectedId = null;
     const card = rootEl && rootEl.querySelector('#hmap-card');
-    if (card) card.style.display = 'none';
+    if (card) {
+      card.style.display = 'none';
+      card.style.transform = '';
+      card.style.transition = '';
+    }
     syncBottomDockVisibility();
     renderMarkers();
+    if (wasOpen && !ui.layerMenuOpen) popMapHistory(!!fromPop);
   }
 
   function openPreviewCard(rec) {
+    const wasClosed = ui.sheetMode === 'closed';
     ui.selectedId = rec.id;
     ui.sheetMode = 'preview';
-    toggleLayerPop(false);
+    toggleLayerPop(false, true);
+    if (wasClosed) pushMapHistory();
     hideSearchDropdown();
     renderMarkers();
 
@@ -988,7 +1029,7 @@
     card.style.display = 'block';
     syncBottomDockVisibility();
 
-    card.querySelector('#hmap-card-close').addEventListener('click', closeCard);
+    card.querySelector('#hmap-card-close').addEventListener('click', () => closeCard(false));
     const stepPreview = (delta) => {
       const list = getFilteredSortedList();
       if (list.length < 2) return;
@@ -1035,7 +1076,9 @@
   }
 
   function openDriveSummaryCard(rt) {
+    const wasClosed = ui.sheetMode === 'closed';
     ui.sheetMode = 'drive';
+    if (wasClosed) pushMapHistory();
     const card = rootEl && rootEl.querySelector('#hmap-card');
     if (!card) return;
     const stopRecs = rt.stops.map((id) => allRecords.find((r) => r.id === id)).filter(Boolean);
@@ -1064,7 +1107,7 @@
 
     card.style.display = 'block';
     syncBottomDockVisibility();
-    card.querySelector('#hmap-card-close').addEventListener('click', closeCard);
+    card.querySelector('#hmap-card-close').addEventListener('click', () => closeCard(false));
     bindCardSwipeDown(card, null);
     card.querySelectorAll('[data-cid]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1079,7 +1122,9 @@
 
   function openDayListCard(dateStr) {
     const stops = getDayScheduleStops(dateStr);
+    const wasClosed = ui.sheetMode === 'closed';
     ui.sheetMode = 'list';
+    if (wasClosed) pushMapHistory();
     const card = rootEl && rootEl.querySelector('#hmap-card');
     if (!card) return;
     card.innerHTML =
@@ -1099,7 +1144,7 @@
       '</div>';
     card.style.display = 'block';
     syncBottomDockVisibility();
-    card.querySelector('#hmap-card-close').addEventListener('click', closeCard);
+    card.querySelector('#hmap-card-close').addEventListener('click', () => closeCard(false));
     bindCardSwipeDown(card, null);
     card.querySelectorAll('[data-cid]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1113,7 +1158,9 @@
   }
 
   function openPlaceListCard(title, items) {
+    const wasClosed = ui.sheetMode === 'closed';
     ui.sheetMode = 'list';
+    if (wasClosed) pushMapHistory();
     const card = rootEl && rootEl.querySelector('#hmap-card');
     if (!card) return;
     const origin = getRefOrigin();
@@ -1143,7 +1190,7 @@
 
     card.style.display = 'block';
     syncBottomDockVisibility();
-    card.querySelector('#hmap-card-close').addEventListener('click', closeCard);
+    card.querySelector('#hmap-card-close').addEventListener('click', () => closeCard(false));
     bindCardSwipeDown(card, null);
     card.querySelectorAll('[data-cid]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1170,7 +1217,9 @@
       return a.dist - b.dist;
     });
 
+    const wasClosed = ui.sheetMode === 'closed';
     ui.sheetMode = 'emergency';
+    if (wasClosed) pushMapHistory();
     ui.emergencyType = type;
     ui.emergencyList = candidates.slice(0, 3);
     ui.emergencyIdx = 0;
@@ -1214,7 +1263,7 @@
 
     card.style.display = 'block';
     syncBottomDockVisibility();
-    card.querySelector('#hmap-card-close').addEventListener('click', closeCard);
+    card.querySelector('#hmap-card-close').addEventListener('click', () => closeCard(false));
     bindCardSwipeDown(card, null);
     card.querySelectorAll('[data-eidx]').forEach((b) => {
       b.addEventListener('click', () => {
@@ -1272,11 +1321,17 @@
     if (drop) drop.style.display = 'none';
   }
 
-  function toggleLayerPop(forceState) {
+  function toggleLayerPop(forceState, silentPop) {
     const pop = rootEl && rootEl.querySelector('#hmap-layer-pop');
     if (!pop) return;
+    const prev = ui.layerMenuOpen;
     ui.layerMenuOpen = typeof forceState === 'boolean' ? forceState : !ui.layerMenuOpen;
-    if (!ui.layerMenuOpen) { pop.style.display = 'none'; return; }
+    if (!ui.layerMenuOpen) {
+      pop.style.display = 'none';
+      if (prev && ui.sheetMode === 'closed') popMapHistory(!!silentPop);
+      return;
+    }
+    if (!prev && ui.sheetMode === 'closed') pushMapHistory();
 
     const theme = host.getTheme();
     const hasKey = !!getCartoKey();
@@ -1599,7 +1654,7 @@
 
   function unmount() {
     mounted = false;
-    toggleLayerPop(false);
+    toggleLayerPop(false, true);
     hideSearchDropdown();
     if (map && map.stop) map.stop();
   }
@@ -1643,7 +1698,9 @@
     mount,
     unmount,
     focusItem,
+    hasOpenPopup,
+    closePopup,
     destroy
   });
 })();
-/* EOF: map-core.js | VER: v54 */
+/* EOF: map-core.js | VER: v55 */
