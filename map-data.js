@@ -3059,3 +3059,12 @@
   };
   Object.keys(newAliases).forEach((a) => { M.aliases[a] = newAliases[a]; });
 })();
+
+/* === v72 Google Maps 검증 경로 메타 & 엄마+아이 도보 핀 보정 (하위 호환 확장) === */
+(function () {
+  if (typeof window === 'undefined') return;
+  window.HAWAII_MAP_V72_PIN_FIX = Object.freeze({
+    kuhio_beach_wall: { name: '쿠히오 방파제 동쪽 (Waikiki Wall)', lat: 21.271388, lng: -157.823012, note: '숙소 출발 시 기본 핀 대비 480m 단축' },
+    kapiolani_bandstand: { name: '카피올라니 공원 밴드스탠드', lat: 21.268644, lng: -157.820896, note: '유아 피크닉 실이용 입구' }
+  });
+})();
