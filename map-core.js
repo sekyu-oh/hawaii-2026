@@ -1,4 +1,4 @@
-/* FILE: map-core.js | VER: v55 */
+/* FILE: map-core.js | VER: v56 */
 (function () {
   'use strict';
 
@@ -416,10 +416,8 @@
           '<div class="hmap-dock-row">' +
             '<button type="button" id="hmap-bounds-btn" class="hmap-list-pill">🗺️ 이 지역만</button>' +
             '<button type="button" id="hmap-list-btn" class="hmap-list-pill">📋 목록 보기</button>' +
-          '</div>' +
-          '<div id="hmap-emerg-bar" class="hmap-emerg-bar">' +
-            '<button type="button" id="hmap-emerg-wc" class="hmap-emerg-btn wc">🚻 화장실 최단</button>' +
-            '<button type="button" id="hmap-emerg-rain" class="hmap-emerg-btn rain">☔ 비·더위 피신</button>' +
+            '<button type="button" id="hmap-emerg-wc" class="hmap-quick-ico wc" aria-label="가까운 화장실 TOP 3" title="가까운 화장실 TOP 3">🚻</button>' +
+            '<button type="button" id="hmap-emerg-rain" class="hmap-quick-ico rain" aria-label="가까운 실내 피신 TOP 3" title="가까운 실내·피신처 TOP 3">☔</button>' +
           '</div>' +
         '</div>' +
         '<div id="hmap-card" class="hmap-card" style="display:none;"></div>' +
@@ -1703,4 +1701,4 @@
     destroy
   });
 })();
-/* EOF: map-core.js | VER: v55 */
+/* EOF: map-core.js | VER: v56 */
