@@ -1,4 +1,4 @@
-/* FILE: map-core.js | VER: v53 */
+/* FILE: map-core.js | VER: v54 */
 (function () {
   'use strict';
 
@@ -154,6 +154,7 @@
     const origin = getRefOrigin();
     const b = (ui.boundsOnly && map) ? map.getBounds() : null;
     return allRecords.filter((r) => {
+      if (r.cat === 'anchor' && ui.filter !== 'default' && ui.filter !== 'parking' && ui.filter !== 'schedule') return false;
       if (!matchesFilter(r, ui.filter)) return false;
       if (b && r.cat !== 'anchor' && !b.contains([r.lat, r.lng])) return false;
       return true;
@@ -691,7 +692,10 @@
     el.innerHTML = QUICK_FILTERS.map((f) => {
       let badge = '';
       if (f.id !== 'drive' && f.id !== 'schedule') {
-        const cnt = allRecords.filter((r) => matchesFilter(r, f.id)).length;
+        const cnt = allRecords.filter((r) => {
+          if (r.cat === 'anchor' && f.id !== 'default' && f.id !== 'parking') return false;
+          return matchesFilter(r, f.id);
+        }).length;
         badge = ` <span class="hmap-cnt">${cnt}</span>`;
       }
       const act = ui.filter === f.id ? 'active' : '';
@@ -723,6 +727,15 @@
             else map.fitBounds(window.L.latLngBounds(pts), { padding: [65, 65] });
           }
           openDayListCard(ui.activeDayDate);
+        } else if (ui.filter === 'fav') {
+          const favs = getFilteredSortedList();
+          if (favs.length && map && window.L) {
+            const pts = favs.map((r) => [r.lat, r.lng]);
+            if (pts.length === 1) map.flyTo(pts[0], 15, { duration: 0.35 });
+            else map.fitBounds(window.L.latLngBounds(pts), { padding: [60, 60] });
+            showStatusPill(`⭐ 찜한 곳 ${favs.length}곳을 한 화면에 표시`);
+          }
+          if (ui.sheetMode === 'drive') closeCard();
         } else {
           if (ui.sheetMode === 'drive') closeCard();
         }
@@ -845,6 +858,70 @@
     dock.style.display = (ui.sheetMode === 'closed' && !offlineDegraded) ? 'flex' : 'none';
   }
 
+  
+  function bindCardSwipeDown(card, onHorizontalSwipe) {
+    if (!card) return;
+    card.style.transition = '';
+    card.style.transform = '';
+    let startX = 0, startY = 0, curDy = 0, axis = null, dragging = false;
+
+    card.ontouchstart = (e) => {
+      if (e.touches.length !== 1) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      curDy = 0;
+      axis = null;
+      dragging = false;
+    };
+    card.ontouchmove = (e) => {
+      if (!startY || e.touches.length !== 1) return;
+      const dx = e.touches[0].clientX - startX;
+      const dy = e.touches[0].clientY - startY;
+      if (!axis) {
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        axis = Math.abs(dy) >= Math.abs(dx) ? 'y' : 'x';
+      }
+      if (axis === 'y') {
+        const atTop = card.scrollTop <= 1;
+        const inHandle = !!(e.target && e.target.closest && e.target.closest('.hmap-drag-zone'));
+        if (dy > 0 && (atTop || inHandle)) {
+          dragging = true;
+          curDy = dy;
+          card.style.transition = 'none';
+          card.style.transform = `translateY(${Math.min(dy, 360)}px)`;
+          e.preventDefault();
+        }
+      }
+    };
+    card.ontouchend = (e) => {
+      if (dragging) {
+        dragging = false;
+        if (curDy > 72) {
+          card.style.transition = 'transform 0.2s ease-out';
+          card.style.transform = 'translateY(115%)';
+          setTimeout(() => {
+            card.style.transition = '';
+            card.style.transform = '';
+            closeCard();
+          }, 190);
+        } else {
+          card.style.transition = 'transform 0.2s cubic-bezier(0.22,1,0.36,1)';
+          card.style.transform = 'translateY(0)';
+          setTimeout(() => { card.style.transition = ''; }, 210);
+        }
+        startY = 0;
+        return;
+      }
+      if (axis === 'x' && typeof onHorizontalSwipe === 'function' && e.changedTouches.length) {
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 55) onHorizontalSwipe(dx < 0 ? 1 : -1);
+      }
+      startY = 0;
+    };
+  }
+
+  const DRAG_HANDLE_HTML = '<div class="hmap-drag-zone" aria-label="아래로 내려서 닫기"><div class="hmap-drag-bar"></div></div>';
+
   function closeCard() {
     ui.sheetMode = 'closed';
     ui.selectedId = null;
@@ -880,12 +957,17 @@
     else if (rec.parkingTier === 'paid') badges.push('<span class="hmap-b warn">🅿️ 유료주차</span>');
     if (rec.tags.includes('xmasOpen')) badges.push('<span class="hmap-b ok">🎄 12/25 정상</span>');
 
+    const hilton = mapData.places[mapData.anchors.conference];
+    const hiltonDistM = (rec.id !== mapData.anchors.conference && hilton) ? haversineM(hilton.lat, hilton.lng, rec.lat, rec.lng) : null;
+    const hiltonSub = (hiltonDistM !== null && hiltonDistM <= 4500) ? ` · 🎓 학회 ${formatDistAndTime(hiltonDistM)}` : '';
+
     card.innerHTML =
+      DRAG_HANDLE_HTML +
       '<div class="hmap-card-head">' +
         '<div class="hmap-card-title-wrap">' +
           `<div class="hmap-badges">${badges.join('')}</div>` +
           `<div class="hmap-card-title">${esc(rec.name)}</div>` +
-          `<div class="hmap-card-sub">${esc(origin.label)} 기준 ${esc(formatDistAndTime(distM))}${rec.area ? ' · ' + esc(rec.area) : ''}</div>` +
+          `<div class="hmap-card-sub">${esc(origin.label)} ${esc(formatDistAndTime(distM))}${esc(hiltonSub)}</div>` +
         '</div>' +
         '<div class="hmap-card-head-acts">' +
           '<button type="button" class="hmap-ico-btn" id="hmap-card-prev" aria-label="이전 장소">‹</button>' +
@@ -899,6 +981,7 @@
       '<div class="hmap-actions">' +
         navLinks.map((l) => `<a class="hmap-act-btn ${l.primary ? 'primary' : ''}" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join('') +
         (primaryInfo ? '<button type="button" class="hmap-act-btn" id="hmap-open-detail">상세 보기</button>' : '') +
+        '<button type="button" class="hmap-act-btn soft" id="hmap-copy-loc">📋 공유복사</button>' +
       '</div>' +
       '<div class="hmap-law-note">하와이 주법(HRS § 291C-137) 주행 중 조작 금지 · 정차 또는 동승자 이용</div>';
 
@@ -921,15 +1004,19 @@
     const nextBtn = card.querySelector('#hmap-card-next');
     if (prevBtn) prevBtn.addEventListener('click', () => stepPreview(-1));
     if (nextBtn) nextBtn.addEventListener('click', () => stepPreview(1));
-    let swX = 0, swY = 0;
-    card.ontouchstart = (e) => { if (e.touches.length === 1) { swX = e.touches[0].clientX; swY = e.touches[0].clientY; } };
-    card.ontouchend = (e) => {
-      if (!swX || !e.changedTouches.length) return;
-      const dx = e.changedTouches[0].clientX - swX;
-      const dy = e.changedTouches[0].clientY - swY;
-      swX = 0;
-      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) stepPreview(dx < 0 ? 1 : -1);
-    };
+    const copyLocBtn = card.querySelector('#hmap-copy-loc');
+    if (copyLocBtn) {
+      copyLocBtn.addEventListener('click', () => {
+        const gUrl = `https://www.google.com/maps/search/?api=1&query=${rec.lat.toFixed(6)},${rec.lng.toFixed(6)}`;
+        const txt = [`📍 ${rec.name}`, rec.tip || rec.parkingNote || rec.restroomNote || '', gUrl].filter(Boolean).join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => host.showToast('위치·구글맵 링크를 복사했어요')).catch(() => host.showToast('복사 권한을 확인해 주세요'));
+        } else {
+          host.showToast('브라우저에서 복사를 지원하지 않습니다');
+        }
+      });
+    }
+    bindCardSwipeDown(card, stepPreview);
     const favBtn = card.querySelector('#hmap-card-fav');
     favBtn.addEventListener('click', () => {
       const nowOn = host.toggleFav(favTitle);
@@ -954,6 +1041,7 @@
     const stopRecs = rt.stops.map((id) => allRecords.find((r) => r.id === id)).filter(Boolean);
 
     card.innerHTML =
+      DRAG_HANDLE_HTML +
       '<div class="hmap-card-head">' +
         '<div>' +
           `<div class="hmap-badges"><span class="hmap-b" style="background:${rt.color};color:#fff;">추천 드라이브</span><span class="hmap-b">${esc(rt.duration)}</span></div>` +
@@ -977,6 +1065,7 @@
     card.style.display = 'block';
     syncBottomDockVisibility();
     card.querySelector('#hmap-card-close').addEventListener('click', closeCard);
+    bindCardSwipeDown(card, null);
     card.querySelectorAll('[data-cid]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const rec = allRecords.find((r) => r.id === btn.dataset.cid);
@@ -994,6 +1083,7 @@
     const card = rootEl && rootEl.querySelector('#hmap-card');
     if (!card) return;
     card.innerHTML =
+      DRAG_HANDLE_HTML +
       '<div class="hmap-card-head">' +
         `<div class="hmap-card-title">📅 ${esc(dateStr)} 일정 동선 (${stops.length}개)</div>` +
         '<button type="button" class="hmap-ico-btn" id="hmap-card-close" aria-label="닫기">✕</button>' +
@@ -1010,6 +1100,7 @@
     card.style.display = 'block';
     syncBottomDockVisibility();
     card.querySelector('#hmap-card-close').addEventListener('click', closeCard);
+    bindCardSwipeDown(card, null);
     card.querySelectorAll('[data-cid]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const rec = allRecords.find((r) => r.id === btn.dataset.cid);
@@ -1031,6 +1122,7 @@
     );
 
     card.innerHTML =
+      DRAG_HANDLE_HTML +
       '<div class="hmap-card-head">' +
         `<div class="hmap-card-title">${esc(title)}</div>` +
         '<button type="button" class="hmap-ico-btn" id="hmap-card-close" aria-label="닫기">✕</button>' +
@@ -1052,6 +1144,7 @@
     card.style.display = 'block';
     syncBottomDockVisibility();
     card.querySelector('#hmap-card-close').addEventListener('click', closeCard);
+    bindCardSwipeDown(card, null);
     card.querySelectorAll('[data-cid]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const rec = allRecords.find((r) => r.id === btn.dataset.cid);
@@ -1101,6 +1194,7 @@
 
     const titlePrefix = ui.emergencyType === 'wc' ? '🚻 가까운 화장실 TOP 3' : '☔ 가까운 실내·피신처 TOP 3';
     card.innerHTML =
+      DRAG_HANDLE_HTML +
       '<div class="hmap-card-head">' +
         `<div class="hmap-card-title">${titlePrefix}</div>` +
         '<button type="button" class="hmap-ico-btn" id="hmap-card-close" aria-label="닫기">✕</button>' +
@@ -1121,6 +1215,7 @@
     card.style.display = 'block';
     syncBottomDockVisibility();
     card.querySelector('#hmap-card-close').addEventListener('click', closeCard);
+    bindCardSwipeDown(card, null);
     card.querySelectorAll('[data-eidx]').forEach((b) => {
       b.addEventListener('click', () => {
         ui.emergencyIdx = Number(b.dataset.eidx);
@@ -1195,6 +1290,15 @@
         '<button type="button" class="hmap-pop-btn" data-la="hilton">🎓 학회장(힐튼)</button>' +
         '<button type="button" class="hmap-pop-btn" data-la="oahu">🏝️ 오아후 전체</button>' +
       '</div>' +
+      '<div class="hmap-pop-regions">' +
+        '<div class="hmap-pop-sub">권역 빠른 이동</div>' +
+        '<div class="hmap-reg-row">' +
+          '<button type="button" class="hmap-reg-btn" data-reg="waikiki">와이키키</button>' +
+          '<button type="button" class="hmap-reg-btn" data-reg="east">동부·카일루아</button>' +
+          '<button type="button" class="hmap-reg-btn" data-reg="north">노스쇼어</button>' +
+          '<button type="button" class="hmap-reg-btn" data-reg="west">중부·서부</button>' +
+        '</div>' +
+      '</div>' +
       '<div class="hmap-pop-carto">' +
         `<div class="hmap-pop-sub">CARTO 고화질 키: <strong>${hasKey ? '적용됨 ✓' : '미등록'}</strong></div>` +
         '<div class="hmap-pop-key-row">' +
@@ -1229,6 +1333,22 @@
       });
     });
 
+    const REG_VIEWS = {
+      waikiki: { center: [21.278, -157.829], zoom: 14, label: '와이키키·시내' },
+      east:    { center: [21.345, -157.715], zoom: 12, label: '동부·카일루아' },
+      north:   { center: [21.625, -158.020], zoom: 11, label: '노스쇼어·북부' },
+      west:    { center: [21.395, -158.015], zoom: 11, label: '중부·서부' }
+    };
+    pop.querySelectorAll('[data-reg]').forEach((rb) => {
+      rb.addEventListener('click', () => {
+        const rv = REG_VIEWS[rb.dataset.reg];
+        if (rv && map) {
+          map.flyTo(rv.center, rv.zoom, { duration: 0.4 });
+          showStatusPill(`📍 ${rv.label} 권역으로 이동`);
+        }
+        toggleLayerPop(false);
+      });
+    });
     const saveBtn = pop.querySelector('#hmap-carto-save');
     const inp = pop.querySelector('#hmap-carto-inp');
     if (saveBtn && inp) {
@@ -1526,4 +1646,4 @@
     destroy
   });
 })();
-/* EOF: map-core.js | VER: v53 */
+/* EOF: map-core.js | VER: v54 */
