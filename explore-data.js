@@ -1166,4 +1166,402 @@
   })();
 // === V48_2_DOLE_END ===
 
+
+// === V49_QUICKSTOP_START ===
+  (function () {
+    var fc = window.TIPS_DATA && window.TIPS_DATA.familyCourses;
+    if (!fc) return;
+    var quickStopRe = /(호오말루히아|뵤도인|72번 동부 해안 전망대|한국지도마을|다이아몬드 헤드 비치 전망대|호놀룰루 다운타운 역사 지구|알로하 타워|카카아코 벽화거리|쿠알로아 리저널 파크|트로피컬 팜스|라니아케아 거북이 비치|탄탈루스 전망대|코코 마리나 센터|펀치볼 태평양 국립묘지)/;
+    fc.forEach(function (it) {
+      if (it && quickStopRe.test(it.title || '')) {
+        it.quickStop = true;
+      }
+    });
+    var existingTitles = new Set(fc.map(function (it) { return it && it.title; }));
+    var additions = [
+  {
+    "title": "차이나 월스 & 스피팅 케이브 (포트락 절벽 다이빙)",
+    "area": "동부·카일루아",
+    "stroller": false,
+    "indoor": false,
+    "quickStop": true,
+    "badge": "5–15분 경유 · 클리프 다이빙·일몰 명소",
+    "hours": "연중무휴 24시간 (일몰 1시간 전 추천)",
+    "fee": "무료 (주택가 노상 무료 주차)",
+    "familyCost": "우리 가족(4인) 예상: $0 (무료)",
+    "img": "https://images.squarespace-cdn.com/content/v1/5577dc40e4b030467b0e08b6/1489986017921-9DYUSJ6N86R5L7XKCW8L/Screen+Shot+2017-03-03+at+9.01.21+AM.png",
+    "imgQuery": "China Walls Spitting Cave Portlock Oahu Hawaii cliff",
+    "officialUrl": "https://hawaiiandco.com/en/spitting-cave-china-walls/",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Spitting+Cave+Portlock+Honolulu+HI",
+    "bullets": [
+      "🌊 로컬 클리프 다이빙 1번지: 차이나 월스(3–6m 용암 절벽)에서 일몰 무렵 현지 서퍼·다이버들이 뛰어내리는 박진감 넘치는 장면을 무료 관람",
+      "💨 스피팅 케이브(차 2분): 15–21m 해식 동굴에서 거대한 바닷물 물기둥이 뿜어져 나오며 12월엔 먼바다 혹등고래 관찰 가능",
+      "⚠️ 안전 필수 주의: 난간·안전요원 전혀 없음 — 만 5·2세는 용암 절벽 끝 접근 금지, 뒤쪽 평평한 공간에서 손잡고 멀리서만 관람",
+      "📍 한국지도마을·코코 마리나에서 차 5분 거리라 동부 드라이브 길목 10–15분 경유에 딱 맞음"
+    ],
+    "details": [
+      "위치·주차: 호놀룰루 동부 포트락(Portlock) 고급 주택가 안쪽(차이나 월스: 7 Lumahai St 인근 / 스피팅 케이브: 7076 Lumahai St·Hanapepe Pl 인근)에 위치합니다. 전용 주차장이 없으므로 주민 차도(Driveway)를 막지 않도록 노상에 잠시 주차하세요.",
+      "차이나 월스(China Walls): 길게 뻗은 평평한 용암 절벽(높이 약 3–6m)으로, 오후 4–6시 일몰 시간대에는 현지인들과 여행객들이 절벽 다이빙과 바디보드를 즐기는 오아후 대표 핫스팟입니다. 12월엔 파도가 강해 물놀이는 금지하고 구경·일몰 감상만 추천합니다.",
+      "스피팅 케이브(Spitting Cave): 차이나 월스에서 차로 2분 거리이며, 약 15–21m 높이 절벽 아래 동굴로 파도가 밀려들어갔다가 굉음과 함께 물보라를 뿜어내는 장관을 볼 수 있습니다. 극소수 숙련자만 뛰는 매우 위험한 절벽이므로 구경만 해야 합니다.",
+      "아이 동반 주의: 유모차 진입이 어렵고 절벽에 울타리가 전혀 없습니다. 파도가 바위 위까지 덮칠 수 있으니 아이들은 항상 절벽 가장자리에서 충분히 떨어진 안전한 지점에서 손을 꼭 잡고 관람하세요."
+    ],
+    "review": "동부 드라이브 중 10–15분만 투자해도 하와이 로컬들의 짜릿한 절벽 다이빙과 압도적인 해식 동굴 물기둥을 볼 수 있는 숨은 명소입니다. 아이 동반 시 안전거리만 지키면 어른·아이 모두 강렬한 인상을 받습니다.",
+    "gallery": [
+      {
+        "src": "https://images.squarespace-cdn.com/content/v1/5577dc40e4b030467b0e08b6/1489986017921-9DYUSJ6N86R5L7XKCW8L/Screen+Shot+2017-03-03+at+9.01.21+AM.png",
+        "cap": "차이나 월스 일몰 절벽 다이빙 풍경"
+      },
+      {
+        "src": "https://thefroggyadventures.com/wp-content/uploads/2023/04/spitting-caves-oahu-hawaii-water-geyser.jpg",
+        "cap": "스피팅 케이브 — 파도가 뿜어내는 바닷물 물기둥"
+      }
+    ]
+  },
+  {
+    "title": "라이에 포인트 주립 전망대 (Lāʻie Point)",
+    "area": "노스쇼어·북부",
+    "stroller": true,
+    "indoor": false,
+    "quickStop": true,
+    "badge": "10분 컷 포토스팟 · PCC 차 4분 · 무료 주차",
+    "hours": "매일 06:00–19:00",
+    "fee": "무료 (소형 무료 주차장)",
+    "familyCost": "우리 가족(4인) 예상: $0 (무료)",
+    "img": "https://yourhawaiiguide.com/wp-content/uploads/2017/03/Laie-Point_13.jpg",
+    "imgQuery": "Laie Point State Wayside Oahu Hawaii sea arch",
+    "officialUrl": "https://www.avenlylanetravel.com/laie-point-cliff-jumping/",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Laie+Point+State+Wayside+HI",
+    "bullets": [
+      "🪨 구멍 뚫린 바위섬(Puka): 1946년 쓰나미로 생긴 해식 아치 바위섬과 짙푸른 태평양을 차에서 내리자마자 10초 만에 조망",
+      "🤿 오아후 유명 다이빙 절벽: 여름철엔 9–12m 절벽 다이빙 성지(영화 <포겟팅 사라 마샬> 촬영지) — 12월 겨울엔 거친 파도 구경·인증샷 전용",
+      "📍 폴리네시안 문화센터(12/22 확정)에서 차 4분! 체크인 전후 10분 들르기 최적",
+      "🚗 주차장 바로 앞 평지라 유모차·만 2세도 5분 만에 가족 사진 촬영 가능 (절벽 끝 접근만 주의)"
+    ],
+    "details": [
+      "위치·주차: 라이에 주택가 나우파카 스트리트(Naupaka St) 막다른 끝에 작은 무료 주차장이 있으며, 12/22 확정 일정인 폴리네시안 문화센터(PCC)에서 차로 4분 거리입니다.",
+      "볼거리: 바다 한가운데 구멍이 뻥 뚫린 독특한 바위섬(Kukuihoʻolua)과 코올라우 산맥의 북동부 해안선이 한눈에 펼쳐집니다. 5–10분이면 충분히 둘러보는 가성비 최고 드라이브 경유지입니다.",
+      "겨울철 안전: 여름 잔잔한 날엔 로컬들이 9–12m 절벽에서 뛰어내리는 명소지만, 12월 겨울에는 북동풍과 높은 너울로 물보라가 강합니다. 다이빙·수영은 절대 피하고 평평한 전망 구역에서만 감상하세요."
+    ],
+    "review": "12/22 폴리네시안 문화센터 가는 길에 10분만 살짝 빠져나와 들르면 엽서 같은 바다 아치 풍경을 공짜로 얻어가는 알짜 포토스팟입니다.",
+    "gallery": [
+      {
+        "src": "https://yourhawaiiguide.com/wp-content/uploads/2017/03/Laie-Point_13.jpg",
+        "cap": "라이에 포인트 주립 전망대 절벽과 바다"
+      },
+      {
+        "src": "https://www.avenlylanetravel.com/wp-content/uploads/2022/05/Laie-Point-Cliff-Jump.jpg",
+        "cap": "라이에 포인트 해안 절경과 클리프 포인트"
+      }
+    ]
+  },
+  {
+    "title": "마카푸우 포인트 도로변 전망대 (Makapuʻu Lookout)",
+    "area": "동부·카일루아",
+    "stroller": true,
+    "indoor": false,
+    "quickStop": true,
+    "badge": "등산 0분 · 차 5분 컷 · 씨라이프 파크 바로 옆",
+    "hours": "연중무휴 (낮 시간 추천)",
+    "fee": "무료 (도로변 무료 주차장)",
+    "familyCost": "우리 가족(4인) 예상: $0 (무료)",
+    "img": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Makapuu_Beach.jpg",
+    "imgQuery": "Makapuu Point Lookout Rabbit Island Oahu Hawaii",
+    "officialUrl": "https://www.gohawaii.com/islands/oahu",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Makapuu+Lookout+Waimanalo+HI",
+    "bullets": [
+      "🚗 등산 없이 5분 컷 절경: 마카푸우 등대 트레일(왕복 1.5시간)을 걷지 않아도 72번 해안도로 전망대에 차 대고 바로 토끼섬(Mānana)·에메랄드 바다 파노라마 감상",
+      "🐋 12월 고래 관찰 스팟: 시야가 탁 트여 있어 12월 하순 멀리 혹등고래 물보라를 포착하기 좋은 포인트",
+      "📍 12/23 씨라이프 파크 바로 옆(차 1분)! 입장 전후 5–10분 들르기 완벽",
+      "🌬️ 난간 있는 포장 전망대라 유모차·아이 안전 (단, 바람이 매우 세니 모자 날림 주의)"
+    ],
+    "details": [
+      "위치·주차: 72번 동부 해안도로(Kalanianaʻole Hwy) 마카푸우 고개 정상에 무료 전망대 주차장이 있습니다. 씨라이프 파크 바로 직전·직후에 지나치는 코스입니다.",
+      "전망 특징: 발아래로 새하얀 파도가 부서지는 마카푸우 비치, 토끼 모양의 무인도 래빗 아일랜드(Mānana Island), 와이마날로 해안까지 180도 절경이 펼쳐집니다.",
+      "가족 팁: 아이들이 낮잠 중이거나 걷기 힘들어할 때 마카푸우 등대 트레일을 대체하는 최고의 드라이브 정차지입니다. 주차장 진입 시 맞은편 차선 확인만 주의하면 5–10분 만에 끝납니다."
+    ],
+    "review": "트레킹 부담 없이 차에서 내려 단 30초 만에 오아후 동부 최고의 에메랄드 해안과 토끼섬을 한눈에 담을 수 있는 5분 컷 필수 경유지입니다.",
+    "gallery": [
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Makapuu_Beach.jpg",
+        "cap": "마카푸우 도로변 전망대에서 내려다본 해변과 바다"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Makapuu_Point_Lighthouse,_Oahu,_Hawaii_-_panoramio.jpg?width=800",
+        "cap": "마카푸우 포인트 해안 절벽 파노라마"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Makapuu_Point_2.jpeg?width=800",
+        "cap": "72번 해안도로 마카푸우 포인트 전망"
+      }
+    ]
+  },
+  {
+    "title": "와이알라에 비치 파크 (카할라 무료 주차 거점)",
+    "area": "와이키키·시내",
+    "stroller": true,
+    "indoor": false,
+    "quickStop": true,
+    "badge": "카할라 무료 주차 꿀팁 · 도보 3분 돌고래 관람",
+    "hours": "공원 05:00–22:00 / 무료 주차장 07:00–19:00",
+    "fee": "무료 (주차·샤워·화장실 무료)",
+    "familyCost": "우리 가족(4인) 예상: $0 (무료)",
+    "img": "https://static.where-e.com/United_States/Hawaii/Honolulu_County/Picnic-Palace-Hawaii_e5be737c0fb2d369213407f3c05bf1b2.jpg",
+    "imgQuery": "Waialae Beach Park Kahala Honolulu Hawaii",
+    "officialUrl": "https://hilittlebird.com/oahu-for-kids/waialae-beach-park/",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Waialae+Beach+Park+Honolulu+HI",
+    "bullets": [
+      "🅿️ 카할라 호텔 무료 주차 비법: 카할라 리조트 주차비 대신 바로 옆 와이알라에 비치 파크(07:00–19:00 무료)에 주차 후 해변 따라 도보 3분이면 무료 돌고래 라군 도착",
+      "🌴 한적한 잔디·야자수 그늘: 와이키키보다 훨씬 조용하고 야자수 나무 그늘과 피크닉 테이블이 넉넉해 만 5·2세 간식 타임에 최적",
+      "🚿 화장실·야외 샤워기 완비: 동부 드라이브 출발 전이나 복귀 길에 15–20분 가볍게 발만 담그고 쉬어가기 좋음",
+      "📍 숙소(애스턴 와이키키 선셋)에서 차 12분 · 카할라 몰(홀푸즈) 차 4분"
+    ],
+    "details": [
+      "위치·주차: 4925 Kahala Ave(더 카할라 호텔 바로 서쪽 인접). 전용 무료 주차장이 07:00–19:00 개방되며, 해변 끝 작은 다리를 건너면 바로 카할라 호텔 야외 정원과 돌고래 라군으로 이어집니다.",
+      "아이 동반 포인트: 파도가 잔잔하고 모래사장이 아담해 모래놀이·산책에 좋습니다(바다 바닥 일부에 산호초가 있어 깊은 수영보다는 발 담그기·피크닉 추천). 유모차로 잔디 산책로와 카할라 호텔까지 평탄하게 이동 가능합니다.",
+      "동선 활용: 동부 해안(하나우마·씨라이프·카일루아) 다녀오는 길에 카할라 돌고래 구경 + 카할라 몰 장보기를 묶어 20분 코스로 활용하기 좋습니다."
+    ],
+    "review": "비싼 카할라 호텔 발렛비 없이 무료 주차 후 돌고래 라군 산책과 한적한 바다 피크닉을 20분 만에 해결할 수 있는 와이키키 근교 최고의 숨은 거점입니다.",
+    "gallery": [
+      {
+        "src": "https://static.where-e.com/United_States/Hawaii/Honolulu_County/Picnic-Palace-Hawaii_e5be737c0fb2d369213407f3c05bf1b2.jpg",
+        "cap": "와이알라에 비치 파크 해변과 야자수 피크닉 공간"
+      },
+      {
+        "src": "https://static-new.lhw.com/HotelImages/Final/LW2713/lw2713_157969915_720x450.jpg",
+        "cap": "도보 3분 인접 카할라 해변 전경"
+      }
+    ]
+  },
+  {
+    "title": "푸우 오 마후카 헤이아우 (와이메아 베이 조망 언덕)",
+    "area": "노스쇼어·북부",
+    "stroller": false,
+    "indoor": false,
+    "quickStop": true,
+    "badge": "10–15분 경유 · 와이메아 빅웨이브 한눈에 · 무료",
+    "hours": "매일 09:00–17:30",
+    "fee": "무료 (주차 무료)",
+    "familyCost": "우리 가족(4인) 예상: $0 (무료)",
+    "img": "https://i0.wp.com/wanderlustyle.com/wp-content/uploads/2026/08/puu-o-mahuka-heiau-waimea-bay.jpg?resize=770%2C515&ssl=1",
+    "imgQuery": "Puu o Mahuka Heiau Waimea Bay Oahu Hawaii",
+    "officialUrl": "https://dlnr.hawaii.gov/dsp/parks/oahu/puu-o-mahuka-heiau-state-historic-site/",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Puu+o+Mahuka+Heiau+State+Historic+Site+HI",
+    "bullets": [
+      "🌊 주차 전쟁 없는 와이메아 베이 조망: 해변 주차가 극심한 12월 겨울 와이메아 베이 빅웨이브를 해발 90m 언덕 위에서 시원하게 내려다보는 숨은 명당",
+      "🏛️ 오아후 최대 고대 신전(2에이커): 1600년대 하와이 전통 석조 신전(Heiau) 유적지를 무료로 10–15분 가볍게 관람",
+      "📍 푸드랜드 푸푸케아(포케 맛집)·샤크스 코브에서 언덕 위로 차 5분 거리",
+      "⚠️ 신성한 유적지 에티켓: 돌담 위에 올라가거나 돌을 만지지 않도록 아이들에게 미리 안내 (유모차는 주차장 주변만 가능)"
+    ],
+    "details": [
+      "위치·주차: 푸푸케아 로드(Pūpūkea Rd)에서 언덕으로 올라 푸우 오 마후카 로드(Puʻu o Mahuka Rd) 끝까지 가면 무료 주차장이 나옵니다. 노스쇼어 푸드랜드·와이메아 밸리에서 차 5–7분 거리입니다.",
+      "볼거리: 하와이 주립 사적지로 지정된 오아후 최대 규모 고대 신전이며, 무엇보다 신전 앞 잔디 언덕에서 내려다보는 와이메아 베이의 짙푸른 만과 겨울 대형 파도 전망이 압권입니다.",
+      "가족 팁: 화장실·매점이 없으므로 푸드랜드 푸푸케아에서 화장실을 들른 뒤 10–15분만 가볍게 뷰를 감상하고 내려오는 코스가 딱 좋습니다. 바닥이 잔디·돌길이라 아기띠나 도보 이동을 권장합니다."
+    ],
+    "review": "12월 노스쇼어 해변 주차 전쟁을 피해 차로 5분만 올라오면 와이메아 베이의 거대한 겨울 파도를 엽서처럼 내려다볼 수 있는 숨은 15분 전망 명소입니다.",
+    "gallery": [
+      {
+        "src": "https://i0.wp.com/wanderlustyle.com/wp-content/uploads/2026/08/puu-o-mahuka-heiau-waimea-bay.jpg?resize=770%2C515&ssl=1",
+        "cap": "푸우 오 마후카 헤이아우에서 내려다본 와이메아 베이"
+      },
+      {
+        "src": "https://dlnr.hawaii.gov/dsp/wp-content/blogs.dir/34/files/2014/12/iStock_000007208667Medium-6-e1689377886995-1022x260.jpg",
+        "cap": "푸우 오 마후카 헤이아우 주립 사적지 전경"
+      }
+    ]
+  },
+  {
+    "title": "그린 월드 커피 팜 (Green World Coffee Farm)",
+    "area": "중부·서부",
+    "stroller": true,
+    "indoor": true,
+    "quickStop": true,
+    "badge": "돌 플랜테이션 차 2분 · 무료 시음 · 화장실 최적",
+    "hours": "매일 07:00–18:00",
+    "fee": "입장·시음 무료 (음료 $5–$8)",
+    "familyCost": "우리 가족(4인) 예상: $10–$20 (커피·주스·베이커리)",
+    "img": "https://hnmxcwnlwjkvujysblmo.supabase.co/storage/v1/render/image/public/restaurant-images/images/restaurants/greenworldcoffeefarm.webp?width=1200&quality=75&resize=contain",
+    "imgQuery": "Green World Coffee Farm Wahiawa Oahu Hawaii",
+    "officialUrl": "https://www.greenworldcoffeefarm.com/",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Green+World+Coffee+Farm+Wahiawa+HI",
+    "bullets": [
+      "☕ 무료 하와이안 커피 시음 & 카페: 노스쇼어 가는 길(돌 플랜테이션 남쪽 차 2분)에서 무료 로스팅 커피 시음 + 아이용 핫초코·스무디·머핀 구매",
+      "🌱 무료 커피나무 산책로: 카페 뒤 7에이커 농장에서 빨간 커피 열매가 달린 나무를 아이들과 5–10분 가볍게 구경",
+      "🚻 대형 무료 주차장 & 쾌적한 에어컨·화장실: 노스쇼어 왕복 운전 중 15분 휴게소 겸 기념품(코나·마우이 원두) 쇼핑 스팟으로 최고",
+      "📍 와이키키에서 차 35분 · 돌 플랜테이션 차 2분 · 할레이바 차 15분"
+    ],
+    "details": [
+      "위치·주차: 71-101 Kamehameha Hwy, Wahiawa. 노스쇼어로 향하는 카메하메하 하이웨이 바로 도로변에 넓은 무료 주차장이 있어 진입·출차가 매우 편합니다.",
+      "즐길 거리: 매장 안 무료 시음 코너에서 3–4가지 하와이 원두(코나 블렌드, 바닐라 마카다미아 등)를 맛볼 수 있고, 아이들은 야외 덱과 뒤편 커피나무 밭을 잠시 둘러보기 좋습니다.",
+      "가족 팁: 돌 플랜테이션보다 훨씬 덜 붐비고 화장실이 깔끔해 노스쇼어 출발·복귀 길 15분 카페 휴식처로 현지인과 여행객 모두에게 평점이 매우 높습니다."
+    ],
+    "review": "노스쇼어 드라이브 중 돌 플랜테이션 바로 옆에서 무료 커피 시음, 아이 간식, 쾌적한 화장실, 커피나무 구경까지 15분 만에 해결하는 최고의 로드트립 휴게소입니다.",
+    "gallery": [
+      {
+        "src": "https://hnmxcwnlwjkvujysblmo.supabase.co/storage/v1/render/image/public/restaurant-images/images/restaurants/greenworldcoffeefarm.webp?width=1200&quality=75&resize=contain",
+        "cap": "그린 월드 커피 팜 카페 외관"
+      },
+      {
+        "src": "https://thumbs.dreamstime.com/b/plantation-green-world-coffee-farm-wahiawa-island-oahu-hawaii-usa-434024042.jpg",
+        "cap": "와히아와 그린 월드 커피나무 농장"
+      }
+    ]
+  },
+  {
+    "title": "올드 와이알루아 슈가 밀 (커피·수제비누 공장)",
+    "area": "노스쇼어·북부",
+    "stroller": true,
+    "indoor": true,
+    "quickStop": true,
+    "badge": "할레이바 차 5분 · 비누 스탬프 체험 · 무료 주차",
+    "hours": "매일 09:00–17:00 (토 08:00– / 토요 파머스마켓 08:30–13:00)",
+    "fee": "입장·주차 무료 (비누 체험 $5–$10)",
+    "familyCost": "우리 가족(4인) 예상: $15–$30 (비누 스탬프·커피·간식)",
+    "img": "https://media-production.lp-cdn.com/cdn-cgi/image/format=auto,quality=85,fit=scale-down,width=1280/https://media-production.lp-cdn.com/media/43f5c6f4-552b-4820-b8e1-e035d1fdd77b",
+    "imgQuery": "Old Waialua Sugar Mill North Shore Soap Factory Oahu",
+    "officialUrl": "https://northshoresoapfactory.com/",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Old+Waialua+Sugar+Mill+HI",
+    "bullets": [
+      "🧼 노스쇼어 소프 팩토리(아이 최애!): 수제 천연 비누에 거북이·파인애플·알로하 도장을 직접 꾹 눌러 나만의 기념품을 만드는 10분 체험(만 5·2세 강력 추천)",
+      "☕ 아일랜드 X 하와이 무료 시음: 오아후 와이알루아산 100% 로컬 커피와 카카오 초콜릿을 무료로 맛보는 공장형 매장",
+      "🥖 옛 사탕수수 공장 감성 + 멜레멜레 베이커리: 빈티지 굴뚝 앞 가족 인증샷 + 토요일 오전(08:30–13:00)엔 로컬 파머스 마켓 운영",
+      "☔ 실내 매장 위주라 노스쇼어 소나기 피난처 겸 20–30분 경유지로 완벽 (할레이바 타운 차 5분)"
+    ],
+    "details": [
+      "위치·주차: 67-106 Kealohanui St, Waialua. 할레이바 타운에서 서쪽으로 차 5분 거리이며 넓은 무료 주차장을 갖추고 있습니다.",
+      "핵심 매장: 1865년 세워진 옛 사탕수수 공장을 개조해 ① 노스쇼어 소프 팩토리(천연 비누·쿠쿠이넛 오일·아이용 비누 스탬프 체험), ② 아일랜드 X 하와이(와이알루아 커피·초콜릿 시음), ③ 서프보드 셰이핑 공방 등이 모여 있습니다.",
+      "가족 팁: 유모차 이동이 편하고 실내 공간이 많아 노스쇼어에 갑작스러운 스콜(소나기)이 내릴 때 20–30분 들러 체험과 기념품 쇼핑을 즐기기에 안성맞춤입니다."
+    ],
+    "review": "할레이바 타운의 혼잡함을 벗어나 5분만 들어오면 아이들이 직접 비누에 도장을 찍어보고 부모는 로컬 커피·초콜릿을 무료 시음하는 알찬 20분 실내 경유지입니다.",
+    "gallery": [
+      {
+        "src": "https://media-production.lp-cdn.com/cdn-cgi/image/format=auto,quality=85,fit=scale-down,width=1280/https://media-production.lp-cdn.com/media/43f5c6f4-552b-4820-b8e1-e035d1fdd77b",
+        "cap": "올드 와이알루아 슈가 밀 빈티지 공장 전경"
+      },
+      {
+        "src": "https://www.hawaiianbeachrentals.com/_next/image?url=https%3A%2F%2Fwww.vacationrentalagent.com%2Fimages%2Fproducts%2Fthingtodo%2Fp242%2Fp242_zoom_54087dc5ec60e2.96992988.jpg&w=1920&q=75",
+        "cap": "노스쇼어 소프 팩토리 수제 비누 체험"
+      }
+    ]
+  },
+  {
+    "title": "H-3 고속도로 절경 드라이브 (코올라우 협곡)",
+    "area": "동부·카일루아",
+    "stroller": true,
+    "indoor": true,
+    "quickStop": true,
+    "badge": "무정차 15분 드라이브 · 미국 최고 절경 고속도로",
+    "hours": "연중무휴 24시간 (낮 시간 · 비 온 뒤 폭포 장관)",
+    "fee": "무료 (통행료 없음)",
+    "familyCost": "우리 가족(4인) 예상: $0 (무료)",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/H-3_Viaducts.jpg?width=800",
+    "imgQuery": "Interstate H-3 Koolau Mountains Oahu Hawaii scenic drive",
+    "officialUrl": "https://hidot.hawaii.gov/",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Tetsuo+Harano+Tunnels+Oahu+HI",
+    "bullets": [
+      "🏔️ 차 안에서 즐기는 쥬라기 공원 뷰: 하와이에서 가장 비싸고 아름다운 고속도로 — 코올라우 산맥의 수직 초록 협곡 사이를 고가도로로 관통하는 15분 무정차 절경",
+      "🌧️ 12월 비 온 뒤 극대화: 소나기 직후 양옆 절벽에서 수십 줄기 실폭포가 쏟아지는 장관을 에어컨 켠 차 안에서 편안히 감상",
+      "😴 아이 낮잠 타임 활용: 하차·주차 부담 0%! 호오말루히아 식물원·뵤도인 사원·카일루아·쿠알로아 갈 때 H-1→H-3 경로만 선택하면 자동 감상",
+      "⚠️ 고속도로 갓길 정차 금지 — 조수석·뒷좌석에서 창밖 영상·사진 촬영 추천 (카네오헤 방향 터널 통과 직후 뷰가 백미!)"
+    ],
+    "details": [
+      "루트 안내: 호놀룰루·와이키키에서 H-1 서쪽 → 할라와(Halawa) 인터체인지에서 H-3 동쪽(Kaneohe 방면)으로 진입하면 할라와 계곡 고가도로와 테츠오 하라노 터널(Tetsuo Harano Tunnels)을 지나 카네오헤 만이 한눈에 펼쳐집니다.",
+      "최고의 순간: 서→동(와이키키→카네오헤/카일루아) 방향으로 터널을 빠져나오는 순간, 눈앞에 수직 초록 산맥과 터키색 카네오헤 바다가 동시에 열리며 탄성이 터져 나옵니다.",
+      "동선 연계: 호오말루히아 식물원, 뵤도인 사원, 카일루아 비치, 쿠알로아 랜치로 이동할 때 61번(팔리 하이웨이) 대신 H-3를 타면 이동 시간 자체가 하나의 관광 코스가 됩니다."
+    ],
+    "review": "아이가 차에서 잠들었거나 비가 와도 전혀 문제없는 15분 무정차 최고급 드라이브 코스입니다. 동부·북부 이동 시 꼭 한 번은 H-3 루트로 통과해보세요.",
+    "gallery": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/H-3_Viaducts.jpg?width=800",
+        "cap": "코올라우 산맥 협곡을 가르는 H-3 고가도로"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/2021-10-06_17_38_51_View_west_along_Interstate_H-3_(John_A._Burns_Freeway)_toward_the_eastern_portal_of_the_Tetsuo_Harano_Tunnels_in_Heeia,_Oahu,_Hawaii.jpg?width=800",
+        "cap": "H-3 고속도로 하라노 터널과 초록 절벽 절경"
+      }
+    ]
+  },
+  {
+    "title": "카와이아하오 교회 (산호초 석조 교회)",
+    "area": "와이키키·시내",
+    "stroller": true,
+    "indoor": false,
+    "quickStop": true,
+    "badge": "10분 경유 · 12/24 시청 야경 바로 옆 · 무료",
+    "hours": "월–금 07:00–16:00 / 토 07:00–17:00 / 일 07:00–15:00",
+    "fee": "외관·정원 관람 무료",
+    "familyCost": "우리 가족(4인) 예상: $0 (무료)",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Kawaiahao_Church,_Honolulu.jpg?width=800",
+    "imgQuery": "Kawaiahao Church Honolulu coral stone Hawaii",
+    "officialUrl": "https://kawaiahao.org/",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kawaiahao+Church+Honolulu+HI",
+    "bullets": [
+      "🪸 바닷속 산호초 14,000개로 지은 교회: 1842년 하와이 잠수부들이 바다에서 직접 캐낸 산호초 블록으로 쌓아 올린 오아후에서 가장 오래된 석조 교회(\"태평양의 웨스트민스터 사원\")",
+      "📍 12/24 호놀룰루 시청 야경 바로 길 건너: 이올라니 궁전·카메하메하 동상·호놀룰루 할레(시청)와 도보 2분 삼각 구도라 다운타운 경유 시 10분이면 완주",
+      "👑 루날릴로 왕의 영묘: 교회 앞 정원에 하와이 왕족의 무덤과 유서 깊은 묘지가 고요하게 자리 잡음",
+      "🚼 평탄한 다운타운 인도라 유모차로 10분 가볍게 둘러보고 사진 찍기 좋음"
+    ],
+    "details": [
+      "위치·주차: 957 Punchbowl St, Honolulu. 12/24 확정 일정인 호놀룰루 시티 라이츠(호놀룰루 할레) 바로 옆이며, 인근 주청사·시청 공영 주차장(저녁·주말 저렴) 또는 카메하메하 동상 주변 주차 후 도보 2분입니다.",
+      "역사 포인트: 벽면 가까이 다가가면 진짜 바다 산호와 조개 화석 질감이 그대로 보이는 독특한 건축물이라 만 5세 아이에게 \"바닷속 산호로 만든 성\"이라고 설명해주면 흥미로워합니다.",
+      "관람 팁: 예배·결혼식이 없을 때 정원과 외관을 10분 정도 조용히 둘러보는 것으로 충분하며, 이올라니 궁전·카메하메하 동상과 함께 다운타운 30분 도보 세트로 묶으면 완벽합니다."
+    ],
+    "review": "12/24 호놀룰루 시청 크리스마스 야경이나 다운타운을 지날 때 단 10분만 발걸음을 옮기면 바닷속 산호초로 쌓은 경이로운 왕실 교회를 무료로 만날 수 있습니다.",
+    "gallery": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Kawaiahao_Church,_Honolulu.jpg?width=800",
+        "cap": "바다 산호초 블록으로 지은 카와이아하오 교회 외관"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Kawaiahao_Church,_Honolulu,_in_1857.jpg?width=800",
+        "cap": "1857년 카와이아하오 교회 역사 기록 사진"
+      }
+    ]
+  },
+  {
+    "title": "카후쿠 슈가 밀 & 노스쇼어 과일 가판대",
+    "area": "노스쇼어·북부",
+    "stroller": true,
+    "indoor": false,
+    "quickStop": true,
+    "badge": "15–20분 간식 경유 · PCC 차 7분 · 무료 주차",
+    "hours": "매일 06:00–21:00 (푸드트럭 10:30–17:00 위주)",
+    "fee": "입장·주차 무료 (간식 $10–$20)",
+    "familyCost": "우리 가족(4인) 예상: $15–$35 (새우·과일·코코넛 간식)",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Kahuku_Sugar_Mill.jpg?width=800",
+    "imgQuery": "Kahuku Sugar Mill Oahu Hawaii fruit stand",
+    "officialUrl": "https://www.gohawaii.com/islands/oahu/regions/north-shore",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kahuku+Sugar+Mill+HI",
+    "bullets": [
+      "🏭 1890년 옛 설탕 공장 굴뚝 포토스팟: 노스쇼어 일주 길목에 서 있는 상징적인 붉은 벽돌 굴뚝 앞에서 5분 인증샷 + 넓은 무료 주차장",
+      "🍤 푸드트럭·로컬 맛집 집결지: 지오반니 새우트럭(카후쿠 본점)·세븐 브라더스 버거·카후쿠 팜스 스무디가 도보 2–3분 거리에 밀집",
+      "🥥 도로변 열대과일 가판대: 갓 자른 생 코코넛 워터(빨대 꽂아 마시기)·애플 바나나·파파야를 차에서 내려 5분 만에 사 먹는 노스쇼어만의 재미",
+      "📍 12/22 폴리네시안 문화센터(PCC)에서 차 7분! 체크인 전 가벼운 점심·간식 정차지로 최적"
+    ],
+    "details": [
+      "위치·주차: 56-565 Kamehameha Hwy, Kahuku. 카메하메하 하이웨이 바로 옆에 넓은 무료 주차장과 화장실, 야외 피크닉 테이블이 마련되어 있습니다.",
+      "먹거리·볼거리: 옛 사탕수수 공장 외관 구경 후 바로 옆 푸드트럭 광장(지오반니 갈릭 슈림프, 파니올로 타코 등)과 세븐 브라더스, 길 건너 열대과일 가판대까지 한 번에 둘러볼 수 있습니다.",
+      "가족 팁: 12/22 폴리네시안 문화센터(12:30 오픈) 가기 전 11:30경 이곳에 20분 들러 갈릭 슈림프나 버거, 생 코코넛을 즐기고 이동하면 동선과 식사가 완벽하게 해결됩니다."
+    ],
+    "review": "노스쇼어 북단 드라이브 중 넓은 무료 주차장에 차를 대고 빈티지 공장 인증샷, 새우트럭, 생 코코넛까지 15–20분 만에 즐기는 최고의 간식 경유지입니다.",
+    "gallery": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Kahuku_Sugar_Mill.jpg?width=800",
+        "cap": "카후쿠 슈가 밀 옛 사탕수수 공장 굴뚝"
+      },
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Shrimp_farm_in_Kahuku_on_the_North_Shore_of_Oahu%2C_Hawaii.jpg",
+        "cap": "카후쿠 지역 노스쇼어 새우 양식장 풍경"
+      }
+    ]
+  }
+];
+    additions.forEach(function (item) {
+      if (!existingTitles.has(item.title)) {
+        fc.push(item);
+        existingTitles.add(item.title);
+      }
+    });
+  })();
+// === V49_QUICKSTOP_END ===
+
 })();
