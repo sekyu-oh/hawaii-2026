@@ -1,5 +1,5 @@
 /**
- * Hawaii 2026 PWA — map-routing.js (VER: v72.1)
+ * Hawaii 2026 PWA — map-routing.js (VER: v73)
  * Zero-Build Vanilla ES6+ / Leaflet 1.9.4 / Offline-First
  *
  * 핵심 기능:
@@ -17,8 +17,8 @@
 (function (global) {
   'use strict';
 
-  const VER = 'v72.1';
-  const CACHE_PREFIX = 'hawaii_road_v72_';
+  const VER = 'v73';
+  const CACHE_PREFIX = 'hawaii_road_v73_';
   const COMBO_STORAGE_KEY = 'hawaii_v72_saved_combos';
   const CACHE_MAX = 80;
   const OSRM_BASE = 'https://router.project-osrm.org/route/v1';
