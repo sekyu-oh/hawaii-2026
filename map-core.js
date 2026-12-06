@@ -1,4 +1,4 @@
-/* FILE: map-core.js | VER: v56 */
+/* FILE: map-core.js | VER: v59 */
 (function () {
   'use strict';
 
@@ -486,7 +486,8 @@
       keepBuffer: 1,
       updateWhenZooming: false,
       updateWhenIdle: true,
-      crossOrigin: true
+      crossOrigin: true,
+      referrerPolicy: 'strict-origin-when-cross-origin'
     };
 
     if (ui.satMode) {
@@ -1336,8 +1337,10 @@
     pop.innerHTML =
       '<div class="hmap-pop-title">지도 레이어 · 편의 설정</div>' +
       '<div class="hmap-pop-grid">' +
-        `<button type="button" class="hmap-pop-btn ${!ui.satMode ? 'on' : ''}" data-la="street">🗺️ CARTO 일반</button>` +
+        `<button type="button" class="hmap-pop-btn ${(!ui.satMode && !forceOsmFallback) ? 'on' : ''}" data-la="street">🗺️ CARTO</button>` +
+        `<button type="button" class="hmap-pop-btn ${(!ui.satMode && forceOsmFallback) ? 'on' : ''}" data-la="osm">🗺️ OSM 기본</button>` +
         `<button type="button" class="hmap-pop-btn ${ui.satMode ? 'on' : ''}" data-la="sat">🛰️ 위성+지명</button>` +
+        '<button type="button" class="hmap-pop-btn" data-la="clearTiles">🔄 타일 새로고침</button>' +
         `<button type="button" class="hmap-pop-btn ${theme.sunMode ? 'on' : ''}" data-la="sun">☀️ 야외 고대비</button>` +
         `<button type="button" class="hmap-pop-btn ${ui.showWalkRings ? 'on' : ''}" data-la="rings">👶 도보 5·10·15분</button>` +
         '<button type="button" class="hmap-pop-btn" data-la="hilton">🎓 학회장(힐튼)</button>' +
@@ -1364,8 +1367,20 @@
     pop.querySelectorAll('[data-la]').forEach((b) => {
       b.addEventListener('click', () => {
         const act = b.dataset.la;
-        if (act === 'street') { ui.satMode = false; applyBaseTile(); }
+        if (act === 'street') { ui.satMode = false; forceOsmFallback = false; applyBaseTile(); }
+        else if (act === 'osm') { ui.satMode = false; forceOsmFallback = true; applyBaseTile(); }
         else if (act === 'sat') { ui.satMode = true; applyBaseTile(); }
+        else if (act === 'clearTiles') {
+          if (window.caches) {
+            caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('aloha-map-tiles')).map((k) => caches.delete(k)))).finally(() => {
+              forceOsmFallback = false;
+              applyBaseTile();
+              host.showToast('지도 타일 캐시를 초기화하고 다시 불러왔어요');
+            });
+          } else {
+            applyBaseTile();
+          }
+        }
         else if (act === 'sun') { host.toggleSunMode(); applyBaseTile(); renderMarkers(); }
         else if (act === 'rings') {
           ui.showWalkRings = !ui.showWalkRings;
@@ -1701,4 +1716,4 @@
     destroy
   });
 })();
-/* EOF: map-core.js | VER: v56 */
+/* EOF: map-core.js | VER: v59 */
