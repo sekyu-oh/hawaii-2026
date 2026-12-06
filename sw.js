@@ -1,8 +1,8 @@
-/* FILE: sw.js | VER: v58 */
-const CACHE_VERSION = 'v58';
+/* FILE: sw.js | VER: v59 */
+const CACHE_VERSION = 'v59';
 const CACHE_NAME = `aloha-2026-${CACHE_VERSION}`;
 const MAP_ASSETS_CACHE = `aloha-map-assets-${CACHE_VERSION}`;
-const MAP_TILES_CACHE = 'aloha-map-tiles-v1';
+const MAP_TILES_CACHE = 'aloha-map-tiles-v2';
 const STATIC_CACHE = 'aloha-static-v1';
 const IMG_CORS_CACHE = 'aloha-img-cors-v1';
 const IMG_OPAQUE_CACHE = 'aloha-img-opaque-v1';
@@ -124,7 +124,7 @@ self.addEventListener('fetch', (event) => {
         const cached = await cache.match(event.request);
         if (cached) return cached;
         try {
-          const res = await fetch(new Request(event.request.url, { mode: 'cors', credentials: 'omit' }));
+          const res = await fetch(new Request(event.request.url, { mode: 'cors', credentials: 'omit', referrer: self.location.origin + '/', referrerPolicy: 'origin' }));
           const ct = (res.headers.get('content-type') || '').toLowerCase();
           const cl = Number(res.headers.get('content-length') || 0);
           if (res && res.type === 'cors' && res.status === 200 && !res.redirected && ct.startsWith('image/') && (!cl || cl < 153600)) {
@@ -222,4 +222,4 @@ self.addEventListener('fetch', (event) => {
     return netRes || new Response('Offline', { status: 503, statusText: 'Offline' });
   })());
 });
-/* EOF: sw.js | VER: v58 */
+/* EOF: sw.js | VER: v59 */
