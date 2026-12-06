@@ -1,8 +1,8 @@
-/* FILE: sw.js | VER: v59 */
-const CACHE_VERSION = 'v59';
+/* FILE: sw.js | VER: v60 */
+const CACHE_VERSION = 'v60';
 const CACHE_NAME = `aloha-2026-${CACHE_VERSION}`;
 const MAP_ASSETS_CACHE = `aloha-map-assets-${CACHE_VERSION}`;
-const MAP_TILES_CACHE = 'aloha-map-tiles-v2';
+const MAP_TILES_CACHE = 'aloha-map-tiles-v3';
 const STATIC_CACHE = 'aloha-static-v1';
 const IMG_CORS_CACHE = 'aloha-img-cors-v1';
 const IMG_OPAQUE_CACHE = 'aloha-img-opaque-v1';
@@ -117,30 +117,8 @@ self.addEventListener('fetch', (event) => {
       return;
     }
 
-    // 2) Map Tiles: Cache-First in dedicated aloha-map-tiles-v1, CORS 200 image/* <150KB only, Deferred Batch FIFO
+    // 2) Map Tiles: Pass CARTO/OSM/Esri natively so browser sends exact page Referer (prevents CARTO API KEY REQUIRED on desktop)
     if (isMapTileHost(url.hostname)) {
-      event.respondWith((async () => {
-        const cache = await caches.open(MAP_TILES_CACHE);
-        const cached = await cache.match(event.request);
-        if (cached) return cached;
-        try {
-          const res = await fetch(new Request(event.request.url, { mode: 'cors', credentials: 'omit', referrer: self.location.origin + '/', referrerPolicy: 'origin' }));
-          const ct = (res.headers.get('content-type') || '').toLowerCase();
-          const cl = Number(res.headers.get('content-length') || 0);
-          if (res && res.type === 'cors' && res.status === 200 && !res.redirected && ct.startsWith('image/') && (!cl || cl < 153600)) {
-            const clone = res.clone();
-            tilePutCount++;
-            const shouldTrim = tilePutCount >= 25;
-            if (shouldTrim) tilePutCount = 0;
-            event.waitUntil(
-              cache.put(event.request, clone).then(() => shouldTrim ? trimCache(MAP_TILES_CACHE, MAP_TILES_CAP, MAP_TILES_TARGET) : null)
-            );
-          }
-          return res;
-        } catch (e) {
-          return new Response('', { status: 404, statusText: 'Offline Tile' });
-        }
-      })());
       return;
     }
 
@@ -222,4 +200,4 @@ self.addEventListener('fetch', (event) => {
     return netRes || new Response('Offline', { status: 503, statusText: 'Offline' });
   })());
 });
-/* EOF: sw.js | VER: v59 */
+/* EOF: sw.js | VER: v60 */
