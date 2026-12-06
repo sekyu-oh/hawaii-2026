@@ -6,6 +6,7 @@
   <title>Aloha 2026 · 하와이 가족 여행 가이드</title>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#0b6e75">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="description" content="2026년 12/14–27 오아후 4인 가족 여행 가이드 · 오프라인 PWA">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3094,6 +3095,129 @@ body.dark-mode #map-shell .hmap-list-pill { background: rgba(22,27,34,0.97); col
   max-height: 54%; overflow-y: auto; overscroll-behavior: contain;
 }
 body.sun-mode #map-shell .hmap-card { background: #fff; border: 2px solid #111; }
+
+/* === V62_MAP_POLISH_CSS === */
+/* Zero-Panic Soft Toast (CARTO -> Esri auto-fallback) */
+#map-shell .hmap-fallback-toast {
+  pointer-events: auto; align-self: center; display: inline-flex; align-items: center; gap: 8px;
+  max-width: calc(100% - 16px); padding: 7px 10px 7px 12px; border-radius: 999px;
+  background: rgba(15, 23, 42, 0.90); color: #f8fafc; font-size: 11.5px; font-weight: 700;
+  border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 8px 22px rgba(0,0,0,0.24);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+#map-shell .hmap-ft-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: #f59e0b; flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(245,158,11,0.24);
+}
+#map-shell .hmap-ft-txt { line-height: 1.3; }
+#map-shell .hmap-ft-act {
+  border: 1px solid rgba(255,255,255,0.24); background: rgba(255,255,255,0.12); color: #fff;
+  border-radius: 999px; padding: 3px 8px; font-size: 11px; font-weight: 800; cursor: pointer; flex-shrink: 0;
+}
+#map-shell .hmap-ft-act:hover { background: rgba(255,255,255,0.22); }
+#map-shell .hmap-ft-x {
+  border: none; background: transparent; color: #cbd5e1; font-size: 14px; line-height: 1;
+  padding: 2px 4px; cursor: pointer; flex-shrink: 0;
+}
+#map-shell .hmap-ft-x:hover { color: #fff; }
+
+/* Right-Side Utility FAB Grouping */
+#map-shell .hmap-fab-right { gap: 10px; }
+#map-shell .hmap-fab-grp {
+  display: flex; flex-direction: column; border-radius: 12px; overflow: hidden;
+  border: 1px solid rgba(15,23,42,0.10); background: rgba(255,255,255,0.92);
+  box-shadow: 0 4px 14px rgba(15,23,42,0.14);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+#map-shell .hmap-fab-grp .hmap-fab {
+  border: none; border-radius: 0; box-shadow: none; background: transparent;
+}
+#map-shell .hmap-fab-grp .hmap-fab + .hmap-fab {
+  border-top: 1px solid rgba(15,23,42,0.08);
+}
+body.dark-mode #map-shell .hmap-fab-grp {
+  background: rgba(22,27,34,0.94); border-color: #30363d;
+}
+body.dark-mode #map-shell .hmap-fab-grp .hmap-fab + .hmap-fab { border-top-color: #30363d; }
+body.sun-mode #map-shell .hmap-fab-grp { background: #fff; border: 2px solid #111; }
+
+/* Bottom Slim Dock Primary CTA (목록 보기) */
+#map-shell #hmap-list-btn {
+  background: #0f172a; color: #fff; border-color: #0f172a;
+}
+body.dark-mode #map-shell #hmap-list-btn {
+  background: var(--ocean); color: #fff; border-color: var(--ocean);
+}
+body.sun-mode #map-shell #hmap-list-btn {
+  background: #111; color: #fff; border: 2px solid #111;
+}
+
+/* 2x2 Visual Tile Style Cards inside Layer Popover */
+#map-shell .hmap-layer-pop { width: 266px; padding: 13px; }
+#map-shell .hmap-tile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 10px; }
+#map-shell .hmap-tile-card {
+  position: relative; display: flex; flex-direction: column; align-items: stretch;
+  border: 1.5px solid var(--border); background: var(--surface-2); color: var(--ink);
+  border-radius: 10px; padding: 5px; cursor: pointer; text-align: left; transition: border-color .15s, transform .12s;
+}
+#map-shell .hmap-tile-card:hover { border-color: var(--ocean); }
+#map-shell .hmap-tile-card.on { border-color: var(--ocean); background: rgba(11,110,117,0.08); }
+#map-shell .hmap-tile-swatch {
+  height: 36px; border-radius: 7px; margin-bottom: 5px; position: relative; overflow: hidden;
+  border: 1px solid rgba(15,23,42,0.08);
+}
+#map-shell .hmap-tile-swatch.carto {
+  background: linear-gradient(135deg, #bae6fd 0%, #bae6fd 34%, #f7f4ec 34%, #f7f4ec 68%, #d9f2d0 68%, #d9f2d0 100%);
+}
+#map-shell .hmap-tile-swatch.esri {
+  background: linear-gradient(135deg, #a5d8ff 0%, #a5d8ff 32%, #f4efe6 32%, #f4efe6 66%, #cbe8ba 66%, #cbe8ba 100%);
+}
+#map-shell .hmap-tile-swatch.osm {
+  background: linear-gradient(135deg, #aad3df 0%, #aad3df 34%, #f2efe9 34%, #f2efe9 70%, #cdebb0 70%, #cdebb0 100%);
+}
+#map-shell .hmap-tile-swatch.sat {
+  background: linear-gradient(135deg, #0b3954 0%, #145374 42%, #234d20 42%, #366b2c 76%, #596e43 100%);
+}
+#map-shell .hmap-tile-name {
+  font-size: 11.5px; font-weight: 800; color: var(--ink); display: flex; align-items: center; justify-content: space-between;
+}
+#map-shell .hmap-tile-chk {
+  display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px;
+  border-radius: 50%; background: var(--ocean); color: #fff; font-size: 9.5px; font-weight: 900;
+}
+#map-shell .hmap-tile-badge {
+  position: absolute; top: 4px; left: 4px; padding: 1px 5px; border-radius: 999px;
+  font-size: 9.5px; font-weight: 800; line-height: 1.3;
+}
+#map-shell .hmap-tile-badge.blocked { background: #fef3c7; color: #b45309; border: 1px solid #f59e0b; }
+#map-shell .hmap-tile-badge.probing { background: #e0f2fe; color: #0369a1; border: 1px solid #38bdf8; }
+#map-shell .hmap-retry-btn {
+  width: 100%; margin-bottom: 8px; border: 1px solid #f59e0b; background: #fffbeb; color: #92400e;
+  border-radius: 8px; padding: 6px 8px; font-size: 11px; font-weight: 800; cursor: pointer;
+}
+body.dark-mode #map-shell .hmap-retry-btn { background: rgba(245,158,11,0.16); color: #fcd34d; border-color: rgba(245,158,11,0.45); }
+#map-shell .hmap-pop-acc-btn {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  border: none; background: transparent; padding: 2px 0; cursor: pointer;
+  font-size: 11px; font-weight: 700; color: var(--ink-2);
+}
+#map-shell .hmap-pop-tip {
+  font-size: 10.5px; color: var(--ink-2); line-height: 1.4; margin: 5px 0 6px;
+}
+
+/* Satellite-Adaptive High-Contrast Halo on Map Labels & Crisp Marker Ring */
+#map-shell .hmap-pin {
+  box-shadow: 0 2px 7px rgba(0,0,0,0.32), 0 0 0 2px #fff;
+}
+#map-shell .hmap-wrap.is-sat .hmap-pin-lbl,
+#map-shell .hmap-wrap.is-sat .hmap-lbl {
+  background: rgba(15, 23, 42, 0.88) !important;
+  color: #fff !important;
+  border-color: rgba(255,255,255,0.28) !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.65);
+}
+/* === END_V62_MAP_POLISH_CSS === */
+
 #map-shell .hmap-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 #map-shell .hmap-card-title-wrap { min-width: 0; flex: 1; }
 #map-shell .hmap-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
@@ -3469,11 +3593,11 @@ body.sun-mode #map-shell .hmap-list-pill.is-on { background: var(--ocean); color
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v61"></script>
+<script src="schedule-data.js?v=v62"></script>
 <script>
 (function () {
-  const DATA_VER = 'v61';
-  const APP_VER = 'v61';
+  const DATA_VER = 'v62';
+  const APP_VER = 'v62';
   const APP_UPDATED = '2026.12.06 16:14';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
