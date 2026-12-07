@@ -1,5 +1,5 @@
 /**
- * Hawaii 2026 PWA — map-routing.js (VER: v80 · 간섭 0% 단일 상태머신 · 구간 균형 경로 엔진 · 완전 오프라인)
+ * Hawaii 2026 PWA — map-routing.js (VER: v81 · 간섭 0% 단일 상태머신 · 구간 균형 경로 엔진 · 완전 오프라인)
  * Zero-Build Vanilla ES6+ / Leaflet 1.9.4 / Offline-First
  *
  * v78 핵심 업그레이드:
@@ -20,10 +20,10 @@
 (function (global) {
   'use strict';
 
-  const VER = 'v80';
+  const VER = 'v81';
   let _syncDockFn = () => {};
   let _dlState = null;
-  const CACHE_PREFIX = 'hawaii_road_v80_';
+  const CACHE_PREFIX = 'hawaii_road_v81_';
   const FULLPACK_CACHE = 'aloha-offline-fullpack-v1';
   const TILE_DB_NAME = 'AlohaOfflineTilesV78';
   const TILE_STORE = 'tiles';
@@ -610,7 +610,7 @@
   let _routeRenderer = null;
   let _overlayGroup = null;
   let _ghostGroup = null;
-  const HOOKED = '__alohaV80Hooked';
+  const HOOKED = '__alohaV81Hooked';
 
   function ensureRoutePanes(map) {
     if (!map || typeof map.getPane !== 'function') return;
@@ -636,7 +636,8 @@
     ensureRoutePanes(map);
     attachTileErrorAutoFallback(map);
     map.on('dragstart', () => {
-      if ((MapState.sheetSnap === 'half' || MapState.sheetSnap === 'full') && global.innerWidth < 900) {
+      const panelVisible = MapState.panelEl && MapState.panelEl.style.display !== 'none' && MapState.sheetEl && MapState.sheetEl.classList.contains('hmap-v75-sheet-planner');
+      if (panelVisible && (MapState.sheetSnap === 'half' || MapState.sheetSnap === 'full') && global.innerWidth < 900) {
         MapState.sheetSnap = 'peek';
         applySheetSnapVisual();
       }
@@ -1014,16 +1015,13 @@
       .v77-preset-t { font-size: 12.5px; font-weight: 800; }
       .v77-preset-s { font-size: 11px; color: var(--mr-muted); margin-top: 2px; }
 
-      /* 3단 바텀시트 */
-      .hmap-v75-sheet-planner {
-        max-height: 46dvh !important; overflow-y: auto !important; overflow-x: clip !important;
-        -webkit-overflow-scrolling: touch; box-sizing: border-box !important;
-        padding: 6px 12px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
-        transition: max-height 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      /* v81: 플래너 패널 내부 flex 레이아웃 (Sticky CTA 푸터 항상 노출) */
+      #hmap-v72-panel {
+        display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; overflow: hidden;
+        padding: 6px 12px calc(8px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box;
       }
-      .hmap-v75-sheet-planner.snap-peek { max-height: 74px !important; overflow: hidden !important; padding: 8px 10px !important; }
-      .hmap-v75-sheet-planner.snap-full { max-height: 78dvh !important; }
-      @media (min-width: 900px) { .hmap-v75-sheet-planner { max-height: 76vh !important; } }
+      .hmap-v75-sheet-planner.snap-peek #hmap-v72-panel { padding: 8px 10px; }
+      @media (min-width: 1024px) { body.pc-mode .hmap-v75-sheet-planner { max-height: 78vh !important; } }
 
       .hmap-v72-trigger {
         width: 100%; max-width: 100%; box-sizing: border-box;
@@ -1341,7 +1339,7 @@
     bindOfflineCardEvents(card);
   }
 
-  global.HawaiiRoadRouting = Object.freeze({ version: VER, findSmartCandidates, buildOahuFullpackTileList, syncDock: () => _syncDockFn() });
+  global.HawaiiRoadRouting = Object.freeze({ version: VER, findSmartCandidates, buildOahuFullpackTileList, syncDock: () => _syncDockFn(), openStandalonePlanner, clearAllOverlay, enhanceBottomSheetIfPresent, _state: MapState });
   global.HawaiiOfflinePack = Object.freeze({
     countStoredTiles,
     readOfflineMeta,
@@ -1453,7 +1451,7 @@
       if (menu === 'drive') {
         drawer.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong style="font-size:13px;">🚗 오아후 5대 검증 코스 (1탭 실제도로)</strong>
+            <strong style="font-size:13px;">🚗 오아후 5대 검증 코스 (1탭 실제도로
             <button type="button" class="mr-pill-btn" id="v80-close-dr">닫기</button>
           </div>
           ${DRIVE_PRESETS.map((p) => `
@@ -1943,10 +1941,16 @@
         if (dTail <= NEARBY_R && !crossesMountainBarrier([tailPlace.lat, tailPlace.lng], [pl.lat, pl.lng])) {
           const driveMin = Math.max(2, Math.round((dTail * 1.32) / 680));
           if (driveMin <= 20) {
+            const nTags = [];
+            if (pl.restroomGrade === 'A') nTags.push('화장실 A');
+            if ((pl.tags || []).includes('indoor') || pl.shade === true) nTags.push('실내');
+            if (pl.quickStop) nTags.push('잠깐 들르기');
             const cand = {
-              id, place: pl, kind: 'nearby', extraMin: driveMin, distM: Math.round(dTail),
-              rightSide: true, turnType: 'out_right', turnLabel: '근처 스팟', zone: 'near',
-              progress: 1, score: 0
+              id, name: pl.name || id, lat: pl.lat, lng: pl.lng, cat: pl.cat || 'explore',
+              restroomGrade: pl.restroomGrade || '', place: pl, kind: 'nearby',
+              driveMin, extraMin: driveMin, distM: Math.round(dTail),
+              rightSide: true, side: 'right', turnType: 'out_right', turnLabel: '근처 스팟',
+              zone: 'near', progress: 1, tags: nTags, score: 0
             };
             cand.score = scoreSpotV80(cand, catFilter, existingCats, false);
             nearby.push(cand);
@@ -1981,10 +1985,18 @@
 
         const progress = Math.max(0, Math.min(1, outHit.alongRouteM / oneWayM));
         const zone = progress < 0.30 ? 'early' : (progress < 0.78 ? 'mid' : 'late');
+        const cTags = [turnLabel];
+        if (zone === 'mid') cTags.push('중반 핵심');
+        else if (zone === 'early') cTags.push('출발 초반');
+        if (pl.restroomGrade === 'A') cTags.push('화장실 A');
+        if ((pl.tags || []).includes('indoor') || pl.shade === true) cTags.push('실내');
         const cand = {
-          id, place: pl, kind: 'corridor', extraMin, distM: Math.round(outHit.minDistM),
+          id, name: pl.name || id, lat: pl.lat, lng: pl.lng, cat: pl.cat || 'explore',
+          restroomGrade: pl.restroomGrade || '', place: pl, kind: 'corridor',
+          driveMin: extraMin, extraMin, distM: Math.round(outHit.minDistM),
           alongRouteM: Math.round(outHit.alongRouteM), progress, zone,
-          rightSide: isEasy, turnType, turnLabel, score: 0
+          rightSide: isEasy, side: isEasy ? 'right' : 'left', turnType, turnLabel,
+          tags: cTags, score: 0
         };
         cand.score = scoreSpotV80(cand, catFilter, existingCats, true);
         rawCorridor.push(cand);
@@ -2126,14 +2138,17 @@
     if (_overlayGroup) { try { _overlayGroup.clearLayers(); } catch (_) {} }
     MapState.hiddenSheetNodes.forEach((el) => el.classList.remove('hmap-v75-hidden'));
     MapState.hiddenSheetNodes = [];
-    toggleTopSearchBars(false);
-    _syncDockFn();
     if (MapState.sheetEl) {
       MapState.sheetEl.classList.remove('hmap-v75-sheet-planner', 'snap-peek', 'snap-full');
-      if (MapState.sheetEl.id === 'aloha-v80-standalone-sheet') MapState.sheetEl.style.display = 'none';
     }
+    const stSheet = typeof document !== 'undefined' && document.getElementById('aloha-v80-standalone-sheet');
+    if (stSheet) stSheet.remove();
     MapState.sheetSnap = 'closed';
     MapState.showDateTray = false;
+    MapState.sheetEl = null;
+    MapState.panelEl = null;
+    toggleTopSearchBars(false);
+    _syncDockFn();
   }
 
   function drawOverlayOnMap(fullStops, routeRes, highlightSpots) {
@@ -2259,20 +2274,22 @@
   }
 
   function refilterCandidatesOnly(panelEl) {
-    if (!MapState.routeRes) { renderPlannerDock(panelEl); return; }
+    if (!MapState.lastRoute) { renderPlannerDock(panelEl); return; }
     const isRound = MapState.tripMode === 'round';
     const fullStops = isRound ? [HOME_ANCHOR, ...MapState.stops, HOME_ANCHOR] : [HOME_ANCHOR, ...MapState.stops];
-    const excludeIds = new Set(fullStops.map((s) => s.id));
-    const cands = findSmartCandidates(MapState.routeRes, fullStops, excludeIds, MapState.catFilter, isRound);
+    const excludeIds = new Set([HOME_ANCHOR.id, ...MapState.stops.map((s) => s.id)]);
+    const cands = findSmartCandidates(MapState.lastRoute, fullStops, excludeIds, MapState.catFilter, isRound);
     MapState.corridorSpots = cands.corridor;
     MapState.nearbySpots = cands.nearby;
-    drawOverlayOnMap(fullStops, MapState.routeRes, MapState.subTab === 'corridor' ? cands.corridor : cands.nearby);
+    drawOverlayOnMap(fullStops, MapState.lastRoute, MapState.subTab === 'corridor' ? cands.corridor : cands.nearby);
     renderCurrentPanelView();
   }
 
   function renderCurrentPanelView() {
     const panelEl = MapState.panelEl;
     if (!panelEl || !MapState.lastRoute || !MapState.stops.length) return;
+    const _prevCards = panelEl.querySelector('.mr-cards');
+    const _prevSL = _prevCards ? _prevCards.scrollLeft : 0;
     const isRound = MapState.tripMode === 'round', routeRes = MapState.lastRoute;
     const km = (routeRes.totalDistM / 1000).toFixed(1);
     const durMin = Math.max(1, Math.round(routeRes.totalDurSec / 60));
@@ -2326,7 +2343,7 @@
       ? activeList.map((sp) => {
           const isPrev = MapState.previewSpot && MapState.previewSpot.id === sp.id;
           const meta = MapState.subTab === 'corridor'
-            ? `우회 +${sp.extraMin}분 · ${sp.side === 'right' ? '우측 진입' : '반대 차선'}`
+            ? `우회 +${sp.extraMin}분 · ${sp.turnLabel || (sp.rightSide ? '우측 진입' : '반대 차선')}`
             : `차 약 ${sp.driveMin}분 · ${(sp.distM / 1000).toFixed(1)}km`;
           return `
             <div class="mr-card ${isPrev ? 'previewing' : ''}" data-card-id="${sp.id}">
@@ -2345,7 +2362,8 @@
       <div class="mr-handle-zone" id="mr-cycle-snap"><div class="mr-handle-bar"></div></div>
       <div class="mr-head">
         <div class="mr-head-left">
-          <div class="mr-head-title">${MapState.stops[0].name}${MapState.stops.length > 1 ? ` 외 ${MapState.stops.length - 1}곳` : ''} · ${km}km (${durMin}분)</div>
+          <div class="mr-head-title">${MapState.stops[0].name}${MapState.stops.length > 1 ? ` 외 ${MapState.stops.length - 1}곳` : ''}</div>
+          <div class="mr-head-sub-meta">${km}km · 주행 약 ${durMin}분 · ${isRound ? '복귀' : '도착'} ${budget.returnText} (${budget.status.label})</div>
           <div class="mr-head-roads">${roadsHtml}</div>
         </div>
         <div class="mr-head-btns">
@@ -2353,6 +2371,7 @@
           <button type="button" class="mr-pill-btn" id="mr-close-planner">✕</button>
         </div>
       </div>
+      <div class="mr-v80-scroll-body">
       <div class="mr-strip-wrap">
         <div class="mr-strip-track">${stripChipsHtml}</div>
         <div class="mr-strip-dock">
@@ -2391,6 +2410,7 @@
           ${TRIP_DATE_TAGS.map((t) => `<button type="button" class="mr-chip" data-save-date="${t}">${t}</button>`).join('')}
         </div>
       ` : ''}
+      </div>
       <div class="mr-footer">
         <a class="mr-nav-btn" href="${gmapsUrl}" target="_blank" rel="noopener noreferrer">Google 길안내 (${MapState.stops.length + 1}곳) ↗</a>
         <button type="button" class="mr-act-btn" id="mr-toggle-save">⭐ 저장</button>
@@ -2410,7 +2430,8 @@
       drawOverlayOnMap(fullStops, MapState.lastRoute, MapState.subTab === 'corridor' ? MapState.corridorSpots : MapState.nearbySpots);
       renderCurrentPanelView();
     }));
-    panelEl.querySelectorAll('[data-cat]').forEach((b) => b.addEventListener('click', () => { MapState.catFilter = b.getAttribute('data-cat'); renderPlannerDock(panelEl); }));
+    panelEl.querySelectorAll('[data-cat]').forEach((b) => b.addEventListener('click', () => { MapState.catFilter = b.getAttribute('data-cat'); refilterCandidatesOnly(panelEl); }));
+    panelEl.querySelectorAll('[data-rad]').forEach((b) => b.addEventListener('click', () => { MapState.corridorRadiusM = Number(b.getAttribute('data-rad')) || 2200; refilterCandidatesOnly(panelEl); }));
     panelEl.querySelector('#mr-apply-bundle')?.addEventListener('click', () => {
       bundlePicks.forEach((p) => { if (!MapState.stops.some((s) => s.id === p.id)) MapState.stops.push(p); });
       MapState.stops = optimizeStopOrder(MapState.stops);
@@ -2452,6 +2473,7 @@
       });
       copyToClipboard(txt).then(() => showMiniToast('💬 카톡 공유용 코스 복사 완료!'));
     });
+    restoreCardsScroll(panelEl, _prevSL);
   }
 
     function restoreCardsScroll(panelEl, sl) {
@@ -2464,25 +2486,30 @@
     if (!panelEl || !MapState.stops.length) return;
     if (_fetchCtrl) { try { _fetchCtrl.abort(); } catch (_) {} }
     _fetchCtrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const myCtrl = _fetchCtrl;
     clearGhostPreview();
 
     const isRound = MapState.tripMode === 'round';
     const fullStops = isRound ? [HOME_ANCHOR, ...MapState.stops, HOME_ANCHOR] : [HOME_ANCHOR, ...MapState.stops];
-    panelEl.innerHTML = `<div style="padding:14px;text-align:center;opacity:0.7;">🛣️ 실제 도로 경로 계산 중...</div>`;
+    panelEl.innerHTML = `<div style="padding:14px;text-align:center;opacity:0.75;font-weight:700;">🛣️ 실제 도로 경로 계산 중...</div>`;
 
-    const routeRes = await resolveRealRoadRoute(fullStops, MapState.travelMode, _fetchCtrl ? _fetchCtrl.signal : undefined);
-    if (_fetchCtrl && _fetchCtrl.signal.aborted) return;
-    MapState.lastRoute = routeRes;
+    try {
+      const routeRes = await resolveRealRoadRoute(fullStops, MapState.travelMode, myCtrl ? myCtrl.signal : undefined);
+      if (myCtrl && myCtrl.signal.aborted) return;
+      MapState.lastRoute = routeRes;
 
-    const excludeIds = new Set([HOME_ANCHOR.id, ...MapState.stops.map((s) => s.id)]);
-    const selectedCats = new Set(MapState.stops.map((s) => s.cat || 'explore'));
-    const tailStop = MapState.stops[MapState.stops.length - 1];
-    const found = findSmartCandidates(routeRes.coords, tailStop, excludeIds, MapState.catFilter, selectedCats);
-    MapState.corridorSpots = found.corridor;
-    MapState.nearbySpots = found.nearby;
+      const excludeIds = new Set([HOME_ANCHOR.id, ...MapState.stops.map((s) => s.id)]);
+      const found = findSmartCandidates(routeRes, fullStops, excludeIds, MapState.catFilter, isRound);
+      MapState.corridorSpots = found.corridor;
+      MapState.nearbySpots = found.nearby;
 
-    renderCurrentPanelView();
-    drawOverlayOnMap(fullStops, routeRes, MapState.subTab === 'corridor' ? found.corridor : found.nearby);
+      renderCurrentPanelView();
+      drawOverlayOnMap(fullStops, routeRes, MapState.subTab === 'corridor' ? found.corridor : found.nearby);
+    } catch (err) {
+      if (myCtrl && myCtrl.signal.aborted) return;
+      panelEl.innerHTML = `<div style="padding:14px;text-align:center;font-size:12.5px;">⚠️ 경로 계산 중 오류가 발생했습니다. <button type="button" class="mr-pill-btn" id="mr-err-close" style="margin-left:6px;">닫기</button></div>`;
+      panelEl.querySelector('#mr-err-close')?.addEventListener('click', () => { clearAllOverlay(); panelEl.style.display = 'none'; if (MapState.triggerEl) MapState.triggerEl.style.display = 'flex'; });
+    }
   }
 
   function matchPlaceByTitle(titleText) {
@@ -2515,10 +2542,12 @@
     injectOfflineCardIntoHelperIfPresent();
 
     const shareBtn = Array.from(document.querySelectorAll('button, a')).find((el) => /공유복사/.test(el.textContent || ''));
-    if (!shareBtn) {
-      if (MapState.sheetSnap !== 'closed' && MapState.sheetEl && MapState.sheetEl.id !== 'aloha-v80-standalone-sheet') {
+    if (!shareBtn || !isNativeCardVisible()) {
+      const stOpen = Boolean(document.getElementById('aloha-v80-standalone-sheet'));
+      if (MapState.sheetSnap !== 'closed' && !stOpen) {
         clearAllOverlay();
       }
+      _syncDockFn();
       return;
     }
     const sheetEl = shareBtn.closest('[class*="sheet"], [class*="card"], [id*="sheet"], [id*="card"]') || shareBtn.parentElement.parentElement;
@@ -2533,6 +2562,12 @@
 
     fixKoreaDistanceText(sheetEl, place);
     if (sheetEl.querySelector('#hmap-v72-trigger')) return;
+
+    // v81: 새 핀 카드가 열렸을 때 이전 플래너의 .snap-peek / .hmap-v75-sheet-planner / .v80-planner-open 잔류 완전 제거!
+    if (sheetEl.classList.contains('hmap-v75-sheet-planner') || sheetEl.classList.contains('snap-peek') || sheetEl.classList.contains('snap-full') || MapState.sheetSnap !== 'closed') {
+      clearAllOverlay();
+      sheetEl.classList.remove('hmap-v75-sheet-planner', 'snap-peek', 'snap-full');
+    }
 
     const trigger = document.createElement('button');
     trigger.type = 'button';
@@ -2570,6 +2605,7 @@
       trigger.style.display = 'none';
       panel.style.display = 'flex';
       renderPlannerDock(panel);
+      _syncDockFn();
     });
   }
 
@@ -2583,6 +2619,7 @@
       if (document.body) {
         obs.observe(document.body, { childList: true, subtree: true });
         injectOfflineCardIntoHelperIfPresent();
+        mountMapBottomDock();
       }
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startObs);
