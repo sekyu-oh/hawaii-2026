@@ -1313,9 +1313,9 @@
     if (act === 'toggle-sun') { if (_host && _host.toggleSunMode) _host.toggleSunMode(); return; }
     if (act === 'toggle-extra-filters') { Store.extraFiltersOpen = !Store.extraFiltersOpen; _container.querySelector('.amap-extra-filters')?.classList.toggle('open', Store.extraFiltersOpen); return; }
     if (act === 'set-filter') {
-      Store.filter = val;
       if (val === 'drive') { Store.drawerTab = 'drive'; setMode('QuickDrawer'); return; }
       if (val === 'schedule') { Store.drawerTab = 'schedule'; setMode('QuickDrawer'); return; }
+      Store.filter = val;
       _container.querySelectorAll('[data-action="set-filter"]').forEach((c) => c.classList.toggle('active', c.getAttribute('data-val') === val));
       Store.extraFiltersOpen = false; _container.querySelector('.amap-extra-filters')?.classList.remove('open');
       renderMarkers();
@@ -1516,6 +1516,27 @@
   /* -----------------------------------------------------------------------
    * 10. Public HawaiiMapModule Lifecycle (CONTRACT_VERSION: 1)
    * ----------------------------------------------------------------------- */
+    function ensureLeafletLoaded() {
+    if (global.L && typeof global.L.map === 'function') return Promise.resolve(global.L);
+    if (typeof document === 'undefined' || !document.head) return Promise.resolve(null);
+    if (!document.querySelector('link[href*="leaflet"]')) {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';
+      document.head.appendChild(link);
+    }
+    const loadJs = (src) => new Promise((resolve) => {
+      const s = document.createElement('script');
+      s.src = src; s.async = true;
+      const t = setTimeout(() => resolve(null), 4500);
+      s.onload = () => { clearTimeout(t); resolve(global.L || null); };
+      s.onerror = () => { clearTimeout(t); resolve(null); };
+      document.head.appendChild(s);
+    });
+    return loadJs('https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js')
+      .then((L) => (L && typeof L.map === 'function') ? L : loadJs('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'));
+  }
+
   async function init(containerEl, hostApi, dataObj) {
     try {
       _container = containerEl;
@@ -1621,7 +1642,8 @@
 
       _physics = createSheetPhysics(rootEl, sheetEl, footerEl, fabsEl);
 
-      // Leaflet 초기화
+      // Leaflet 동적 로드 (index.html에 미포함된 경우 자동 로드)
+      await ensureLeafletLoaded();
       if (global.L && typeof global.L.map === 'function') {
         const L = global.L;
         const canvas = _container.querySelector('#amap-leaflet-canvas');
