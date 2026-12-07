@@ -3261,7 +3261,7 @@ body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]
 /* === V57_PC_MODE_CSS_END === */
 
   </style>
-<style id="aloha-v95-ui-fixes">
+<style id="aloha-v96-ui-fixes">
 /* 모바일 및 모바일뷰 모드에서만 하단 61px 탭바 여백 적용 (PC 220px 좌측 레일 모드에서는 bottom: 0 유지) */
 body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) !important; bottom: calc(61px + env(safe-area-inset-bottom, 0px)) !important; }
 @media (max-width: 1023px) { .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) !important; bottom: calc(61px + env(safe-area-inset-bottom, 0px)) !important; } }
@@ -3360,12 +3360,12 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v95"></script>
+<script src="schedule-data.js?v=v96"></script>
 <script>
 (function () {
-  const DATA_VER = 'v95'; window.DATA_VER = DATA_VER;
-  const APP_VER = 'v95';
-  const APP_UPDATED = '2026.12.07 22:45';
+  const DATA_VER = 'v96'; window.DATA_VER = DATA_VER;
+  const APP_VER = 'v96';
+  const APP_UPDATED = '2026.12.07 23:15';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
   const S = window.SCHEDULE_DATA;
@@ -3540,7 +3540,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     shopInstantCat: '전체',
     shopGrocCat: '전체',
     shopGiftCat: '전체',
-    shopDealCat: '전체',
+    shopDealCat: '전체', shopSouvenirCat: '전체',
     diningArea: '전체',
     packCat: '전체',
     packChipScroll: 0,
@@ -4887,7 +4887,6 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
           <button type="button" class="helper-util-btn ${state.darkMode ? 'on' : ''}" id="btn-dark-mode">${state.darkMode ? '🌙 야간 ON' : '🌙 야간 모드'}</button>
           <button type="button" class="helper-util-btn" id="btn-app-refresh">🔄 앱 최신화</button>
         </div>
-<div id="helper-offline-slot"></div>
 
         <div style="font-size:13px;font-weight:800;color:var(--ink);margin:6px 0 6px;">🗣️ 실전 여행 영어 검색 (${(window.PHRASES_DB || []).length}문장 · 음성 듣기 지원)</div>
         <div id="modal-ph-wrap">${renderPhraseExplorerHtml('modal')}</div>
@@ -4933,7 +4932,6 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
       loadWaikikiWeather(false);
       const wrap = document.getElementById('modal-ph-wrap');
       bindPhraseExplorer(wrap, 'modal');
-      if (typeof window.__mountAlohaOfflineSlotV95 === 'function') window.__mountAlohaOfflineSlotV95();
 
       // Live 15s clock refresh while helper sheet is open
       helperClockTimer = setInterval(() => {
@@ -7063,11 +7061,13 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     const groceriesAll = shop.groceries || [];
     const gifts = shop.gifts || [];
     const mustBuys = shop.mustBuys || [];
+    const souvenirs = shop.souvenirs || [];
 
     const instantCats = ['전체', '도시락', '코스트코', '로컬·유기농 마트', '한·일식·도보권'];
     const grocCats = ['전체', '하와이 과일', 'BBQ·풀키친·마트'];
     const giftCats = ['전체', '대상별', '과자·초콜릿', '커피·주류·소스', '검역·면세'];
     const dealCats = ['전체', '가족 추억 기념', '하와이 한정', '아울렛·뷰티·마트'];
+    const souvenirCats = ['전체', '아이·명소 굿즈', '어른·먹거리·뷰티', '하와이 한정·패션·리빙'];
 
     const instantList = state.shopInstantCat === '전체'
       ? instantAll
@@ -7081,6 +7081,9 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     const dealList = state.shopDealCat === '전체'
       ? mustBuys
       : mustBuys.filter((x) => x.group === state.shopDealCat);
+    const souvenirList = (state.shopSouvenirCat || '전체') === '전체'
+      ? souvenirs
+      : souvenirs.filter((x) => x.group === state.shopSouvenirCat);
 
     let body = '';
     if (state.shopSub === 'instant') {
@@ -7107,6 +7110,14 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
         </div>
         ${renderCards(giftList, 'gifts')}
       `;
+    } else if (state.shopSub === 'souvenirs') {
+      body = `
+        <div class="notice-strip"><strong>🎁 오아후 기념품 전수조사 (2026.12 최신):</strong> 만 5세·2세 명소 굿즈(돌핀 알로하·돌 플랜테이션·호누)부터 어른 먹거리·뷰티·하와이 한정판·폐점/검역 주의까지 총정리했습니다.</div>
+        <div class="chip-strip" id="shop-strip-souvenirs">
+          ${souvenirCats.map((c) => `<button class="chip-btn ${(state.shopSouvenirCat || '전체') === c ? 'active' : ''}" data-ssouvcat="${c}">${c}</button>`).join('')}
+        </div>
+        ${renderCards(souvenirList, 'souvenirs')}
+      `;
     } else {
       body = `
         <div class="notice-strip"><strong>우리 가족 추억 기념 + 저세율(4.712%) 실속 득템:</strong> 2026 각인 오너먼트·그림책부터 와이켈레·세포라·올루카이·폐점 7대 주의까지 총정리했습니다.</div>
@@ -7117,7 +7128,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
       `;
     }
 
-    const allShopCards = [...instantAll, ...groceriesAll, ...gifts, ...mustBuys];
+    const allShopCards = [...instantAll, ...groceriesAll, ...gifts, ...mustBuys, ...souvenirs];
     const storeDefs = [
       { id: '코스트코', re: /코스트코|Costco/i },
       { id: '타깃(Target)', re: /타깃|타겟|Target/i },
@@ -7166,6 +7177,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
           <button class="seg-item ${state.shopSub === 'groceries' ? 'active' : ''}" data-ssub="groceries">과일·재료 (${groceriesAll.length})</button>
           <button class="seg-item ${state.shopSub === 'gifts' ? 'active' : ''}" data-ssub="gifts">선물 (${gifts.length})</button>
           <button class="seg-item ${state.shopSub === 'mustBuys' ? 'active' : ''}" data-ssub="mustBuys">득템 (${mustBuys.length})</button>
+          <button class="seg-item ${state.shopSub === 'souvenirs' ? 'active' : ''}" data-ssub="souvenirs">기념품 (${souvenirs.length})</button>
         </div>
         ${body}
       `;
@@ -7194,6 +7206,10 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
       if (shopStripEl) state.stripScrolls[shopStripId] = shopStripEl.scrollLeft;
       state.shopDealCat = b.dataset.sdealcat; render();
     }));
+    shell.querySelectorAll('[data-ssouvcat]').forEach((b) => b.addEventListener('click', () => {
+      if (shopStripEl) state.stripScrolls[shopStripId] = shopStripEl.scrollLeft;
+      state.shopSouvenirCat = b.dataset.ssouvcat; render();
+    }));
     const storeStripEl = document.getElementById('shop-strip-store');
     if (storeStripEl) bindStripScroll(storeStripEl, 'shop-strip-store');
     shell.querySelectorAll('[data-smode]').forEach((b) => b.addEventListener('click', () => { state.shopMode = b.dataset.smode; render(); }));
@@ -7220,7 +7236,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
         render();
       });
     });
-    bindCards({ instant: instantList, groceries: grocList, gifts: giftList, mustBuys: dealList, storeMode: storeList });
+    bindCards({ instant: instantList, groceries: grocList, gifts: giftList, mustBuys: dealList, souvenirs: souvenirList, storeMode: storeList });
   }
 
   let renderToken = 0;
@@ -7574,15 +7590,15 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
 })();
 
 </script>
-  <script src="./map-routing.js?v=v95"></script>
-<script id="aloha-offline-slot-v95">
+  <script src="./map-routing.js?v=v96"></script>
+<script id="aloha-offline-slot-v96">
 (function(){
   if (window.__alohaOfflineMounterV90) return;
   window.__alohaOfflineMounterV90 = true;
 
   var LAZY_SCRIPTS = ['explore-data.js','dining-tips-data.js','shopping-data.js','guidebook-data.js','phrases-data.js','map-data.js'];
   function preloadAllLazyScripts(){
-    var ver = window.DATA_VER || 'v95';
+    var ver = window.DATA_VER || 'v96';
     return Promise.allSettled(LAZY_SCRIPTS.map(function(src){
       var exists = document.querySelector('script[src*="' + src + '"]');
       if (exists) return Promise.resolve();
@@ -7670,29 +7686,27 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     };
   }
 
+  function isExploreGuideActive(){
+    if (document.body.classList.contains('map-tab-active')) return false;
+    var activeTab = document.querySelector('.bnav-btn.active');
+    if (activeTab && activeTab.getAttribute('data-t') !== 'explore') return false;
+    var activeSeg = document.querySelector('.seg-item.active, .seg-btn.active, [data-esub].active');
+    return Boolean(activeSeg && /가이드/.test(activeSeg.textContent || ''));
+  }
+
   function ensureGuideSlot(){
-    if (document.body.classList.contains('map-tab-active')) return null;
     var existing = document.getElementById('guide-offline-slot');
-    if (existing) return existing;
-    var main = document.querySelector('main, #app, #view, #content') || document.body;
-    // 탐험 → 가이드 서브탭 활성 또는 가이드 전용 키워드 영역 탐색 (일정 탭 오삽입 방지)
-    var activeSeg = document.querySelector('.seg-btn.active, .seg.active, [data-sub].active, button.active');
-    var isGuideActive = activeSeg && /가이드/.test(activeSeg.textContent || '');
-    var anchor = null;
-    if (isGuideActive) {
-      var nodes = Array.from(main.querySelectorAll('h1, h2, h3, .card, .e-card, section, article'));
-      anchor = nodes.find(function(el){
-        if (el.closest('#sheet-bg, #map-shell, .leaflet-container, .topbar, .bnav, .sticky-filter-dock, .seg-bar')) return false;
-        return el.offsetParent !== null;
-      });
-    } else {
-      var heads = Array.from(main.querySelectorAll('h2, h3, .sec-t, .card-t'));
-      var h = heads.find(function(el){
-        if (el.closest('#sheet-bg, #map-shell, .leaflet-container')) return false;
-        return /출국s*전|인천공항s*(T2)|입국s*신고|MPC|비행기s*가이드|T2s*가이드/.test(el.textContent || '');
-      });
-      if (h) anchor = h.closest('.card, .e-card, section, article') || h;
+    if (!isExploreGuideActive()) {
+      if (existing && existing.parentElement) existing.parentElement.removeChild(existing);
+      return null;
     }
+    if (existing) return existing;
+    var main = document.querySelector('#app-shell, main, #app, #view, #content') || document.body;
+    var nodes = Array.from(main.querySelectorAll('.gb-card, .card, .e-card, .notice-strip, h2, h3, section, article'));
+    var anchor = nodes.find(function(el){
+      if (el.closest('#sheet-bg, #map-shell, .leaflet-container, .topbar, .bnav, .sticky-filter-dock, .seg-bar, .seg-control')) return false;
+      return el.offsetParent !== null;
+    });
     if (!anchor || !anchor.parentElement) return null;
     var slot = document.createElement('div');
     slot.id = 'guide-offline-slot';
@@ -7700,22 +7714,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     return slot;
   }
 
-  function ensureHelperSlot(){
-    var existing = document.getElementById('helper-offline-slot');
-    if (existing) return existing;
-    var refBtn = document.getElementById('btn-app-refresh');
-    if (!refBtn) return null;
-    var row = refBtn.closest('.helper-util-row') || refBtn.parentElement;
-    if (!row || !row.parentElement) return null;
-    var slot = document.createElement('div');
-    slot.id = 'helper-offline-slot';
-    row.parentElement.insertBefore(slot, row.nextSibling);
-    return slot;
-  }
-
   function renderAllSlots(){
-    var helperHost = ensureHelperSlot();
-    if (helperHost) renderOfflineCard(helperHost);
     var guideHost = ensureGuideSlot();
     if (guideHost) renderOfflineCard(guideHost);
   }
@@ -7727,27 +7726,25 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     window.HawaiiOfflinePack.subscribe(renderAllSlots);
   }
 
-  // 이미 마운트된 슬롯은 클릭마다 덮어쓰지 않고(상태 갱신은 subscribe 전담), 미마운트 시에만 주입
   function mountIfMissing(){
     bindPackSub();
-    var hEl = document.getElementById('helper-offline-slot');
-    if (document.getElementById('btn-app-refresh') && (!hEl || !hEl.children.length)) {
-      var h = ensureHelperSlot();
-      if (h) renderOfflineCard(h);
-    }
     var gEl = document.getElementById('guide-offline-slot');
+    if (!isExploreGuideActive()) {
+      if (gEl && gEl.parentElement) gEl.parentElement.removeChild(gEl);
+      return;
+    }
     if (!gEl || !gEl.children.length) {
       var g = ensureGuideSlot();
       if (g) renderOfflineCard(g);
     }
   }
 
-  window.__mountAlohaOfflineSlotV95 = function(){
+  window.__mountAlohaOfflineSlotV96 = function(){
     bindPackSub();
     renderAllSlots();
   };
-  window.__mountAlohaOfflineSlotV91 = window.__mountAlohaOfflineSlotV95;
-  window.__mountAlohaOfflineSlotV90 = window.__mountAlohaOfflineSlotV95; // 하위 호환 별칭
+  window.__mountAlohaOfflineSlotV95 = window.__mountAlohaOfflineSlotV96;
+  window.__mountAlohaOfflineSlotV90 = window.__mountAlohaOfflineSlotV96;
 
   var _slotClickTimer = null;
   document.addEventListener('click', function(){
@@ -7755,7 +7752,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     _slotClickTimer = setTimeout(mountIfMissing, 90);
   }, true);
   window.addEventListener('hashchange', function(){ setTimeout(mountIfMissing, 80); });
-  window.addEventListener('load', function(){ setTimeout(window.__mountAlohaOfflineSlotV95, 150); });
+  window.addEventListener('load', function(){ setTimeout(window.__mountAlohaOfflineSlotV96, 150); });
 })();
 </script>
 </body>
