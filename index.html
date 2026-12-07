@@ -22,6 +22,14 @@
   <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
   <link rel="dns-prefetch" href="https://cdn11.bigcommerce.com">
   <style>
+/* =========================================================================
+ * Aloha 2026 PWA Stylesheet (v91) — 섹션 목차
+ * 1. 디자인 토큰·다크/고대비 모드(body.dark-mode / body.sun-mode)
+ * 2. 상단바(.topbar)·하단 7탭(.bnav)·메인 셸(.shell)·카드·바텀시트
+ * 3. 날씨·체크리스트·회화·쇼핑·계산기·가이드북·해변 비교 UI
+ * 4. PC 데스크톱 반응형(body.pc-mode, >= 1024px / 1440px)
+ * (참고: 지도 내부 .amap-* 스타일은 map-core.js가 자체 스코프 주입)
+ * ========================================================================= */
 /* Aloha 2026 · v41 Optimized Single-Pass Stylesheet */
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body {
@@ -2920,428 +2928,8 @@ body.dark-mode .modal-fav-btn.on { background: rgba(245, 158, 11, 0.22); border-
 body.map-tab-active #app-shell,
 body.map-tab-active #btn-top { display: none !important; }
 
-#map-shell .hmap-wrap { position: relative; width: 100%; height: 100%; }
-#map-shell .hmap-canvas { width: 100%; height: 100%; touch-action: none; background: #cfe3e8; }
-body.dark-mode #map-shell .hmap-canvas { background: #0f172a; }
-#map-shell .hmap-tile-dark-filter { filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(90%); }
-#map-shell .hmap-tile-sun-filter { filter: contrast(1.22) saturate(1.15); }
-#map-shell .leaflet-control-attribution {
-  font-size: 9.5px !important;
-  padding: 1px 5px !important;
-  background: rgba(255,255,255,0.78) !important;
-}
-
-/* Permanently stable Top Search + Filter Chips + Subbar (never auto-hides!) */
-#map-shell .hmap-top {
-  position: absolute; top: 8px; left: 10px; right: 10px; z-index: 500;
-  display: flex; flex-direction: column; gap: 6px; pointer-events: none;
-}
-#map-shell .hmap-top > * { pointer-events: auto; }
-#map-shell .hmap-search-row {
-  display: flex; align-items: center; gap: 6px;
-  background: rgba(255,255,255,0.97); border: 1px solid var(--border);
-  border-radius: 12px; padding: 3px 8px; box-shadow: 0 3px 12px rgba(0,0,0,0.12);
-}
-body.dark-mode #map-shell .hmap-search-row { background: rgba(22,27,34,0.97); border-color: #30363d; }
-body.sun-mode #map-shell .hmap-search-row { background: #fff; border: 2px solid #111; }
-#map-shell .hmap-return-btn {
-  flex-shrink: 0; border: none; background: var(--ocean); color: #fff;
-  border-radius: 8px; padding: 5px 9px; font-size: 11.5px; font-weight: 800; cursor: pointer;
-}
-#map-shell .hmap-search {
-  flex: 1; min-width: 0; border: none; background: transparent; color: var(--ink);
-  font-size: 13.5px; padding: 6px 4px; outline: none;
-}
-#map-shell .hmap-search-clr {
-  border: none; background: var(--surface-2); color: var(--ink-2);
-  width: 24px; height: 24px; border-radius: 99px; font-size: 12px; cursor: pointer;
-  align-items: center; justify-content: center;
-}
-
-/* Real-time Search Autocomplete Dropdown */
-#map-shell .hmap-search-drop {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-  box-shadow: 0 10px 26px rgba(0,0,0,0.22); max-height: 240px; overflow-y: auto;
-  padding: 4px;
-}
-#map-shell .hmap-sd-item {
-  width: 100%; display: flex; align-items: center; gap: 8px; border: none;
-  background: transparent; color: var(--ink); padding: 7px 8px; border-radius: 8px;
-  text-align: left; cursor: pointer;
-}
-#map-shell .hmap-sd-item:active { background: var(--surface-2); }
-#map-shell .hmap-sd-ico {
-  width: 26px; height: 26px; border-radius: 999px; display: flex; align-items: center;
-  justify-content: center; font-size: 12px; flex-shrink: 0; color: #fff;
-}
-#map-shell .hmap-sd-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-#map-shell .hmap-sd-txt strong { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#map-shell .hmap-sd-txt small { font-size: 11px; color: var(--ink-2); }
-#map-shell .hmap-sd-empty { padding: 12px; text-align: center; font-size: 12px; color: var(--ink-2); }
-
-#map-shell .hmap-chips, #map-shell .hmap-subbar {
-  display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; padding: 1px 0;
-  touch-action: pan-x;
-}
-#map-shell .hmap-chips::-webkit-scrollbar, #map-shell .hmap-subbar::-webkit-scrollbar { display: none; }
-#map-shell .hmap-chip {
-  flex: 0 0 auto; border: 1px solid var(--border); background: rgba(255,255,255,0.96);
-  color: var(--ink-2); border-radius: 999px; padding: 5px 10px;
-  font-size: 11.5px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.09);
-}
-body.dark-mode #map-shell .hmap-chip { background: rgba(22,27,34,0.96); color: #e6edf3; border-color: #30363d; }
-body.sun-mode #map-shell .hmap-chip { background: #fff; color: #000; border: 1.5px solid #111; }
-#map-shell .hmap-chip.active { background: var(--ocean); color: #fff; border-color: var(--ocean); }
-#map-shell .hmap-cnt { opacity: 0.8; font-size: 10.5px; margin-left: 2px; }
-
-#map-shell .hmap-sub-btn {
-  flex: 0 0 auto; border: 1px solid rgba(11,110,117,0.35); background: rgba(240,253,250,0.96);
-  color: #0f4c5c; border-radius: 10px; padding: 5px 10px; font-size: 11.5px; font-weight: 800; cursor: pointer;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-}
-#map-shell .hmap-sub-btn.active { background: #0f4c5c; color: #fff; border-color: #0f4c5c; }
-#map-shell .hmap-xmas-note {
-  background: rgba(220,252,231,0.96); color: #166534; border: 1px solid #86efac;
-  border-radius: 10px; padding: 6px 10px; font-size: 11.5px; font-weight: 700;
-}
-#map-shell .hmap-status-pill {
-  align-self: center; background: rgba(17,24,39,0.9); color: #fff;
-  padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
-}
-
-/* Right Thumb-Zone Controls (+, -, GPS, Home Walk Rings, Layer) */
-#map-shell .hmap-fab-right {
-  position: absolute; right: 10px; top: 50%; transform: translateY(-48%); z-index: 480;
-  display: flex; flex-direction: column; gap: 6px;
-}
-#map-shell .hmap-fab {
-  width: 40px; height: 40px; border-radius: 11px; border: 1px solid var(--border);
-  background: rgba(255,255,255,0.96); color: var(--ink); font-size: 17px; font-weight: 800;
-  display: flex; align-items: center; justify-content: center; cursor: pointer;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.14);
-}
-#map-shell .hmap-fab.sm { height: 34px; font-size: 19px; }
-#map-shell .hmap-fab.is-on { background: var(--ocean); color: #fff; border-color: var(--ocean); }
-body.dark-mode #map-shell .hmap-fab { background: rgba(22,27,34,0.96); color: #fff; border-color: #30363d; }
-body.sun-mode #map-shell .hmap-fab { background: #fff; border: 2px solid #111; }
-
-#map-shell .hmap-layer-pop {
-  position: absolute; right: 56px; top: 50%; transform: translateY(-50%); width: 248px; z-index: 520;
-  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-  padding: 12px; box-shadow: 0 10px 28px rgba(0,0,0,0.24);
-}
-#map-shell .hmap-pop-title { font-size: 12.5px; font-weight: 800; margin-bottom: 8px; color: var(--ink); }
-#map-shell .hmap-pop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-#map-shell .hmap-pop-btn {
-  border: 1px solid var(--border); background: var(--surface-2); color: var(--ink);
-  border-radius: 9px; padding: 8px 6px; font-size: 11.5px; font-weight: 700; cursor: pointer;
-}
-#map-shell .hmap-pop-btn.on { background: var(--ocean); color: #fff; border-color: var(--ocean); }
-#map-shell .hmap-pop-carto { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); }
-#map-shell .hmap-pop-sub { font-size: 11px; color: var(--ink-2); margin-bottom: 5px; }
-#map-shell .hmap-pop-key-row { display: flex; gap: 5px; }
-#map-shell .hmap-carto-inp {
-  flex: 1; min-width: 0; border: 1px solid var(--border); border-radius: 8px;
-  padding: 6px 8px; font-size: 11.5px; background: var(--bg); color: var(--ink);
-}
-#map-shell .hmap-pop-save {
-  border: none; background: var(--ocean); color: #fff; border-radius: 8px;
-  padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;
-}
-
-/* Bottom Dock: List Pill + Emergency Bar (lifted cleanly above Leaflet attribution!) */
-#map-shell .hmap-bottom-dock {
-  position: absolute; left: 10px; right: 10px; bottom: 20px; z-index: 480;
-  display: flex; justify-content: center; pointer-events: none;
-}
-#map-shell .hmap-dock-row { display: flex; align-items: center; gap: 6px; pointer-events: none; }
-#map-shell .hmap-quick-ico {
-  pointer-events: auto; width: 36px; height: 36px; border-radius: 999px;
-  border: 1px solid var(--border); background: rgba(255,255,255,0.96);
-  font-size: 16px; display: inline-flex; align-items: center; justify-content: center;
-  cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,0.14); flex-shrink: 0;
-}
-#map-shell .hmap-quick-ico.wc { border-color: rgba(220,38,38,0.35); }
-#map-shell .hmap-quick-ico.rain { border-color: rgba(2,132,199,0.35); }
-body.dark-mode #map-shell .hmap-quick-ico { background: rgba(22,27,34,0.96); border-color: #30363d; }
-body.sun-mode #map-shell .hmap-quick-ico { background: #fff; border: 1.5px solid #111; }
-#map-shell .hmap-list-pill.is-on { background: var(--ocean); color: #fff; border-color: var(--ocean); }
-#map-shell .hmap-sub-btn.extra { background: rgba(254,243,199,0.96); color: #92400e; border-color: #f59e0b; }
-#map-shell .hmap-sub-btn.extra.active { background: #d97706; color: #fff; border-color: #d97706; }
-#map-shell .hmap-list-pill {
-  pointer-events: auto; border: 1px solid var(--border); background: rgba(255,255,255,0.97);
-  color: var(--ink); border-radius: 999px; padding: 7px 15px; font-size: 12px; font-weight: 800;
-  cursor: pointer; box-shadow: 0 3px 12px rgba(0,0,0,0.16);
-}
-body.dark-mode #map-shell .hmap-list-pill { background: rgba(22,27,34,0.97); color: #fff; border-color: #30363d; }
-
-
-/* Bottom Preview / List / Drive / Emergency Card */
-#map-shell .hmap-drag-zone {
-  display: flex; justify-content: center; align-items: center;
-  padding: 2px 0 10px; margin: -6px -14px 2px; cursor: grab; touch-action: none;
-}
-#map-shell .hmap-drag-bar {
-  width: 40px; height: 4.5px; border-radius: 99px; background: var(--border);
-}
-#map-shell .hmap-pop-regions { margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--border); }
-#map-shell .hmap-reg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
-#map-shell .hmap-reg-btn {
-  border: 1px solid var(--border); background: var(--bg); color: var(--ink);
-  border-radius: 8px; padding: 6px 5px; font-size: 11px; font-weight: 700; cursor: pointer;
-}
-#map-shell .hmap-card {
-  position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 510;
-  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-  padding: 13px 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.26);
-  max-height: 54%; overflow-y: auto; overscroll-behavior: contain;
-}
-body.sun-mode #map-shell .hmap-card { background: #fff; border: 2px solid #111; }
-
-/* === V62_MAP_POLISH_CSS === */
-/* Zero-Panic Soft Toast (CARTO -> Esri auto-fallback) */
-#map-shell .hmap-fallback-toast {
-  pointer-events: auto; align-self: center; display: inline-flex; align-items: center; gap: 8px;
-  max-width: calc(100% - 16px); padding: 7px 10px 7px 12px; border-radius: 999px;
-  background: rgba(15, 23, 42, 0.90); color: #f8fafc; font-size: 11.5px; font-weight: 700;
-  border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 8px 22px rgba(0,0,0,0.24);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-}
-#map-shell .hmap-ft-dot {
-  width: 7px; height: 7px; border-radius: 50%; background: #f59e0b; flex-shrink: 0;
-  box-shadow: 0 0 0 3px rgba(245,158,11,0.24);
-}
-#map-shell .hmap-ft-txt { line-height: 1.3; }
-#map-shell .hmap-ft-act {
-  border: 1px solid rgba(255,255,255,0.24); background: rgba(255,255,255,0.12); color: #fff;
-  border-radius: 999px; padding: 3px 8px; font-size: 11px; font-weight: 800; cursor: pointer; flex-shrink: 0;
-}
-#map-shell .hmap-ft-act:hover { background: rgba(255,255,255,0.22); }
-#map-shell .hmap-ft-x {
-  border: none; background: transparent; color: #cbd5e1; font-size: 14px; line-height: 1;
-  padding: 2px 4px; cursor: pointer; flex-shrink: 0;
-}
-#map-shell .hmap-ft-x:hover { color: #fff; }
-
-/* Right-Side Utility FAB Grouping */
-#map-shell .hmap-fab-right { gap: 10px; }
-#map-shell .hmap-fab-grp {
-  display: flex; flex-direction: column; border-radius: 12px; overflow: hidden;
-  border: 1px solid rgba(15,23,42,0.10); background: rgba(255,255,255,0.92);
-  box-shadow: 0 4px 14px rgba(15,23,42,0.14);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-}
-#map-shell .hmap-fab-grp .hmap-fab {
-  border: none; border-radius: 0; box-shadow: none; background: transparent;
-}
-#map-shell .hmap-fab-grp .hmap-fab + .hmap-fab {
-  border-top: 1px solid rgba(15,23,42,0.08);
-}
-body.dark-mode #map-shell .hmap-fab-grp {
-  background: rgba(22,27,34,0.94); border-color: #30363d;
-}
-body.dark-mode #map-shell .hmap-fab-grp .hmap-fab + .hmap-fab { border-top-color: #30363d; }
-body.sun-mode #map-shell .hmap-fab-grp { background: #fff; border: 2px solid #111; }
-
-/* Bottom Slim Dock Primary CTA (목록 보기) */
-#map-shell #hmap-list-btn {
-  background: #0f172a; color: #fff; border-color: #0f172a;
-}
-body.dark-mode #map-shell #hmap-list-btn {
-  background: var(--ocean); color: #fff; border-color: var(--ocean);
-}
-body.sun-mode #map-shell #hmap-list-btn {
-  background: #111; color: #fff; border: 2px solid #111;
-}
-
-/* 2x2 Visual Tile Style Cards inside Layer Popover */
-#map-shell .hmap-layer-pop { width: 266px; padding: 13px; }
-#map-shell .hmap-tile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 10px; }
-#map-shell .hmap-tile-card {
-  position: relative; display: flex; flex-direction: column; align-items: stretch;
-  border: 1.5px solid var(--border); background: var(--surface-2); color: var(--ink);
-  border-radius: 10px; padding: 5px; cursor: pointer; text-align: left; transition: border-color .15s, transform .12s;
-}
-#map-shell .hmap-tile-card:hover { border-color: var(--ocean); }
-#map-shell .hmap-tile-card.on { border-color: var(--ocean); background: rgba(11,110,117,0.08); }
-#map-shell .hmap-tile-swatch {
-  height: 36px; border-radius: 7px; margin-bottom: 5px; position: relative; overflow: hidden;
-  border: 1px solid rgba(15,23,42,0.08);
-}
-#map-shell .hmap-tile-swatch.carto {
-  background: linear-gradient(135deg, #bae6fd 0%, #bae6fd 34%, #f7f4ec 34%, #f7f4ec 68%, #d9f2d0 68%, #d9f2d0 100%);
-}
-#map-shell .hmap-tile-swatch.esri {
-  background: linear-gradient(135deg, #a5d8ff 0%, #a5d8ff 32%, #f4efe6 32%, #f4efe6 66%, #cbe8ba 66%, #cbe8ba 100%);
-}
-#map-shell .hmap-tile-swatch.osm {
-  background: linear-gradient(135deg, #aad3df 0%, #aad3df 34%, #f2efe9 34%, #f2efe9 70%, #cdebb0 70%, #cdebb0 100%);
-}
-#map-shell .hmap-tile-swatch.sat {
-  background: linear-gradient(135deg, #0b3954 0%, #145374 42%, #234d20 42%, #366b2c 76%, #596e43 100%);
-}
-#map-shell .hmap-tile-name {
-  font-size: 11.5px; font-weight: 800; color: var(--ink); display: flex; align-items: center; justify-content: space-between;
-}
-#map-shell .hmap-tile-chk {
-  display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px;
-  border-radius: 50%; background: var(--ocean); color: #fff; font-size: 9.5px; font-weight: 900;
-}
-#map-shell .hmap-tile-badge {
-  position: absolute; top: 4px; left: 4px; padding: 1px 5px; border-radius: 999px;
-  font-size: 9.5px; font-weight: 800; line-height: 1.3;
-}
-#map-shell .hmap-tile-badge.blocked { background: #fef3c7; color: #b45309; border: 1px solid #f59e0b; }
-#map-shell .hmap-tile-badge.probing { background: #e0f2fe; color: #0369a1; border: 1px solid #38bdf8; }
-#map-shell .hmap-retry-btn {
-  width: 100%; margin-bottom: 8px; border: 1px solid #f59e0b; background: #fffbeb; color: #92400e;
-  border-radius: 8px; padding: 6px 8px; font-size: 11px; font-weight: 800; cursor: pointer;
-}
-body.dark-mode #map-shell .hmap-retry-btn { background: rgba(245,158,11,0.16); color: #fcd34d; border-color: rgba(245,158,11,0.45); }
-#map-shell .hmap-pop-acc-btn {
-  width: 100%; display: flex; align-items: center; justify-content: space-between;
-  border: none; background: transparent; padding: 2px 0; cursor: pointer;
-  font-size: 11px; font-weight: 700; color: var(--ink-2);
-}
-#map-shell .hmap-pop-tip {
-  font-size: 10.5px; color: var(--ink-2); line-height: 1.4; margin: 5px 0 6px;
-}
-
-/* Satellite-Adaptive High-Contrast Halo on Map Labels & Crisp Marker Ring */
-#map-shell .hmap-pin {
-  box-shadow: 0 2px 7px rgba(0,0,0,0.32), 0 0 0 2px #fff;
-}
-#map-shell .hmap-wrap.is-sat .hmap-pin-lbl,
-#map-shell .hmap-wrap.is-sat .hmap-lbl {
-  background: rgba(15, 23, 42, 0.88) !important;
-  color: #fff !important;
-  border-color: rgba(255,255,255,0.28) !important;
-  text-shadow: 0 1px 2px rgba(0,0,0,0.65);
-}
-/* === END_V62_MAP_POLISH_CSS === */
-
-#map-shell .hmap-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-#map-shell .hmap-card-title-wrap { min-width: 0; flex: 1; }
-#map-shell .hmap-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
-#map-shell .hmap-b {
-  font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
-  background: var(--surface-2); color: var(--ink-2);
-}
-#map-shell .hmap-b.ok { background: #dcfce7; color: #166534; }
-#map-shell .hmap-b.warn { background: #fef3c7; color: #92400e; }
-#map-shell .hmap-b.err { background: #fee2e2; color: #991b1b; }
-#map-shell .hmap-card-title { font-size: 15px; font-weight: 800; color: var(--ink); line-height: 1.28; }
-#map-shell .hmap-card-sub { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
-#map-shell .hmap-card-head-acts { display: flex; gap: 5px; flex-shrink: 0; }
-#map-shell .hmap-ico-btn {
-  width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--border);
-  background: var(--surface-2); color: var(--ink); font-size: 15px; cursor: pointer;
-}
-#map-shell .hmap-ico-btn.on { background: #fef3c7; border-color: #f59e0b; color: #b45309; }
-#map-shell .hmap-alert {
-  margin-top: 7px; padding: 6px 9px; border-radius: 9px;
-  background: #fef2f2; color: #991b1b; font-size: 11.5px; font-weight: 700;
-}
-#map-shell .hmap-tip { margin-top: 6px; font-size: 12px; color: var(--ink-2); line-height: 1.45; }
-#map-shell .hmap-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-#map-shell .hmap-act-btn {
-  flex: 1 1 auto; text-align: center; text-decoration: none;
-  border: 1px solid var(--border); background: var(--surface-2); color: var(--ink);
-  border-radius: 10px; padding: 9px 10px; font-size: 12.5px; font-weight: 800; cursor: pointer;
-}
-#map-shell .hmap-act-btn.primary { background: var(--ocean); border-color: var(--ocean); color: #fff; }
-#map-shell .hmap-act-btn.soft { background: var(--surface); }
-#map-shell .hmap-law-note { margin-top: 7px; font-size: 10.5px; color: var(--ink-3); text-align: center; }
-
-/* TOP 3 Emergency Tabs */
-#map-shell .hmap-top3-tabs { display: flex; gap: 5px; margin-top: 8px; }
-#map-shell .hmap-top3-btn {
-  flex: 1; border: 1px solid var(--border); background: var(--surface-2); color: var(--ink-2);
-  border-radius: 8px; padding: 6px 4px; font-size: 11.5px; font-weight: 700; cursor: pointer;
-}
-#map-shell .hmap-top3-btn.active { background: #dc2626; color: #fff; border-color: #dc2626; }
-
-/* Category Icon Pins, Sequence Pins & Clusters */
-#map-shell .hmap-ico-wrap, #map-shell .hmap-seq-wrap, #map-shell .hmap-cluster-wrap {
-  background: transparent; border: none;
-}
-#map-shell .hmap-ico-pin {
-  width: 28px; height: 28px; border-radius: 999px; border: 2px solid #fff;
-  display: flex; align-items: center; justify-content: center; font-size: 13px;
-  box-shadow: 0 2px 7px rgba(0,0,0,0.28); color: #fff;
-}
-#map-shell .hmap-ico-pin.is-anchor { width: 32px; height: 32px; font-size: 15px; border-width: 2.5px; }
-#map-shell .hmap-ico-pin.is-fav { border: 2.5px solid #f59e0b; box-shadow: 0 0 0 2px rgba(245,158,11,0.35); }
-#map-shell .hmap-ico-pin.is-sel { transform: scale(1.22); border: 2.5px solid #fff; box-shadow: 0 3px 12px rgba(0,0,0,0.4); }
-#map-shell .hmap-seq-pin {
-  width: 28px; height: 28px; border-radius: 999px; background: #0b6e75; color: #fff;
-  border: 2.5px solid #fff; font-size: 13px; font-weight: 900;
-  display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 9px rgba(0,0,0,0.3);
-}
-#map-shell .hmap-cluster {
-  width: 34px; height: 34px; border-radius: 999px; background: var(--ocean); color: #fff;
-  border: 2.5px solid #fff; font-size: 12.5px; font-weight: 800;
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.28);
-}
-#map-shell .hmap-cluster.has-fav { border-color: #f59e0b; }
-#map-shell .hmap-pin-lbl {
-  position: absolute; left: 14px; top: 30px; transform: translateX(-50%);
-  background: rgba(15,23,42,0.88); color: #fff; padding: 1px 6px; border-radius: 6px;
-  font-size: 10px; font-weight: 700; white-space: nowrap; pointer-events: none;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.25);
-}
-#map-shell .hmap-pin-lbl.is-anchor { top: 34px; background: #1e293b; }
-#map-shell .hmap-pin-lbl.is-sel { background: var(--ocean); }
-
-#map-shell .hmap-cluster-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
-#map-shell .hmap-cluster-item {
-  display: flex; align-items: center; gap: 9px; width: 100%; text-align: left;
-  border: 1px solid var(--border); background: var(--surface-2); border-radius: 10px;
-  padding: 8px 10px; cursor: pointer; color: var(--ink);
-}
-#map-shell .hmap-ci-dot {
-  width: 28px; height: 28px; border-radius: 999px; display: flex; align-items: center;
-  justify-content: center; font-size: 12.5px; font-weight: 800; flex-shrink: 0; color: #fff;
-}
-#map-shell .hmap-ci-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-#map-shell .hmap-ci-body strong { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#map-shell .hmap-ci-body small { font-size: 11px; color: var(--ink-2); }
-#map-shell .hmap-ci-arr { font-size: 18px; color: var(--ink-3); }
-
-#map-shell .hmap-offline-view {
-  position: absolute; inset: 0; padding: 104px 12px 16px; overflow-y: auto; background: var(--bg); z-index: 420;
-}
-#map-shell .hmap-off-banner {
-  background: #fef3c7; color: #92400e; padding: 9px 12px; border-radius: 10px;
-  font-size: 12px; font-weight: 700; margin-bottom: 10px;
-}
-#map-shell .hmap-off-list { display: flex; flex-direction: column; gap: 8px; }
-#map-shell .hmap-off-item {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
-}
-#map-shell .hmap-off-main { flex: 1; min-width: 0; font-size: 13px; }
-
-/* v55 dark/sun parity */
-body.dark-mode #map-shell .leaflet-control-attribution { background: rgba(15,23,42,0.82) !important; color: #94a3b8 !important; }
-body.dark-mode #map-shell .leaflet-control-attribution a { color: #7dd3fc !important; }
-body.dark-mode #map-shell .hmap-sub-btn { background: rgba(15,35,45,0.95); color: #7dd3fc; border-color: #1e4b5c; }
-body.dark-mode #map-shell .hmap-sub-btn.active { background: var(--ocean); color: #fff; border-color: var(--ocean); }
-body.dark-mode #map-shell .hmap-sub-btn.extra { background: rgba(66,42,12,0.95); color: #fcd34d; border-color: #b45309; }
-body.dark-mode #map-shell .hmap-sub-btn.extra.active { background: #d97706; color: #fff; border-color: #d97706; }
-body.dark-mode #map-shell .hmap-xmas-note { background: rgba(20,55,34,0.95); color: #86efac; border-color: #166534; }
-body.dark-mode #map-shell .hmap-b.ok { background: rgba(22,101,52,0.35); color: #86efac; }
-body.dark-mode #map-shell .hmap-b.warn { background: rgba(146,64,14,0.38); color: #fcd34d; }
-body.dark-mode #map-shell .hmap-b.err { background: rgba(153,27,27,0.38); color: #fca5a5; }
-body.dark-mode #map-shell .hmap-alert { background: rgba(127,29,29,0.4); color: #fecaca; }
-body.dark-mode #map-shell .hmap-ico-btn.on { background: rgba(180,83,9,0.35); border-color: #f59e0b; color: #fcd34d; }
-body.dark-mode #map-shell .hmap-off-banner { background: rgba(146,64,14,0.35); color: #fcd34d; }
-body.sun-mode #map-shell .hmap-sub-btn,
-body.sun-mode #map-shell .hmap-list-pill { background: #fff; color: #000; border: 1.5px solid #111; }
-body.sun-mode #map-shell .hmap-sub-btn.active,
-body.sun-mode #map-shell .hmap-list-pill.is-on { background: var(--ocean); color: #fff; border-color: #111; }
-/* === V51_MAP_CSS_END === */
+/* 레거시 .hmap-* CSS 제거 완료 (v91) — 지도 내부 스타일은 map-core.js(.amap-*) 단독 관리 */
+#map-shell .leaflet-control-attribution { font-size: 9.5px !important; padding: 1px 5px !important; background: rgba(255,255,255,0.78) !important; }
 /* === V57_PC_MODE_CSS_START === */
 .pc-toggle-btn { display: none; }
 .pc-card-grid { display: block; }
@@ -3463,72 +3051,9 @@ body.sun-mode #map-shell .hmap-list-pill.is-on { background: var(--ocean); color
     right: 0;
     bottom: 0;
   }
-  body.pc-mode #map-shell .hmap-top {
-    top: 14px;
-    left: 14px;
-    right: auto;
-    width: 390px;
-    max-width: calc(100% - 80px);
-  }
-  body.pc-mode #map-shell .hmap-chips {
-    flex-wrap: wrap;
-    overflow: visible;
-    max-height: none;
-  }
-  body.pc-mode #map-shell .hmap-card {
-    left: 14px;
-    right: auto;
-    bottom: 14px;
-    width: 390px;
-    max-height: calc(100% - 210px);
-    border-radius: 16px;
-  }
-  body.pc-mode #map-shell .hmap-drag-zone { display: none; }
-  body.pc-mode #map-shell .hmap-bottom-dock {
-    left: 416px;
-    right: 64px;
-    bottom: 22px;
-  }
-  body.pc-mode #map-shell .hmap-offline-view {
-    left: 14px;
-    top: 130px;
-    bottom: 14px;
-    right: auto;
-    width: 390px;
-    padding: 12px;
-    border-radius: 14px;
-    border: 1px solid var(--border);
-  }
   body.pc-mode #btn-top { right: 28px; bottom: 28px; }
   body.pc-mode .toast { left: calc(50% + 110px); }
 }
-
-/* === V64_PC_SUBBAR_SCROLL_CSS === */
-@media (hover: hover) and (pointer: fine) {
-  #map-shell .hmap-subbar,
-  #map-shell .hmap-chips {
-    cursor: grab;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(15,23,42,0.28) transparent;
-    padding-bottom: 4px;
-  }
-  #map-shell .hmap-subbar::-webkit-scrollbar,
-  #map-shell .hmap-chips::-webkit-scrollbar {
-    height: 5px;
-    display: block;
-  }
-  #map-shell .hmap-subbar::-webkit-scrollbar-thumb,
-  #map-shell .hmap-chips::-webkit-scrollbar-thumb {
-    background: rgba(15,23,42,0.28);
-    border-radius: 999px;
-  }
-  #map-shell .hmap-subbar.is-dragging,
-  #map-shell .hmap-chips.is-dragging {
-    cursor: grabbing;
-    user-select: none;
-  }
-}
-
 
 /* === V65_BEACH_COMPARE_CSS === */
 .beach-table-wrap {
@@ -3735,143 +3260,12 @@ body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]
 
 /* === V57_PC_MODE_CSS_END === */
 
-    /* v71 Google Maps Recommended Route Box inside Map Sheet */
-    .hmap-gmaps-box {
-      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
-      border: 1px solid #bfdbfe;
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin: 6px 0 10px;
-    }
-    .hmap-gmaps-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 4px;
-    }
-    .hmap-gmaps-lbl {
-      font-size: 12px;
-      font-weight: 800;
-      color: #1d4ed8;
-    }
-    .hmap-road-pill {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: #e2e8f0;
-      color: #334155;
-    }
-    .hmap-road-pill.ok {
-      background: #dcfce7;
-      color: #166534;
-    }
-    .hmap-road-pill.loading {
-      background: #dbeafe;
-      color: #1e40af;
-    }
-    .hmap-gmaps-path {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #0f172a;
-      line-height: 1.4;
-    }
-    .hmap-gmaps-meta {
-      font-size: 11.5px;
-      color: #475569;
-      margin-top: 2px;
-    }
-    .hmap-gmaps-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 8px;
-      padding: 8px 12px;
-      border-radius: 9px;
-      background: #1a73e8;
-      color: #ffffff !important;
-      font-size: 12.5px;
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .hmap-gmaps-btn:active { opacity: 0.88; }
-    body.dark-mode .hmap-gmaps-box {
-      background: #132033;
-      border-color: #1e3a5f;
-    }
-    body.dark-mode .hmap-gmaps-lbl { color: #93c5fd; }
-    body.dark-mode .hmap-gmaps-path { color: #f1f5f9; }
-    body.dark-mode .hmap-gmaps-meta { color: #94a3b8; }
-    body.dark-mode .hmap-road-pill { background: #1e293b; color: #cbd5e1; }
-    body.dark-mode .hmap-road-pill.ok { background: #14532d; color: #bbf7d0; }
-    body.sun-mode .hmap-gmaps-box {
-      background: #ffffff;
-      border: 2px solid #000000;
-    }
-    body.sun-mode .hmap-gmaps-lbl, body.sun-mode .hmap-gmaps-path, body.sun-mode .hmap-gmaps-meta { color: #000000; }
-    body.sun-mode .hmap-gmaps-btn { background: #000000; color: #ffffff !important; }
-
   </style>
-<style id="aloha-v79-ui-fixes">
-.map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) !important; bottom: calc(61px + env(safe-area-inset-bottom, 0px)) !important; }
-@media (max-width: 767px) { .inp, .ph-search-inp, #map-shell .hmap-search { font-size: 16px !important; } }
-.helper-util-row:has(#btn-app-refresh) { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
-.helper-util-row:has(#btn-app-refresh) > * { min-width: 0 !important; }
-</style>
-<style id="aloha-v80-ui-fixes">
-.map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) !important; bottom: calc(61px + env(safe-area-inset-bottom, 0px)) !important; }
-@media (max-width: 767px) { .inp, .ph-search-inp, #map-shell .hmap-search { font-size: 16px !important; } }
-.helper-util-row:has(#btn-app-refresh) { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
-.helper-util-row:has(#btn-app-refresh) > * { min-width: 0 !important; }
-</style>
-<style id="aloha-v82-ui-fixes">
-.map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) !important; bottom: calc(61px + env(safe-area-inset-bottom, 0px)) !important; }
-@media (max-width: 767px) { .inp, .ph-search-inp { font-size: 16px !important; } }
-.helper-util-row:has(#btn-app-refresh) { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
-.helper-util-row:has(#btn-app-refresh) > * { min-width: 0 !important; }
-</style>
-<style id="aloha-v84-ui-fixes">
-.map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) !important; bottom: calc(61px + env(safe-area-inset-bottom, 0px)) !important; }
-@media (max-width: 767px) { .inp, .ph-search-inp { font-size: 16px !important; } }
-.helper-util-row:has(#btn-app-refresh) { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
-.helper-util-row:has(#btn-app-refresh) > * { min-width: 0 !important; }
-</style>
-<style id="aloha-v85-ui-fixes">
-.map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) !important; bottom: calc(61px + env(safe-area-inset-bottom, 0px)) !important; }
-@media (max-width: 767px) { .inp, .ph-search-inp { font-size: 16px !important; } }
-.helper-util-row:has(#btn-app-refresh) { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
-.helper-util-row:has(#btn-app-refresh) > * { min-width: 0 !important; }
-</style>
-<style id="aloha-v86-ui-fixes">
-.map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) !important; bottom: calc(61px + env(safe-area-inset-bottom, 0px)) !important; }
-@media (max-width: 767px) { .inp, .ph-search-inp { font-size: 16px !important; } }
-.helper-util-row:has(#btn-app-refresh) { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
-.helper-util-row:has(#btn-app-refresh) > * { min-width: 0 !important; }
-</style>
-<style id="aloha-v87-ui-fixes">
-.map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) !important; bottom: calc(61px + env(safe-area-inset-bottom, 0px)) !important; }
-@media (max-width: 767px) { .inp, .ph-search-inp { font-size: 16px !important; } }
-.helper-util-row:has(#btn-app-refresh) { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
-.helper-util-row:has(#btn-app-refresh) > * { min-width: 0 !important; }
-</style>
-<style id="aloha-v88-ui-fixes">
-.map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) !important; bottom: calc(61px + env(safe-area-inset-bottom, 0px)) !important; }
-@media (max-width: 767px) { .inp, .ph-search-inp { font-size: 16px !important; } }
-.helper-util-row:has(#btn-app-refresh) { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
-.helper-util-row:has(#btn-app-refresh) > * { min-width: 0 !important; }
-</style>
-<style id="aloha-v89-ui-fixes">
-.map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) !important; bottom: calc(61px + env(safe-area-inset-bottom, 0px)) !important; }
-@media (max-width: 767px) { .inp, .ph-search-inp { font-size: 16px !important; } }
-.helper-util-row:has(#btn-app-refresh) { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
-.helper-util-row:has(#btn-app-refresh) > * { min-width: 0 !important; }
-</style>
-<style id="aloha-v90-ui-fixes">
-.map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) !important; bottom: calc(61px + env(safe-area-inset-bottom, 0px)) !important; }
-@media (max-width: 767px) { .inp, .ph-search-inp { font-size: 16px !important; } }
+<style id="aloha-v91-ui-fixes">
+/* 모바일 및 모바일뷰 모드에서만 하단 61px 탭바 여백 적용 (PC 220px 좌측 레일 모드에서는 bottom: 0 유지) */
+body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) !important; bottom: calc(61px + env(safe-area-inset-bottom, 0px)) !important; }
+@media (max-width: 1023px) { .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) !important; bottom: calc(61px + env(safe-area-inset-bottom, 0px)) !important; } }
+@media (max-width: 767px) { .inp, .ph-search-inp, .amap-search-inp { font-size: 16px !important; } }
 .helper-util-row:has(#btn-app-refresh) { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
 .helper-util-row:has(#btn-app-refresh) > * { min-width: 0 !important; }
 </style>
@@ -3966,12 +3360,12 @@ body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v90"></script>
+<script src="schedule-data.js?v=v91"></script>
 <script>
 (function () {
-  const DATA_VER = 'v90'; window.DATA_VER = DATA_VER;
-  const APP_VER = 'v90';
-  const APP_UPDATED = '2026.12.06 16:14';
+  const DATA_VER = 'v91'; window.DATA_VER = DATA_VER;
+  const APP_VER = 'v91';
+  const APP_UPDATED = '2026.12.07 16:30';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
   const S = window.SCHEDULE_DATA;
@@ -6540,7 +5934,7 @@ body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]
               <h3 class="e-title">${esc(day.label)} <span style="font-weight:500;color:var(--ink-2);font-size:13px;">· ${esc(day.sub)}</span></h3>
               ${day.isOpenDay ? '<span class="tag muted">추천 구성일</span>' : ''}
             </div>
-            ${day.date === '12/14' ? `<button type="button" class="exp-link-btn" data-jump-icn="1" style="margin:6px 0 10px;width:100%;"><span class="exp-link-main"><strong>✈️ 인천공항 T2 200% 즐기기 (6–8시간 코스)</strong><small>KE053 22:20 출발 · 마티나 라운지 · 타요/뽀로로 · 전망대</small></span><span class="exp-link-arr">가이드 →</span></button>` : ''}
+            ${day.date === '12/14' ? `<button type="button" class="exp-link-btn" data-jump-icn="1" style="margin:6px 0 10px;width:100%;"><span class="exp-link-main"><strong>✈️ 인천공항 T2 200% 즐기기 (6–8시간 코스)</strong><small>KE051 22:20 출발 · 마티나 라운지 · 타요/뽀로로 · 전망대</small></span><span class="exp-link-arr">가이드 →</span></button>` : ''}
             ${dayEvs.map((ev) => {
               const st = EV_STATUS[ev.type] || EV_STATUS.open;
               return `
@@ -8174,15 +7568,15 @@ body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]
 })();
 
 </script>
-  <script src="./map-routing.js?v=v90"></script>
-<script id="aloha-offline-slot-v90">
+  <script src="./map-routing.js?v=v91"></script>
+<script id="aloha-offline-slot-v91">
 (function(){
   if (window.__alohaOfflineMounterV90) return;
   window.__alohaOfflineMounterV90 = true;
 
   var LAZY_SCRIPTS = ['explore-data.js','dining-tips-data.js','shopping-data.js','guidebook-data.js','phrases-data.js','map-data.js'];
   function preloadAllLazyScripts(){
-    var ver = window.DATA_VER || 'v90';
+    var ver = window.DATA_VER || 'v91';
     return Promise.allSettled(LAZY_SCRIPTS.map(function(src){
       var exists = document.querySelector('script[src*="' + src + '"]');
       if (exists) return Promise.resolve();
@@ -8327,18 +7721,32 @@ body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]
     window.HawaiiOfflinePack.subscribe(renderAllSlots);
   }
 
-  window.__mountAlohaOfflineSlotV90 = function(){
+  // 이미 마운트된 슬롯은 클릭마다 덮어쓰지 않고(상태 갱신은 subscribe 전담), 미마운트 시에만 주입
+  function mountIfMissing(){
+    bindPackSub();
+    if (document.getElementById('btn-app-refresh') && !document.getElementById('helper-offline-slot')) {
+      var h = ensureHelperSlot();
+      if (h) renderOfflineCard(h);
+    }
+    if (!document.getElementById('guide-offline-slot')) {
+      var g = ensureGuideSlot();
+      if (g) renderOfflineCard(g);
+    }
+  }
+
+  window.__mountAlohaOfflineSlotV91 = function(){
     bindPackSub();
     renderAllSlots();
   };
+  window.__mountAlohaOfflineSlotV90 = window.__mountAlohaOfflineSlotV91; // 하위 호환 별칭
 
-  // 도우미 버튼 · 탐험/가이드 탭 전환 클릭 시 즉시 마운트
+  var _slotClickTimer = null;
   document.addEventListener('click', function(){
-    setTimeout(window.__mountAlohaOfflineSlotV90, 50);
-    setTimeout(window.__mountAlohaOfflineSlotV90, 220);
+    if (_slotClickTimer) clearTimeout(_slotClickTimer);
+    _slotClickTimer = setTimeout(mountIfMissing, 90);
   }, true);
-  window.addEventListener('hashchange', function(){ setTimeout(window.__mountAlohaOfflineSlotV90, 80); });
-  window.addEventListener('load', function(){ setTimeout(window.__mountAlohaOfflineSlotV90, 150); });
+  window.addEventListener('hashchange', function(){ setTimeout(mountIfMissing, 80); });
+  window.addEventListener('load', function(){ setTimeout(window.__mountAlohaOfflineSlotV91, 150); });
 })();
 </script>
 </body>
