@@ -3261,7 +3261,7 @@ body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]
 /* === V57_PC_MODE_CSS_END === */
 
   </style>
-<style id="aloha-v99-ui-fixes">
+<style id="aloha-v100-ui-fixes">
 .is-shop-5 { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 2px !important; padding: 3px !important; }
 .is-shop-5 .seg-item, .is-shop-5 button { padding: 8px 2px !important; font-size: 12px !important; white-space: nowrap !important; text-align: center !important; min-width: 0 !important; flex: none !important; }
 /* 모바일 및 모바일뷰 모드에서만 하단 61px 탭바 여백 적용 (PC 220px 좌측 레일 모드에서는 bottom: 0 유지) */
@@ -3362,12 +3362,12 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v99"></script>
+<script src="schedule-data.js?v=v100"></script>
 <script>
 (function () {
-  const DATA_VER = 'v99'; window.DATA_VER = DATA_VER;
-  const APP_VER = 'v99';
-  const APP_UPDATED = '2026.12.08 08:10';
+  const DATA_VER = 'v100'; window.DATA_VER = DATA_VER;
+  const APP_VER = 'v100';
+  const APP_UPDATED = '2026.12.08 08:16';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
   const S = window.SCHEDULE_DATA;
@@ -4595,7 +4595,19 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
       }
       if ('caches' in window) {
         const keys = await caches.keys();
-        await Promise.all(keys.filter((k) => k.startsWith('aloha-2026-')).map((k) => caches.delete(k)));
+        await Promise.all(keys.filter((k) => k.startsWith('aloha-2026-') || k.startsWith('aloha-map-assets-')).map((k) => caches.delete(k)));
+        // 풀팩 캐시의 오프라인 사진·CDN은 보존하고 동일 출처 구버전 JS/HTML만 정리
+        try {
+          const fp = await caches.open('aloha-offline-fullpack-v1');
+          const reqs = await fp.keys();
+          await Promise.all(reqs.map((r) => {
+            try {
+              const u = new URL(r.url);
+              if (u.origin === location.origin && /\.(js|html|json)$|\/$/.test(u.pathname)) return fp.delete(r);
+            } catch (e) {}
+            return Promise.resolve();
+          }));
+        } catch (e) {}
       }
       window.location.reload();
     } catch (e) {
@@ -4734,7 +4746,8 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
       ['shopping', shop.instant || [], 'shopping', 'shopSub', 'instant'],
       ['shopping', shop.groceries || [], 'shopping', 'shopSub', 'groceries'],
       ['shopping', shop.gifts || [], 'shopping', 'shopSub', 'gifts'],
-      ['shopping', shop.mustBuys || [], 'shopping', 'shopSub', 'mustBuys']
+      ['shopping', shop.mustBuys || [], 'shopping', 'shopSub', 'mustBuys'],
+      ['shopping', shop.souvenirs || [], 'shopping', 'shopSub', 'souvenirs']
     ];
     sources.forEach(([cat, arr, tab, subKey, subVal]) => {
       arr.forEach((it) => {
@@ -4935,7 +4948,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
       loadWaikikiWeather(false);
       const wrap = document.getElementById('modal-ph-wrap');
       bindPhraseExplorer(wrap, 'modal');
-      if (typeof window.__mountAlohaOfflineSlotV99 === 'function') window.__mountAlohaOfflineSlotV99();
+      if (typeof window.__mountAlohaOfflineSlotV100 === 'function') window.__mountAlohaOfflineSlotV100();
 
       // Live 15s clock refresh while helper sheet is open
       helperClockTimer = setInterval(() => {
@@ -5507,7 +5520,8 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
         ['쇼핑 · 간편식', shop.instant || [], 'shopping', 'shopSub', 'instant'],
         ['쇼핑 · 식재료', shop.groceries || [], 'shopping', 'shopSub', 'groceries'],
         ['쇼핑 · 선물', shop.gifts || [], 'shopping', 'shopSub', 'gifts'],
-        ['쇼핑 · 득템', shop.mustBuys || [], 'shopping', 'shopSub', 'mustBuys']
+        ['쇼핑 · 득템', shop.mustBuys || [], 'shopping', 'shopSub', 'mustBuys'],
+        ['쇼핑 · 기념품', shop.souvenirs || [], 'shopping', 'shopSub', 'souvenirs']
       ].forEach(([label, arr, tab, subKey, subVal]) => {
         arr.forEach((it) => {
           const tblTxt = (it.table && it.table.rows) ? it.table.rows.map((r) => r.join(' ')).join(' ') : '';
@@ -6120,7 +6134,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
   }
 
   function renderCards(list, key) {
-    const isShopKey = (key === 'instant' || key === 'groceries' || key === 'gifts' || key === 'mustBuys' || key === 'storeMode');
+    const isShopKey = (key === 'instant' || key === 'groceries' || key === 'gifts' || key === 'mustBuys' || key === 'souvenirs' || key === 'storeMode');
     const isExpKey = (key === 'familyCourses' || key === 'momKids');
     const cardsHtml = list.map((item, idx) => {
       const itemTitle = item.title || item.name || '';
@@ -7120,7 +7134,14 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
         <div class="chip-strip" id="shop-strip-souvenirs">
           ${souvenirCats.map((c) => `<button class="chip-btn ${(state.shopSouvenirCat || '전체') === c ? 'active' : ''}" data-ssouvcat="${c}">${c}</button>`).join('')}
         </div>
-        ${renderCards(souvenirList, 'souvenirs')}
+        ${souvenirList.length ? renderCards(souvenirList, 'souvenirs') : `
+          <div class="e-card" style="text-align:center;padding:24px 16px;">
+            <div style="font-size:28px;margin-bottom:8px;">🎁</div>
+            <div style="font-weight:800;font-size:15px;margin-bottom:6px;">기념품 최신 데이터를 불러오는 중입니다</div>
+            <div style="font-size:13px;color:var(--ink-2);margin-bottom:14px;">이전 캐시가 남아 있는 경우 아래 버튼을 누르면 최신 <code>shopping-data.js</code>를 바로 불러옵니다.</div>
+            <button type="button" class="btn primary" id="btn-reload-souvenirs">🔄 기념품 데이터 다시 불러오기</button>
+          </div>
+        `}
       `;
     } else {
       body = `
@@ -7215,6 +7236,21 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
       if (shopStripEl) state.stripScrolls[shopStripId] = shopStripEl.scrollLeft;
       state.shopSouvenirCat = b.dataset.ssouvcat; render();
     }));
+    const reloadSouvBtn = document.getElementById('btn-reload-souvenirs');
+    const reloadFreshShopping = () => {
+      if (window.__alohaReloadingShop) return;
+      window.__alohaReloadingShop = true;
+      const sc = document.createElement('script');
+      sc.src = 'shopping-data.js?v=' + DATA_VER + '&bust=' + Date.now();
+      sc.onload = () => { window.__alohaReloadingShop = false; render(); };
+      sc.onerror = () => { window.__alohaReloadingShop = false; showToast('네트워크 연결을 확인해 주세요'); };
+      document.head.appendChild(sc);
+    };
+    if (reloadSouvBtn) reloadSouvBtn.addEventListener('click', reloadFreshShopping);
+    if (state.shopSub === 'souvenirs' && souvenirs.length === 0 && navigator.onLine && !window.__alohaAutoRetriedSouv) {
+      window.__alohaAutoRetriedSouv = true;
+      reloadFreshShopping();
+    }
     const storeStripEl = document.getElementById('shop-strip-store');
     if (storeStripEl) bindStripScroll(storeStripEl, 'shop-strip-store');
     shell.querySelectorAll('[data-smode]').forEach((b) => b.addEventListener('click', () => { state.shopMode = b.dataset.smode; render(); }));
@@ -7595,15 +7631,15 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
 })();
 
 </script>
-  <script src="./map-routing.js?v=v99"></script>
-<script id="aloha-offline-slot-v99">
+  <script src="./map-routing.js?v=v100"></script>
+<script id="aloha-offline-slot-v100">
 (function(){
   if (window.__alohaOfflineMounterV90) return;
   window.__alohaOfflineMounterV90 = true;
 
   var LAZY_SCRIPTS = ['explore-data.js','dining-tips-data.js','shopping-data.js','guidebook-data.js','phrases-data.js','map-data.js'];
   function preloadAllLazyScripts(){
-    var ver = window.DATA_VER || 'v99';
+    var ver = window.DATA_VER || 'v100';
     return Promise.allSettled(LAZY_SCRIPTS.map(function(src){
       var exists = document.querySelector('script[src*="' + src + '"]');
       if (exists) return Promise.resolve();
@@ -7729,13 +7765,13 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     }
   }
 
-  window.__mountAlohaOfflineSlotV99 = function(){
+  window.__mountAlohaOfflineSlotV100 = function(){
     bindPackSub();
     renderAllSlots();
   };
-  window.__mountAlohaOfflineSlotV96 = window.__mountAlohaOfflineSlotV99;
-  window.__mountAlohaOfflineSlotV95 = window.__mountAlohaOfflineSlotV99;
-  window.__mountAlohaOfflineSlotV90 = window.__mountAlohaOfflineSlotV99;
+  window.__mountAlohaOfflineSlotV96 = window.__mountAlohaOfflineSlotV100;
+  window.__mountAlohaOfflineSlotV95 = window.__mountAlohaOfflineSlotV100;
+  window.__mountAlohaOfflineSlotV90 = window.__mountAlohaOfflineSlotV100;
 
   var _slotClickTimer = null;
   document.addEventListener('click', function(){
@@ -7743,7 +7779,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     _slotClickTimer = setTimeout(mountIfMissing, 90);
   }, true);
   window.addEventListener('hashchange', function(){ setTimeout(mountIfMissing, 80); });
-  window.addEventListener('load', function(){ setTimeout(window.__mountAlohaOfflineSlotV99, 150); });
+  window.addEventListener('load', function(){ setTimeout(window.__mountAlohaOfflineSlotV100, 150); });
 })();
 </script>
 </body>
