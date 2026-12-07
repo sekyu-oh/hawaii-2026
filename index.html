@@ -3261,7 +3261,7 @@ body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]
 /* === V57_PC_MODE_CSS_END === */
 
   </style>
-<style id="aloha-v91-ui-fixes">
+<style id="aloha-v92-ui-fixes">
 /* 모바일 및 모바일뷰 모드에서만 하단 61px 탭바 여백 적용 (PC 220px 좌측 레일 모드에서는 bottom: 0 유지) */
 body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) !important; bottom: calc(61px + env(safe-area-inset-bottom, 0px)) !important; }
 @media (max-width: 1023px) { .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) !important; bottom: calc(61px + env(safe-area-inset-bottom, 0px)) !important; } }
@@ -3360,12 +3360,12 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v91"></script>
+<script src="schedule-data.js?v=v92"></script>
 <script>
 (function () {
-  const DATA_VER = 'v91'; window.DATA_VER = DATA_VER;
-  const APP_VER = 'v91';
-  const APP_UPDATED = '2026.12.07 16:30';
+  const DATA_VER = 'v92'; window.DATA_VER = DATA_VER;
+  const APP_VER = 'v92';
+  const APP_UPDATED = '2026.12.07 19:20';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
   const S = window.SCHEDULE_DATA;
@@ -4211,6 +4211,8 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
 
     if (!fromPop && sheetHistPushed) {
       sheetHistPushed = false;
+      ignoreNextPopstate = true;
+      setTimeout(() => { ignoreNextPopstate = false; }, 350);
       try { history.back(); } catch (e) {}
     } else {
       sheetHistPushed = false;
@@ -4234,7 +4236,9 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
   sheetBackdrop.addEventListener('click', () => closeSheet(false));
 
   // Multi-stage Back button handler: Lightbox -> Sub-Sheet -> Sheet -> Main page
+  let ignoreNextPopstate = false;
   window.addEventListener('popstate', () => {
+    if (ignoreNextPopstate) { ignoreNextPopstate = false; return; }
     if (lbOverlay.classList.contains('open')) {
       closeLightbox(true);
     } else if (sheetIsOpen && typeof sheetBackHandler === 'function') {
@@ -7367,6 +7371,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
       render();
     },
     getData: () => ({ schedule: S, tips: T }),
+    ensureAllData: () => Promise.allSettled(['explore-data.js', 'dining-tips-data.js', 'shopping-data.js'].map(loadDataFile)),
     reportError: () => {}
   });
 
@@ -7568,15 +7573,15 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
 })();
 
 </script>
-  <script src="./map-routing.js?v=v91"></script>
-<script id="aloha-offline-slot-v91">
+  <script src="./map-routing.js?v=v92"></script>
+<script id="aloha-offline-slot-v92">
 (function(){
   if (window.__alohaOfflineMounterV90) return;
   window.__alohaOfflineMounterV90 = true;
 
   var LAZY_SCRIPTS = ['explore-data.js','dining-tips-data.js','shopping-data.js','guidebook-data.js','phrases-data.js','map-data.js'];
   function preloadAllLazyScripts(){
-    var ver = window.DATA_VER || 'v91';
+    var ver = window.DATA_VER || 'v92';
     return Promise.allSettled(LAZY_SCRIPTS.map(function(src){
       var exists = document.querySelector('script[src*="' + src + '"]');
       if (exists) return Promise.resolve();
