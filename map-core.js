@@ -1,5 +1,5 @@
 /**
- * Hawaii 2026 PWA — map-core.js (VER: v83 · Clean-Slate Unified Map Controller)
+ * Hawaii 2026 PWA — map-core.js (VER: v84 · Clean-Slate Unified Map Controller)
  * Zero-Build Vanilla ES6+ / Leaflet 1.9.4 / Single State Machine / 60fps rAF 3-Snap Drag Sheet
  *
  * 호스트 계약 (index.html 1:1 준수):
@@ -10,7 +10,7 @@
 (function (global) {
   'use strict';
 
-  const VER = 'v83';
+  const VER = 'v84';
   const DEFAULT_CARTO_KEY = 'cb1_5lqc_1_b1c8abcda0e967a920c481a3';
   const CARTO_KEY_STORAGE = 'hawaii_map_carto_key';
   const ROUTE_PANE = 'alohaRoutePane';
@@ -726,16 +726,58 @@
       const key = getCartoKey();
       const CartoLayer = L.TileLayer.extend({
         createTile: function (coords, done) {
-          const img = L.TileLayer.prototype.createTile.call(this, coords, done);
-          img.referrerPolicy = 'origin';
-          return img;
+          const tile = document.createElement('img');
+          tile.alt = '';
+          tile.setAttribute('role', 'presentation');
+          tile.referrerPolicy = 'origin'; // 반드시 src 설정 이전에 지정
+          tile.onload = () => done(null, tile);
+          tile.onerror = (ev) => done(ev, tile);
+          tile.src = this.getTileUrl(coords);
+          return tile;
         }
       });
-      _baseTile = new CartoLayer(`https://{s}.basemaps.cartocdn.com/${style}/{z}/{x}/{y}{r}.png?api_key=${encodeURIComponent(key)}`, {
+      const cartoUrl = `https://{s}.basemaps.cartocdn.com/${style}/{z}/{x}/{y}{r}.png?api_key=${encodeURIComponent(key)}`;
+      _baseTile = new CartoLayer(cartoUrl, {
         subdomains: 'abcd', maxZoom: 19, attribution: '© OSM, © CARTO'
       });
       DIAG.activeProvider = 'CARTO';
-      DIAG.cartoProbeState = 'active';
+      DIAG.cartoProbeState = 'probing';
+      // CARTO API KEY REQUIRED 회색 워터마크 자동 감지 -> Esri 즉시 폴백
+      if (typeof fetch === 'function' && typeof createImageBitmap === 'function' && typeof document !== 'undefined') {
+        const probeUrl = `https://a.basemaps.cartocdn.com/${style}/12/250/1806.png?api_key=${encodeURIComponent(key)}`;
+        fetch(probeUrl, { mode: 'cors', referrerPolicy: 'origin' }).then((r) => (r.ok ? r.blob() : null)).then(async (blob) => {
+          if (!blob || Store.tileProvider !== 'carto') return;
+          if (blob.size < 4500) {
+            DIAG.cartoProbeState = 'watermark_small';
+            DIAG.fallbackReason = 'carto_watermark_auto_esri';
+            applyBaseTile('esri');
+            return;
+          }
+          try {
+            const bmp = await createImageBitmap(blob);
+            const cv = document.createElement('canvas');
+            cv.width = 64; cv.height = 64;
+            const ctx = cv.getContext('2d');
+            ctx.drawImage(bmp, 0, 0, 64, 64);
+            const px = ctx.getImageData(0, 0, 64, 64).data;
+            let chroma = 0;
+            for (let i = 0; i < px.length; i += 4) {
+              const mx = Math.max(px[i], px[i + 1], px[i + 2]);
+              const mn = Math.min(px[i], px[i + 1], px[i + 2]);
+              if (mx - mn > 18) chroma++;
+            }
+            const ratio = chroma / (64 * 64);
+            DIAG.chromaticRatio = Number(ratio.toFixed(4));
+            if (ratio < 0.015) {
+              DIAG.cartoProbeState = 'watermark_mono';
+              DIAG.fallbackReason = 'carto_watermark_auto_esri';
+              applyBaseTile('esri');
+            } else {
+              DIAG.cartoProbeState = 'verified';
+            }
+          } catch (_) {}
+        }).catch(() => {});
+      }
     }
 
     if (Store.tileProvider !== 'offline_idb' && _baseTile.on) {
