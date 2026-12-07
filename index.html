@@ -3851,6 +3851,12 @@ body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]
 .helper-util-row:has(#btn-app-refresh) { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
 .helper-util-row:has(#btn-app-refresh) > * { min-width: 0 !important; }
 </style>
+<style id="aloha-v87-ui-fixes">
+.map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) !important; bottom: calc(61px + env(safe-area-inset-bottom, 0px)) !important; }
+@media (max-width: 767px) { .inp, .ph-search-inp { font-size: 16px !important; } }
+.helper-util-row:has(#btn-app-refresh) { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
+.helper-util-row:has(#btn-app-refresh) > * { min-width: 0 !important; }
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -3942,11 +3948,11 @@ body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v86"></script>
+<script src="schedule-data.js?v=v87"></script>
 <script>
 (function () {
-  const DATA_VER = 'v86'; window.DATA_VER = DATA_VER;
-  const APP_VER = 'v86';
+  const DATA_VER = 'v87'; window.DATA_VER = DATA_VER;
+  const APP_VER = 'v87';
   const APP_UPDATED = '2026.12.06 16:14';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
@@ -8150,60 +8156,15 @@ body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]
 })();
 
 </script>
-  <script src="./map-routing.js?v=v86"></script>
-<script id="aloha-offline-slot-v82">
+  <script src="./map-routing.js?v=v87"></script>
+<script id="aloha-offline-slot-v87">
 (function(){
-  if (window.__mountAlohaOfflineSlotV82) return;
-  window.__mountAlohaOfflineSlotV82 = function mountSlot(){
-    var host = document.getElementById('helper-offline-slot');
-    var pack = window.HawaiiOfflinePack;
-    if (!host || !pack || host.dataset.v82Bound === '1') return;
-    host.dataset.v82Bound = '1';
-    var standalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
-    function render(st){
-      var m = st.metrics || {};
-      var totalT = pack.buildOahuFullpackTileList().length;
-      var ready = st.state === 'ready';
-      var dl = st.state === 'downloading';
-      var paused = st.state === 'paused' || st.state === 'partial';
-      host.innerHTML = '<div style="margin:12px 0;padding:14px;border-radius:16px;background:var(--card,#fff);border:1px solid rgba(15,110,110,0.2);">'
-        + '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">'
-        + '<strong style="font-size:14.5px;">✈️ 비행기 모드 완전 오프라인</strong>'
-        + '<span style="font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;background:' + (ready ? '#0f6e6e;color:#fff' : '#fef5d4;color:#7c5812') + ';">'
-        + (dl ? '저장 중 ' + st.pct + '%' : (ready ? '✓ 비행기 준비 완료' : (paused ? '이어받기 가능' : '출발 전 준비 필요')))
-        + '</span></div>'
-        + (!standalone ? '<div style="margin-top:6px;font-size:11.5px;color:#b45309;font-weight:700;">💡 Chrome 메뉴 → 홈 화면에 추가(앱 설치) 후 다운로드해야 14일간 캐시가 유지됩니다.</div>' : '')
-        + '<div style="margin:8px 0;font-size:12px;opacity:0.85;">' + (st.text || '') + ' (타일 ' + (m.tilesSaved || 0) + '/' + totalT + '장 · 사진 ' + (m.imgsSaved || 0) + '장)</div>'
-        + '<div style="height:8px;border-radius:999px;background:#e5e7eb;overflow:hidden;margin-bottom:10px;"><div style="height:100%;width:' + (st.pct || 0) + '%;background:#0f6e6e;transition:width .2s;"></div></div>'
-        + '<div style="display:flex;gap:8px;">'
-        + '<button type="button" data-off-go style="flex:1;min-height:44px;border:none;border-radius:12px;background:#0f6e6e;color:#fff;font-size:13.5px;font-weight:800;cursor:pointer;">'
-        + (dl ? '⏹️ 다운로드 중단' : (ready ? '🔄 풀팩 최신화' : (paused ? '📥 이어받기' : '📥 오프라인 풀팩 일괄 다운로드'))) + '</button>'
-        + ((ready || paused) ? '<button type="button" data-off-clr style="min-height:44px;padding:0 12px;border:1px solid #fecaca;border-radius:12px;background:#fff;color:#b91c1c;font-size:12px;font-weight:800;cursor:pointer;">🗑️ 초기화</button>' : '')
-        + '</div></div>';
-      var go = host.querySelector('[data-off-go]');
-      if (go) go.onclick = function(){ if (pack.getStatus().state === 'downloading') pack.abortDownload(); else pack.downloadFullPack(); };
-      var clr = host.querySelector('[data-off-clr]');
-      if (clr) clr.onclick = function(){
-        if (clr.dataset.c !== '1') { clr.dataset.c = '1'; clr.textContent = '정말 삭제?'; setTimeout(function(){ if (clr) { clr.dataset.c = ''; clr.textContent = '🗑️ 초기화'; } }, 4000); return; }
-        pack.clearPack();
-      };
-    }
-    render(pack.getStatus());
-    pack.subscribe(render);
-  };
-  document.addEventListener('click', function(e){
-    if (e.target && e.target.closest && e.target.closest('#btn-pass')) setTimeout(window.__mountAlohaOfflineSlotV82, 40);
-  }, true);
-})();
-<\/script>
-<script id="aloha-offline-slot-v86">
-(function(){
-  if (window.__alohaOfflineMounterV86) return;
-  window.__alohaOfflineMounterV86 = true;
+  if (window.__alohaOfflineMounterV87) return;
+  window.__alohaOfflineMounterV87 = true;
 
   var LAZY_SCRIPTS = ['explore-data.js','dining-tips-data.js','shopping-data.js','guidebook-data.js','phrases-data.js','map-data.js'];
   function preloadAllLazyScripts(){
-    var ver = window.DATA_VER || 'v86';
+    var ver = window.DATA_VER || 'v87';
     return Promise.allSettled(LAZY_SCRIPTS.map(function(src){
       var exists = document.querySelector('script[src*="' + src + '"]');
       if (exists) return Promise.resolve();
@@ -8321,8 +8282,21 @@ body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]
     return slot;
   }
 
+  function ensureHelperSlot(){
+    var existing = document.getElementById('helper-offline-slot');
+    if (existing) return existing;
+    var refBtn = document.getElementById('btn-app-refresh');
+    if (!refBtn) return null;
+    var row = refBtn.closest('.helper-util-row') || refBtn.parentElement;
+    if (!row || !row.parentElement) return null;
+    var slot = document.createElement('div');
+    slot.id = 'helper-offline-slot';
+    row.parentElement.insertBefore(slot, row.nextSibling);
+    return slot;
+  }
+
   function renderAllSlots(){
-    var helperHost = document.getElementById('helper-offline-slot');
+    var helperHost = ensureHelperSlot();
     if (helperHost) renderOfflineCard(helperHost);
     var guideHost = ensureGuideSlot();
     if (guideHost) renderOfflineCard(guideHost);
@@ -8335,19 +8309,19 @@ body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]
     window.HawaiiOfflinePack.subscribe(renderAllSlots);
   }
 
-  window.__mountAlohaOfflineSlotV86 = function(){
+  window.__mountAlohaOfflineSlotV87 = function(){
     bindPackSub();
     renderAllSlots();
   };
 
   // 도우미 버튼 · 탐험/가이드 탭 전환 클릭 시 즉시 마운트
   document.addEventListener('click', function(){
-    setTimeout(window.__mountAlohaOfflineSlotV86, 50);
-    setTimeout(window.__mountAlohaOfflineSlotV86, 220);
+    setTimeout(window.__mountAlohaOfflineSlotV87, 50);
+    setTimeout(window.__mountAlohaOfflineSlotV87, 220);
   }, true);
-  window.addEventListener('hashchange', function(){ setTimeout(window.__mountAlohaOfflineSlotV86, 80); });
-  window.addEventListener('load', function(){ setTimeout(window.__mountAlohaOfflineSlotV86, 150); });
+  window.addEventListener('hashchange', function(){ setTimeout(window.__mountAlohaOfflineSlotV87, 80); });
+  window.addEventListener('load', function(){ setTimeout(window.__mountAlohaOfflineSlotV87, 150); });
 })();
-<\/script>
+</script>
 </body>
 </html>
