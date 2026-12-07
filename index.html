@@ -3869,6 +3869,12 @@ body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]
 .helper-util-row:has(#btn-app-refresh) { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
 .helper-util-row:has(#btn-app-refresh) > * { min-width: 0 !important; }
 </style>
+<style id="aloha-v90-ui-fixes">
+.map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) !important; bottom: calc(61px + env(safe-area-inset-bottom, 0px)) !important; }
+@media (max-width: 767px) { .inp, .ph-search-inp { font-size: 16px !important; } }
+.helper-util-row:has(#btn-app-refresh) { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
+.helper-util-row:has(#btn-app-refresh) > * { min-width: 0 !important; }
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -3960,11 +3966,11 @@ body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v89"></script>
+<script src="schedule-data.js?v=v90"></script>
 <script>
 (function () {
-  const DATA_VER = 'v89'; window.DATA_VER = DATA_VER;
-  const APP_VER = 'v89';
+  const DATA_VER = 'v90'; window.DATA_VER = DATA_VER;
+  const APP_VER = 'v90';
   const APP_UPDATED = '2026.12.06 16:14';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
@@ -8168,15 +8174,15 @@ body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]
 })();
 
 </script>
-  <script src="./map-routing.js?v=v89"></script>
-<script id="aloha-offline-slot-v89">
+  <script src="./map-routing.js?v=v90"></script>
+<script id="aloha-offline-slot-v90">
 (function(){
-  if (window.__alohaOfflineMounterV89) return;
-  window.__alohaOfflineMounterV89 = true;
+  if (window.__alohaOfflineMounterV90) return;
+  window.__alohaOfflineMounterV90 = true;
 
   var LAZY_SCRIPTS = ['explore-data.js','dining-tips-data.js','shopping-data.js','guidebook-data.js','phrases-data.js','map-data.js'];
   function preloadAllLazyScripts(){
-    var ver = window.DATA_VER || 'v89';
+    var ver = window.DATA_VER || 'v90';
     return Promise.allSettled(LAZY_SCRIPTS.map(function(src){
       var exists = document.querySelector('script[src*="' + src + '"]');
       if (exists) return Promise.resolve();
@@ -8321,18 +8327,18 @@ body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]
     window.HawaiiOfflinePack.subscribe(renderAllSlots);
   }
 
-  window.__mountAlohaOfflineSlotV89 = function(){
+  window.__mountAlohaOfflineSlotV90 = function(){
     bindPackSub();
     renderAllSlots();
   };
 
   // 도우미 버튼 · 탐험/가이드 탭 전환 클릭 시 즉시 마운트
   document.addEventListener('click', function(){
-    setTimeout(window.__mountAlohaOfflineSlotV89, 50);
-    setTimeout(window.__mountAlohaOfflineSlotV89, 220);
+    setTimeout(window.__mountAlohaOfflineSlotV90, 50);
+    setTimeout(window.__mountAlohaOfflineSlotV90, 220);
   }, true);
-  window.addEventListener('hashchange', function(){ setTimeout(window.__mountAlohaOfflineSlotV89, 80); });
-  window.addEventListener('load', function(){ setTimeout(window.__mountAlohaOfflineSlotV89, 150); });
+  window.addEventListener('hashchange', function(){ setTimeout(window.__mountAlohaOfflineSlotV90, 80); });
+  window.addEventListener('load', function(){ setTimeout(window.__mountAlohaOfflineSlotV90, 150); });
 })();
 </script>
 </body>
