@@ -1,5 +1,5 @@
 /* =========================================================================
- * FILE: sw.js | VER: v98 (Aloha 2026 Offline-First Service Worker)
+ * FILE: sw.js | VER: v100 (Aloha 2026 Offline-First Service Worker)
  * [목차]
  * 1. 캐시 버전 및 자산 목록 (코어 9종 + 선택 지도 3종 + 아이콘 2종)
  * 2. install / message / activate (FULLPACK_CACHE 영구 보존)
@@ -11,7 +11,7 @@
  *    - 동일 출처 JS/JSON 정적 자산              : Stale-While-Revalidate + FULLPACK_CACHE
  * ========================================================================= */
 
-const CACHE_VERSION = 'v99';
+const CACHE_VERSION = 'v100';
 const CACHE_NAME = `aloha-2026-${CACHE_VERSION}`;
 const MAP_ASSETS_CACHE = `aloha-map-assets-${CACHE_VERSION}`;
 const FULLPACK_CACHE = 'aloha-offline-fullpack-v1';
@@ -67,12 +67,30 @@ self.addEventListener('message', (event) => {
   }
 });
 
+async function purgeStaleFullpackCode() {
+  try {
+    const fp = await caches.open(FULLPACK_CACHE);
+    const reqs = await fp.keys();
+    await Promise.all(reqs.map((r) => {
+      try {
+        const u = new URL(r.url);
+        // 외부 사진·Leaflet CDN은 100% 보존하고, 동일 출처 구버전 .js/.html/.json만 정리
+        if (u.origin === self.location.origin && /\.(js|html|json)$|\/$/.test(u.pathname)) {
+          return fp.delete(r);
+        }
+      } catch (e) {}
+      return Promise.resolve();
+    }));
+  } catch (e) {}
+}
+
 self.addEventListener('activate', (event) => {
-  // FULLPACK_CACHE는 앱 버전 업그레이드 시에도 사용자가 받은 풀팩 보존을 위해 유지
+  // FULLPACK_CACHE의 오프라인 사진·Leaflet CDN은 영구 보존하되 구버전 JS/HTML만 정리
   const keep = new Set([CACHE_NAME, MAP_ASSETS_CACHE, STATIC_CACHE, IMG_CORS_CACHE, IMG_OPAQUE_CACHE, FULLPACK_CACHE]);
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(keys.filter((k) => !keep.has(k)).map((k) => caches.delete(k))))
+      .then(() => purgeStaleFullpackCode())
       .then(() => self.clients.claim())
   );
 });
@@ -220,24 +238,29 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Same-origin static/data assets: Stale-While-Revalidate + FULLPACK_CACHE
+  // Same-origin static/data assets: Exact-Version Cache -> Network -> FULLPACK_CACHE (오프라인 전용 폴백)
   const isStaticIcon = /\/icon-(192|512)\.png$/.test(url.pathname);
   const isMapAsset = /\/map-(data|core|routing)\.js$/.test(url.pathname);
   event.respondWith((async () => {
     const targetCacheName = isStaticIcon ? STATIC_CACHE : (isMapAsset ? MAP_ASSETS_CACHE : CACHE_NAME);
-    const cached = await matchWithFullpack(event.request);
     const cache = await caches.open(targetCacheName);
+    // 1) 정확히 일치하는 현재 버전(?v=...) 캐시만 우선 반환 (구버전 FULLPACK_CACHE가 최신 JS를 가로채는 버그 원천 차단)
+    const exactCached = await cache.match(event.request);
     const networkPromise = fetch(event.request).then((res) => {
       if (res && res.status === 200) cache.put(event.request, res.clone());
       return res;
     }).catch(() => null);
 
-    if (cached) {
+    if (exactCached) {
       event.waitUntil(networkPromise);
-      return cached;
+      return exactCached;
     }
+    // 2) 현재 버전이 캐시에 없으면 네트워크에서 최신본을 먼저 수신
     const netRes = await networkPromise;
-    return netRes || new Response('Offline', { status: 503, statusText: 'Offline' });
+    if (netRes) return netRes;
+    // 3) 완전 오프라인(비행기 모드)일 때만 FULLPACK_CACHE / ignoreSearch 폴백 사용
+    const offlineFallback = await matchWithFullpack(event.request);
+    return offlineFallback || new Response('Offline', { status: 503, statusText: 'Offline' });
   })());
 });
-/* EOF: sw.js | VER: v98 */
+/* EOF: sw.js | VER: v100 */
