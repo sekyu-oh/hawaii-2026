@@ -1,15 +1,16 @@
 /**
- * Hawaii 2026 PWA — map-routing.js (VER: v82 · Clean-Slate Headless Engine)
+ * Hawaii 2026 PWA — map-routing.js (VER: v91 · Clean-Slate Headless Engine)
  * Zero-Build Vanilla ES6+ / Zero Leaflet Monkey-Patch / Zero MutationObserver / Offline-First
  *
  * 책임 경계 (Single Source of Truth):
  * - window.HawaiiRoadEngine : 순수 연산·경로·중반 핵심 경유지·2-opt 최적화·12/25 휴무·도난가드·시간예산·세션 CRUD (DOM 접근 0줄)
- * - window.HawaiiOfflinePack: 비행기 모드 651장 타일·14일 일정·Lazy 사진 체크포인트 이어받기 풀팩 엔진 + 도우미 슬롯(#helper-offline-slot) 마운트
+ * - window.HawaiiOfflinePack: 비행기 모드 오아후 전 섬 초고화질(z10–z16, 2,654장) 타일·14일 일정·사진 체크포인트 이어받기 풀팩 엔진
+ * [목차] 1. 상수·스토리지 키 / 2. 5대 드라이브 프리셋 / 3. OSRM·오프라인 경로 엔진 / 4. 중반 핵심 경유지·2-opt·휴식 추천 / 5. 오프라인 풀팩·IndexedDB 타일 엔진
  */
 (function (global) {
   'use strict';
 
-  const VER = 'v86';
+  const VER = 'v91';
   const ROAD_CACHE_PREFIX = 'hawaii_road_v82_';
   const FULLPACK_CACHE = 'aloha-offline-fullpack-v1';
   const TILE_DB_NAME = 'AlohaOfflineTilesV78';
@@ -317,12 +318,15 @@
   }
 
   function loadCourses() {
-    try { return JSON.parse(safeStorageGet(COURSE_STORAGE_KEY) || '[]') || []; } catch (_) { return []; }
+    try {
+      const parsed = JSON.parse(safeStorageGet(COURSE_STORAGE_KEY) || '[]');
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (_) { return []; }
   }
 
   function saveCourse(course) {
     const list = loadCourses();
-    const item = { id: `c_${Date.now()}`, savedAt: Date.now(), ...course };
+    const item = { id: `c_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`, savedAt: Date.now(), ...course };
     list.unshift(item);
     safeStorageSet(COURSE_STORAGE_KEY, JSON.stringify(list.slice(0, 24)));
     return item;
@@ -402,6 +406,7 @@
     };
   }
 
+  // OSRM 실제 도로 경로 조회(Cache-First + 2초 Lie-Fi 타임아웃) 후 실패 시 오프라인 도로계수 폴백
   async function resolveRealRoadRoute(stops, travelMode, options) {
     const mode = travelMode === 'walking' ? 'walking' : 'driving';
     const opts = options || {};
@@ -427,7 +432,7 @@
     }
 
     // 2) 강제 오프라인 또는 네트워크 오프라인 시 즉시 로컬 폴백
-    const forceOffline = Boolean(opts.forceOffline) || (typeof navigator !== 'undefined' && navigator.onLine === false);
+    const forceOffline = Boolean(opts.forceOffline) || isForceOffline() || (typeof navigator !== 'undefined' && navigator.onLine === false);
     if (!forceOffline && typeof fetch === 'function') {
       _diagStats.misses++;
       const profile = mode === 'walking' ? 'foot' : 'driving';
@@ -661,6 +666,7 @@
     return list.slice(0, 2);
   }
 
+  // 가는 길/오는 길 분리 + 코올라우 산맥 장벽 필터 + 중반 핵심(30–78%) 우선 3구간 균형 추천
   function findSmartCandidates(routeRes, fullStops, options) {
     const opts = options || {};
     const placesObj = opts.places || (global.HAWAII_MAP_DATA && global.HAWAII_MAP_DATA.places) || {};
@@ -858,6 +864,7 @@
       if (!pl || pl.restroomGrade !== 'A' || !Number.isFinite(pl.lat)) return;
       const isIndoor = (pl.tags || []).includes('indoor') || pl.shade === true || pl.cat === 'indoor';
       if (indoorOnly && !isIndoor) return;
+      if (crossesMountainBarrier(orig.lat, orig.lng, pl.lat, pl.lng)) return;
       const dM = haversineM(orig.lat, orig.lng, pl.lat, pl.lng);
       const walkMin = Math.max(1, Math.round((dM * 1.18) / 53.3));
       const driveMin = Math.max(1, Math.round((dM * 1.32) / 680));
@@ -961,7 +968,10 @@
     return { x, y };
   }
 
+  // 오아후 전 섬 z10–z16 타일 좌표 목록은 고정 상수이므로 최초 1회 계산 후 메모이제이션
+  let _cachedFullpackTiles = null;
   function buildOahuFullpackTileList() {
+    if (_cachedFullpackTiles) return _cachedFullpackTiles;
     const regions = [
       // 1) 오아후 전 섬 빈틈 0% z10–z14 (1,000장)
       { minLat: 21.245, maxLat: 21.715, minLng: -158.285, maxLng: -157.645, zooms: [10, 11, 12, 13, 14] },
@@ -990,6 +1000,7 @@
         }
       });
     });
+    _cachedFullpackTiles = tiles;
     return tiles;
   }
 
@@ -1004,8 +1015,9 @@
           if (!db.objectStoreNames.contains(TILE_STORE)) db.createObjectStore(TILE_STORE);
         };
         req.onsuccess = () => resolve(req.result);
-        req.onerror = () => resolve(null);
-      } catch (_) { resolve(null); }
+        req.onerror = () => { _tileDbPromise = null; resolve(null); };
+        req.onblocked = () => { _tileDbPromise = null; resolve(null); };
+      } catch (_) { _tileDbPromise = null; resolve(null); }
     });
     return _tileDbPromise;
   }
@@ -1019,6 +1031,7 @@
         const req = tx.objectStore(TILE_STORE).get(key);
         req.onsuccess = () => resolve(req.result || null);
         req.onerror = () => resolve(null);
+        tx.onabort = () => resolve(null);
       } catch (_) { resolve(null); }
     });
   }
@@ -1060,6 +1073,7 @@
         tx.objectStore(TILE_STORE).put(blob, key);
         tx.oncomplete = () => resolve(true);
         tx.onerror = () => resolve(false);
+        tx.onabort = () => resolve(false);
       } catch (_) { resolve(false); }
     });
   }
@@ -1180,7 +1194,7 @@
         `./schedule-data.js?v=${dataVer}`, `./explore-data.js?v=${dataVer}`,
         `./dining-tips-data.js?v=${dataVer}`, `./shopping-data.js?v=${dataVer}`,
         `./guidebook-data.js?v=${dataVer}`, `./phrases-data.js?v=${dataVer}`,
-        `./map-data.js?v=${dataVer}`, `./map-routing.js?v=${VER}`, `./map-core.js?v=${dataVer}`,
+        `./map-data.js?v=${dataVer}`, `./map-routing.js?v=${dataVer}`, `./map-core.js?v=${dataVer}`,
         './schedule-data.js', './explore-data.js', './dining-tips-data.js',
         './shopping-data.js', './guidebook-data.js', './phrases-data.js',
         './map-data.js', './map-routing.js', './map-core.js',
@@ -1201,10 +1215,34 @@
       if (_downloadAbort) { _dlStatus.state = 'paused'; notifyOfflineListeners(); return { ok: false, aborted: true }; }
 
       // 2) 5대 코스 + 14일 일정(Object) OSRM 프리캐시
+      // 지도 탭 미진입 상태에서 풀팩 실행 시에도 SCHEDULE_DATA + HAWAII_MAP_DATA로 14일 경로를 직접 매핑
       const rawSched = global.HAWAII_SCHEDULE_ROUTES;
-      const schedRoutes = Array.isArray(rawSched)
+      let schedRoutes = Array.isArray(rawSched)
         ? rawSched
         : (rawSched && typeof rawSched === 'object' ? Object.values(rawSched) : []);
+      if (!schedRoutes.length && global.SCHEDULE_DATA && Array.isArray(global.SCHEDULE_DATA.events) && global.HAWAII_MAP_DATA && global.HAWAII_MAP_DATA.places) {
+        const mdPlaces = global.HAWAII_MAP_DATA.places;
+        const mdAliases = global.HAWAII_MAP_DATA.aliases || {};
+        const normKey = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9가-힣]/g, '');
+        const byNorm = {};
+        Object.keys(mdPlaces).forEach((pid) => { byNorm[normKey(mdPlaces[pid].name)] = pid; });
+        Object.keys(mdAliases).forEach((al) => { byNorm[normKey(al)] = mdAliases[al]; });
+        const byDate = {};
+        global.SCHEDULE_DATA.events.forEach((ev) => {
+          if (!ev || !ev.date) return;
+          const tNorm = normKey(ev.title || ev.place || '');
+          let matchedId = byNorm[tNorm];
+          if (!matchedId && tNorm.length >= 2) {
+            const hitKey = Object.keys(byNorm).find((k) => k.length >= 2 && (tNorm.includes(k) || k.includes(tNorm)));
+            if (hitKey) matchedId = byNorm[hitKey];
+          }
+          if (matchedId && mdPlaces[matchedId]) {
+            if (!byDate[ev.date]) byDate[ev.date] = [];
+            if (byDate[ev.date][byDate[ev.date].length - 1] !== matchedId) byDate[ev.date].push(matchedId);
+          }
+        });
+        schedRoutes = Object.keys(byDate).sort().map((d) => ({ date: d, stops: byDate[d] })).filter((r) => r.stops.length >= 2);
+      }
       const totalRouteJobs = DRIVE_PRESETS.length + Math.min(schedRoutes.length, 14);
       let routesSaved = 0;
       for (let i = 0; i < DRIVE_PRESETS.length; i++) {
