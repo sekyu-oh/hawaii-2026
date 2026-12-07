@@ -3,7 +3,7 @@
  * [목차]
  * 1. 캐시 버전 및 자산 목록 (코어 9종 + 선택 지도 3종 + 아이콘 2종)
  * 2. install / message / activate (FULLPACK_CACHE 영구 보존)
- * 3. fetch 라우팅:
+ * 3. fetch 라우팅 :
  *    - 외부 Leaflet CDN (jsdelivr/unpkg/cdnjs) : MAP_ASSETS_CACHE + FULLPACK_CACHE
  *    - 외부 지도 타일 (CARTO/OSM/Esri)          : 브라우저 네이티브 패스스루 (Referer 보존)
  *    - 외부 갤러리 이미지                        : FULLPACK_CACHE -> CORS/Opaque 캐시
