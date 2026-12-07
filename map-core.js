@@ -1,2163 +1,1764 @@
-/* FILE: map-core.js | VER: v64 */
-(function () {
+/**
+ * Hawaii 2026 PWA — map-core.js (VER: v82 · Clean-Slate Unified Map Controller)
+ * Zero-Build Vanilla ES6+ / Leaflet 1.9.4 / Single State Machine / 60fps rAF 3-Snap Drag Sheet
+ *
+ * 호스트 계약 (index.html 1:1 준수):
+ * - window.HawaiiMapModule: { CONTRACT_VERSION: 1, init, mount, unmount, focusItem, hasOpenPopup, closePopup, destroy }
+ * - window.__MAP_DIAG__: 기존 9개 진단 키 + v82 확장 상태
+ * - mapHostApi (10개): isFav, toggleFav, openInfoModal, openEventModal, getTheme, toggleSunMode, showToast, returnToPrevTab, getData, reportError
+ */
+(function (global) {
   'use strict';
 
-  // === OPTION A: CARTO API KEY (Referer-restricted to sekyu-oh.github.io) ===
+  const VER = 'v82';
   const DEFAULT_CARTO_KEY = 'cb1_5lqc_1_b1c8abcda0e967a920c481a3';
   const CARTO_KEY_STORAGE = 'hawaii_map_carto_key';
+  const ROUTE_PANE = 'alohaRoutePane';
+  const BADGE_PANE = 'alohaBadgePane';
+  const MISSING_TILE_SVG = 'data:image/svg+xml,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#eceae2"/></svg>'
+  );
 
-  const LEAFLET_CSS = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';
-  const LEAFLET_JS = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';
-  const CDN_TIMEOUT_MS = 4000;
+  const REGIONS = Object.freeze([
+    { id: 'waikiki', label: '와이키키', lat: 21.2768, lng: -157.8268, zoom: 14 },
+    { id: 'east', label: '동부·카일루아', lat: 21.375, lng: -157.725, zoom: 12 },
+    { id: 'north', label: '노스쇼어', lat: 21.615, lng: -158.055, zoom: 12 },
+    { id: 'west', label: '서부·코올리나', lat: 21.365, lng: -158.035, zoom: 12 }
+  ]);
 
-  const CAT_META = {
-    anchor:    { label: '거점', color: '#1e293b', icon: '🏠' },
-    explore:   { label: '탐험', color: '#0d9488', icon: '🌴' },
-    quickStop: { label: '들르기', color: '#0284c7', icon: '🚗' },
-    dining:    { label: '맛집', color: '#ea580c', icon: '🍽️' },
-    momKids:   { label: '학회·아이', color: '#e11d48', icon: '👶' },
-    event:     { label: '행사', color: '#db2777', icon: '✨' },
-    mart:      { label: '마트', color: '#9333ea', icon: '🛒' },
-    parking:   { label: '주차', color: '#475569', icon: '🅿️' },
-    amenity:   { label: '편의', color: '#0369a1', icon: '🚻' },
-    transport: { label: '교통', color: '#334155', icon: '✈️' },
-    driving:   { label: '운전', color: '#b45309', icon: '⛽' }
+  const PRIMARY_FILTERS = Object.freeze([
+    { id: 'all', label: '전체' },
+    { id: 'schedule', label: '일정동선' },
+    { id: 'drive', label: '드라이브' },
+    { id: 'food', label: '맛집' },
+    { id: 'indoor', label: '실내' },
+    { id: 'fav', label: '찜' }
+  ]);
+
+  const EXTRA_FILTERS = Object.freeze([
+    { id: 'parking', label: '🅿️ 주차' },
+    { id: 'mart', label: '🛒 마트' },
+    { id: 'quick', label: '🚗 들르기' },
+    { id: 'restroom', label: '🚻 화장실 A' },
+    { id: 'xmas', label: '🎄 12/25 성탄절' }
+  ]);
+
+  const DIAG = {
+    version: VER,
+    activeProvider: 'CARTO',
+    cartoProbeState: 'idle',
+    fallbackReason: '',
+    probeStatus: 'ok',
+    tileSizes: [],
+    chromaticRatio: 1,
+    latencyMs: 0,
+    retryEpoch: 0,
+    placeCount: 0,
+    aliasCount: 0,
+    mode: 'Explore',
+    sheetSnap: 'closed',
+    osrmStats: {}
   };
+  global.__MAP_DIAG__ = DIAG;
 
-  const QUICK_FILTERS = [
-    { id: 'default',   label: '핵심' },
-    { id: 'drive',     label: '🛣️ 드라이브' },
-    { id: 'schedule',  label: '📅 일정동선' },
-    { id: 'fav',       label: '⭐ 찜' },
-    { id: 'explore',   label: '🌴 탐험' },
-    { id: 'dining',    label: '🍽️ 맛집' },
-    { id: 'quickStop', label: '🚗 들르기' },
-    { id: 'parking',   label: '🅿️ 주차' },
-    { id: 'indoor',    label: '☔ 실내' },
-    { id: 'mart',      label: '🛒 마트' },
-    { id: 'xmas',      label: '🎄 12/25' }
-  ];
-
-  let rootEl = null;
-  let host = null;
-  let mapData = null;
-  let map = null;
-  let canvasRenderer = null;
-  let baseTileLayer = null;
-  let satLabelLayer = null;
-  let underlayGroup = null;
-  let routeGroup = null;
-  let markerGroup = null;
-  let walkRingGroup = null;
-  let userMarker = null;
-  let allRecords = [];
-  let mounted = false;
-  let offlineDegraded = false;
-  let tileErrorTimes = [];
-  let forceOsmFallback = false;
-  let tileProvider = 'auto'; // 'auto' | 'carto' | 'esri' | 'osm'
-  let cartoProbeState = 'pending'; // 'pending' | 'ok' | 'blocked'
-  const CARTO_TILE_BUST = '63';
-  let cartoRetryEpoch = 0;
-  let cartoProbeSeq = 0;
-  let cartoKeyOpen = false;
-  let fallbackToastTimer = null;
-  let cartoLayerClass = null;
-
-  function updateDiag(patch) {
-    try {
-      window.__MAP_DIAG__ = Object.assign(window.__MAP_DIAG__ || {
-        version: 'v64',
-        activeProvider: 'INIT',
-        cartoProbeState: 'pending',
-        fallbackReason: 'NONE',
-        probeStatus: 0,
-        tileSizes: [],
-        chromaticRatio: null,
-        latencyMs: 0,
-        retryEpoch: 0
-      }, patch);
-    } catch (e) {}
-  }
-  updateDiag({ version: 'v64' });
-  let offlineUnderlayVisible = false;
-  let mapHistPushed = false;
-
-  const ui = {
-    filter: 'default',
-    query: '',
-    activeDriveId: 'east_72',
-    activeDayDate: '12/14',
-    satMode: false,
-    driveExtras: false,
-    boundsOnly: false,
-    showWalkRings: false,
-    selectedId: null,
-    forcedId: null,
-    returnTabLabel: null,
-    userPos: null,
-    userAcc: null,
-    layerMenuOpen: false,
-    sheetMode: 'closed', // 'closed' | 'preview' | 'cluster' | 'list' | 'emergency' | 'drive'
-    emergencyType: null,
-    emergencyList: [],
-    emergencyIdx: 0
-  };
-
-  function normalizeCartoKey(raw) {
-    const s = String(raw || '').trim();
-    if (!s) return '';
-    return /^cb1_/i.test(s) ? s.toLowerCase() : s;
-  }
-
-  function getCartoKey() {
-    try {
-      const saved = localStorage.getItem(CARTO_KEY_STORAGE);
-      if (saved && saved.trim()) {
-        const fixed = normalizeCartoKey(saved);
-        if (fixed !== saved) {
-          try { localStorage.setItem(CARTO_KEY_STORAGE, fixed); } catch (e) {}
-        }
-        return fixed;
+  /* -----------------------------------------------------------------------
+   * 1. Scoped CSS (.amap-root 전용 · 라이트/다크/고대비 3테마 + PC 400px + Zero-Jitter)
+   * ----------------------------------------------------------------------- */
+  function injectScopedStyles() {
+    if (typeof document === 'undefined' || !document.head) return;
+    if (document.getElementById('aloha-map-v2-css')) return;
+    const st = document.createElement('style');
+    st.id = 'aloha-map-v2-css';
+    st.textContent = `
+      .amap-root {
+        --am-bg: #f7f6f2; --am-surface: #ffffff; --am-sand: #f0eee9;
+        --am-teal: #0f6e6e; --am-teal-soft: #e6f4f3; --am-text: #1a2421; --am-muted: #5a6662;
+        --am-border: rgba(15, 110, 110, 0.16);
+        --am-warn-bg: #fff3eb; --am-warn-fg: #c2410c;
+        --am-danger-bg: #fef2f2; --am-danger-fg: #b91c1c;
+        --am-ok-bg: #eaf7f0; --am-ok-fg: #157347;
+        --am-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+        position: relative; width: 100%; height: 100%; overflow: hidden;
+        background: var(--am-bg); color: var(--am-text);
+        font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+        overscroll-behavior: none; box-sizing: border-box;
       }
-    } catch (e) {}
-    return DEFAULT_CARTO_KEY;
-  }
-
-
-  async function analyzeTileChroma(blob) {
-    try {
-      const size = 64;
-      const canvas = document.createElement('canvas');
-      canvas.width = size;
-      canvas.height = size;
-      const ctx = canvas.getContext('2d', { willReadFrequently: true });
-      if (!ctx) return null;
-
-      if (typeof createImageBitmap === 'function') {
-        const bmp = await createImageBitmap(blob);
-        ctx.drawImage(bmp, 0, 0, size, size);
-        if (typeof bmp.close === 'function') bmp.close();
-      } else {
-        const imgUrl = URL.createObjectURL(blob);
-        try {
-          await new Promise((resolve, reject) => {
-            const img = new Image();
-            img.onload = () => { ctx.drawImage(img, 0, 0, size, size); resolve(); };
-            img.onerror = reject;
-            img.src = imgUrl;
-          });
-        } finally {
-          URL.revokeObjectURL(imgUrl);
-        }
+      .amap-root *, .amap-root *::before, .amap-root *::after { box-sizing: border-box; }
+      body.dark-mode .amap-root {
+        --am-bg: #121818; --am-surface: #1b2424; --am-sand: #243030;
+        --am-teal: #2dd4bf; --am-teal-soft: rgba(45, 212, 191, 0.16);
+        --am-text: #f1f5f4; --am-muted: #9eb0ab; --am-border: rgba(45, 212, 191, 0.24);
+        --am-warn-bg: #332215; --am-warn-fg: #fdba74;
+        --am-danger-bg: rgba(239, 68, 68, 0.18); --am-danger-fg: #fca5a5;
+        --am-ok-bg: #142d20; --am-ok-fg: #4ade80;
       }
-
-      const data = ctx.getImageData(0, 0, size, size).data;
-      let opaque = 0;
-      let chromatic = 0;
-      let lightGray = 0;
-      for (let i = 0; i < data.length; i += 4) {
-        const a = data[i + 3];
-        if (a < 128) continue;
-        opaque++;
-        const r = data[i], g = data[i + 1], b = data[i + 2];
-        const mx = r > g ? (r > b ? r : b) : (g > b ? g : b);
-        const mn = r < g ? (r < b ? r : b) : (g < b ? g : b);
-        if (mx - mn > 8) chromatic++;
-        else if ((r + g + b) >= 480) lightGray++;
+      body.sun-mode .amap-root {
+        --am-bg: #ffffff; --am-surface: #ffffff; --am-sand: #ecece6;
+        --am-teal: #004d4d; --am-teal-soft: #d1fae5; --am-text: #000000; --am-muted: #1f2937;
+        --am-border: #000000; --am-shadow: none;
       }
-      if (opaque < size * size * 0.1) return { chromaticRatio: 0, lightGrayRatio: 1, isWatermark: true };
-      const chromaticRatio = chromatic / opaque;
-      const lightGrayRatio = lightGray / opaque;
-      return {
-        chromaticRatio: Number(chromaticRatio.toFixed(4)),
-        lightGrayRatio: Number(lightGrayRatio.toFixed(4)),
-        isWatermark: chromaticRatio < 0.005 && lightGrayRatio > 0.7
-      };
-    } catch (e) {
-      return null;
-    }
-  }
-
-  function showFallbackToast(forceShow) {
-    const el = rootEl && rootEl.querySelector('#hmap-fallback-toast');
-    if (!el) return;
-    try {
-      if (!forceShow && sessionStorage.getItem('hmap_v62_fb_toast') === '1') return;
-      sessionStorage.setItem('hmap_v62_fb_toast', '1');
-    } catch (e) {}
-    el.innerHTML =
-      '<span class="hmap-ft-dot" aria-hidden="true"></span>' +
-      '<span class="hmap-ft-txt">브라우저 보안 설정으로 Esri 도로 지도로 전환했어요</span>' +
-      '<button type="button" class="hmap-ft-act" id="hmap-ft-open">지도 변경</button>' +
-      '<button type="button" class="hmap-ft-x" id="hmap-ft-close" aria-label="닫기">×</button>';
-    el.style.display = 'inline-flex';
-    const openBtn = el.querySelector('#hmap-ft-open');
-    const closeBtn = el.querySelector('#hmap-ft-close');
-    const hide = () => { el.style.display = 'none'; clearTimeout(fallbackToastTimer); };
-    if (openBtn) openBtn.addEventListener('click', () => { hide(); toggleLayerPop(true); });
-    if (closeBtn) closeBtn.addEventListener('click', hide);
-    clearTimeout(fallbackToastTimer);
-    fallbackToastTimer = setTimeout(hide, 6000);
-    el.onmouseenter = () => clearTimeout(fallbackToastTimer);
-    el.onmouseleave = () => { clearTimeout(fallbackToastTimer); fallbackToastTimer = setTimeout(hide, 3000); };
-  }
-
-  function hideFallbackToast() {
-    const el = rootEl && rootEl.querySelector('#hmap-fallback-toast');
-    if (el) el.style.display = 'none';
-    clearTimeout(fallbackToastTimer);
-  }
-
-  function probeCartoKey(cartoKey, isManualRetry) {
-    if (!cartoKey) {
-      cartoProbeState = 'blocked';
-      updateDiag({ cartoProbeState: 'blocked', fallbackReason: 'NO_KEY', activeProvider: 'ESRI' });
-      return Promise.resolve('blocked');
-    }
-    const seq = ++cartoProbeSeq;
-    const t0 = Date.now();
-    const q = '?key=' + encodeURIComponent(cartoKey) + '&v=' + CARTO_TILE_BUST + '&r=' + cartoRetryEpoch;
-    // Two distinct Oahu z14 tiles (Waikiki coastline vs Diamond Head/East Honolulu)
-    const url1 = 'https://basemaps.cartocdn.com/rastertiles/voyager/14/1009/7200@2x.png' + q;
-    const url2 = 'https://basemaps.cartocdn.com/rastertiles/voyager/14/1010/7201@2x.png' + q;
-
-    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    const timer = setTimeout(() => { if (ctrl) { try { ctrl.abort(); } catch (e) {} } }, 2200);
-    const fetchOpts = {
-      mode: 'cors',
-      credentials: 'omit',
-      cache: 'no-store',
-      referrerPolicy: 'origin',
-      signal: ctrl ? ctrl.signal : undefined
-    };
-
-    return Promise.all([fetch(url1, fetchOpts), fetch(url2, fetchOpts)])
-      .then(async ([r1, r2]) => {
-        clearTimeout(timer);
-        if (seq !== cartoProbeSeq) return cartoProbeState;
-        if (!r1.ok || !r2.ok) {
-          cartoProbeState = 'blocked';
-          updateDiag({
-            cartoProbeState: 'blocked',
-            activeProvider: ui.satMode ? 'SAT' : 'ESRI',
-            fallbackReason: 'HTTP_' + r1.status + '_' + r2.status,
-            probeStatus: r1.status,
-            latencyMs: Date.now() - t0,
-            retryEpoch: cartoRetryEpoch
-          });
-          if (!ui.satMode && (tileProvider === 'auto' || tileProvider === 'carto')) {
-            if (tileProvider === 'carto') tileProvider = 'auto';
-            applyBaseTile();
-            showFallbackToast(!!isManualRetry);
-          }
-          return 'blocked';
-        }
-        const [b1, b2] = await Promise.all([r1.arrayBuffer(), r2.arrayBuffer()]);
-        if (seq !== cartoProbeSeq) return cartoProbeState;
-
-        const sizes = [b1.byteLength, b2.byteLength];
-        // Check 1: Identical byte size for 2 completely different geographic tiles => 100% watermark
-        let isWm = sizes[0] === sizes[1] || sizes[0] < 12000;
-        let reason = sizes[0] === sizes[1] ? 'WATERMARK_DUPLICATE_TILE' : (sizes[0] < 12000 ? 'WATERMARK_SMALL_TILE' : 'NONE');
-        let chromaInfo = null;
-
-        // Check 2: 64x64 Canvas chroma inspection (watermark is 100% monochrome gray/white)
-        if (!isWm) {
-          chromaInfo = await analyzeTileChroma(new Blob([b1], { type: 'image/png' }));
-          if (seq !== cartoProbeSeq) return cartoProbeState;
-          if (chromaInfo && chromaInfo.isWatermark) {
-            isWm = true;
-            reason = 'WATERMARK_MONOCHROME';
-          }
-        }
-
-        if (isWm) {
-          cartoProbeState = 'blocked';
-          updateDiag({
-            cartoProbeState: 'blocked',
-            activeProvider: ui.satMode ? 'SAT' : 'ESRI',
-            fallbackReason: reason,
-            probeStatus: r1.status,
-            tileSizes: sizes,
-            chromaticRatio: chromaInfo ? chromaInfo.chromaticRatio : 0,
-            latencyMs: Date.now() - t0,
-            retryEpoch: cartoRetryEpoch
-          });
-          if (!ui.satMode && (tileProvider === 'auto' || tileProvider === 'carto')) {
-            if (tileProvider === 'carto') tileProvider = 'auto';
-            applyBaseTile();
-            showFallbackToast(!!isManualRetry);
-          }
-          return 'blocked';
-        }
-
-        cartoProbeState = 'ok';
-        updateDiag({
-          cartoProbeState: 'ok',
-          activeProvider: ui.satMode ? 'SAT' : 'CARTO',
-          fallbackReason: 'NONE',
-          probeStatus: r1.status,
-          tileSizes: sizes,
-          chromaticRatio: chromaInfo ? chromaInfo.chromaticRatio : null,
-          latencyMs: Date.now() - t0,
-          retryEpoch: cartoRetryEpoch
-        });
-        hideFallbackToast();
-        if (!ui.satMode && (tileProvider === 'auto' || tileProvider === 'carto')) {
-          applyBaseTile();
-          if (isManualRetry) showStatusPill('CARTO 고화질 지도로 전환했어요');
-        }
-        return 'ok';
-      })
-      .catch((err) => {
-        clearTimeout(timer);
-        if (seq !== cartoProbeSeq) return cartoProbeState;
-        cartoProbeState = 'blocked';
-        const isAbort = err && err.name === 'AbortError';
-        updateDiag({
-          cartoProbeState: 'blocked',
-          activeProvider: ui.satMode ? 'SAT' : 'ESRI',
-          fallbackReason: isAbort ? 'TIMEOUT' : 'EDGE_BLOCKED_OR_CORS',
-          probeStatus: 0,
-          latencyMs: Date.now() - t0,
-          retryEpoch: cartoRetryEpoch
-        });
-        if (!ui.satMode && (tileProvider === 'auto' || tileProvider === 'carto')) {
-          if (tileProvider === 'carto') tileProvider = 'auto';
-          applyBaseTile();
-          showFallbackToast(!!isManualRetry);
-        }
-        return 'blocked';
-      });
-  }
-
-  function setCartoKey(val) {
-    const fixed = normalizeCartoKey(val);
-    try {
-      if (fixed) localStorage.setItem(CARTO_KEY_STORAGE, fixed);
-      else localStorage.removeItem(CARTO_KEY_STORAGE);
-    } catch (e) {}
-    forceOsmFallback = false;
-    tileProvider = 'auto';
-    cartoRetryEpoch++;
-    cartoProbeState = 'pending';
-    tileErrorTimes = [];
-    hideOfflineUnderlay();
-    applyBaseTile();
-  }
-
-  function isIOS() {
-    const ua = navigator.userAgent || '';
-    return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  }
-
-  function esc(str) {
-    return String(str == null ? '' : str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
-
-  function haversineM(lat1, lng1, lat2, lng2) {
-    const R = 6371000;
-    const toRad = (d) => d * Math.PI / 180;
-    const dLat = toRad(lat2 - lat1);
-    const dLng = toRad(lng2 - lng1);
-    const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
-    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  }
-
-  function formatDistAndTime(meters) {
-    if (!Number.isFinite(meters)) return '';
-    const roadM = meters * 1.3;
-    const distStr = meters < 1000 ? `${Math.round(meters)}m` : `${(meters / 1000).toFixed(1)}km`;
-    if (meters <= 1400) {
-      const adultMin = Math.max(1, Math.round(roadM / 72));
-      const kidMin = Math.max(1, Math.round(roadM / 45));
-      return `${distStr} · 성인 ${adultMin}분 / 아이 약 ${kidMin}분`;
-    }
-    const speedMpm = meters < 5000 ? 330 : 700;
-    const driveMin = Math.max(3, Math.round(roadM / speedMpm) + 3);
-    return `${distStr} · 차량 약 ${driveMin}분`;
-  }
-
-  
-  function minDistToRouteM(lat, lng, coords) {
-    if (!coords || !coords.length) return Infinity;
-    let best = Infinity;
-    for (let i = 0; i < coords.length; i++) {
-      const d = haversineM(lat, lng, coords[i][0], coords[i][1]);
-      if (d < best) best = d;
-      if (i + 1 < coords.length) {
-        const midLat = (coords[i][0] + coords[i + 1][0]) * 0.5;
-        const midLng = (coords[i][1] + coords[i + 1][1]) * 0.5;
-        const dm = haversineM(lat, lng, midLat, midLng);
-        if (dm < best) best = dm;
+      .amap-canvas { position: absolute; inset: 0; z-index: 1; background: #dceef5; }
+      .amap-top {
+        position: absolute; top: 8px; left: 10px; right: 10px; z-index: 410;
+        display: flex; flex-direction: column; gap: 6px; pointer-events: none;
       }
-    }
-    return best;
-  }
-
-  function getFilteredSortedList() {
-    const origin = getRefOrigin();
-    const b = (ui.boundsOnly && map) ? map.getBounds() : null;
-    return allRecords.filter((r) => {
-      if (r.cat === 'anchor' && ui.filter !== 'default' && ui.filter !== 'parking' && ui.filter !== 'schedule') return false;
-      if (!matchesFilter(r, ui.filter)) return false;
-      if (b && r.cat !== 'anchor' && !b.contains([r.lat, r.lng])) return false;
-      return true;
-    }).sort((a, bRec) =>
-      haversineM(origin.lat, origin.lng, a.lat, a.lng) - haversineM(origin.lat, origin.lng, bRec.lat, bRec.lng)
-    );
-  }
-
-  function getRefOrigin() {
-    if (ui.userPos && (!ui.userAcc || ui.userAcc <= 100)) {
-      return { lat: ui.userPos.lat, lng: ui.userPos.lng, label: '내 위치' };
-    }
-    const home = mapData.places[mapData.anchors.home];
-    return { lat: home.lat, lng: home.lng, label: '숙소' };
-  }
-
-  function buildNavLinks(place, meters) {
-    const lat = place.lat.toFixed(6);
-    const lng = place.lng.toFixed(6);
-    const isWalk = Number.isFinite(meters) ? meters <= 1200 : false;
-    const gMode = isWalk ? 'walking' : 'driving';
-    const aFlag = isWalk ? 'w' : 'd';
-    const links = [
-      {
-        label: isWalk ? 'Google 도보 ↗' : 'Google 길안내 ↗',
-        url: `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=${gMode}`,
-        primary: true
+      .amap-top > * { pointer-events: auto; }
+      .amap-search-bar {
+        display: flex; align-items: center; gap: 6px; height: 46px; padding: 0 8px;
+        border-radius: 999px; background: var(--am-surface); border: 1px solid var(--am-border);
+        box-shadow: var(--am-shadow);
       }
-    ];
-    if (isIOS()) {
-      links.push({
-        label: 'Apple 지도 ↗',
-        url: `https://maps.apple.com/?daddr=${lat},${lng}&dirflg=${aFlag}`,
-        primary: false
-      });
-    }
-    if (!isWalk || place.cat === 'parking' || place.cat === 'driving') {
-      links.push({
-        label: 'Waze ↗',
-        url: `https://waze.com/ul?ll=${lat},${lng}&navigate=yes`,
-        primary: false
-      });
-    }
-    return links;
-  }
+      .amap-icon-btn {
+        flex: 0 0 auto; width: 38px; height: 38px; border-radius: 999px; border: none;
+        background: transparent; color: var(--am-text); font-size: 16px; font-weight: 800;
+        cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      }
+      .amap-search-inp {
+        flex: 1; min-width: 0; border: none; background: transparent; color: var(--am-text);
+        font-size: 16px; outline: none; padding: 0 4px;
+      }
+      .amap-search-drop {
+        display: none; flex-direction: column; border-radius: 14px; background: var(--am-surface);
+        border: 1px solid var(--am-border); box-shadow: var(--am-shadow);
+        max-height: 240px; overflow-y: auto;
+      }
+      .amap-search-drop.open { display: flex; }
+      .amap-search-row-item {
+        display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        padding: 11px 14px; border: none; background: transparent; color: var(--am-text);
+        text-align: left; font-size: 13.5px; font-weight: 700; cursor: pointer;
+        border-bottom: 1px solid var(--am-sand);
+      }
+      .amap-chips-row {
+        display: flex; align-items: center; gap: 6px; overflow-x: auto; padding-bottom: 2px;
+        scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      }
+      .amap-chips-row::-webkit-scrollbar { display: none; }
+      .amap-chip {
+        flex: 0 0 auto; min-height: 36px; padding: 0 12px; border-radius: 999px;
+        border: 1px solid var(--am-border); background: var(--am-surface); color: var(--am-text);
+        font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+      }
+      .amap-chip.active { background: var(--am-teal); color: #ffffff; border-color: var(--am-teal); }
+      body.dark-mode .amap-root .amap-chip.active { color: #0b1615; }
+      .amap-extra-filters {
+        display: none; flex-wrap: wrap; gap: 6px; padding: 8px 10px; border-radius: 14px;
+        background: var(--am-surface); border: 1px solid var(--am-border); box-shadow: var(--am-shadow);
+      }
+      .amap-extra-filters.open { display: flex; }
+      .amap-rebounds-pill {
+        align-self: center; display: none; align-items: center; gap: 4px;
+        min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--am-teal);
+        background: var(--am-surface); color: var(--am-teal); font-size: 12.5px; font-weight: 800;
+        box-shadow: var(--am-shadow); cursor: pointer;
+      }
+      .amap-rebounds-pill.show { display: inline-flex; }
+      .amap-slim-bar {
+        display: none; align-items: center; justify-content: space-between; gap: 8px;
+        height: 46px; padding: 0 10px; border-radius: 999px;
+        background: var(--am-surface); border: 1px solid var(--am-border); box-shadow: var(--am-shadow);
+      }
+      .amap-slim-bar.open { display: flex; }
+      .amap-slim-title { flex: 1; min-width: 0; font-size: 13.5px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-  function loadLeafletWithTimeout() {
-    if (window.L && typeof window.L.map === 'function') return Promise.resolve(window.L);
-    return new Promise((resolve, reject) => {
-      let settled = false;
-      const timer = setTimeout(() => {
-        if (!settled) { settled = true; reject(new Error('Leaflet CDN timeout')); }
-      }, CDN_TIMEOUT_MS);
+      /* 우측 플로팅 컨트롤 (transform 전용 GPU 이동) */
+      .amap-fabs {
+        position: absolute; right: 10px; bottom: 14px; z-index: 420;
+        display: flex; flex-direction: column; gap: 8px; will-change: transform;
+      }
+      .amap-fab {
+        width: 44px; height: 44px; border-radius: 14px; border: 1px solid var(--am-border);
+        background: var(--am-surface); color: var(--am-text); font-size: 16px; font-weight: 800;
+        box-shadow: var(--am-shadow); cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      }
+      .amap-fab.active { background: var(--am-teal); color: #ffffff; border-color: var(--am-teal); }
+      body.dark-mode .amap-root .amap-fab.active { color: #0b1615; }
+      .amap-fab.sos { background: var(--am-warn-bg); color: var(--am-warn-fg); border-color: var(--am-warn-fg); font-size: 13px; }
 
-      if (!document.querySelector('link[data-hmap-leaflet]')) {
-        const link = document.createElement('link');
-        link.rel = 'stylesheet';
-        link.href = LEAFLET_CSS;
-        link.crossOrigin = 'anonymous';
-        link.dataset.hmapLeaflet = '1';
-        document.head.appendChild(link);
+      /* 하단 미니 필 (필터 목록 / 활성 동선 요약) */
+      .amap-mini-pill {
+        position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 425;
+        display: none; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px;
+        border-radius: 999px; border: none; background: var(--am-teal); color: #ffffff;
+        font-size: 13px; font-weight: 800; box-shadow: var(--am-shadow); cursor: pointer; white-space: nowrap;
+      }
+      body.dark-mode .amap-root .amap-mini-pill { color: #0b1615; }
+      .amap-mini-pill.show { display: inline-flex; }
+
+      /* 단일 3단 터치 드래그 바텀시트 (#aloha-sheet-root) — Full 높이 고정 + translate3d 전용 */
+      #aloha-sheet-root {
+        position: absolute; left: 0; right: 0; bottom: 0; height: 84%; z-index: 460;
+        background: var(--am-surface); border-radius: 20px 20px 0 0;
+        border-top: 1px solid var(--am-border); box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.18);
+        display: flex; flex-direction: column; overflow: hidden;
+        transform: translate3d(0, 110%, 0); pointer-events: none; will-change: transform;
+      }
+      #aloha-sheet-root.open { pointer-events: auto; }
+      .amap-handle-zone {
+        flex: 0 0 auto; padding: 10px 0 6px; display: flex; justify-content: center;
+        touch-action: none; cursor: grab;
+      }
+      .amap-handle-bar { width: 38px; height: 4px; border-radius: 999px; background: var(--am-border); }
+      .amap-critical-bar {
+        display: none; margin: 0 12px 6px; padding: 7px 10px; border-radius: 10px;
+        background: var(--am-danger-bg); color: var(--am-danger-fg);
+        font-size: 11.5px; font-weight: 800; line-height: 1.35;
+      }
+      .amap-critical-bar.show { display: block; }
+      .amap-sheet-head {
+        flex: 0 0 auto; padding: 0 14px 8px; touch-action: none;
+        display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+      }
+      .amap-sheet-title { font-size: 17px; font-weight: 800; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .amap-sheet-sub { font-size: 12.5px; font-weight: 700; color: var(--am-muted); margin-top: 3px; font-variant-numeric: tabular-nums; }
+      .amap-sheet-actions-top { display: flex; gap: 6px; flex: 0 0 auto; }
+      .amap-btn-sm {
+        min-height: 36px; min-width: 36px; padding: 0 10px; border-radius: 10px;
+        border: 1px solid var(--am-border); background: var(--am-sand); color: var(--am-text);
+        font-size: 12.5px; font-weight: 800; cursor: pointer;
+      }
+      .amap-scroll {
+        flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior-y: contain;
+        padding: 4px 14px 92px; touch-action: pan-y;
+      }
+      #aloha-sheet-root[data-snap="half"] .amap-scroll { overflow-y: hidden; }
+      #aloha-sheet-root[data-snap="peek"] .amap-scroll { display: none; }
+
+      /* 독립 형제 Sticky CTA Footer (#aloha-sheet-footer) — 0px 점프, 60fps 고정 */
+      #aloha-sheet-footer {
+        position: absolute; left: 0; right: 0; bottom: 0; z-index: 465;
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+        background: var(--am-surface); border-top: 1px solid var(--am-border);
+        display: flex; align-items: center; gap: 8px;
+        transform: translate3d(0, 110%, 0); pointer-events: none; will-change: transform;
+      }
+      #aloha-sheet-footer.show { transform: translate3d(0, 0, 0); pointer-events: auto; }
+      .amap-cta-primary {
+        flex: 1; min-height: 46px; border-radius: 14px; border: none;
+        background: var(--am-teal); color: #ffffff; font-size: 14.5px; font-weight: 800;
+        text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;
+      }
+      body.dark-mode .amap-root .amap-cta-primary { color: #0b1615; }
+      .amap-cta-sec {
+        flex: 0 0 auto; min-height: 46px; min-width: 48px; padding: 0 12px; border-radius: 14px;
+        border: 1px solid var(--am-border); background: var(--am-sand); color: var(--am-text);
+        font-size: 13px; font-weight: 800; text-decoration: none;
+        display: inline-flex; align-items: center; justify-content: center; gap: 4px; cursor: pointer;
       }
 
-      const existing = document.querySelector('script[data-hmap-leaflet]');
-      if (existing) {
-        existing.addEventListener('load', () => {
-          if (!settled && window.L) { settled = true; clearTimeout(timer); resolve(window.L); }
-        });
-        existing.addEventListener('error', () => {
-          if (!settled) { settled = true; clearTimeout(timer); reject(new Error('Leaflet load error')); }
-        });
+      /* 경유지 스트립 & 추천 카드 */
+      .amap-strip-wrap { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+      .amap-strip { display: flex; align-items: center; gap: 5px; overflow-x: auto; flex: 1; min-width: 0; scrollbar-width: none; touch-action: pan-x; }
+      .amap-strip::-webkit-scrollbar { display: none; }
+      .amap-stop-chip {
+        flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px;
+        min-height: 32px; padding: 0 9px; border-radius: 999px;
+        background: var(--am-sand); color: var(--am-text); font-size: 12px; font-weight: 800; white-space: nowrap;
+      }
+      .amap-stop-chip.home { background: var(--am-teal); color: #ffffff; }
+      body.dark-mode .amap-root .amap-stop-chip.home { color: #0b1615; }
+      .amap-stop-x { border: none; background: transparent; color: inherit; font-weight: 900; padding: 2px 4px; cursor: pointer; font-size: 13px; }
+      .amap-budget-bar {
+        display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+        padding: 7px 10px; border-radius: 12px; background: var(--am-ok-bg); color: var(--am-ok-fg);
+        font-size: 12px; font-weight: 800; margin-bottom: 8px;
+      }
+      .amap-budget-bar.tight, .amap-budget-bar.over { background: var(--am-warn-bg); color: var(--am-warn-fg); }
+      .amap-rest-btn {
+        border: none; border-radius: 999px; padding: 4px 9px; background: var(--am-warn-fg); color: #ffffff;
+        font-size: 11.5px; font-weight: 800; cursor: pointer;
+      }
+      .amap-subtabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+      .amap-subtab {
+        min-height: 36px; border-radius: 10px; border: 1px solid var(--am-border);
+        background: var(--am-sand); color: var(--am-text); font-size: 12.5px; font-weight: 800; cursor: pointer;
+      }
+      .amap-subtab.active { background: var(--am-teal); color: #ffffff; border-color: var(--am-teal); }
+      body.dark-mode .amap-root .amap-subtab.active { color: #0b1615; }
+      .amap-cards {
+        display: flex; gap: 10px; overflow-x: auto; padding: 4px 0 8px;
+        scrollbar-width: none; touch-action: pan-x; -webkit-overflow-scrolling: touch;
+      }
+      .amap-cards::-webkit-scrollbar { display: none; }
+      .amap-card {
+        flex: 0 0 212px; padding: 11px; border-radius: 14px;
+        background: var(--am-bg); border: 1px solid var(--am-border);
+        display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+      }
+      .amap-card.previewing { border-color: #ea580c; box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.25); }
+      .amap-card-t { font-size: 13.5px; font-weight: 800; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .amap-badges { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+      .amap-badge { padding: 2px 6px; border-radius: 6px; font-size: 10.5px; font-weight: 800; background: var(--am-teal-soft); color: var(--am-teal); }
+      .amap-badge.warn { background: var(--am-warn-bg); color: var(--am-warn-fg); }
+      .amap-add-btn {
+        min-height: 40px; width: 100%; border-radius: 10px; border: 1px solid var(--am-teal);
+        background: var(--am-surface); color: var(--am-teal); font-size: 13px; font-weight: 800; cursor: pointer;
+      }
+      .amap-add-btn.added { background: var(--am-teal); color: #ffffff; }
+      body.dark-mode .amap-root .amap-add-btn.added { color: #0b1615; }
+
+      /* QuickDrawer & LayerPop */
+      .amap-backdrop {
+        position: absolute; inset: 0; z-index: 470; background: rgba(15, 23, 42, 0.42);
+        display: none;
+      }
+      .amap-backdrop.open { display: block; }
+      #aloha-quick-drawer {
+        position: absolute; top: 0; bottom: 0; left: 0; width: 82%; max-width: 340px; z-index: 480;
+        background: var(--am-surface); box-shadow: 8px 0 28px rgba(15, 23, 42, 0.24);
+        display: flex; flex-direction: column; transform: translate3d(-105%, 0, 0);
+        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      #aloha-quick-drawer.open { transform: translate3d(0, 0, 0); }
+      .amap-layer-pop {
+        position: absolute; top: 62px; right: 10px; width: 248px; z-index: 490;
+        border-radius: 16px; background: var(--am-surface); border: 1px solid var(--am-border);
+        box-shadow: var(--am-shadow); padding: 12px; display: none; flex-direction: column; gap: 10px;
+      }
+      .amap-layer-pop.open { display: flex; }
+      .amap-style-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+      .amap-list-row {
+        display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        padding: 10px; border-radius: 12px; background: var(--am-bg); border: 1px solid var(--am-border);
+        margin-bottom: 6px; cursor: pointer;
+      }
+      .amap-list-row.visited { opacity: 0.62; }
+      .amap-toast {
+        position: absolute; top: 62px; left: 50%; transform: translateX(-50%); z-index: 500;
+        background: rgba(15, 23, 42, 0.92); color: #ffffff; padding: 9px 14px; border-radius: 999px;
+        font-size: 12.5px; font-weight: 800; display: none; align-items: center; gap: 8px;
+        max-width: 92%; white-space: nowrap; box-shadow: var(--am-shadow);
+      }
+      .amap-toast.show { display: inline-flex; }
+
+      /* PC 모드 (body.pc-mode, >= 1024px) 좌측 400px 고정 사이드패널 */
+      @media (min-width: 1024px) {
+        body.pc-mode .amap-root .amap-top { left: 16px; right: auto; width: 400px; }
+        body.pc-mode .amap-root #aloha-sheet-root {
+          left: 16px; right: auto; top: 112px; bottom: 82px; width: 400px; height: auto;
+          border-radius: 16px; transform: translate3d(0, 0, 0) !important; display: none;
+        }
+        body.pc-mode .amap-root #aloha-sheet-root.open { display: flex; }
+        body.pc-mode .amap-root #aloha-sheet-root .amap-scroll { overflow-y: auto !important; display: block !important; }
+        body.pc-mode .amap-root #aloha-sheet-footer {
+          left: 16px; right: auto; bottom: 16px; width: 400px; border-radius: 16px;
+        }
+      }
+    `;
+    document.head.appendChild(st);
+  }
+
+  /* -----------------------------------------------------------------------
+   * 2. 60fps rAF Spring Physics Controller (Zero-Jitter Sheet + FAB + Footer)
+   * ----------------------------------------------------------------------- */
+  function createSheetPhysics(rootEl, sheetEl, footerEl, fabsEl, onSnapChange) {
+    let shellH = 740;
+    let yFull = 0, yHalf = 280, yPeek = 500, yClosed = 780;
+    let currentY = yClosed;
+    let targetY = yClosed;
+    let velocity = 0;
+    let currentSnap = 'closed';
+    let rafId = null;
+    let isDragging = false;
+    let keyboardFrozen = false;
+
+    function recalcBounds() {
+      if (keyboardFrozen) return;
+      const rect = rootEl && rootEl.getBoundingClientRect ? rootEl.getBoundingClientRect() : { height: 740 };
+      shellH = Math.max(460, rect.height || (global.innerHeight || 740));
+      const fullH = Math.round(shellH * 0.84);
+      const halfH = Math.max(300, Math.min(500, Math.round(shellH * 0.46)));
+      const peekH = Math.max(112, Math.round(shellH * 0.16));
+      yFull = 0;
+      yHalf = Math.max(40, fullH - halfH);
+      yPeek = Math.max(yHalf + 60, fullH - peekH);
+      yClosed = fullH + 40;
+      if (currentSnap === 'closed') currentY = targetY = yClosed;
+      else if (currentSnap === 'peek') currentY = targetY = yPeek;
+      else if (currentSnap === 'half') currentY = targetY = yHalf;
+      else if (currentSnap === 'full') currentY = targetY = yFull;
+      applyFrame();
+    }
+
+    function applyFrame() {
+      if (!sheetEl) return;
+      const isPc = typeof document !== 'undefined' && document.body.classList.contains('pc-mode') && (global.innerWidth || 0) >= 1024;
+      if (isPc) {
+        sheetEl.classList.toggle('open', currentSnap !== 'closed');
+        if (footerEl) footerEl.classList.toggle('show', currentSnap !== 'closed' && currentSnap !== 'peek');
         return;
       }
+      sheetEl.style.transform = `translate3d(0, ${Math.round(currentY)}px, 0)`;
+      sheetEl.classList.toggle('open', currentSnap !== 'closed' || currentY < yClosed - 10);
+      sheetEl.setAttribute('data-snap', currentSnap);
 
-      const sc = document.createElement('script');
-      sc.src = LEAFLET_JS;
-      sc.async = true;
-      sc.crossOrigin = 'anonymous';
-      sc.dataset.hmapLeaflet = '1';
-      sc.onload = () => {
-        if (!settled && window.L) { settled = true; clearTimeout(timer); resolve(window.L); }
-      };
-      sc.onerror = () => {
-        if (!settled) { settled = true; clearTimeout(timer); reject(new Error('Leaflet load error')); }
-      };
-      document.head.appendChild(sc);
-    });
-  }
+      // 독립 형제 Footer: Half <-> Full에서는 0px 고정, Peek/Closed 구간에서만 부드럽게 숨김
+      if (footerEl) {
+        if (currentSnap === 'closed' || currentY >= yPeek - 8) {
+          footerEl.classList.remove('show');
+          footerEl.style.transform = 'translate3d(0, 110%, 0)';
+        } else if (currentY > yHalf) {
+          const ratio = Math.min(1, Math.max(0, (currentY - yHalf) / Math.max(1, yPeek - yHalf)));
+          footerEl.classList.add('show');
+          footerEl.style.transform = `translate3d(0, ${Math.round(ratio * 110)}%, 0)`;
+        } else {
+          footerEl.classList.add('show');
+          footerEl.style.transform = 'translate3d(0, 0, 0)';
+        }
+      }
 
-  function buildRecords() {
-    const data = host.getData();
-    const T = data.tips || {};
-    const S = data.schedule || {};
-    const places = mapData.places;
-    const im = mapData.indexMaps;
-
-    const enriched = {};
-    Object.entries(places).forEach(([id, p]) => {
-      enriched[id] = Object.assign({}, p, {
-        id,
-        tags: Array.isArray(p.tags) ? p.tags.slice() : [],
-        sources: []
-      });
-    });
-
-    function attach(placeId, srcType, item) {
-      const rec = enriched[placeId];
-      if (!rec || !item) return;
-      rec.sources.push({ type: srcType, item });
-      if (item.quickStop && !rec.tags.includes('quickStop')) rec.tags.push('quickStop');
-      if (item.indoor && !rec.tags.includes('indoor')) rec.tags.push('indoor');
-      if (item.stroller && !rec.tags.includes('stroller')) rec.tags.push('stroller');
-      if (item.highchair && !rec.tags.includes('highchair')) rec.tags.push('highchair');
-      if (item.parking && !rec.tags.includes('freeParking')) rec.tags.push('freeParking');
-      if (item.takeout && !rec.tags.includes('takeout')) rec.tags.push('takeout');
-      if (!rec.hours && (item.hours || item.when)) rec.hours = item.hours || item.when;
-      if (!rec.fee && item.fee) rec.fee = item.fee;
-      if (!rec.familyCost && item.familyCost) rec.familyCost = item.familyCost;
-      if (!rec.img && item.img) rec.img = item.img;
-      if (!rec.mapUrl && (item.mapUrl || item.url)) rec.mapUrl = item.mapUrl || item.url;
-      if (!rec.badge && item.badge) rec.badge = item.badge;
-      if (srcType === 'parkingTable') {
-        if (!rec.tags.includes('parking')) rec.tags.push('parking');
-        rec.parkingFee = item.fee;
-        rec.parkingNote = item.note;
+      // FAB도 transform 전용 GPU 이동 (Reflow 0건)
+      if (fabsEl) {
+        const fullH = Math.round(shellH * 0.84);
+        const visibleH = currentSnap === 'closed' ? 0 : Math.max(0, fullH - currentY);
+        const fabShift = Math.min(Math.round(shellH * 0.48), visibleH);
+        fabsEl.style.transform = `translate3d(0, ${-fabShift}px, 0)`;
       }
     }
 
-    (T.familyCourses || []).forEach((it, i) => attach(im.familyCourses[i], 'familyCourses', it));
-    (T.momKids || []).forEach((it, i) => attach(im.momKids[i], 'momKids', it));
-    (T.events || []).forEach((it, i) => attach(im.events[i], 'events', it));
-    (T.restaurants || []).forEach((it, i) => attach(im.restaurants[i], 'restaurants', it));
-    (T.parkingTable || []).forEach((it, i) => attach(im.parkingTable[i], 'parkingTable', it));
-    (S.events || []).forEach((ev) => attach(im.scheduleEvents[ev.id], 'schedule', ev));
+    function tick() {
+      const diff = targetY - currentY;
+      if (Math.abs(diff) < 0.8 && Math.abs(velocity) < 0.1) {
+        currentY = targetY;
+        velocity = 0;
+        rafId = null;
+        applyFrame();
+        return;
+      }
+      // 임계 감쇠 스프링 보간
+      const force = diff * 0.22;
+      velocity = (velocity + force) * 0.62;
+      currentY += velocity;
+      applyFrame();
+      rafId = typeof requestAnimationFrame === 'function' ? requestAnimationFrame(tick) : null;
+    }
 
-    allRecords = Object.values(enriched);
+    function snapTo(snap, immediate) {
+      currentSnap = snap;
+      DIAG.sheetSnap = snap;
+      targetY = snap === 'full' ? yFull : (snap === 'half' ? yHalf : (snap === 'peek' ? yPeek : yClosed));
+      if (immediate || typeof requestAnimationFrame !== 'function') {
+        if (rafId && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rafId);
+        rafId = null;
+        currentY = targetY;
+        velocity = 0;
+        applyFrame();
+      } else if (!rafId) {
+        rafId = requestAnimationFrame(tick);
+      }
+      if (typeof onSnapChange === 'function') onSnapChange(snap);
+    }
+
+    // Touch Gesture Binding (Zone 1 handle/head, Zone 2 horizontal cards, Zone 3 scroll body)
+    let startX = 0, startY = 0, startSheetY = 0, startScrollTop = 0, lock = 'undecided', samples = [];
+
+    function onTouchStart(e) {
+      if (!e.touches || e.touches.length > 1 || currentSnap === 'closed') return;
+      if (rafId && typeof cancelAnimationFrame === 'function') { cancelAnimationFrame(rafId); rafId = null; }
+      const t = e.touches[0];
+      startX = t.clientX; startY = t.clientY;
+      startSheetY = currentY;
+      const scrollEl = sheetEl.querySelector('.amap-scroll');
+      startScrollTop = scrollEl ? scrollEl.scrollTop : 0;
+      lock = 'undecided';
+      isDragging = false;
+      samples = [{ y: t.clientY, t: Date.now() }];
+    }
+
+    function onTouchMove(e) {
+      if (!e.touches || e.touches.length > 1 || currentSnap === 'closed') return;
+      const t = e.touches[0];
+      const dx = t.clientX - startX;
+      const dy = t.clientY - startY;
+
+      if (lock === 'undecided') {
+        if (Math.hypot(dx, dy) < 8) return;
+        const target = e.target;
+        const inZone1 = Boolean(target && target.closest && target.closest('.amap-handle-zone, .amap-sheet-head'));
+        const inZone2 = Boolean(target && target.closest && target.closest('.amap-cards, .amap-strip, .amap-chips-row'));
+
+        if (inZone1) {
+          lock = 'sheet';
+        } else if (inZone2 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+          lock = 'horizontal';
+          return;
+        } else if (currentSnap !== 'full' && dy < 0) {
+          lock = 'sheet';
+        } else if (dy > 0 && startScrollTop <= 0) {
+          lock = 'sheet';
+        } else {
+          lock = 'scroll';
+          return;
+        }
+      }
+
+      if (lock !== 'sheet') return;
+      if (e.cancelable) e.preventDefault();
+      isDragging = true;
+      const rawY = startSheetY + dy;
+      if (rawY < yFull) currentY = rawY / (1 + Math.abs(rawY) * 0.015);
+      else if (rawY > yPeek) currentY = yPeek + (rawY - yPeek) / (1 + (rawY - yPeek) * 0.015);
+      else currentY = rawY;
+
+      const now = Date.now();
+      samples.push({ y: t.clientY, t: now });
+      if (samples.length > 6) samples.shift();
+      applyFrame();
+    }
+
+    function onTouchEnd() {
+      if (lock !== 'sheet' || !isDragging) { isDragging = false; lock = 'undecided'; return; }
+      isDragging = false;
+      lock = 'undecided';
+      const s0 = samples[0], s1 = samples[samples.length - 1];
+      const vy = (s1.y - s0.y) / Math.max(1, s1.t - s0.t);
+      let next = currentSnap;
+      if (Math.abs(vy) >= 1.1) next = vy < 0 ? 'full' : 'peek';
+      else if (Math.abs(vy) >= 0.42) {
+        if (vy < 0) next = currentSnap === 'peek' ? 'half' : 'full';
+        else next = currentSnap === 'full' ? 'half' : 'peek';
+      } else if (Math.abs(currentY - startSheetY) >= 28) {
+        const dists = [['full', Math.abs(currentY - yFull)], ['half', Math.abs(currentY - yHalf)], ['peek', Math.abs(currentY - yPeek)]];
+        dists.sort((a, b) => a[1] - b[1]);
+        next = dists[0][0];
+      }
+      snapTo(next);
+    }
+
+    if (sheetEl && sheetEl.addEventListener) {
+      sheetEl.addEventListener('touchstart', onTouchStart, { passive: true });
+      sheetEl.addEventListener('touchmove', onTouchMove, { passive: false });
+      sheetEl.addEventListener('touchend', onTouchEnd, { passive: true });
+      sheetEl.addEventListener('touchcancel', onTouchEnd, { passive: true });
+    }
+
+    recalcBounds();
+    return {
+      snapTo,
+      recalcBounds,
+      setKeyboardFrozen: (f) => { keyboardFrozen = Boolean(f); },
+      getSnap: () => currentSnap,
+      isDragging: () => isDragging,
+      getVisibleHeight: () => (currentSnap === 'closed' ? 0 : Math.max(0, Math.round(shellH * 0.84) - currentY))
+    };
+  }
+
+  /* -----------------------------------------------------------------------
+   * 3. Main Controller Instance (HawaiiMapModule)
+   * ----------------------------------------------------------------------- */
+  let _container = null;
+  let _host = null;
+  let _data = null;
+  let _map = null;
+  let _baseTile = null;
+  let _markerGroup = null;
+  let _routeGroup = null;
+  let _ghostGroup = null;
+  let _walkRingGroup = null;
+  let _physics = null;
+  let _records = [];
+  let _recordById = new Map();
+  let _visitedIds = new Set();
+  let _routeReqSeq = 0;
+  let _routeAbort = null;
+  let _tileErrTimes = [];
+  let _toastTimer = null;
+
+  const Store = {
+    mode: 'Explore', // 'Explore' | 'PlaceDetail' | 'RouteBuilder' | 'QuickDrawer'
+    returnContext: null,
+    returnTabLabel: '',
+    filter: 'all',
+    extraFiltersOpen: false,
+    boundsOnly: false,
+    forcedId: null,
+    activePlaceId: null,
+    travelMode: 'driving',
+    tripMode: 'round',
+    contextMode: 'plan',
+    departMin: 540,
+    stops: [],
+    lastRoute: null,
+    subTab: 'corridor',
+    catFilter: 'explore',
+    radiusM: 2200,
+    corridorSpots: [],
+    nearbySpots: [],
+    previewSpotId: null,
+    drawerTab: 'schedule',
+    activeDayKey: null,
+    layerPopOpen: false,
+    tileProvider: 'carto', // 'carto' | 'esri' | 'sat' | 'osm' | 'offline_idb'
+    walkRingsOn: false,
+    userPos: null,
+    dateISO: '2026-12-14',
+    listModeOpen: false
+  };
+
+  function eng() { return global.HawaiiRoadEngine || null; }
+  function off() { return global.HawaiiOfflinePack || null; }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  }
+
+  function showToast(msg, undoFn) {
+    const el = _container && _container.querySelector('.amap-toast');
+    if (!el) {
+      if (_host && _host.showToast) _host.showToast(msg);
+      return;
+    }
+    el.innerHTML = `<span>${esc(msg)}</span>${undoFn ? '<button type="button" class="amap-btn-sm" data-action="toast-undo" style="min-height:28px;padding:0 8px;">취소</button>' : ''}`;
+    el.__undoFn = undoFn || null;
+    el.classList.add('show');
+    if (_toastTimer) clearTimeout(_toastTimer);
+    _toastTimer = setTimeout(() => { el.classList.remove('show'); el.__undoFn = null; }, 3200);
+  }
+
+  /* -----------------------------------------------------------------------
+   * 4. Data Record Builder (146곳 + 196별칭 + 7탭 찜 동기화)
+   * ----------------------------------------------------------------------- */
+  function buildRecords() {
+    _records = [];
+    _recordById.clear();
+    const places = (_data && _data.places) || {};
+    Object.keys(places).forEach((id) => {
+      const p = places[id];
+      if (!p || !Number.isFinite(p.lat) || !Number.isFinite(p.lng)) return;
+      const rec = { id, ...p };
+      _records.push(rec);
+      _recordById.set(id, rec);
+    });
+    DIAG.placeCount = _records.length;
+    DIAG.aliasCount = (_data && _data.aliases) ? Object.keys(_data.aliases).length : 0;
   }
 
   function isRecFav(rec) {
-    if (host.isFav(rec.name)) return true;
-    for (let i = 0; i < rec.sources.length; i++) {
-      const it = rec.sources[i].item;
-      if (it && host.isFav(it.title || it.name || it.place)) return true;
+    if (!rec || !_host || typeof _host.isFav !== 'function') return false;
+    if (_host.isFav(rec.name)) return true;
+    if (Array.isArray(rec.sources)) {
+      return rec.sources.some((s) => s && s.title && _host.isFav(s.title));
     }
     return false;
   }
 
-  function getPrimaryTitleForFav(rec) {
-    for (let i = 0; i < rec.sources.length; i++) {
-      const s = rec.sources[i];
-      if (s.type === 'familyCourses' || s.type === 'restaurants' || s.type === 'momKids' || s.type === 'events') {
-        return s.item.title || s.item.name;
-      }
+  function resolvePlaceByTitleOrId(q) {
+    if (!q) return null;
+    const key = String(q).trim();
+    if (_recordById.has(key)) return _recordById.get(key);
+    const aliases = (_data && _data.aliases) || {};
+    if (aliases[key] && _recordById.has(aliases[key])) return _recordById.get(aliases[key]);
+    const norm = key.replace(/\s+/g, '').toLowerCase();
+    for (const r of _records) {
+      const rn = (r.name || '').replace(/\s+/g, '').toLowerCase();
+      if (rn === norm || rn.includes(norm) || norm.includes(rn)) return r;
     }
-    return rec.name;
-  }
-
-  function getPrimaryInfoItem(rec) {
-    const order = ['familyCourses', 'restaurants', 'momKids', 'events'];
-    for (let i = 0; i < order.length; i++) {
-      const found = rec.sources.find((s) => s.type === order[i]);
-      if (found) return found;
-    }
-    const sched = rec.sources.find((s) => s.type === 'schedule');
-    if (sched) return sched;
     return null;
   }
 
-  function getActiveDriveRoute() {
-    const routes = mapData.driveRoutes || [];
-    return routes.find((r) => r.id === ui.activeDriveId) || routes[0] || null;
-  }
-
-  function getDayScheduleStops(dateStr) {
-    const S = (host.getData().schedule || {});
-    const evs = (S.events || []).filter((e) => e.date === dateStr);
-    const im = mapData.indexMaps.scheduleEvents || {};
-    const stops = [];
-    evs.forEach((ev, idx) => {
-      const pid = im[ev.id] || mapData.anchors.home;
-      const rec = allRecords.find((r) => r.id === pid);
-      if (rec) stops.push({ seq: idx + 1, ev, rec });
-    });
-    return stops;
-  }
-
-  function matchesFilter(rec, filterId) {
-    if (ui.forcedId && rec.id === ui.forcedId) return true;
-    if (ui.query) {
-      const q = ui.query.toLowerCase();
-      const hay = (rec.name + ' ' + (rec.area || '') + ' ' + (rec.tip || '') + ' ' + (rec.parkingNote || '') + ' ' + (rec.restroomNote || '') + ' ' + rec.tags.join(' ')).toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    if (filterId === 'drive') {
-      const rt = getActiveDriveRoute();
-      if (!rt) return true;
-      if (rt.stops.includes(rec.id)) return true;
-      if (ui.driveExtras && (rec.cat === 'dining' || rec.restroomGrade === 'A')) {
-        return minDistToRouteM(rec.lat, rec.lng, rt.coords) <= 1600;
+  function getFilteredRecords() {
+    const E = eng();
+    return _records.filter((r) => {
+      if (Store.forcedId && r.id === Store.forcedId) return true;
+      if (Store.boundsOnly && _map && _map.getBounds) {
+        try { if (!_map.getBounds().contains([r.lat, r.lng])) return false; } catch (_) {}
       }
-      return false;
-    }
-    if (filterId === 'schedule') {
-      const stops = getDayScheduleStops(ui.activeDayDate);
-      return rec.id === mapData.anchors.home || stops.some((s) => s.rec.id === rec.id);
-    }
-    if (filterId === 'xmas') {
-      return rec.cat === 'anchor' || rec.tags.includes('xmasOpen') || /비치|해변|공원/.test(rec.name);
-    }
-    if (rec.cat === 'anchor') return true;
-    switch (filterId) {
-      case 'default':
-        return rec.cat === 'explore' || rec.cat === 'dining' || rec.cat === 'momKids' || rec.cat === 'event';
-      case 'fav':
-        return isRecFav(rec);
-      case 'explore':
-        return rec.cat === 'explore' || rec.tags.includes('explore');
-      case 'dining':
-        return rec.cat === 'dining' || rec.tags.includes('dining');
-      case 'quickStop':
-        return rec.tags.includes('quickStop');
-      case 'indoor':
-        return rec.tags.includes('indoor') || rec.shade === true;
-      case 'parking':
-        return rec.tags.includes('parking') || rec.cat === 'parking';
-      case 'mart':
-        return rec.cat === 'mart' || rec.tags.includes('mart');
-      default:
-        return true;
-    }
-  }
-
-  function renderShellHtml() {
-    rootEl.innerHTML =
-      '<div class="hmap-wrap">' +
-        '<div id="hmap-canvas" class="hmap-canvas" aria-label="오아후 지도"></div>' +
-        '<div id="hmap-offline-view" class="hmap-offline-view" style="display:none;"></div>' +
-        '<div id="hmap-top" class="hmap-top">' +
-          '<div class="hmap-search-row">' +
-            '<button type="button" id="hmap-return-btn" class="hmap-return-btn" style="display:none;">← 복귀</button>' +
-            '<input type="search" id="hmap-search" class="hmap-search" placeholder="장소·맛집·주차·화장실 검색" autocomplete="off">' +
-            '<button type="button" id="hmap-search-clr" class="hmap-search-clr" style="display:none;" aria-label="검색 지우기">✕</button>' +
-          '</div>' +
-          '<div id="hmap-search-drop" class="hmap-search-drop" style="display:none;"></div>' +
-          '<div id="hmap-chips" class="hmap-chips"></div>' +
-          '<div id="hmap-subbar" class="hmap-subbar" style="display:none;"></div>' +
-          '<div id="hmap-status-pill" class="hmap-status-pill" style="display:none;"></div>' +
-          '<div id="hmap-fallback-toast" class="hmap-fallback-toast" style="display:none;" role="status" aria-live="polite"></div>' +
-        '</div>' +
-        '<div id="hmap-fab-right" class="hmap-fab-right">' +
-          '<button type="button" id="hmap-btn-layer" class="hmap-fab" aria-label="레이어 및 설정" title="지도 스타일 · 권역 · 설정">☰</button>' +
-          '<div class="hmap-fab-grp">' +
-            '<button type="button" id="hmap-btn-gps" class="hmap-fab" aria-label="내 위치" title="내 위치">📍</button>' +
-            '<button type="button" id="hmap-btn-home" class="hmap-fab" aria-label="숙소 도보권" title="숙소 중심 · 도보 5·10·15분 링">🏠</button>' +
-          '</div>' +
-          '<div class="hmap-fab-grp">' +
-            '<button type="button" id="hmap-btn-zin" class="hmap-fab sm" aria-label="확대" title="확대">+</button>' +
-            '<button type="button" id="hmap-btn-zout" class="hmap-fab sm" aria-label="축소" title="축소">−</button>' +
-          '</div>' +
-        '</div>' +
-        '<div id="hmap-layer-pop" class="hmap-layer-pop" style="display:none;"></div>' +
-        '<div id="hmap-bottom-dock" class="hmap-bottom-dock">' +
-          '<div class="hmap-dock-row">' +
-            '<button type="button" id="hmap-bounds-btn" class="hmap-list-pill">🗺️ 이 지역만</button>' +
-            '<button type="button" id="hmap-list-btn" class="hmap-list-pill">📋 목록 보기</button>' +
-            '<button type="button" id="hmap-emerg-wc" class="hmap-quick-ico wc" aria-label="가까운 화장실 TOP 3" title="가까운 화장실 TOP 3">🚻</button>' +
-            '<button type="button" id="hmap-emerg-rain" class="hmap-quick-ico rain" aria-label="가까운 실내 피신 TOP 3" title="가까운 실내·피신처 TOP 3">☔</button>' +
-          '</div>' +
-        '</div>' +
-        '<div id="hmap-card" class="hmap-card" style="display:none;"></div>' +
-      '</div>';
-  }
-
-  function showOfflineUnderlay() {
-    if (!map || !window.L || !mapData.oahuOutline || offlineUnderlayVisible) return;
-    const L = window.L;
-    offlineUnderlayVisible = true;
-    if (underlayGroup) map.removeLayer(underlayGroup);
-    underlayGroup = L.layerGroup();
-
-    const coast = mapData.oahuOutline.coast || [];
-    if (coast.length) {
-      L.polygon(coast, {
-        renderer: canvasRenderer,
-        color: '#0b6e75',
-        weight: 1.5,
-        fillColor: '#e7f1ed',
-        fillOpacity: 0.55,
-        interactive: false
-      }).addTo(underlayGroup);
-    }
-    (mapData.oahuOutline.roads || []).forEach((line) => {
-      L.polyline(line, {
-        renderer: canvasRenderer,
-        color: '#64748b',
-        weight: 1.5,
-        opacity: 0.55,
-        dashArray: '4 4',
-        interactive: false
-      }).addTo(underlayGroup);
+      const f = Store.filter;
+      if (f === 'all') return true;
+      if (f === 'fav') return isRecFav(r);
+      if (f === 'food') return ['dining', 'food', 'cafe'].includes((r.cat || '').toLowerCase());
+      if (f === 'indoor') return (r.cat || '').toLowerCase() === 'indoor' || (r.tags || []).includes('indoor') || r.shade === true;
+      if (f === 'parking') return (r.cat || '').toLowerCase() === 'parking' || Boolean(r.parking);
+      if (f === 'mart') return (r.cat || '').toLowerCase() === 'mart' || (r.cat || '').toLowerCase() === 'shopping';
+      if (f === 'quick') return Boolean(r.quickStop);
+      if (f === 'restroom') return r.restroomGrade === 'A';
+      if (f === 'xmas') return E ? E.isOpenOnChristmas(r) : true;
+      return true;
     });
-    underlayGroup.addTo(map);
   }
 
-  function hideOfflineUnderlay() {
-    if (underlayGroup && map) {
-      map.removeLayer(underlayGroup);
-      underlayGroup = null;
-    }
-    offlineUnderlayVisible = false;
+  /* -----------------------------------------------------------------------
+   * 5. Tile Engine (CARTO Key + referrerPolicy='origin' + Offline IndexedDB Fallback)
+   * ----------------------------------------------------------------------- */
+  function getCartoKey() {
+    try { return (global.localStorage && global.localStorage.getItem(CARTO_KEY_STORAGE)) || DEFAULT_CARTO_KEY; }
+    catch (_) { return DEFAULT_CARTO_KEY; }
   }
 
-  function getCartoTileLayerClass(L) {
-    if (!cartoLayerClass) {
-      cartoLayerClass = L.TileLayer.extend({
+  function applyBaseTile(provider) {
+    if (!_map || !global.L) return;
+    const L = global.L;
+    Store.tileProvider = provider || Store.tileProvider || 'carto';
+    if (_baseTile && _map.hasLayer(_baseTile)) _map.removeLayer(_baseTile);
+
+    if (Store.tileProvider === 'offline_idb' && off()) {
+      const OfflineLayer = L.TileLayer.extend({
         createTile: function (coords, done) {
-          const tile = document.createElement('img');
-          L.DomEvent.on(tile, 'load', L.Util.bind(this._tileOnLoad, this, done, tile));
-          L.DomEvent.on(tile, 'error', L.Util.bind(this._tileOnError, this, done, tile));
-          // Must set referrerPolicy BEFORE src so Edge/Chrome/Safari always transmit origin Referer
-          tile.referrerPolicy = 'origin';
-          tile.alt = '';
-          tile.setAttribute('role', 'presentation');
-          tile.src = this.getTileUrl(coords);
-          return tile;
+          const img = document.createElement('img');
+          img.alt = '';
+          const key = `${coords.z}/${coords.x}/${coords.y}`;
+          off().getTileBlob(key).then((blob) => {
+            if (blob && blob.size > 500) {
+              const u = URL.createObjectURL(blob);
+              img.onload = () => { URL.revokeObjectURL(u); done(null, img); };
+              img.onerror = () => { URL.revokeObjectURL(u); img.src = MISSING_TILE_SVG; done(null, img); };
+              img.src = u;
+            } else { img.src = MISSING_TILE_SVG; done(null, img); }
+          }).catch(() => { img.src = MISSING_TILE_SVG; done(null, img); });
+          return img;
+        }
+      });
+      _baseTile = new OfflineLayer('', { maxZoom: 16, maxNativeZoom: 15, minZoom: 9 });
+      DIAG.activeProvider = 'OFFLINE_IDB';
+    } else if (Store.tileProvider === 'esri') {
+      _baseTile = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, attribution: 'Tiles © Esri' });
+      DIAG.activeProvider = 'ESRI';
+    } else if (Store.tileProvider === 'sat') {
+      _baseTile = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, attribution: 'Tiles © Esri' });
+      DIAG.activeProvider = 'SATELLITE';
+    } else if (Store.tileProvider === 'osm') {
+      _baseTile = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© OSM' });
+      DIAG.activeProvider = 'OSM';
+    } else {
+      const isDark = typeof document !== 'undefined' && document.body.classList.contains('dark-mode');
+      const style = isDark ? 'dark_all' : 'rastertiles/voyager';
+      const key = getCartoKey();
+      const CartoLayer = L.TileLayer.extend({
+        createTile: function (coords, done) {
+          const img = L.TileLayer.prototype.createTile.call(this, coords, done);
+          img.referrerPolicy = 'origin';
+          return img;
+        }
+      });
+      _baseTile = new CartoLayer(`https://{s}.basemaps.cartocdn.com/${style}/{z}/{x}/{y}{r}.png?api_key=${encodeURIComponent(key)}`, {
+        subdomains: 'abcd', maxZoom: 19, attribution: '© OSM, © CARTO'
+      });
+      DIAG.activeProvider = 'CARTO';
+      DIAG.cartoProbeState = 'active';
+    }
+
+    if (Store.tileProvider !== 'offline_idb' && _baseTile.on) {
+      _baseTile.on('tileerror', () => {
+        const now = Date.now();
+        _tileErrTimes = _tileErrTimes.filter((t) => now - t < 5000);
+        _tileErrTimes.push(now);
+        if (_tileErrTimes.length >= 4) {
+          _tileErrTimes = [];
+          if (off() && typeof off().countStoredTiles === 'function') {
+            off().countStoredTiles().then((cnt) => {
+              if (cnt > 0 && Store.tileProvider !== 'offline_idb') {
+                DIAG.fallbackReason = 'tileerror_offline_idb';
+                applyBaseTile('offline_idb');
+                showToast(`✈️ 오프라인 저장 지도(${cnt}장)로 자동 전환`);
+              } else if (Store.tileProvider === 'carto') {
+                DIAG.fallbackReason = 'carto_tileerror_esri';
+                applyBaseTile('esri');
+              }
+            });
+          } else if (Store.tileProvider === 'carto') {
+            DIAG.fallbackReason = 'carto_tileerror_esri';
+            applyBaseTile('esri');
+          }
         }
       });
     }
-    return cartoLayerClass;
+    _baseTile.addTo(_map);
   }
 
-  function applyBaseTile() {
-    if (!map || !window.L) return;
-    const L = window.L;
-    if (baseTileLayer) {
-      map.removeLayer(baseTileLayer);
-      baseTileLayer = null;
-    }
-    if (satLabelLayer) {
-      map.removeLayer(satLabelLayer);
-      satLabelLayer = null;
-    }
-
-    const theme = host.getTheme();
-    const cartoKey = getCartoKey();
-    const isAllowedCartoHost = !location.hostname || location.hostname === 'sekyu-oh.github.io';
-    const pane = map.getPane('tilePane');
-    if (pane) pane.classList.remove('hmap-tile-dark-filter', 'hmap-tile-sun-filter');
-
-    const wrap = rootEl && rootEl.querySelector('.hmap-wrap');
-    if (wrap) wrap.classList.toggle('is-sat', !!ui.satMode);
-
-    let url = '';
-    const opts = {
-      maxZoom: 18,
-      keepBuffer: 2,
-      updateWhenZooming: false,
-      updateWhenIdle: window.innerWidth < 1024
-    };
-
-    // 0-Second Watermark Guard: Only mount CARTO once pre-flight probe confirms 'ok'.
-    // While 'pending', mount crisp keyless Esri immediately and swap to CARTO seamlessly on 'ok'!
-    const canTryCarto = !ui.satMode && !!cartoKey && isAllowedCartoHost && !forceOsmFallback &&
-      (tileProvider === 'auto' || tileProvider === 'carto');
-    if (canTryCarto && cartoProbeState === 'pending') {
-      probeCartoKey(cartoKey, false);
-    }
-    const useCarto = canTryCarto && cartoProbeState === 'ok';
-
-    if (ui.satMode) {
-      url = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
-      opts.maxNativeZoom = 18;
-      opts.attribution = 'Source: Esri, Maxar';
-      updateDiag({ activeProvider: 'SAT' });
-    } else if (useCarto) {
-      const style = theme.darkMode ? 'dark_all' : 'rastertiles/voyager';
-      url = 'https://basemaps.cartocdn.com/' + style + '/{z}/{x}/{y}@2x.png?key=' +
-        encodeURIComponent(cartoKey) + '&v=' + CARTO_TILE_BUST + '&r=' + cartoRetryEpoch;
-      opts.maxNativeZoom = 19;
-      opts.attribution = '© OSM, © CARTO';
-      updateDiag({ activeProvider: 'CARTO' });
-    } else if (tileProvider === 'osm') {
-      url = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
-      opts.maxNativeZoom = 19;
-      opts.attribution = '© OpenStreetMap';
-      if (theme.darkMode && pane) pane.classList.add('hmap-tile-dark-filter');
-      updateDiag({ activeProvider: 'OSM' });
-    } else {
-      url = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}';
-      opts.maxNativeZoom = 18;
-      opts.attribution = 'Tiles © Esri';
-      if (theme.darkMode && pane) pane.classList.add('hmap-tile-dark-filter');
-      updateDiag({ activeProvider: 'ESRI' });
-    }
-
-    if (theme.sunMode && !ui.satMode && pane) pane.classList.add('hmap-tile-sun-filter');
-
-    if (useCarto) {
-      const CartoCls = getCartoTileLayerClass(L);
-      baseTileLayer = new CartoCls(url, opts);
-    } else {
-      baseTileLayer = L.tileLayer(url, opts);
-    }
-
-    baseTileLayer.on('tileload', () => {
-      if (offlineUnderlayVisible) hideOfflineUnderlay();
-    });
-    baseTileLayer.on('tileerror', () => {
-      const now = Date.now();
-      tileErrorTimes = tileErrorTimes.filter((t) => now - t < 5000);
-      tileErrorTimes.push(now);
-      if (tileErrorTimes.length >= 6) {
-        if (useCarto) {
-          cartoProbeState = 'blocked';
-          tileProvider = 'auto';
-          tileErrorTimes = [];
-          updateDiag({ cartoProbeState: 'blocked', activeProvider: 'ESRI', fallbackReason: 'RUNTIME_TILEERROR' });
-          applyBaseTile();
-          showFallbackToast(false);
-        } else if (tileProvider !== 'osm' && !ui.satMode) {
-          tileProvider = 'osm';
-          tileErrorTimes = [];
-          applyBaseTile();
-          showStatusPill('OSM 기본 지도로 전환');
-        } else {
-          showOfflineUnderlay();
-          showStatusPill('오프라인 기본 지도 · 핀·거리 계산 정상');
-        }
+  /* -----------------------------------------------------------------------
+   * 6. Map Markers, Route Overlay & Camera FitBounds (PC [420, pad] Preserved)
+   * ----------------------------------------------------------------------- */
+  function fitMapBounds(coords) {
+    if (!_map || !global.L || !coords || !coords.length) return;
+    try {
+      const isPc = typeof document !== 'undefined' && document.body.classList.contains('pc-mode') && (global.innerWidth || 0) >= 1024;
+      const bnd = global.L.latLngBounds(coords);
+      const pad = 36;
+      if (isPc) {
+        _map.fitBounds(bnd, { paddingTopLeft: [420, pad], paddingBottomRight: [pad, pad], maxZoom: 15 });
+      } else {
+        const visH = _physics ? _physics.getVisibleHeight() : 280;
+        const mapH = (_map.getSize && _map.getSize().y) || (global.innerHeight || 740);
+        const topPad = Store.mode === 'Explore' ? 112 : 68;
+        const botPad = Math.min(visH + 24, Math.max(40, mapH - topPad - 120));
+        _map.fitBounds(bnd, { paddingTopLeft: [20, topPad], paddingBottomRight: [20, botPad], maxZoom: 15 });
       }
-    });
-    baseTileLayer.addTo(map);
-
-    if (ui.satMode && cartoKey && isAllowedCartoHost && cartoProbeState === 'ok') {
-      const CartoCls = getCartoTileLayerClass(L);
-      satLabelLayer = new CartoCls(
-        'https://basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}@2x.png?key=' +
-          encodeURIComponent(cartoKey) + '&v=' + CARTO_TILE_BUST + '&r=' + cartoRetryEpoch,
-        { maxZoom: 18, maxNativeZoom: 19, keepBuffer: 1, updateWhenZooming: false, updateWhenIdle: true, opacity: 0.95 }
-      );
-      satLabelLayer.addTo(map);
-    }
-  }
-
-  function showStatusPill(msg) {
-    const el = rootEl && rootEl.querySelector('#hmap-status-pill');
-    if (!el) return;
-    if (!msg) { el.style.display = 'none'; return; }
-    el.textContent = msg;
-    el.style.display = 'inline-block';
-    clearTimeout(el._t);
-    el._t = setTimeout(() => { el.style.display = 'none'; }, 3800);
-  }
-
-  function drawWalkRings() {
-    if (!map || !window.L) return;
-    const L = window.L;
-    if (walkRingGroup) { map.removeLayer(walkRingGroup); walkRingGroup = null; }
-    if (!ui.showWalkRings) return;
-    const home = mapData.places[mapData.anchors.home];
-    walkRingGroup = L.layerGroup();
-    [
-      { r: 250, color: '#0d9488' },
-      { r: 500, color: '#0284c7' },
-      { r: 750, color: '#ea580c' }
-    ].forEach((ring) => {
-      L.circle([home.lat, home.lng], {
-        renderer: canvasRenderer,
-        radius: ring.r,
-        color: ring.color,
-        weight: 1.8,
-        dashArray: '5 5',
-        fillColor: ring.color,
-        fillOpacity: 0.05,
-        interactive: false
-      }).addTo(walkRingGroup);
-    });
-    walkRingGroup.addTo(map);
-  }
-
-  function drawRouteOverlay() {
-    if (!map || !window.L) return;
-    const L = window.L;
-    if (routeGroup) { map.removeLayer(routeGroup); routeGroup = null; }
-
-    if (ui.filter === 'drive') {
-      const rt = getActiveDriveRoute();
-      if (!rt) return;
-      routeGroup = L.layerGroup();
-      L.polyline(rt.coords, {
-        renderer: canvasRenderer,
-        color: '#ffffff',
-        weight: 7,
-        opacity: 0.85,
-        interactive: false
-      }).addTo(routeGroup);
-      L.polyline(rt.coords, {
-        renderer: canvasRenderer,
-        color: rt.color,
-        weight: 4,
-        opacity: 0.95,
-        interactive: false
-      }).addTo(routeGroup);
-      routeGroup.addTo(map);
-    } else if (ui.filter === 'schedule') {
-      const stops = getDayScheduleStops(ui.activeDayDate);
-      if (!stops.length) return;
-      routeGroup = L.layerGroup();
-      const home = mapData.places[mapData.anchors.home];
-      const pts = [[home.lat, home.lng], ...stops.map((s) => [s.rec.lat, s.rec.lng])];
-      if (pts.length >= 2) {
-        L.polyline(pts, {
-          renderer: canvasRenderer,
-          color: '#0b6e75',
-          weight: 3.5,
-          opacity: 0.9,
-          dashArray: '6 6',
-          interactive: false
-        }).addTo(routeGroup);
-      }
-      routeGroup.addTo(map);
-    }
-  }
-
-  function getFitOpts(pad) {
-    const isPc = document.body.classList.contains('pc-mode') && window.innerWidth >= 1024;
-    if (isPc) {
-      return { paddingTopLeft: [420, pad], paddingBottomRight: [68, pad] };
-    }
-    return { padding: [pad, pad] };
-  }
-
-  function enableMouseDragScroll(el) {
-    if (!el || el.dataset.dragScrollBound) return;
-    el.dataset.dragScrollBound = '1';
-    let isDown = false;
-    let startX = 0;
-    let startScroll = 0;
-    let moved = false;
-
-    el.addEventListener('mousedown', (e) => {
-      if (e.button !== 0) return;
-      isDown = true;
-      moved = false;
-      startX = e.pageX;
-      startScroll = el.scrollLeft;
-      el.classList.add('is-dragging');
-    });
-    window.addEventListener('mousemove', (e) => {
-      if (!isDown) return;
-      const dx = e.pageX - startX;
-      if (Math.abs(dx) > 4) moved = true;
-      if (moved) {
-        e.preventDefault();
-        el.scrollLeft = startScroll - dx;
-      }
-    });
-    window.addEventListener('mouseup', () => {
-      if (!isDown) return;
-      isDown = false;
-      el.classList.remove('is-dragging');
-      if (moved) {
-        el.dataset.suppressClickUntil = String(Date.now() + 120);
-      }
-    });
-    el.addEventListener('click', (e) => {
-      const until = Number(el.dataset.suppressClickUntil || 0);
-      if (Date.now() < until) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
-    }, true);
-    el.addEventListener('wheel', (e) => {
-      if (el.scrollWidth > el.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-        e.preventDefault();
-        el.scrollLeft += e.deltaY;
-      }
-    }, { passive: false });
-  }
-
-  function renderSubbar() {
-    const subEl = rootEl && rootEl.querySelector('#hmap-subbar');
-    if (!subEl) return;
-    enableMouseDragScroll(subEl);
-    const prevSubScroll = subEl.scrollLeft;
-
-    if (ui.filter === 'drive') {
-      const routes = mapData.driveRoutes || [];
-      subEl.style.display = 'flex';
-      subEl.innerHTML =
-        `<button type="button" class="hmap-sub-btn extra ${ui.driveExtras ? 'active' : ''}" id="hmap-drv-extras">🍽️·🚻 주변 함께보기</button>` +
-        routes.map((rt) =>
-          `<button type="button" class="hmap-sub-btn ${ui.activeDriveId === rt.id ? 'active' : ''}" data-drv="${esc(rt.id)}">${esc(rt.name)}</button>`
-        ).join('');
-      subEl.scrollLeft = prevSubScroll;
-      const exBtn = subEl.querySelector('#hmap-drv-extras');
-      if (exBtn) {
-        exBtn.addEventListener('click', () => {
-          ui.driveExtras = !ui.driveExtras;
-          renderSubbar();
-          renderMarkers();
-          updateListPill();
-          showStatusPill(ui.driveExtras ? '드라이브 경로 1.6km 이내 맛집·A급 화장실 함께 표시' : '드라이브 기본 경유지만 표시');
-        });
-      }
-      subEl.querySelectorAll('[data-drv]').forEach((b) => {
-        b.addEventListener('click', () => {
-          ui.activeDriveId = b.dataset.drv;
-          renderSubbar();
-          drawRouteOverlay();
-          renderMarkers();
-          const rt = getActiveDriveRoute();
-          if (rt && map && window.L) {
-            map.fitBounds(window.L.latLngBounds(rt.coords), getFitOpts(55));
-            openDriveSummaryCard(rt);
-          }
-        });
-      });
-    } else if (ui.filter === 'schedule') {
-      const days = (host.getData().schedule || {}).days || [];
-      subEl.style.display = 'flex';
-      subEl.innerHTML = days.map((d, i) =>
-        `<button type="button" class="hmap-sub-btn ${ui.activeDayDate === d.date ? 'active' : ''}" data-day="${esc(d.date)}">D${i + 1} ${esc(d.date)}</button>`
-      ).join('');
-      subEl.scrollLeft = prevSubScroll;
-      subEl.querySelectorAll('[data-day]').forEach((b) => {
-        b.addEventListener('click', () => {
-          ui.activeDayDate = b.dataset.day;
-          renderSubbar();
-          drawRouteOverlay();
-          renderMarkers();
-          const stops = getDayScheduleStops(ui.activeDayDate);
-          if (stops.length && map && window.L) {
-            const pts = stops.map((s) => [s.rec.lat, s.rec.lng]);
-            if (pts.length === 1) map.flyTo(pts[0], 14, { duration: 0.35 });
-            else map.fitBounds(window.L.latLngBounds(pts), getFitOpts(65));
-          }
-          openDayListCard(ui.activeDayDate);
-        });
-      });
-    } else if (ui.filter === 'xmas') {
-      subEl.style.display = 'flex';
-      subEl.innerHTML = '<div class="hmap-xmas-note">🎄 12/25 정상 운영 장소만 표시 · 주의: 칼라카우아 공원변 미터기 및 미터 주차장은 성탄절에도 유료 단속!</div>';
-    } else {
-      subEl.style.display = 'none';
-      subEl.innerHTML = '';
-    }
-  }
-
-  function renderChips() {
-    const el = rootEl && rootEl.querySelector('#hmap-chips');
-    if (!el) return;
-    enableMouseDragScroll(el);
-    const prevScroll = el.scrollLeft;
-
-    el.innerHTML = QUICK_FILTERS.map((f) => {
-      let badge = '';
-      if (f.id !== 'drive' && f.id !== 'schedule') {
-        const cnt = allRecords.filter((r) => {
-          if (r.cat === 'anchor' && f.id !== 'default' && f.id !== 'parking') return false;
-          return matchesFilter(r, f.id);
-        }).length;
-        badge = ` <span class="hmap-cnt">${cnt}</span>`;
-      }
-      const act = ui.filter === f.id ? 'active' : '';
-      return `<button type="button" class="hmap-chip ${act}" data-hf="${f.id}">${esc(f.label)}${badge}</button>`;
-    }).join('');
-    el.scrollLeft = prevScroll;
-
-    el.querySelectorAll('.hmap-chip').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        ui.filter = btn.dataset.hf;
-        ui.forcedId = null;
-        renderChips();
-        renderSubbar();
-        drawRouteOverlay();
-        renderMarkers();
-        updateListPill();
-
-        if (ui.filter === 'drive') {
-          const rt = getActiveDriveRoute();
-          if (rt && map && window.L) {
-            map.fitBounds(window.L.latLngBounds(rt.coords), getFitOpts(55));
-            openDriveSummaryCard(rt);
-          }
-        } else if (ui.filter === 'schedule') {
-          const stops = getDayScheduleStops(ui.activeDayDate);
-          if (stops.length && map && window.L) {
-            const pts = stops.map((s) => [s.rec.lat, s.rec.lng]);
-            if (pts.length === 1) map.flyTo(pts[0], 14, { duration: 0.35 });
-            else map.fitBounds(window.L.latLngBounds(pts), getFitOpts(65));
-          }
-          openDayListCard(ui.activeDayDate);
-        } else if (ui.filter === 'fav') {
-          const favs = getFilteredSortedList();
-          if (favs.length && map && window.L) {
-            const pts = favs.map((r) => [r.lat, r.lng]);
-            if (pts.length === 1) map.flyTo(pts[0], 15, { duration: 0.35 });
-            else map.fitBounds(window.L.latLngBounds(pts), getFitOpts(60));
-            showStatusPill(`⭐ 찜한 곳 ${favs.length}곳을 한 화면에 표시`);
-          }
-          if (ui.sheetMode === 'drive') closeCard();
-        } else {
-          if (ui.sheetMode === 'drive') closeCard();
-        }
-        if (offlineDegraded) renderOfflineList();
-      });
-    });
-    updateListPill();
-  }
-
-  function updateListPill() {
-    const btn = rootEl && rootEl.querySelector('#hmap-list-btn');
-    if (btn) {
-      const cnt = getFilteredSortedList().length;
-      btn.textContent = `📋 목록 보기 (${cnt})`;
-    }
-    const bBtn = rootEl && rootEl.querySelector('#hmap-bounds-btn');
-    if (bBtn) {
-      bBtn.classList.toggle('is-on', ui.boundsOnly);
-      bBtn.textContent = ui.boundsOnly ? '🗺️ 이 지역만 ON' : '🗺️ 이 지역만';
-    }
+    } catch (_) {}
   }
 
   function renderMarkers() {
-    if (!map || !window.L) return;
-    const L = window.L;
-    if (markerGroup) markerGroup.clearLayers();
-    else markerGroup = L.layerGroup().addTo(map);
-
-    const zoom = map.getZoom();
-
-    // Schedule Mode: draw numbered sequence markers (1, 2, 3...)
-    if (ui.filter === 'schedule') {
-      const stops = getDayScheduleStops(ui.activeDayDate);
-      const home = allRecords.find((r) => r.id === mapData.anchors.home);
-      if (home) addIconMarker(home, '🏠', '#1e293b', '숙소', false);
-      stops.forEach((s) => {
-        const icon = L.divIcon({
-          className: 'hmap-seq-wrap',
-          html: `<div class="hmap-seq-pin">${s.seq}</div><div class="hmap-pin-lbl is-sel">${esc(s.ev.title.slice(0, 14))}</div>`,
-          iconSize: [28, 28],
-          iconAnchor: [14, 14]
-        });
-        const m = L.marker([s.rec.lat, s.rec.lng], { icon });
-        m.on('click', () => openPreviewCard(s.rec));
-        m.addTo(markerGroup);
+    if (!_map || !global.L || !_markerGroup) return;
+    const L = global.L;
+    _markerGroup.clearLayers();
+    const list = getFilteredRecords();
+    list.forEach((rec) => {
+      const isActive = Store.activePlaceId === rec.id;
+      const isStop = Store.stops.some((s) => s.id === rec.id);
+      const bg = isActive ? '#ea580c' : (isStop ? '#0f6e6e' : '#147a7a');
+      const m = L.circleMarker([rec.lat, rec.lng], {
+        radius: isActive ? 9 : 7, color: '#ffffff', weight: 2, fillColor: bg, fillOpacity: 0.95
       });
-      return;
+      m.on('click', () => openPlaceDetail(rec.id));
+      m.addTo(_markerGroup);
+    });
+  }
+
+  function renderRouteOverlay() {
+    if (!_map || !global.L || !_routeGroup) return;
+    const L = global.L;
+    _routeGroup.clearLayers();
+    if (!Store.lastRoute || !Store.lastRoute.coords || Store.lastRoute.coords.length < 2) return;
+    const opts = { pane: ROUTE_PANE };
+    L.polyline(Store.lastRoute.coords, { ...opts, color: '#ffffff', weight: 7, opacity: 0.9 }).addTo(_routeGroup);
+    L.polyline(Store.lastRoute.coords, { ...opts, color: '#0f6e6e', weight: 4.5, opacity: 0.95 }).addTo(_routeGroup);
+    Store.stops.forEach((st, idx) => {
+      L.marker([st.lat, st.lng], {
+        pane: BADGE_PANE,
+        icon: L.divIcon({
+          className: '', iconSize: [24, 24],
+          html: `<div style="width:24px;height:24px;border-radius:999px;background:#0f6e6e;color:#fff;border:2px solid #fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;">${idx + 1}</div>`
+        })
+      }).addTo(_routeGroup);
+    });
+  }
+
+  /* -----------------------------------------------------------------------
+   * 7. Single State Machine Transitions & Slot Renderers (ZERO InnerHTML Nuke!)
+   * ----------------------------------------------------------------------- */
+  function setMode(nextMode, opts) {
+    Store.mode = nextMode;
+    DIAG.mode = nextMode;
+    const options = opts || {};
+
+    const searchBar = _container.querySelector('.amap-search-bar');
+    const chipsRow = _container.querySelector('.amap-chips-row');
+    const extraBox = _container.querySelector('.amap-extra-filters');
+    const slimBar = _container.querySelector('.amap-slim-bar');
+    const drawer = _container.querySelector('#aloha-quick-drawer');
+    const backdrop = _container.querySelector('.amap-backdrop');
+    const layerPop = _container.querySelector('.amap-layer-pop');
+
+    if (layerPop) layerPop.classList.toggle('open', Store.layerPopOpen);
+
+    const isExplore = nextMode === 'Explore';
+    if (searchBar) searchBar.style.display = isExplore ? 'flex' : 'none';
+    if (chipsRow) chipsRow.style.display = isExplore ? 'flex' : 'none';
+    if (extraBox) extraBox.classList.toggle('open', isExplore && Store.extraFiltersOpen);
+    if (slimBar) slimBar.classList.toggle('open', !isExplore && nextMode !== 'QuickDrawer');
+
+    const isDrawer = nextMode === 'QuickDrawer';
+    if (drawer) drawer.classList.toggle('open', isDrawer);
+    if (backdrop) backdrop.classList.toggle('open', isDrawer);
+
+    if (isExplore) {
+      if (_physics) _physics.snapTo(Store.listModeOpen ? 'half' : 'closed', options.immediate);
+      renderMiniPill();
+      if (Store.listModeOpen) renderFilterListSheet();
+    } else if (nextMode === 'PlaceDetail') {
+      renderPlaceDetailSheet();
+      if (_physics) _physics.snapTo(options.snap || 'half', options.immediate);
+    } else if (nextMode === 'RouteBuilder') {
+      renderRouteBuilderSlots();
+      if (_physics) _physics.snapTo(options.snap || 'half', options.immediate);
+    } else if (isDrawer) {
+      renderQuickDrawer();
+      if (_physics) _physics.snapTo('closed', true);
     }
-
-    const visible = allRecords.filter((r) => matchesFilter(r, ui.filter));
-    const cellSize = zoom >= 16 ? 1 : 44;
-    const buckets = new Map();
-
-    visible.forEach((rec) => {
-      if (rec.cat === 'anchor' || rec.id === ui.selectedId || rec.id === ui.forcedId) {
-        buckets.set('solo:' + rec.id, [rec]);
-        return;
-      }
-      const pt = map.latLngToContainerPoint([rec.lat, rec.lng]);
-      const key = Math.floor(pt.x / cellSize) + ':' + Math.floor(pt.y / cellSize);
-      if (!buckets.has(key)) buckets.set(key, []);
-      buckets.get(key).push(rec);
-    });
-
-    buckets.forEach((group) => {
-      if (group.length === 1) {
-        const rec = group[0];
-        const meta = CAT_META[rec.cat] || CAT_META.explore;
-        const fav = isRecFav(rec);
-        const sel = rec.id === ui.selectedId;
-        let lbl = '';
-        if (rec.id === mapData.anchors.home) lbl = '숙소';
-        else if (rec.id === mapData.anchors.conference && zoom >= 13) lbl = '학회';
-        else if (sel || zoom >= 15) lbl = rec.name.replace(/\s*\([^)]*\)/g, '').slice(0, 13);
-
-        addIconMarker(rec, meta.icon, meta.color, lbl, fav, sel);
-      } else {
-        let latSum = 0, lngSum = 0, hasFav = false;
-        group.forEach((g) => { latSum += g.lat; lngSum += g.lng; if (isRecFav(g)) hasFav = true; });
-        const cLat = latSum / group.length;
-        const cLng = lngSum / group.length;
-        const icon = L.divIcon({
-          className: 'hmap-cluster-wrap',
-          html: `<div class="hmap-cluster ${hasFav ? 'has-fav' : ''}">${group.length}</div>`,
-          iconSize: [34, 34],
-          iconAnchor: [17, 17]
-        });
-        const cm = L.marker([cLat, cLng], { icon });
-        cm.on('click', () => {
-          if (map.getZoom() < 15 && group.length > 6) {
-            map.flyTo([cLat, cLng], Math.min(16, map.getZoom() + 2), { duration: 0.35 });
-          } else {
-            openPlaceListCard(`이 구역 장소 (${group.length}곳)`, group);
-          }
-        });
-        cm.addTo(markerGroup);
-      }
-    });
+    renderMarkers();
   }
 
-  function addIconMarker(rec, emoji, color, label, fav, sel) {
-    const L = window.L;
-    const isAnchor = rec.cat === 'anchor';
-    const cls = `hmap-ico-pin${isAnchor ? ' is-anchor' : ''}${fav ? ' is-fav' : ''}${sel ? ' is-sel' : ''}`;
-    const lblHtml = label ? `<div class="hmap-pin-lbl ${isAnchor ? 'is-anchor' : (sel ? 'is-sel' : '')}">${esc(label)}</div>` : '';
-    const icon = L.divIcon({
-      className: 'hmap-ico-wrap',
-      html: `<div class="${cls}" style="background:${color};">${emoji}</div>${lblHtml}`,
-      iconSize: [28, 28],
-      iconAnchor: [14, 14]
-    });
-    const m = L.marker([rec.lat, rec.lng], { icon, zIndexOffset: sel ? 600 : (isAnchor ? 400 : (fav ? 300 : 100)) });
-    m.on('click', () => openPreviewCard(rec));
-    m.addTo(markerGroup);
-  }
-
-  function syncBottomDockVisibility() {
-    const dock = rootEl && rootEl.querySelector('#hmap-bottom-dock');
-    if (!dock) return;
-    dock.style.display = (ui.sheetMode === 'closed' && !offlineDegraded) ? 'flex' : 'none';
-  }
-
-  
-  function bindCardSwipeDown(card, onHorizontalSwipe) {
-    if (!card) return;
-    card.style.transition = '';
-    card.style.transform = '';
-    let startX = 0, startY = 0, curDy = 0, axis = null, dragging = false;
-
-    card.ontouchstart = (e) => {
-      if (e.touches.length !== 1) return;
-      startX = e.touches[0].clientX;
-      startY = e.touches[0].clientY;
-      curDy = 0;
-      axis = null;
-      dragging = false;
-    };
-    card.ontouchmove = (e) => {
-      if (!startY || e.touches.length !== 1) return;
-      const dx = e.touches[0].clientX - startX;
-      const dy = e.touches[0].clientY - startY;
-      if (!axis) {
-        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
-        axis = Math.abs(dy) >= Math.abs(dx) ? 'y' : 'x';
-      }
-      if (axis === 'y') {
-        const atTop = card.scrollTop <= 1;
-        const inHandle = !!(e.target && e.target.closest && e.target.closest('.hmap-drag-zone'));
-        if (dy > 0 && (atTop || inHandle)) {
-          dragging = true;
-          curDy = dy;
-          card.style.transition = 'none';
-          card.style.transform = `translateY(${Math.min(dy, 360)}px)`;
-          e.preventDefault();
-        }
-      }
-    };
-    card.ontouchend = (e) => {
-      if (dragging) {
-        dragging = false;
-        if (curDy > 72) {
-          card.style.transition = 'transform 0.2s ease-out';
-          card.style.transform = 'translateY(115%)';
-          setTimeout(() => {
-            card.style.transition = '';
-            card.style.transform = '';
-            closeCard();
-          }, 190);
-        } else {
-          card.style.transition = 'transform 0.2s cubic-bezier(0.22,1,0.36,1)';
-          card.style.transform = 'translateY(0)';
-          setTimeout(() => { card.style.transition = ''; }, 210);
-        }
-        startY = 0;
-        return;
-      }
-      if (axis === 'x' && typeof onHorizontalSwipe === 'function' && e.changedTouches.length) {
-        const dx = e.changedTouches[0].clientX - startX;
-        if (Math.abs(dx) > 55) onHorizontalSwipe(dx < 0 ? 1 : -1);
-      }
-      startY = 0;
-    };
-  }
-
-  const DRAG_HANDLE_HTML = '<div class="hmap-drag-zone" aria-label="아래로 내려서 닫기"><div class="hmap-drag-bar"></div></div>';
-
-  
-  function pushMapHistory() {
-    if (!mapHistPushed) {
-      try { history.pushState({ alohaModal: 'map-popup' }, ''); mapHistPushed = true; } catch (e) {}
-    }
-  }
-
-  function popMapHistory(fromPop) {
-    if (!fromPop && mapHistPushed) {
-      mapHistPushed = false;
-      try { history.back(); } catch (e) {}
+  function renderMiniPill() {
+    const pill = _container && _container.querySelector('.amap-mini-pill');
+    if (!pill) return;
+    if (Store.mode !== 'Explore' || Store.listModeOpen) { pill.classList.remove('show'); return; }
+    if (Store.stops.length > 0 && Store.lastRoute) {
+      pill.textContent = `🚗 동선 ${Store.stops.length}곳 이어보기 ›`;
+      pill.setAttribute('data-action', 'resume-route');
+      pill.classList.add('show');
+    } else if (Store.filter !== 'all') {
+      const cnt = getFilteredRecords().length;
+      const lbl = [...PRIMARY_FILTERS, ...EXTRA_FILTERS].find((f) => f.id === Store.filter)?.label || '필터';
+      pill.textContent = `${lbl} ${cnt}곳 목록 보기 ▲`;
+      pill.setAttribute('data-action', 'open-filter-list');
+      pill.classList.add('show');
     } else {
-      mapHistPushed = false;
+      pill.classList.remove('show');
     }
   }
 
-  function hasOpenPopup() {
-    return !!(ui.layerMenuOpen || ui.sheetMode !== 'closed');
+  function openPlaceDetail(placeId, opts) {
+    const rec = _recordById.get(placeId);
+    if (!rec) return;
+    if (Store.mode === 'RouteBuilder' && !Store.returnContext) {
+      const sc = _container.querySelector('.amap-scroll');
+      Store.returnContext = {
+        mode: 'RouteBuilder',
+        scrollTop: sc ? sc.scrollTop : 0,
+        snap: _physics ? _physics.getSnap() : 'half'
+      };
+    }
+    Store.activePlaceId = rec.id;
+    _visitedIds.add(rec.id);
+    if (_map && _map.flyTo) {
+      try { _map.flyTo([rec.lat, rec.lng], Math.max(_map.getZoom ? _map.getZoom() : 14, 14), { duration: 0.3 }); } catch (_) {}
+    }
+    setMode('PlaceDetail', { snap: (opts && opts.snap) || 'half' });
   }
 
-  function closePopup(fromPop) {
-    if (ui.layerMenuOpen) {
-      toggleLayerPop(false, fromPop);
-      return true;
-    }
-    if (ui.sheetMode !== 'closed') {
-      closeCard(fromPop);
-      return true;
-    }
-    return false;
-  }
-
-  function closeCard(fromPop) {
-    const wasOpen = ui.sheetMode !== 'closed';
-    ui.sheetMode = 'closed';
-    ui.selectedId = null;
-    const card = rootEl && rootEl.querySelector('#hmap-card');
-    if (card) {
-      card.style.display = 'none';
-      card.style.transform = '';
-      card.style.transition = '';
-    }
-    syncBottomDockVisibility();
-    renderMarkers();
-    if (wasOpen && !ui.layerMenuOpen) popMapHistory(!!fromPop);
-  }
-
-  function openPreviewCard(rec) {
-    const wasClosed = ui.sheetMode === 'closed';
-    ui.selectedId = rec.id;
-    ui.sheetMode = 'preview';
-    toggleLayerPop(false, true);
-    if (wasClosed) pushMapHistory();
-    hideSearchDropdown();
-    renderMarkers();
-
-    const card = rootEl && rootEl.querySelector('#hmap-card');
-    if (!card) return;
-    const origin = getRefOrigin();
-    const distM = haversineM(origin.lat, origin.lng, rec.lat, rec.lng);
-    const meta = CAT_META[rec.cat] || CAT_META.explore;
+  function renderPlaceDetailSheet() {
+    const rec = _recordById.get(Store.activePlaceId);
+    if (!rec) return;
+    const E = eng();
+    const isHome = rec.id === 'aston_waikiki_sunset';
+    const isBreakIn = E && E.isBreakInSpot(rec.id, rec);
     const fav = isRecFav(rec);
-    const favTitle = getPrimaryTitleForFav(rec);
-    const navLinks = buildNavLinks(rec, distM);
-    const primaryInfo = getPrimaryInfoItem(rec);
+    const inRoute = Store.stops.some((s) => E ? E.isSameStop(s, rec) : s.id === rec.id);
+    const orig = (Store.contextMode === 'field' && Store.userPos && E && E.isInsideOahu(Store.userPos.lat, Store.userPos.lng))
+      ? Store.userPos : (E ? E.HOME_ANCHOR : { lat: 21.2738, lng: -157.8229 });
+    const distKm = E ? ((E.haversineM(orig.lat, orig.lng, rec.lat, rec.lng) * 1.3) / 1000).toFixed(1) : '0.0';
+    const estMin = Store.travelMode === 'walking' ? Math.max(1, Math.round(Number(distKm) * 18.75)) : Math.max(2, Math.round(Number(distKm) * 1.45));
 
-    const badges = [];
-    badges.push(`<span class="hmap-b" style="background:${meta.color};color:#fff;">${meta.icon} ${esc(meta.label)}</span>`);
-    if (rec.restroomGrade === 'A') badges.push('<span class="hmap-b ok">🚻 A급 실내화장실</span>');
-    if (rec.shower) badges.push('<span class="hmap-b">🚿 샤워</span>');
-    if (rec.parkingTier === 'free') badges.push('<span class="hmap-b ok">🅿️ 무료주차</span>');
-    else if (rec.parkingTier === 'budget') badges.push('<span class="hmap-b">🅿️ 저렴/할인주차</span>');
-    else if (rec.parkingTier === 'paid') badges.push('<span class="hmap-b warn">🅿️ 유료주차</span>');
-    if (rec.tags.includes('xmasOpen')) badges.push('<span class="hmap-b ok">🎄 12/25 정상</span>');
+    // 상단 슬림 바
+    const slimTitle = _container.querySelector('.amap-slim-title');
+    const slimBack = _container.querySelector('[data-action="slim-back"]');
+    if (slimTitle) slimTitle.textContent = rec.name;
+    if (slimBack) {
+      slimBack.textContent = Store.returnContext ? '← 경로 편집으로' : (Store.returnTabLabel ? `← ${Store.returnTabLabel}` : '← 지도');
+    }
 
-    const hilton = mapData.places[mapData.anchors.conference];
-    const hiltonDistM = (rec.id !== mapData.anchors.conference && hilton) ? haversineM(hilton.lat, hilton.lng, rec.lat, rec.lng) : null;
-    const hiltonSub = (hiltonDistM !== null && hiltonDistM <= 4500) ? ` · 🎓 학회 ${formatDistAndTime(hiltonDistM)}` : '';
-
-    card.innerHTML =
-      DRAG_HANDLE_HTML +
-      '<div class="hmap-card-head">' +
-        '<div class="hmap-card-title-wrap">' +
-          `<div class="hmap-badges">${badges.join('')}</div>` +
-          `<div class="hmap-card-title">${esc(rec.name)}</div>` +
-          `<div class="hmap-card-sub">${esc(origin.label)} ${esc(formatDistAndTime(distM))}${esc(hiltonSub)}</div>` +
-        '</div>' +
-        '<div class="hmap-card-head-acts">' +
-          '<button type="button" class="hmap-ico-btn" id="hmap-card-prev" aria-label="이전 장소">‹</button>' +
-          '<button type="button" class="hmap-ico-btn" id="hmap-card-next" aria-label="다음 장소">›</button>' +
-          `<button type="button" class="hmap-ico-btn ${fav ? 'on' : ''}" id="hmap-card-fav" aria-label="찜하기">${fav ? '★' : '☆'}</button>` +
-          '<button type="button" class="hmap-ico-btn" id="hmap-card-close" aria-label="닫기">✕</button>' +
-        '</div>' +
-      '</div>' +
-      (rec.alert ? `<div class="hmap-alert">⚠️ ${esc(rec.alert)}</div>` : '') +
-      (rec.tip || rec.parkingNote || rec.restroomNote ? `<div class="hmap-tip">${esc(rec.tip || rec.parkingNote || rec.restroomNote)}</div>` : '') +
-      '<div class="hmap-actions">' +
-        navLinks.map((l) => `<a class="hmap-act-btn ${l.primary ? 'primary' : ''}" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join('') +
-        (primaryInfo ? '<button type="button" class="hmap-act-btn" id="hmap-open-detail">상세 보기</button>' : '') +
-        '<button type="button" class="hmap-act-btn soft" id="hmap-copy-loc">📋 공유복사</button>' +
-      '</div>' +
-      '<div class="hmap-law-note">하와이 주법(HRS § 291C-137) 주행 중 조작 금지 · 정차 또는 동승자 이용</div>';
-
-    card.style.display = 'block';
-    syncBottomDockVisibility();
-
-    card.querySelector('#hmap-card-close').addEventListener('click', () => closeCard(false));
-    const stepPreview = (delta) => {
-      const list = getFilteredSortedList();
-      if (list.length < 2) return;
-      const curIdx = list.findIndex((r) => r.id === rec.id);
-      const nextIdx = curIdx === -1 ? 0 : (curIdx + delta + list.length) % list.length;
-      const nextRec = list[nextIdx];
-      if (nextRec) {
-        if (map) map.flyTo([nextRec.lat, nextRec.lng], Math.max(map.getZoom(), 15), { duration: 0.3 });
-        openPreviewCard(nextRec);
+    // 치명 경고 바 (Aston Sunset 6ft/$100 게이트카드 · 도난 주의 — Peek에서도 상시 노출!)
+    const crit = _container.querySelector('.amap-critical-bar');
+    if (crit) {
+      if (isHome) {
+        crit.textContent = `⚠️ ${E ? E.HOME_ANCHOR.criticalAlert : '6ft(183cm) 제한 · 프런트 게이트카드 $100 수령 후 진입'}`;
+        crit.classList.add('show');
+      } else if (isBreakIn) {
+        crit.textContent = '⚠️ 도난 주의 구역 · 차내 짐/가방 노출 절대 금지';
+        crit.classList.add('show');
+      } else {
+        crit.classList.remove('show');
       }
-    };
-    const prevBtn = card.querySelector('#hmap-card-prev');
-    const nextBtn = card.querySelector('#hmap-card-next');
-    if (prevBtn) prevBtn.addEventListener('click', () => stepPreview(-1));
-    if (nextBtn) nextBtn.addEventListener('click', () => stepPreview(1));
-    const copyLocBtn = card.querySelector('#hmap-copy-loc');
-    if (copyLocBtn) {
-      copyLocBtn.addEventListener('click', () => {
-        const gUrl = `https://www.google.com/maps/search/?api=1&query=${rec.lat.toFixed(6)},${rec.lng.toFixed(6)}`;
-        const txt = [`📍 ${rec.name}`, rec.tip || rec.parkingNote || rec.restroomNote || '', gUrl].filter(Boolean).join('\n');
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txt).then(() => host.showToast('위치·구글맵 링크를 복사했어요')).catch(() => host.showToast('복사 권한을 확인해 주세요'));
-        } else {
-          host.showToast('브라우저에서 복사를 지원하지 않습니다');
-        }
-      });
     }
-    bindCardSwipeDown(card, stepPreview);
-    const favBtn = card.querySelector('#hmap-card-fav');
-    favBtn.addEventListener('click', () => {
-      const nowOn = host.toggleFav(favTitle);
-      favBtn.classList.toggle('on', nowOn);
-      favBtn.textContent = nowOn ? '★' : '☆';
-      renderChips();
+
+    const head = _container.querySelector('[data-slot="header"]');
+    if (head) {
+      head.innerHTML = `
+        <div style="min-width:0;flex:1;">
+          <div class="amap-sheet-title">${esc(rec.name)}</div>
+          <div class="amap-sheet-sub">${Store.contextMode === 'field' ? '현위치' : '숙소'} 약 ${distKm}km · ${Store.travelMode === 'walking' ? '도보' : '차량'} ${estMin}분</div>
+        </div>
+        <div class="amap-sheet-actions-top">
+          <button type="button" class="amap-btn-sm" data-action="toggle-fav" data-id="${esc(rec.id)}">${fav ? '★' : '☆'}</button>
+          <button type="button" class="amap-btn-sm" data-action="close-sheet">✕</button>
+        </div>
+      `;
+    }
+
+    const scroll = _container.querySelector('.amap-scroll');
+    if (scroll) {
+      const badges = [];
+      if (rec.restroomGrade === 'A') badges.push('<span class="amap-badge">화장실 A</span>');
+      if ((rec.tags || []).includes('indoor') || rec.shade === true) badges.push('<span class="amap-badge">실내·그늘</span>');
+      const wazeUrl = `https://waze.com/ul?ll=${rec.lat},${rec.lng}&navigate=yes`;
+      scroll.innerHTML = `
+        <div class="amap-badges" style="margin-bottom:10px;">${badges.slice(0, 2).join('')}</div>
+        ${rec.tip ? `<p style="margin:0 0 10px;font-size:13px;line-height:1.5;color:var(--am-text);">${esc(rec.tip)}</p>` : ''}
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+          <a class="amap-btn-sm" style="text-decoration:none;display:inline-flex;align-items:center;" href="${wazeUrl}" target="_blank" rel="noopener noreferrer">Waze ↗</a>
+          <button type="button" class="amap-btn-sm" data-action="open-host-detail" data-id="${esc(rec.id)}">상세 가이드 보기 ›</button>
+          <button type="button" class="amap-btn-sm" data-action="copy-place" data-id="${esc(rec.id)}">📋 공유복사</button>
+        </div>
+      `;
+    }
+
+    const footer = _container.querySelector('#aloha-sheet-footer');
+    if (footer) {
+      const gUrl = E ? E.buildGoogleMapsUrl([rec], { roundTrip: false, travelMode: Store.travelMode, contextMode: Store.contextMode }) : '#';
+      footer.innerHTML = `
+        <a class="amap-cta-primary" href="${gUrl}" target="_blank" rel="noopener noreferrer" data-action="launch-nav" data-home="${isHome ? '1' : '0'}">구글 길안내 ↗</a>
+        <button type="button" class="amap-cta-sec" data-action="${Store.returnContext ? 'toggle-stop' : 'start-route'}" data-id="${esc(rec.id)}">${inRoute ? '✓ 담김' : '+ 경유'}</button>
+      `;
+    }
+  }
+
+  function renderFilterListSheet() {
+    const list = getFilteredRecords();
+    const head = _container.querySelector('[data-slot="header"]');
+    const crit = _container.querySelector('.amap-critical-bar');
+    if (crit) crit.classList.remove('show');
+    if (head) {
+      head.innerHTML = `
+        <div style="min-width:0;flex:1;">
+          <div class="amap-sheet-title">필터 결과 (${list.length}곳)</div>
+          <div class="amap-sheet-sub">항목을 눌러 상세 확인 · 확인한 곳은 흐리게 표시됩니다</div>
+        </div>
+        <button type="button" class="amap-btn-sm" data-action="close-sheet">✕</button>
+      `;
+    }
+    const scroll = _container.querySelector('.amap-scroll');
+    if (scroll) {
+      scroll.innerHTML = list.slice(0, 60).map((r) => `
+        <div class="amap-list-row ${_visitedIds.has(r.id) ? 'visited' : ''}" data-action="open-place" data-id="${esc(r.id)}">
+          <div style="min-width:0;">
+            <div style="font-size:13.5px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(r.name)}</div>
+            <div style="font-size:11.5px;color:var(--am-muted);">${r.restroomGrade === 'A' ? '화장실 A · ' : ''}${esc(r.cat || '장소')}</div>
+          </div>
+          <span style="font-weight:800;color:var(--am-teal);">보기 ›</span>
+        </div>
+      `).join('');
+    }
+    const footer = _container.querySelector('#aloha-sheet-footer');
+    if (footer) footer.classList.remove('show');
+  }
+
+  /* -----------------------------------------------------------------------
+   * 8. RouteBuilder: 0ms Optimistic + 경유 Toggle & Background OSRM Sequence Guard
+   * ----------------------------------------------------------------------- */
+  async function startRouteWithStops(stops, options) {
+    const E = eng();
+    const opts = options || {};
+    Store.stops = (stops || []).map((s) => (E ? E.normalizeStop(s) : s)).filter(Boolean);
+    if (!Store.stops.length) return;
+    if (opts.travelMode) Store.travelMode = opts.travelMode;
+    if (opts.tripMode) Store.tripMode = opts.tripMode;
+    if (opts.dayKey !== undefined) Store.activeDayKey = opts.dayKey;
+    Store.returnContext = null;
+    Store.listModeOpen = false;
+    persistActiveSession();
+    setMode('RouteBuilder', { snap: 'half' });
+    await recalculateRouteInBackground({ refit: true });
+  }
+
+  function persistActiveSession() {
+    const E = eng();
+    if (!E) return;
+    if (!Store.stops.length) { E.clearActiveSession(); return; }
+    E.saveActiveSession({
+      stops: Store.stops,
+      travelMode: Store.travelMode,
+      tripMode: Store.tripMode,
+      departMin: Store.departMin,
+      activeDayKey: Store.activeDayKey
+    });
+  }
+
+  async function recalculateRouteInBackground(opts) {
+    const E = eng();
+    if (!E || !Store.stops.length) return;
+    const mySeq = ++_routeReqSeq;
+    if (_routeAbort) { try { _routeAbort.abort(); } catch (_) {} }
+    _routeAbort = typeof AbortController !== 'undefined' ? new AbortController() : null;
+
+    const isRound = Store.tripMode === 'round';
+    const fullStops = isRound ? [E.HOME_ANCHOR, ...Store.stops, E.HOME_ANCHOR] : [E.HOME_ANCHOR, ...Store.stops];
+
+    // 1) 0ms 즉시 로컬 추정치로 먼저 렌더(백지화·무한로딩 0건!)
+    if (!Store.lastRoute) {
+      Store.lastRoute = E.estimateOfflineRoute(fullStops, Store.travelMode);
+      recomputeCandidatesFromCache();
+      renderRouteBuilderSlots();
+      renderRouteOverlay();
+    }
+
+    // 2) 백그라운드 Cache-First + Lie-Fi 2.0초 OSRM
+    const res = await E.resolveRealRoadRoute(fullStops, Store.travelMode, { signal: _routeAbort ? _routeAbort.signal : undefined });
+    if (mySeq !== _routeReqSeq) return; // 오래된 응답 폐기
+    Store.lastRoute = res;
+    DIAG.osrmStats = E.getDiagnostics();
+    recomputeCandidatesFromCache();
+    if (Store.mode === 'RouteBuilder') renderRouteBuilderSlots();
+    renderRouteOverlay();
+    if (opts && opts.refit && res.coords && res.coords.length >= 2) fitMapBounds(res.coords);
+  }
+
+  function recomputeCandidatesFromCache() {
+    const E = eng();
+    if (!E || !Store.lastRoute) return;
+    const isRound = Store.tripMode === 'round';
+    const fullStops = isRound ? [E.HOME_ANCHOR, ...Store.stops, E.HOME_ANCHOR] : [E.HOME_ANCHOR, ...Store.stops];
+    // 중요: 현재 이미 담은 카드를 목록에서 증발시키지 않고 [✓ 담김] 토글 유지(excludeIds에는 출발 숙소만)
+    const found = E.findSmartCandidates(Store.lastRoute, fullStops, {
+      places: (_data && _data.places) || {},
+      excludeIds: new Set([E.HOME_ANCHOR.id]),
+      catFilter: Store.catFilter,
+      isRound,
+      travelMode: Store.travelMode,
+      radiusM: Store.radiusM,
+      dateISO: Store.dateISO
+    });
+    Store.corridorSpots = found.corridor;
+    Store.nearbySpots = found.nearby;
+  }
+
+  function toggleStopOptimistic(spotId) {
+    const E = eng();
+    if (!E) return;
+    const rec = _recordById.get(spotId) || Store.corridorSpots.find((x) => x.id === spotId) || Store.nearbySpots.find((x) => x.id === spotId);
+    if (!rec) return;
+    const idx = Store.stops.findIndex((s) => E.isSameStop(s, rec));
+    if (idx >= 0) {
+      if (Store.stops.length <= 1) { showToast('최소 1곳의 목적지가 필요합니다'); return; }
+      const removed = Store.stops.splice(idx, 1)[0];
+      showToast(`− "${removed.name}" 경유 제외 (총 ${Store.stops.length}곳)`, () => {
+        Store.stops.splice(idx, 0, removed);
+        persistActiveSession();
+        renderRouteBuilderSlots();
+        recalculateRouteInBackground();
+      });
+    } else {
+      const norm = E.normalizeStop(rec);
+      Store.stops.push(norm);
+      const isBreakIn = E.isBreakInSpot(norm.id, rec);
+      showToast(
+        isBreakIn ? `⚠️ "${norm.name}" 담김 (도난 주의 · 차내 짐 노출 금지)` : `+ "${norm.name}" 담김 (총 ${Store.stops.length}곳)`,
+        () => {
+          Store.stops = Store.stops.filter((s) => !E.isSameStop(s, norm));
+          persistActiveSession();
+          renderRouteBuilderSlots();
+          recalculateRouteInBackground();
+        }
+      );
+    }
+    persistActiveSession();
+    // 0ms 즉시 슬롯 패치 (카드 목록·스크롤 위치 유지!)
+    if (Store.mode === 'RouteBuilder') renderRouteBuilderSlots({ keepCardsScroll: true });
+    else if (Store.mode === 'PlaceDetail') renderPlaceDetailSheet();
+    recalculateRouteInBackground();
+  }
+
+  function renderRouteBuilderSlots(opts) {
+    const E = eng();
+    if (!E || !Store.stops.length) return;
+    const route = Store.lastRoute || E.estimateOfflineRoute([E.HOME_ANCHOR, ...Store.stops], Store.travelMode);
+    const isRound = Store.tripMode === 'round';
+    const km = (route.totalDistM / 1000).toFixed(1);
+    const durMin = Math.max(1, Math.round(route.totalDurSec / 60));
+    const budget = E.evaluateTimeBudget(Store.departMin, route.legs, Store.stops.length, isRound, Store.travelMode);
+    const gUrl = E.buildGoogleMapsUrl(Store.stops, { roundTrip: isRound, travelMode: Store.travelMode, contextMode: Store.contextMode });
+
+    const slimTitle = _container.querySelector('.amap-slim-title');
+    const slimBack = _container.querySelector('[data-action="slim-back"]');
+    if (slimBack) slimBack.textContent = '← 지도';
+    if (slimTitle) slimTitle.textContent = `출발 ${String(Math.floor(Store.departMin / 60)).padStart(2, '0')}:00 · ${isRound ? '복귀' : '도착'} ${budget.returnText} (${budget.status.label})`;
+
+    const crit = _container.querySelector('.amap-critical-bar');
+    if (crit) crit.classList.remove('show');
+
+    const head = _container.querySelector('[data-slot="header"]');
+    if (head) {
+      head.innerHTML = `
+        <div style="min-width:0;flex:1;">
+          <div class="amap-sheet-title">${esc(Store.stops[0].name)}${Store.stops.length > 1 ? ` 외 ${Store.stops.length - 1}곳` : ''}</div>
+          <div class="amap-sheet-sub">${km}km · 약 ${durMin}분 · ${route.roads && route.roads.length ? esc(route.roads.join(' → ')) : (route.source === 'fallback' ? '오프라인 추정' : '실제도로')}</div>
+        </div>
+        <div class="amap-sheet-actions-top">
+          <button type="button" class="amap-btn-sm" data-action="toggle-travel">${Store.travelMode === 'walking' ? '🚶 도보' : '🚗 차량'}</button>
+          <button type="button" class="amap-btn-sm" data-action="close-sheet">✕</button>
+        </div>
+      `;
+    }
+
+    const scroll = _container.querySelector('.amap-scroll');
+    const prevCards = scroll && scroll.querySelector('.amap-cards');
+    const prevSL = (opts && opts.keepCardsScroll && prevCards) ? prevCards.scrollLeft : 0;
+
+    if (scroll) {
+      const stripHtml = [
+        `<span class="amap-stop-chip home">🏠 숙소</span>`,
+        ...Store.stops.map((s, i) => `
+          <span class="amap-stop-chip">${i + 1}. ${esc(s.name)} ${Store.stops.length > 1 ? `<button type="button" class="amap-stop-x" data-action="remove-stop" data-id="${esc(s.id)}">×</button>` : ''}</span>
+        `),
+        ...(isRound ? ['<span class="amap-stop-chip" style="opacity:0.7;">↩ 숙소</span>'] : [])
+      ].join('');
+
+      const activeList = Store.subTab === 'corridor' ? Store.corridorSpots : Store.nearbySpots;
+      const radOpts = Store.travelMode === 'walking'
+        ? [[150, '150m'], [300, '300m'], [600, '600m']]
+        : [[300, '300m'], [1000, '1km'], [2000, '2km'], [2200, '자동']];
+
+      const cardsHtml = activeList.length
+        ? activeList.map((sp) => {
+            const added = Store.stops.some((s) => E.isSameStop(s, sp));
+            const isPrev = Store.previewSpotId === sp.id;
+            return `
+              <div class="amap-card ${isPrev ? 'previewing' : ''}" data-action="preview-card" data-id="${esc(sp.id)}">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
+                    <div class="amap-card-t">${esc(sp.name)}</div>
+                    <button type="button" class="amap-btn-sm" style="min-height:26px;min-width:26px;padding:0 5px;font-size:11px;" data-action="inspect-spot" data-id="${esc(sp.id)}">ⓘ</button>
+                  </div>
+                  <div class="amap-badges">${(sp.tags || []).slice(0, 2).map((t) => `<span class="amap-badge ${t.includes('주의') || t.includes('휴무') ? 'warn' : ''}">${esc(t)}</span>`).join('')}</div>
+                  <div style="font-size:11.5px;color:var(--am-muted);margin-top:4px;">${Store.subTab === 'corridor' ? `우회 +${sp.extraMin}분 · ${esc(sp.turnLabel)}` : `${Store.travelMode === 'walking' ? '도보' : '차'} 약 ${sp.driveMin}분 · ${(sp.distM / 1000).toFixed(1)}km`}</div>
+                </div>
+                <button type="button" class="amap-add-btn ${added ? 'added' : ''}" data-action="toggle-stop" data-id="${esc(sp.id)}" aria-pressed="${added ? 'true' : 'false'}">${added ? '✓ 담김' : '+ 경유'}</button>
+              </div>
+            `;
+          }).join('')
+        : '<div style="padding:12px;font-size:12.5px;color:var(--am-muted);">조건에 맞는 경유지가 없습니다. [전체] 필터를 눌러보세요.</div>';
+
+      scroll.innerHTML = `
+        <div class="amap-strip-wrap">
+          <div class="amap-strip">${stripHtml}</div>
+          ${Store.stops.length >= 2 ? '<button type="button" class="amap-btn-sm" data-action="opt-order" title="2-opt 최적 순서">⇅</button>' : ''}
+          <button type="button" class="amap-btn-sm" data-action="toggle-round">${isRound ? '⇄왕복' : '→편도'}</button>
+        </div>
+        <div class="amap-budget-bar ${budget.status.cls}">
+          <div style="display:flex;gap:4px;">
+            ${[[480, '08시'], [540, '09시'], [600, '10시']].map(([m, l]) => `<button type="button" class="amap-btn-sm" style="min-height:28px;padding:0 7px;${Store.departMin === m ? 'background:var(--am-teal);color:#fff;' : ''}" data-action="set-depart" data-val="${m}">${l}</button>`).join('')}
+          </div>
+          <span>${isRound ? '복귀' : '도착'} ${budget.returnText}</span>
+          ${budget.needsRestroom ? `<button type="button" class="amap-rest-btn" data-action="insert-mid-restroom">⏱ ${budget.maxStretchMin}분 연속 · 중간 화장실 A 담기 ›</button>` : ''}
+        </div>
+        <div class="amap-subtabs">
+          <button type="button" class="amap-subtab ${Store.subTab === 'corridor' ? 'active' : ''}" data-action="set-subtab" data-val="corridor">🛣️ 가는 길 (${Store.corridorSpots.length})</button>
+          <button type="button" class="amap-subtab ${Store.subTab === 'nearby' ? 'active' : ''}" data-action="set-subtab" data-val="nearby">📍 근처 20분 (${Store.nearbySpots.length})</button>
+        </div>
+        <div class="amap-chips-row" style="margin-bottom:6px;">
+          ${[['explore', '🌴 탐험'], ['food', '🍽️ 맛집·마트'], ['indoor', '🏠 실내'], ['utility', '🚽 화장실·주차'], ['all', '전체']].map(([k, l]) => `<button type="button" class="amap-chip ${Store.catFilter === k ? 'active' : ''}" style="min-height:32px;font-size:12px;" data-action="set-cat" data-val="${k}">${l}</button>`).join('')}
+        </div>
+        ${Store.subTab === 'corridor' ? `<div class="amap-chips-row" style="margin-bottom:6px;"><span style="font-size:11.5px;font-weight:800;color:var(--am-muted);align-self:center;">반경</span>${radOpts.map(([r, l]) => `<button type="button" class="amap-chip ${Store.radiusM === r ? 'active' : ''}" style="min-height:28px;font-size:11.5px;padding:0 9px;" data-action="set-rad" data-val="${r}">${l}</button>`).join('')}</div>` : ''}
+        <div class="amap-cards">${cardsHtml}</div>
+      `;
+      if (prevSL) {
+        const nextCards = scroll.querySelector('.amap-cards');
+        if (nextCards) nextCards.scrollLeft = prevSL;
+      }
+    }
+
+    const footer = _container.querySelector('#aloha-sheet-footer');
+    if (footer) {
+      footer.innerHTML = `
+        <a class="amap-cta-primary" href="${gUrl}" target="_blank" rel="noopener noreferrer">구글 길안내 · ${Store.stops.length}곳 ↗</a>
+        <button type="button" class="amap-cta-sec" data-action="save-course">⭐ 저장</button>
+        <button type="button" class="amap-cta-sec" data-action="copy-kakao">공유</button>
+      `;
+    }
+  }
+
+  function renderQuickDrawer() {
+    const E = eng();
+    const bodyEl = _container && _container.querySelector('[data-slot="drawer-body"]');
+    if (!bodyEl) return;
+    let html = `
+      <div class="amap-subtabs" style="grid-template-columns:repeat(3,1fr);margin-bottom:10px;">
+        <button type="button" class="amap-subtab ${Store.drawerTab === 'schedule' ? 'active' : ''}" data-action="drawer-tab" data-val="schedule">📅 14일</button>
+        <button type="button" class="amap-subtab ${Store.drawerTab === 'drive' ? 'active' : ''}" data-action="drawer-tab" data-val="drive">🚗 5대코스</button>
+        <button type="button" class="amap-subtab ${Store.drawerTab === 'saved' ? 'active' : ''}" data-action="drawer-tab" data-val="saved">⭐ 내동선</button>
+      </div>
+    `;
+    if (Store.drawerTab === 'schedule') {
+      const sched = global.HAWAII_SCHEDULE_ROUTES || {};
+      const keys = Object.keys(sched);
+      html += keys.length ? keys.map((k) => `
+        <div class="amap-list-row" data-action="load-day" data-val="${esc(k)}">
+          <div><div style="font-size:13.5px;font-weight:800;">${esc(k)}</div><div style="font-size:11.5px;color:var(--am-muted);">${esc((sched[k] && sched[k].title) || '일정 동선 보기')}</div></div>
+          <span style="font-weight:800;color:var(--am-teal);">보기 ›</span>
+        </div>
+      `).join('') : '<div style="padding:14px;font-size:12.5px;color:var(--am-muted);">일정 데이터를 불러오는 중입니다.</div>';
+    } else if (Store.drawerTab === 'drive' && E) {
+      html += E.DRIVE_PRESETS.map((p) => `
+        <div class="amap-list-row" data-action="load-preset" data-val="${esc(p.id)}">
+          <div><div style="font-size:13.5px;font-weight:800;">${esc(p.title)}</div><div style="font-size:11.5px;color:var(--am-muted);">${esc(p.sub)} · ${p.stops.length}곳</div></div>
+          <span style="font-weight:800;color:var(--am-teal);">실행 ›</span>
+        </div>
+      `).join('');
+    } else if (E) {
+      const saved = E.loadCourses();
+      html += saved.length ? saved.map((c) => `
+        <div class="amap-list-row" style="flex-direction:column;align-items:stretch;">
+          <div style="font-size:13px;font-weight:800;">${esc(c.dateTag || '저장 동선')} · ${esc((c.stops || []).map((s) => s.name).join(' → '))}</div>
+          <div style="display:flex;gap:6px;margin-top:6px;">
+            <button type="button" class="amap-btn-sm" data-action="load-saved" data-id="${esc(c.id)}">지도 보기</button>
+            <button type="button" class="amap-btn-sm" data-action="del-saved" data-id="${esc(c.id)}">삭제</button>
+          </div>
+        </div>
+      `).join('') : '<div style="padding:14px;font-size:12.5px;color:var(--am-muted);">저장된 동선이 없습니다.</div>';
+    }
+    html += `
+      <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--am-sand);display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:12.5px;font-weight:800;">운행 기준 모드</span>
+        <button type="button" class="amap-btn-sm" data-action="toggle-context">${Store.contextMode === 'field' ? '🌺 현지 GPS' : '🇰🇷 계획(숙소)'}</button>
+      </div>
+    `;
+    bodyEl.innerHTML = html;
+  }
+
+  /* -----------------------------------------------------------------------
+   * 9. Single Delegated Event Handler (ZERO Listener Leak)
+   * ----------------------------------------------------------------------- */
+  function handleActionClick(e) {
+    const btn = e.target && e.target.closest ? e.target.closest('[data-action]') : null;
+    if (!btn) return;
+    const act = btn.getAttribute('data-action');
+    const id = btn.getAttribute('data-id');
+    const val = btn.getAttribute('data-val');
+    const E = eng();
+
+    if (act === 'toggle-stop') { e.stopPropagation(); toggleStopOptimistic(id); return; }
+    if (act === 'inspect-spot') { e.stopPropagation(); openPlaceDetail(id); return; }
+    if (act === 'remove-stop') { e.stopPropagation(); toggleStopOptimistic(id); return; }
+    if (act === 'toast-undo') { const t = _container.querySelector('.amap-toast'); if (t && t.__undoFn) t.__undoFn(); if (t) t.classList.remove('show'); return; }
+    if (act === 'open-drawer') { setMode('QuickDrawer'); return; }
+    if (act === 'close-drawer') { setMode('Explore'); return; }
+    if (act === 'drawer-tab') { Store.drawerTab = val; renderQuickDrawer(); return; }
+    if (act === 'toggle-layer-pop') { Store.layerPopOpen = !Store.layerPopOpen; _container.querySelector('.amap-layer-pop')?.classList.toggle('open', Store.layerPopOpen); return; }
+    if (act === 'set-style') { applyBaseTile(val); Store.layerPopOpen = false; _container.querySelector('.amap-layer-pop')?.classList.remove('open'); return; }
+    if (act === 'jump-region') {
+      const rg = REGIONS.find((r) => r.id === val);
+      if (rg && _map && _map.flyTo) _map.flyTo([rg.lat, rg.lng], rg.zoom, { duration: 0.35 });
+      Store.layerPopOpen = false; _container.querySelector('.amap-layer-pop')?.classList.remove('open');
+      return;
+    }
+    if (act === 'toggle-sun') { if (_host && _host.toggleSunMode) _host.toggleSunMode(); return; }
+    if (act === 'toggle-extra-filters') { Store.extraFiltersOpen = !Store.extraFiltersOpen; _container.querySelector('.amap-extra-filters')?.classList.toggle('open', Store.extraFiltersOpen); return; }
+    if (act === 'set-filter') {
+      Store.filter = val;
+      if (val === 'drive') { Store.drawerTab = 'drive'; setMode('QuickDrawer'); return; }
+      if (val === 'schedule') { Store.drawerTab = 'schedule'; setMode('QuickDrawer'); return; }
+      _container.querySelectorAll('[data-action="set-filter"]').forEach((c) => c.classList.toggle('active', c.getAttribute('data-val') === val));
+      Store.extraFiltersOpen = false; _container.querySelector('.amap-extra-filters')?.classList.remove('open');
       renderMarkers();
-    });
-    const detailBtn = card.querySelector('#hmap-open-detail');
-    if (detailBtn && primaryInfo) {
-      detailBtn.addEventListener('click', () => {
-        if (primaryInfo.type === 'schedule') host.openEventModal(primaryInfo.item);
-        else host.openInfoModal(primaryInfo.item, { fromMap: true });
-      });
-    }
-  }
-
-  function openDriveSummaryCard(rt) {
-    const wasClosed = ui.sheetMode === 'closed';
-    ui.sheetMode = 'drive';
-    if (wasClosed) pushMapHistory();
-    const card = rootEl && rootEl.querySelector('#hmap-card');
-    if (!card) return;
-    const stopRecs = rt.stops.map((id) => allRecords.find((r) => r.id === id)).filter(Boolean);
-
-    card.innerHTML =
-      DRAG_HANDLE_HTML +
-      '<div class="hmap-card-head">' +
-        '<div>' +
-          `<div class="hmap-badges"><span class="hmap-b" style="background:${rt.color};color:#fff;">추천 드라이브</span><span class="hmap-b">${esc(rt.duration)}</span></div>` +
-          `<div class="hmap-card-title">${esc(rt.name)}</div>` +
-        '</div>' +
-        '<button type="button" class="hmap-ico-btn" id="hmap-card-close" aria-label="닫기">✕</button>' +
-      '</div>' +
-      `<div class="hmap-tip">${esc(rt.summary)}</div>` +
-      `<div class="hmap-alert">💡 ${esc(rt.tip)}</div>` +
-      '<div class="hmap-cluster-list">' +
-        stopRecs.map((it, idx) => {
-          const m = CAT_META[it.cat] || CAT_META.explore;
-          return `<button type="button" class="hmap-cluster-item" data-cid="${esc(it.id)}">` +
-            `<span class="hmap-ci-dot" style="background:${rt.color};">${idx + 1}</span>` +
-            `<span class="hmap-ci-body"><strong>${esc(it.name)}</strong><small>${m.icon} ${esc(it.parkingFee || it.area || m.label)}</small></span>` +
-            '<span class="hmap-ci-arr">›</span>' +
-          '</button>';
-        }).join('') +
-      '</div>';
-
-    card.style.display = 'block';
-    syncBottomDockVisibility();
-    card.querySelector('#hmap-card-close').addEventListener('click', () => closeCard(false));
-    bindCardSwipeDown(card, null);
-    card.querySelectorAll('[data-cid]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const rec = allRecords.find((r) => r.id === btn.dataset.cid);
-        if (rec) {
-          if (map) map.flyTo([rec.lat, rec.lng], 15, { duration: 0.35 });
-          openPreviewCard(rec);
-        }
-      });
-    });
-  }
-
-  function openDayListCard(dateStr) {
-    const stops = getDayScheduleStops(dateStr);
-    const wasClosed = ui.sheetMode === 'closed';
-    ui.sheetMode = 'list';
-    if (wasClosed) pushMapHistory();
-    const card = rootEl && rootEl.querySelector('#hmap-card');
-    if (!card) return;
-    card.innerHTML =
-      DRAG_HANDLE_HTML +
-      '<div class="hmap-card-head">' +
-        `<div class="hmap-card-title">📅 ${esc(dateStr)} 일정 동선 (${stops.length}개)</div>` +
-        '<button type="button" class="hmap-ico-btn" id="hmap-card-close" aria-label="닫기">✕</button>' +
-      '</div>' +
-      '<div class="hmap-cluster-list">' +
-        stops.map((s) =>
-          `<button type="button" class="hmap-cluster-item" data-cid="${esc(s.rec.id)}">` +
-            `<span class="hmap-ci-dot" style="background:#0b6e75;">${s.seq}</span>` +
-            `<span class="hmap-ci-body"><strong>${esc(s.ev.title)}</strong><small>${esc(s.ev.time || '')} · ${esc(s.ev.place || s.rec.name)}</small></span>` +
-            '<span class="hmap-ci-arr">›</span>' +
-          '</button>'
-        ).join('') +
-      '</div>';
-    card.style.display = 'block';
-    syncBottomDockVisibility();
-    card.querySelector('#hmap-card-close').addEventListener('click', () => closeCard(false));
-    bindCardSwipeDown(card, null);
-    card.querySelectorAll('[data-cid]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const rec = allRecords.find((r) => r.id === btn.dataset.cid);
-        if (rec) {
-          if (map) map.flyTo([rec.lat, rec.lng], 15, { duration: 0.35 });
-          openPreviewCard(rec);
-        }
-      });
-    });
-  }
-
-  function openPlaceListCard(title, items) {
-    const wasClosed = ui.sheetMode === 'closed';
-    ui.sheetMode = 'list';
-    if (wasClosed) pushMapHistory();
-    const card = rootEl && rootEl.querySelector('#hmap-card');
-    if (!card) return;
-    const origin = getRefOrigin();
-    const sorted = items.slice().sort((a, b) =>
-      haversineM(origin.lat, origin.lng, a.lat, a.lng) - haversineM(origin.lat, origin.lng, b.lat, b.lng)
-    );
-
-    card.innerHTML =
-      DRAG_HANDLE_HTML +
-      '<div class="hmap-card-head">' +
-        `<div class="hmap-card-title">${esc(title)}</div>` +
-        '<button type="button" class="hmap-ico-btn" id="hmap-card-close" aria-label="닫기">✕</button>' +
-      '</div>' +
-      `<div class="hmap-card-sub" style="margin-bottom:6px;">${esc(origin.label)}에서 가까운 순 정렬</div>` +
-      '<div class="hmap-cluster-list">' +
-        sorted.slice(0, 60).map((it) => {
-          const m = CAT_META[it.cat] || CAT_META.explore;
-          const d = formatDistAndTime(haversineM(origin.lat, origin.lng, it.lat, it.lng));
-          const favMark = isRecFav(it) ? ' ⭐' : '';
-          return `<button type="button" class="hmap-cluster-item" data-cid="${esc(it.id)}">` +
-            `<span class="hmap-ci-dot" style="background:${m.color};">${m.icon}</span>` +
-            `<span class="hmap-ci-body"><strong>${esc(it.name)}${favMark}</strong><small>${esc(d)}</small></span>` +
-            '<span class="hmap-ci-arr">›</span>' +
-          '</button>';
-        }).join('') +
-      '</div>';
-
-    card.style.display = 'block';
-    syncBottomDockVisibility();
-    card.querySelector('#hmap-card-close').addEventListener('click', () => closeCard(false));
-    bindCardSwipeDown(card, null);
-    card.querySelectorAll('[data-cid]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const rec = allRecords.find((r) => r.id === btn.dataset.cid);
-        if (rec) {
-          if (map) map.flyTo([rec.lat, rec.lng], Math.max(map.getZoom(), 15), { duration: 0.35 });
-          openPreviewCard(rec);
-        }
-      });
-    });
-  }
-
-  function openEmergency(type) {
-    const origin = getRefOrigin();
-    const candidates = allRecords.filter((r) => {
-      if (type === 'wc') return r.restroomGrade === 'A' || r.tags.includes('restroom');
-      return r.tags.includes('indoor') || r.shade === true;
-    }).map((r) => ({
-      rec: r,
-      dist: haversineM(origin.lat, origin.lng, r.lat, r.lng),
-      gradeRank: (type === 'wc' && r.restroomGrade === 'A') ? 0 : 1
-    })).sort((a, b) => {
-      if (type === 'wc' && a.dist < 600 && b.dist < 600 && a.gradeRank !== b.gradeRank) return a.gradeRank - b.gradeRank;
-      return a.dist - b.dist;
-    });
-
-    const wasClosed = ui.sheetMode === 'closed';
-    ui.sheetMode = 'emergency';
-    if (wasClosed) pushMapHistory();
-    ui.emergencyType = type;
-    ui.emergencyList = candidates.slice(0, 3);
-    ui.emergencyIdx = 0;
-    renderEmergencyCard();
-  }
-
-  function renderEmergencyCard() {
-    const card = rootEl && rootEl.querySelector('#hmap-card');
-    if (!card || !ui.emergencyList.length) return;
-    const cur = ui.emergencyList[ui.emergencyIdx];
-    const rec = cur.rec;
-    const origin = getRefOrigin();
-    const home = mapData.places[mapData.anchors.home];
-    const homeDist = haversineM(origin.lat, origin.lng, home.lat, home.lng);
-    const navLinks = buildNavLinks(rec, cur.dist);
-    const homeNav = buildNavLinks(home, homeDist)[0];
-
-    if (map) map.flyTo([rec.lat, rec.lng], 16, { duration: 0.35 });
-    ui.selectedId = rec.id;
-    renderMarkers();
-
-    const titlePrefix = ui.emergencyType === 'wc' ? '🚻 가까운 화장실 TOP 3' : '☔ 가까운 실내·피신처 TOP 3';
-    card.innerHTML =
-      DRAG_HANDLE_HTML +
-      '<div class="hmap-card-head">' +
-        `<div class="hmap-card-title">${titlePrefix}</div>` +
-        '<button type="button" class="hmap-ico-btn" id="hmap-card-close" aria-label="닫기">✕</button>' +
-      '</div>' +
-      '<div class="hmap-top3-tabs">' +
-        ui.emergencyList.map((it, idx) =>
-          `<button type="button" class="hmap-top3-btn ${idx === ui.emergencyIdx ? 'active' : ''}" data-eidx="${idx}">${idx + 1}위 · ${Math.round(it.dist)}m</button>`
-        ).join('') +
-      '</div>' +
-      `<div class="hmap-card-title" style="margin-top:6px;">${esc(rec.name)}</div>` +
-      `<div class="hmap-card-sub">${esc(origin.label)} 기준 <strong>${esc(formatDistAndTime(cur.dist))}</strong></div>` +
-      (rec.restroomNote || rec.tip ? `<div class="hmap-tip">${esc(rec.restroomNote || rec.tip)}</div>` : '') +
-      '<div class="hmap-actions">' +
-        navLinks.map((l) => `<a class="hmap-act-btn ${l.primary ? 'primary' : ''}" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join('') +
-        `<a class="hmap-act-btn soft" href="${esc(homeNav.url)}" target="_blank" rel="noopener noreferrer">🏠 숙소 바로 복귀</a>` +
-      '</div>';
-
-    card.style.display = 'block';
-    syncBottomDockVisibility();
-    card.querySelector('#hmap-card-close').addEventListener('click', () => closeCard(false));
-    bindCardSwipeDown(card, null);
-    card.querySelectorAll('[data-eidx]').forEach((b) => {
-      b.addEventListener('click', () => {
-        ui.emergencyIdx = Number(b.dataset.eidx);
-        renderEmergencyCard();
-      });
-    });
-  }
-
-  function renderSearchDropdown() {
-    const drop = rootEl && rootEl.querySelector('#hmap-search-drop');
-    if (!drop) return;
-    if (!ui.query) { drop.style.display = 'none'; return; }
-
-    const q = ui.query.toLowerCase();
-    const origin = getRefOrigin();
-    const hits = allRecords.filter((rec) => {
-      const hay = (rec.name + ' ' + (rec.area || '') + ' ' + (rec.tip || '') + ' ' + (rec.parkingNote || '') + ' ' + (rec.restroomNote || '') + ' ' + rec.tags.join(' ')).toLowerCase();
-      return hay.includes(q);
-    }).map((rec) => ({
-      rec,
-      dist: haversineM(origin.lat, origin.lng, rec.lat, rec.lng)
-    })).sort((a, b) => a.dist - b.dist).slice(0, 8);
-
-    if (!hits.length) {
-      drop.innerHTML = '<div class="hmap-sd-empty">일치하는 장소가 없습니다</div>';
-      drop.style.display = 'block';
+      renderMiniPill();
       return;
     }
-
-    drop.innerHTML = hits.map(({ rec, dist }) => {
-      const m = CAT_META[rec.cat] || CAT_META.explore;
-      return `<button type="button" class="hmap-sd-item" data-sid="${esc(rec.id)}">` +
-        `<span class="hmap-sd-ico" style="background:${m.color};">${m.icon}</span>` +
-        `<span class="hmap-sd-txt"><strong>${esc(rec.name)}</strong><small>${esc(formatDistAndTime(dist))}</small></span>` +
-      '</button>';
-    }).join('');
-    drop.style.display = 'block';
-
-    drop.querySelectorAll('[data-sid]').forEach((b) => {
-      b.addEventListener('click', () => {
-        const rec = allRecords.find((r) => r.id === b.dataset.sid);
-        if (rec) {
-          hideSearchDropdown();
-          ui.forcedId = rec.id;
-          if (map) map.flyTo([rec.lat, rec.lng], 16, { duration: 0.35 });
-          openPreviewCard(rec);
-        }
-      });
-    });
-  }
-
-  function hideSearchDropdown() {
-    const drop = rootEl && rootEl.querySelector('#hmap-search-drop');
-    if (drop) drop.style.display = 'none';
-  }
-
-  function toggleLayerPop(forceState, silentPop) {
-    const pop = rootEl && rootEl.querySelector('#hmap-layer-pop');
-    if (!pop) return;
-    const prev = ui.layerMenuOpen;
-    ui.layerMenuOpen = typeof forceState === 'boolean' ? forceState : !ui.layerMenuOpen;
-    if (!ui.layerMenuOpen) {
-      pop.style.display = 'none';
-      if (prev && ui.sheetMode === 'closed') popMapHistory(!!silentPop);
+    if (act === 'rebounds-search') {
+      Store.boundsOnly = true;
+      _container.querySelector('.amap-rebounds-pill')?.classList.remove('show');
+      renderMarkers();
+      showToast('현재 지도 범위 내 장소만 표시합니다');
       return;
     }
-    if (!prev && ui.sheetMode === 'closed') pushMapHistory();
-
-    const theme = host.getTheme();
-    const hasKey = !!getCartoKey();
-    const isCartoOn = !ui.satMode && ((tileProvider === 'carto' && cartoProbeState === 'ok') || (tileProvider === 'auto' && cartoProbeState === 'ok'));
-    const isEsriOn = !ui.satMode && (tileProvider === 'esri' || ((tileProvider === 'auto' || tileProvider === 'carto') && cartoProbeState !== 'ok'));
-    const isOsmOn = !ui.satMode && tileProvider === 'osm';
-    const isSatOn = !!ui.satMode;
-    const cartoBadge = cartoProbeState === 'blocked'
-      ? '<span class="hmap-tile-badge blocked">차단됨</span>'
-      : (cartoProbeState === 'pending' ? '<span class="hmap-tile-badge probing">확인중</span>' : '');
-
-    pop.innerHTML =
-      '<div class="hmap-pop-title">지도 스타일</div>' +
-      '<div class="hmap-tile-grid">' +
-        '<button type="button" class="hmap-tile-card ' + (isCartoOn ? 'on' : '') + '" data-la="street">' +
-          '<div class="hmap-tile-swatch carto">' + cartoBadge + '</div>' +
-          '<div class="hmap-tile-name"><span>CARTO</span>' + (isCartoOn ? '<span class="hmap-tile-chk">✓</span>' : '') + '</div>' +
-        '</button>' +
-        '<button type="button" class="hmap-tile-card ' + (isEsriOn ? 'on' : '') + '" data-la="esri">' +
-          '<div class="hmap-tile-swatch esri"></div>' +
-          '<div class="hmap-tile-name"><span>Esri 도로</span>' + (isEsriOn ? '<span class="hmap-tile-chk">✓</span>' : '') + '</div>' +
-        '</button>' +
-        '<button type="button" class="hmap-tile-card ' + (isOsmOn ? 'on' : '') + '" data-la="osm">' +
-          '<div class="hmap-tile-swatch osm"></div>' +
-          '<div class="hmap-tile-name"><span>OSM 기본</span>' + (isOsmOn ? '<span class="hmap-tile-chk">✓</span>' : '') + '</div>' +
-        '</button>' +
-        '<button type="button" class="hmap-tile-card ' + (isSatOn ? 'on' : '') + '" data-la="sat">' +
-          '<div class="hmap-tile-swatch sat"></div>' +
-          '<div class="hmap-tile-name"><span>위성 지도</span>' + (isSatOn ? '<span class="hmap-tile-chk">✓</span>' : '') + '</div>' +
-        '</button>' +
-      '</div>' +
-      (cartoProbeState === 'blocked'
-        ? '<button type="button" class="hmap-retry-btn" id="hmap-carto-retry">🔄 CARTO 다시 시도 (캐시 우회)</button>'
-        : '') +
-      '<div class="hmap-pop-grid">' +
-        '<button type="button" class="hmap-pop-btn ' + (theme.sunMode ? 'on' : '') + '" data-la="sun">☀️ 야외 고대비</button>' +
-        '<button type="button" class="hmap-pop-btn ' + (ui.showWalkRings ? 'on' : '') + '" data-la="rings">👶 도보 5·10·15분</button>' +
-        '<button type="button" class="hmap-pop-btn" data-la="hilton">🎓 학회장(힐튼)</button>' +
-        '<button type="button" class="hmap-pop-btn" data-la="oahu">🏝️ 오아후 전체</button>' +
-      '</div>' +
-      '<div class="hmap-pop-regions">' +
-        '<div class="hmap-pop-sub">권역 빠른 이동</div>' +
-        '<div class="hmap-reg-row">' +
-          '<button type="button" class="hmap-reg-btn" data-reg="waikiki">와이키키</button>' +
-          '<button type="button" class="hmap-reg-btn" data-reg="east">동부·카일루아</button>' +
-          '<button type="button" class="hmap-reg-btn" data-reg="north">노스쇼어</button>' +
-          '<button type="button" class="hmap-reg-btn" data-reg="west">중부·서부</button>' +
-        '</div>' +
-      '</div>' +
-      '<div class="hmap-pop-carto">' +
-        '<button type="button" class="hmap-pop-acc-btn" id="hmap-carto-acc">' +
-          '<span>🔑 CARTO 키·고급 설정 (' + (hasKey ? '등록됨' : '미등록') + ')</span>' +
-          '<span>' + (cartoKeyOpen ? '▴' : '▾') + '</span>' +
-        '</button>' +
-        '<div id="hmap-carto-body" style="display:' + (cartoKeyOpen ? 'block' : 'none') + ';">' +
-          '<div class="hmap-pop-tip">Edge에서 CARTO가 차단되면 주소창 자물쇠 → 추적 방지 끄기 후 다시 시도하세요.</div>' +
-          '<div class="hmap-pop-key-row">' +
-            '<input type="text" id="hmap-carto-inp" class="hmap-carto-inp" placeholder="CARTO API 키" value="' + esc(getCartoKey()) + '">' +
-            '<button type="button" class="hmap-pop-save" id="hmap-carto-save">적용</button>' +
-          '</div>' +
-        '</div>' +
-      '</div>';
-
-    pop.style.display = 'block';
-    const retryBtn = pop.querySelector('#hmap-carto-retry');
-    if (retryBtn) {
-      retryBtn.addEventListener('click', () => {
-        retryBtn.disabled = true;
-        retryBtn.textContent = 'CARTO 연결 확인 중...';
-        cartoRetryEpoch++;
-        ui.satMode = false;
-        tileProvider = 'auto';
-        cartoProbeState = 'pending';
-        probeCartoKey(getCartoKey(), true).then((st) => {
-          if (st === 'ok') {
-            toggleLayerPop(false);
-          } else {
-            cartoKeyOpen = true;
-            toggleLayerPop(true, true);
-            showStatusPill('브라우저 차단 유지 · Esri 도로 지도 유지');
-          }
-        });
-      });
+    if (act === 'open-filter-list') { Store.listModeOpen = true; setMode('Explore'); return; }
+    if (act === 'resume-route') { setMode('RouteBuilder', { snap: 'half' }); return; }
+    if (act === 'open-place') { Store.listModeOpen = false; openPlaceDetail(id); return; }
+    if (act === 'toggle-fav') {
+      const rec = _recordById.get(id);
+      if (rec && _host && _host.toggleFav) { _host.toggleFav(rec.name); renderPlaceDetailSheet(); }
+      return;
     }
-
-    const accBtn = pop.querySelector('#hmap-carto-acc');
-    if (accBtn) {
-      accBtn.addEventListener('click', () => {
-        cartoKeyOpen = !cartoKeyOpen;
-        const body = pop.querySelector('#hmap-carto-body');
-        if (body) body.style.display = cartoKeyOpen ? 'block' : 'none';
-        accBtn.lastElementChild.textContent = cartoKeyOpen ? '▴' : '▾';
-      });
+    if (act === 'open-host-detail') {
+      const rec = _recordById.get(id);
+      if (rec && _host) {
+        if (rec.cat === 'schedule' && _host.openEventModal) _host.openEventModal(rec);
+        else if (_host.openInfoModal) _host.openInfoModal(rec, { fromMap: true });
+      }
+      return;
     }
-
-    pop.querySelectorAll('[data-la]').forEach((b) => {
-      b.addEventListener('click', () => {
-        const act = b.dataset.la;
-        if (act === 'street') {
-          if (cartoProbeState === 'blocked') {
-            cartoKeyOpen = true;
-            cartoRetryEpoch++;
-            ui.satMode = false;
-            tileProvider = 'auto';
-            cartoProbeState = 'pending';
-            showStatusPill('CARTO 연결 다시 확인 중...');
-            probeCartoKey(getCartoKey(), true).then((st) => {
-              if (st !== 'ok' && ui.layerMenuOpen) toggleLayerPop(true, true);
-            });
-            toggleLayerPop(true, true);
+    if (act === 'copy-place') {
+      const rec = _recordById.get(id);
+      if (rec && navigator.clipboard) navigator.clipboard.writeText(`${rec.name} (${rec.lat}, ${rec.lng})`).catch(() => {});
+      showToast('장소 정보를 복사했습니다');
+      return;
+    }
+    if (act === 'start-route') {
+      const rec = _recordById.get(id);
+      if (rec) startRouteWithStops([rec], { tripMode: 'round' });
+      return;
+    }
+    if (act === 'slim-back') {
+      if (Store.mode === 'PlaceDetail' && Store.returnContext) {
+        const ctx = Store.returnContext; Store.returnContext = null;
+        setMode('RouteBuilder', { snap: ctx.snap || 'half' });
+        return;
+      }
+      if (Store.returnTabLabel && _host && _host.returnToPrevTab) { Store.returnTabLabel = ''; _host.returnToPrevTab(); return; }
+      closePopup(false);
+      return;
+    }
+    if (act === 'close-sheet') { closePopup(false); return; }
+    if (act === 'toggle-travel') {
+      Store.travelMode = Store.travelMode === 'walking' ? 'driving' : 'walking';
+      Store.radiusM = Store.travelMode === 'walking' ? 600 : 2200;
+      persistActiveSession();
+      recalculateRouteInBackground();
+      return;
+    }
+    if (act === 'toggle-round') {
+      Store.tripMode = Store.tripMode === 'round' ? 'oneway' : 'round';
+      persistActiveSession();
+      recalculateRouteInBackground();
+      return;
+    }
+    if (act === 'opt-order' && E) {
+      const res = E.optimizeStopOrder(Store.stops, { roundTrip: Store.tripMode === 'round' });
+      if (!res.changed) { showToast('✓ 이미 최적 순서입니다'); return; }
+      Store.stops = res.ordered;
+      persistActiveSession();
+      showToast(`⇅ 최적 순서 정렬 완료 (약 ${res.savedKm}km 단축)`);
+      renderRouteBuilderSlots();
+      recalculateRouteInBackground();
+      return;
+    }
+    if (act === 'set-depart') { Store.departMin = Number(val) || 540; renderRouteBuilderSlots({ keepCardsScroll: true }); return; }
+    if (act === 'set-subtab') { Store.subTab = val; renderRouteBuilderSlots(); return; }
+    if (act === 'set-cat') { Store.catFilter = val; recomputeCandidatesFromCache(); renderRouteBuilderSlots(); return; }
+    if (act === 'set-rad') { Store.radiusM = Number(val) || 2200; recomputeCandidatesFromCache(); renderRouteBuilderSlots(); return; }
+    if (act === 'insert-mid-restroom' && E) {
+      const fullStops = Store.tripMode === 'round' ? [E.HOME_ANCHOR, ...Store.stops, E.HOME_ANCHOR] : [E.HOME_ANCHOR, ...Store.stops];
+      const picks = E.findMidStretchRestroomStops(Store.lastRoute, fullStops, { places: (_data && _data.places) || {}, dateISO: Store.dateISO });
+      if (picks.candidates.length) {
+        const best = picks.candidates[0];
+        const insIdx = Math.min(Store.stops.length, picks.longestLegIndex);
+        Store.stops.splice(insIdx, 0, E.normalizeStop(best));
+        persistActiveSession();
+        showToast(`🚻 중간 휴식 "${best.name}" 자동 삽입 완료!`);
+        renderRouteBuilderSlots();
+        recalculateRouteInBackground();
+      } else {
+        showToast('경로 중간에 등록된 화장실 A 스팟이 없습니다');
+      }
+      return;
+    }
+    if (act === 'sos-restroom' && E) {
+      const top3 = E.findNearestRestroomA(Store.userPos, { places: (_data && _data.places) || {} });
+      if (top3.length) {
+        showToast(`🚻 가장 가까운 화장실 A: ${top3[0].name} (도보 ${top3[0].walkMin}분)`);
+        openPlaceDetail(top3[0].id, { snap: 'half' });
+      }
+      return;
+    }
+    if (act === 'toggle-walk-rings') {
+      Store.walkRingsOn = !Store.walkRingsOn;
+      btn.classList.toggle('active', Store.walkRingsOn);
+      if (_walkRingGroup && _map && global.L && E) {
+        _walkRingGroup.clearLayers();
+        if (Store.walkRingsOn) {
+          [400, 800, 1200].forEach((r) => global.L.circle([E.HOME_ANCHOR.lat, E.HOME_ANCHOR.lng], { radius: r, color: '#0f6e6e', weight: 1.5, fillOpacity: 0.05 }).addTo(_walkRingGroup));
+          _map.flyTo([E.HOME_ANCHOR.lat, E.HOME_ANCHOR.lng], 15, { duration: 0.3 });
+        }
+      }
+      return;
+    }
+    if (act === 'locate-gps' && E) {
+      if (typeof navigator !== 'undefined' && navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition((pos) => {
+          const { latitude, longitude } = pos.coords;
+          if (!E.isInsideOahu(latitude, longitude)) {
+            Store.userPos = null;
+            showToast('현재 오아후 밖입니다 · 숙소 기준으로 표시합니다');
+            if (_map && _map.flyTo) _map.flyTo([E.HOME_ANCHOR.lat, E.HOME_ANCHOR.lng], 14, { duration: 0.3 });
             return;
           }
-          ui.satMode = false;
-          tileProvider = 'carto';
-          forceOsmFallback = false;
-          applyBaseTile();
-        }
-        else if (act === 'esri') { ui.satMode = false; tileProvider = 'esri'; applyBaseTile(); }
-        else if (act === 'osm') { ui.satMode = false; tileProvider = 'osm'; applyBaseTile(); }
-        else if (act === 'sat') { ui.satMode = true; applyBaseTile(); }
-        else if (act === 'sun') { host.toggleSunMode(); applyBaseTile(); renderMarkers(); }
-        else if (act === 'rings') {
-          ui.showWalkRings = !ui.showWalkRings;
-          drawWalkRings();
-          if (ui.showWalkRings && map) {
-            const h = mapData.places[mapData.anchors.home];
-            map.flyTo([h.lat, h.lng], 15, { duration: 0.35 });
-            showStatusPill('숙소 기준 유아 도보 5·10·15분 반경 링 표시');
-          }
-        } else if (act === 'hilton' && map) {
-          const hl = mapData.places[mapData.anchors.conference];
-          map.flyTo([hl.lat, hl.lng], 15, { duration: 0.35 });
-          openPreviewCard(allRecords.find((r) => r.id === mapData.anchors.conference));
-        } else if (act === 'oahu' && map) {
-          map.flyTo([21.46, -157.95], 10, { duration: 0.4 });
-        }
-        toggleLayerPop(false);
-      });
-    });
-
-    const REG_VIEWS = {
-      waikiki: { center: [21.278, -157.829], zoom: 14, label: '와이키키·시내' },
-      east:    { center: [21.345, -157.715], zoom: 12, label: '동부·카일루아' },
-      north:   { center: [21.625, -158.020], zoom: 11, label: '노스쇼어·북부' },
-      west:    { center: [21.395, -158.015], zoom: 11, label: '중부·서부' }
-    };
-    pop.querySelectorAll('[data-reg]').forEach((rb) => {
-      rb.addEventListener('click', () => {
-        const rv = REG_VIEWS[rb.dataset.reg];
-        if (rv && map) {
-          map.flyTo(rv.center, rv.zoom, { duration: 0.4 });
-          showStatusPill('📍 ' + rv.label + ' 권역으로 이동');
-        }
-        toggleLayerPop(false);
-      });
-    });
-    const saveBtn = pop.querySelector('#hmap-carto-save');
-    const inp = pop.querySelector('#hmap-carto-inp');
-    if (saveBtn && inp) {
-      saveBtn.addEventListener('click', () => {
-        setCartoKey(inp.value);
-        host.showToast(inp.value.trim() ? 'CARTO 고화질 타일 키를 적용하고 연결을 확인 중이에요' : '기본 지도로 전환했어요');
-        toggleLayerPop(false);
-      });
-    }
-  }
-
-  function handleGpsClick() {
-    if (!navigator.geolocation) {
-      const h = mapData.places[mapData.anchors.home];
-      if (map) map.flyTo([h.lat, h.lng], 15, { duration: 0.35 });
-      showStatusPill('위치 기능 미지원 → 숙소 기준으로 이동');
+          Store.userPos = { lat: latitude, lng: longitude };
+          if (_map && _map.flyTo) _map.flyTo([latitude, longitude], 15, { duration: 0.3 });
+        }, () => showToast('위치 권한을 확인할 수 없습니다'));
+      }
       return;
     }
-    showStatusPill('현재 위치 확인 중...');
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        const { latitude, longitude, accuracy } = pos.coords;
-        ui.userPos = { lat: latitude, lng: longitude };
-        ui.userAcc = accuracy;
-        const bb = mapData.BBOX;
-        const inOahu = latitude >= bb.minLat && latitude <= bb.maxLat && longitude >= bb.minLng && longitude <= bb.maxLng;
-        if (!inOahu) { ui.userPos = null; ui.userAcc = null;
-          const h = mapData.places[mapData.anchors.home];
-          if (map) map.flyTo([h.lat, h.lng], 15, { duration: 0.35 });
-          showStatusPill('현재 오아후 외부 → 숙소(2510호) 중심으로 표시');
-          return;
-        }
-        if (accuracy > 50) showStatusPill(`GPS 신호 약함(오차 약 ${Math.round(accuracy)}m)`);
-        else showStatusPill('📍 내 위치로 이동했습니다');
-        if (map && window.L) {
-          if (userMarker) map.removeLayer(userMarker);
-          userMarker = window.L.circleMarker([latitude, longitude], {
-            renderer: canvasRenderer,
-            radius: 8,
-            fillColor: '#2563eb',
-            fillOpacity: 1,
-            color: '#ffffff',
-            weight: 3
-          }).addTo(map);
-          map.flyTo([latitude, longitude], 15, { duration: 0.35 });
-        }
-      },
-      () => {
-        const h = mapData.places[mapData.anchors.home];
-        if (map) map.flyTo([h.lat, h.lng], 15, { duration: 0.35 });
-        showStatusPill('위치 권한 미허용 → 숙소(2510호) 중심으로 이동');
-      },
-      { enableHighAccuracy: true, timeout: 8000, maximumAge: 30000 }
-    );
-  }
-
-  function handleHomeWalkClick() {
-    const h = mapData.places[mapData.anchors.home];
-    ui.showWalkRings = !ui.showWalkRings;
-    drawWalkRings();
-    if (map) map.flyTo([h.lat, h.lng], 15, { duration: 0.35 });
-    const homeBtn = rootEl && rootEl.querySelector('#hmap-btn-home');
-    if (homeBtn) homeBtn.classList.toggle('is-on', ui.showWalkRings);
-    showStatusPill(ui.showWalkRings ? '🏠 숙소 중심 · 유아 도보 5·10·15분 링 ON' : '🏠 숙소(2510호) 중심으로 이동');
-  }
-
-  function renderOfflineList() {
-    const ov = rootEl && rootEl.querySelector('#hmap-offline-view');
-    if (!ov) return;
-    const origin = getRefOrigin();
-    const list = allRecords
-      .filter((r) => matchesFilter(r, ui.filter))
-      .map((r) => ({ rec: r, dist: haversineM(origin.lat, origin.lng, r.lat, r.lng) }))
-      .sort((a, b) => a.dist - b.dist);
-
-    ov.style.display = 'block';
-    ov.innerHTML =
-      '<div class="hmap-off-banner">📡 오프라인 안전 모드 · 거리순 목록 및 외부 길안내 정상 작동</div>' +
-      '<div class="hmap-off-list">' +
-        list.slice(0, 50).map(({ rec, dist }) => {
-          const m = CAT_META[rec.cat] || CAT_META.explore;
-          const nav = buildNavLinks(rec, dist)[0];
-          return '<div class="hmap-off-item">' +
-            `<div class="hmap-off-main"><span class="hmap-b" style="background:${m.color};color:#fff;">${m.icon} ${esc(m.label)}</span> <strong>${esc(rec.name)}</strong><div class="hmap-card-sub">${esc(origin.label)} 기준 ${esc(formatDistAndTime(dist))}</div></div>` +
-            `<a class="hmap-act-btn primary" href="${esc(nav.url)}" target="_blank" rel="noopener noreferrer">길안내 ↗</a>` +
-          '</div>';
-        }).join('') +
-      '</div>';
-  }
-
-  function bindControls() {
-    const searchEl = rootEl.querySelector('#hmap-search');
-    const clrEl = rootEl.querySelector('#hmap-search-clr');
-    const retBtn = rootEl.querySelector('#hmap-return-btn');
-
-    searchEl.addEventListener('input', () => {
-      ui.query = searchEl.value.trim();
-      clrEl.style.display = ui.query ? 'inline-flex' : 'none';
-      renderSearchDropdown();
-      renderChips();
-      renderMarkers();
-      if (offlineDegraded) renderOfflineList();
-    });
-    searchEl.addEventListener('focus', () => {
-      if (ui.query) renderSearchDropdown();
-    });
-    clrEl.addEventListener('click', () => {
-      searchEl.value = '';
-      ui.query = '';
-      clrEl.style.display = 'none';
-      hideSearchDropdown();
-      renderChips();
-      renderMarkers();
-      if (offlineDegraded) renderOfflineList();
-    });
-
-    retBtn.addEventListener('click', () => {
-      ui.returnTabLabel = null;
-      retBtn.style.display = 'none';
-      host.returnToPrevTab();
-    });
-
-    rootEl.querySelector('#hmap-btn-zin').addEventListener('click', () => { if (map) map.zoomIn(); });
-    rootEl.querySelector('#hmap-btn-zout').addEventListener('click', () => { if (map) map.zoomOut(); });
-    rootEl.querySelector('#hmap-btn-gps').addEventListener('click', handleGpsClick);
-    rootEl.querySelector('#hmap-btn-home').addEventListener('click', handleHomeWalkClick);
-    rootEl.querySelector('#hmap-btn-layer').addEventListener('click', () => toggleLayerPop());
-    rootEl.querySelector('#hmap-bounds-btn').addEventListener('click', () => {
-      ui.boundsOnly = !ui.boundsOnly;
-      updateListPill();
-      showStatusPill(ui.boundsOnly ? '현재 보고 있는 지도 화면 안의 장소만 목록에 표시' : '오아후 전체 기준으로 목록 표시');
-    });
-    rootEl.querySelector('#hmap-list-btn').addEventListener('click', () => {
-      if (ui.filter === 'drive' && !ui.driveExtras) {
-        const rt = getActiveDriveRoute();
-        if (rt) openDriveSummaryCard(rt);
-      } else if (ui.filter === 'schedule') {
-        openDayListCard(ui.activeDayDate);
-      } else {
-        const curLabel = (QUICK_FILTERS.find((f) => f.id === ui.filter) || {}).label || '전체';
-        const items = getFilteredSortedList();
-        const scopeTxt = ui.boundsOnly ? '현재 화면 ' : '';
-        openPlaceListCard(`${scopeTxt}${curLabel} 목록 (${items.length}곳)`, items);
+    if (act === 'load-preset' && E) {
+      const p = E.DRIVE_PRESETS.find((x) => x.id === val);
+      if (p) startRouteWithStops(p.stops, { travelMode: p.mode, tripMode: p.mode === 'driving' ? 'round' : 'oneway' });
+      return;
+    }
+    if (act === 'load-day') {
+      const sched = (global.HAWAII_SCHEDULE_ROUTES || {})[val];
+      if (sched) {
+        const ids = Array.isArray(sched.stops) ? sched.stops : (Array.isArray(sched.via) ? sched.via : []);
+        const pts = ids.map((k) => _recordById.get(k)).filter(Boolean);
+        if (pts.length) startRouteWithStops(pts, { dayKey: val, tripMode: 'round' });
       }
-    });
-    rootEl.querySelector('#hmap-emerg-wc').addEventListener('click', () => openEmergency('wc'));
-    rootEl.querySelector('#hmap-emerg-rain').addEventListener('click', () => openEmergency('rain'));
-  }
-
-  function updateReturnButton() {
-    const retBtn = rootEl && rootEl.querySelector('#hmap-return-btn');
-    if (!retBtn) return;
-    if (ui.returnTabLabel) {
-      retBtn.textContent = `← ${ui.returnTabLabel}`;
-      retBtn.style.display = 'inline-flex';
-    } else {
-      retBtn.style.display = 'none';
+      return;
+    }
+    if (act === 'save-course' && E) {
+      const route = Store.lastRoute || { totalDistM: 0, totalDurSec: 0, legs: [] };
+      const budget = E.evaluateTimeBudget(Store.departMin, route.legs, Store.stops.length, Store.tripMode === 'round', Store.travelMode);
+      E.saveCourse({
+        dateTag: Store.activeDayKey || Store.dateISO,
+        stops: Store.stops,
+        roundTrip: Store.tripMode === 'round',
+        travelMode: Store.travelMode,
+        distKm: (route.totalDistM / 1000).toFixed(1),
+        driveMin: Math.max(1, Math.round(route.totalDurSec / 60)),
+        returnText: budget.returnText,
+        statusLabel: budget.status.label
+      });
+      showToast('⭐ 내 동선에 저장되었습니다');
+      return;
+    }
+    if (act === 'load-saved' && E) {
+      const c = E.loadCourses().find((x) => x.id === id);
+      if (c && c.stops) startRouteWithStops(c.stops, { travelMode: c.travelMode || 'driving', tripMode: c.roundTrip === false ? 'oneway' : 'round' });
+      return;
+    }
+    if (act === 'del-saved' && E) { E.deleteCourse(id); renderQuickDrawer(); return; }
+    if (act === 'copy-kakao' && E) {
+      const route = Store.lastRoute || { totalDistM: 0, totalDurSec: 0, legs: [] };
+      const budget = E.evaluateTimeBudget(Store.departMin, route.legs, Store.stops.length, Store.tripMode === 'round', Store.travelMode);
+      const txt = E.buildKakaoCourseText({
+        dateTag: Store.activeDayKey || '하와이',
+        stops: Store.stops,
+        roundTrip: Store.tripMode === 'round',
+        travelMode: Store.travelMode,
+        distKm: (route.totalDistM / 1000).toFixed(1),
+        driveMin: Math.max(1, Math.round(route.totalDurSec / 60)),
+        returnText: budget.returnText,
+        statusLabel: budget.status.label,
+        gmapsUrl: E.buildGoogleMapsUrl(Store.stops, { roundTrip: Store.tripMode === 'round', travelMode: Store.travelMode, contextMode: Store.contextMode })
+      });
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+      showToast('💬 카톡 공유용 코스를 복사했습니다');
+      return;
+    }
+    if (act === 'toggle-context' && E) {
+      Store.contextMode = E.setContextMode(Store.contextMode === 'field' ? 'plan' : 'field');
+      renderQuickDrawer();
+      showToast(Store.contextMode === 'field' ? '🌺 현지 GPS 모드로 전환' : '🇰🇷 계획(숙소 출발) 모드로 전환');
+      return;
+    }
+    if (act === 'preview-card') {
+      Store.previewSpotId = Store.previewSpotId === id ? null : id;
+      renderRouteBuilderSlots({ keepCardsScroll: true });
+      return;
     }
   }
 
-  function recoverWebKitCanvas() {
-    if (!mounted || !map) return;
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        if (!map) return;
-        map.invalidateSize({ pan: false, animate: false });
-        if (baseTileLayer && baseTileLayer.redraw) baseTileLayer.redraw();
-        renderMarkers();
-      });
-    });
-  }
-
+  /* -----------------------------------------------------------------------
+   * 10. Public HawaiiMapModule Lifecycle (CONTRACT_VERSION: 1)
+   * ----------------------------------------------------------------------- */
   async function init(containerEl, hostApi, dataObj) {
-    rootEl = containerEl;
-    host = hostApi;
-    mapData = dataObj;
-
-    buildRecords();
-    renderShellHtml();
-    bindControls();
-    renderChips();
-    renderSubbar();
-
     try {
-      const L = await loadLeafletWithTimeout();
-      const home = mapData.places[mapData.anchors.home];
-      const bb = mapData.BBOX;
-      canvasRenderer = L.canvas({ padding: 0.5, tolerance: 12 });
+      _container = containerEl;
+      _host = hostApi || {};
+      _data = dataObj || global.HAWAII_MAP_DATA || { places: {}, aliases: {} };
+      const E = eng();
+      if (E) {
+        Store.contextMode = E.getContextMode();
+        Store.dateISO = E.getHonoluluDateISO();
+      }
+      injectScopedStyles();
+      buildRecords();
 
-      // Start centered on Waikiki/Home (zoom 14) so Mom & Dad immediately see usable Waikiki area!
-      map = L.map(rootEl.querySelector('#hmap-canvas'), {
-        center: [home.lat, home.lng],
-        zoom: 14,
-        minZoom: 9,
-        maxZoom: 18,
-        maxBounds: [[bb.minLat - 2.2, bb.minLng - 3.0], [bb.maxLat + 2.2, bb.maxLng + 3.0]],
-        maxBoundsViscosity: 0.4,
-        zoomControl: false,
-        preferCanvas: true
-      });
+      _container.innerHTML = `
+        <div class="amap-root">
+          <div class="amap-canvas" id="amap-leaflet-canvas"></div>
+          <div class="amap-top">
+            <div class="amap-search-bar">
+              <button type="button" class="amap-icon-btn" data-action="open-drawer" aria-label="메뉴">☰</button>
+              <input type="search" class="amap-search-inp" placeholder="어디로 갈까요? (장소·주차·화장실)" autocomplete="off" />
+              <button type="button" class="amap-icon-btn" data-action="toggle-layer-pop" aria-label="지도 스타일">🗺️</button>
+            </div>
+            <div class="amap-search-drop"></div>
+            <div class="amap-chips-row">
+              ${PRIMARY_FILTERS.map((f) => `<button type="button" class="amap-chip ${f.id === 'all' ? 'active' : ''}" data-action="set-filter" data-val="${f.id}">${f.label}</button>`).join('')}
+              <button type="button" class="amap-chip" data-action="toggle-extra-filters">필터 ▾</button>
+            </div>
+            <div class="amap-extra-filters">
+              ${EXTRA_FILTERS.map((f) => `<button type="button" class="amap-chip" data-action="set-filter" data-val="${f.id}">${f.label}</button>`).join('')}
+            </div>
+            <button type="button" class="amap-rebounds-pill" data-action="rebounds-search">↻ 이 지역에서 검색</button>
+            <div class="amap-slim-bar">
+              <button type="button" class="amap-btn-sm" data-action="slim-back">← 지도</button>
+              <div class="amap-slim-title"></div>
+              <button type="button" class="amap-btn-sm" data-action="close-sheet">✕</button>
+            </div>
+          </div>
 
-      applyBaseTile();
-      drawRouteOverlay();
-      renderMarkers();
+          <div class="amap-fabs">
+            <button type="button" class="amap-fab sos" data-action="sos-restroom" title="가까운 화장실 A">🚻A</button>
+            <button type="button" class="amap-fab" data-action="toggle-walk-rings" title="숙소 도보 5·10·15분">🏠</button>
+            <button type="button" class="amap-fab" data-action="locate-gps" title="현위치">🎯</button>
+          </div>
 
-      let moveTimer = null;
-      map.on('movestart', () => {
-        if (ui.layerMenuOpen) toggleLayerPop(false);
-        hideSearchDropdown();
-      });
-      map.on('moveend zoomend', () => {
-        clearTimeout(moveTimer);
-        moveTimer = setTimeout(() => { renderMarkers(); updateListPill(); }, 150);
-      });
-      map.on('click', () => {
-        if (ui.layerMenuOpen) toggleLayerPop(false);
-        hideSearchDropdown();
-      });
+          <button type="button" class="amap-mini-pill" data-action="open-filter-list"></button>
 
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') recoverWebKitCanvas();
-      });
-      window.addEventListener('pageshow', recoverWebKitCanvas);
-      window.addEventListener('orientationchange', recoverWebKitCanvas);
+          <div id="aloha-sheet-root" data-snap="closed">
+            <div class="amap-handle-zone"><div class="amap-handle-bar"></div></div>
+            <div class="amap-critical-bar"></div>
+            <div class="amap-sheet-head" data-slot="header"></div>
+            <div class="amap-scroll"></div>
+          </div>
+          <div id="aloha-sheet-footer"></div>
+
+          <div class="amap-backdrop" data-action="close-drawer"></div>
+          <aside id="aloha-quick-drawer">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:14px;border-bottom:1px solid var(--am-sand);">
+              <strong style="font-size:15px;">Aloha 2026 지도 메뉴</strong>
+              <button type="button" class="amap-btn-sm" data-action="close-drawer">✕</button>
+            </div>
+            <div data-slot="drawer-body" style="flex:1;overflow-y:auto;padding:12px;"></div>
+          </aside>
+
+          <div class="amap-layer-pop">
+            <strong style="font-size:12.5px;">지도 스타일</strong>
+            <div class="amap-style-grid">
+              <button type="button" class="amap-btn-sm" data-action="set-style" data-val="carto">기본 CARTO</button>
+              <button type="button" class="amap-btn-sm" data-action="set-style" data-val="esri">도로 Esri</button>
+              <button type="button" class="amap-btn-sm" data-action="set-style" data-val="sat">위성</button>
+              <button type="button" class="amap-btn-sm" data-action="set-style" data-val="osm">OSM</button>
+            </div>
+            <strong style="font-size:12.5px;">권역 빠른 이동</strong>
+            <div class="amap-style-grid">
+              ${REGIONS.map((r) => `<button type="button" class="amap-btn-sm" data-action="jump-region" data-val="${r.id}">${r.label}</button>`).join('')}
+            </div>
+            <button type="button" class="amap-btn-sm" data-action="toggle-sun">☀️ 야외 고대비 전환</button>
+          </div>
+
+          <div class="amap-toast"></div>
+        </div>
+      `;
+
+      const rootEl = _container.querySelector('.amap-root');
+      const sheetEl = _container.querySelector('#aloha-sheet-root');
+      const footerEl = _container.querySelector('#aloha-sheet-footer');
+      const fabsEl = _container.querySelector('.amap-fabs');
+      rootEl.addEventListener('click', handleActionClick);
+
+      // 검색 자동완성
+      const inp = _container.querySelector('.amap-search-inp');
+      const drop = _container.querySelector('.amap-search-drop');
+      if (inp && drop) {
+        inp.addEventListener('input', () => {
+          const q = inp.value.trim().toLowerCase();
+          if (!q) { drop.classList.remove('open'); drop.innerHTML = ''; return; }
+          const hits = _records.filter((r) => (r.name || '').toLowerCase().includes(q) || (r.en || '').toLowerCase().includes(q)).slice(0, 8);
+          drop.innerHTML = hits.map((r) => `<button type="button" class="amap-search-row-item" data-action="open-place" data-id="${esc(r.id)}"><span>${esc(r.name)}</span><span style="font-size:11px;color:var(--am-muted);">${esc(r.cat || '')}</span></button>`).join('');
+          drop.classList.toggle('open', hits.length > 0);
+        });
+        inp.addEventListener('focus', () => { if (_physics) _physics.setKeyboardFrozen(true); });
+        inp.addEventListener('blur', () => { if (_physics) _physics.setKeyboardFrozen(false); setTimeout(() => drop.classList.remove('open'), 180); });
+      }
+
+      _physics = createSheetPhysics(rootEl, sheetEl, footerEl, fabsEl);
+
+      // Leaflet 초기화
+      if (global.L && typeof global.L.map === 'function') {
+        const L = global.L;
+        const canvas = _container.querySelector('#amap-leaflet-canvas');
+        _map = L.map(canvas, { center: [21.38, -157.88], zoom: 11, zoomControl: false, attributionControl: true });
+        const rp = _map.createPane(ROUTE_PANE); rp.style.zIndex = '430';
+        const bp = _map.createPane(BADGE_PANE); bp.style.zIndex = '615';
+        _markerGroup = L.layerGroup().addTo(_map);
+        _routeGroup = L.layerGroup().addTo(_map);
+        _ghostGroup = L.layerGroup().addTo(_map);
+        _walkRingGroup = L.layerGroup().addTo(_map);
+
+        if (L.DomEvent) {
+          L.DomEvent.disableClickPropagation(sheetEl);
+          L.DomEvent.disableScrollPropagation(sheetEl);
+          L.DomEvent.disableClickPropagation(footerEl);
+        }
+
+        // 지도 드래그 >= 24px 시 Half/Full -> Peek 자동 축소 + 이 지역에서 검색 노출
+        let dragStartPt = null;
+        _map.on('dragstart', () => { dragStartPt = _map.getCenter ? _map.getCenter() : null; });
+        _map.on('dragend', () => {
+          if (Store.mode === 'Explore') {
+            _container.querySelector('.amap-rebounds-pill')?.classList.add('show');
+          } else if (dragStartPt && _map.getCenter && (Store.mode === 'PlaceDetail' || Store.mode === 'RouteBuilder')) {
+            const c2 = _map.getCenter();
+            const movedM = E ? E.haversineM(dragStartPt.lat, dragStartPt.lng, c2.lat, c2.lng) : 0;
+            if (movedM > 80 && _physics && (_physics.getSnap() === 'half' || _physics.getSnap() === 'full') && (global.innerWidth || 0) < 1024) {
+              _physics.snapTo('peek');
+            }
+          }
+        });
+
+        applyBaseTile(typeof navigator !== 'undefined' && navigator.onLine === false ? 'offline_idb' : 'carto');
+        renderMarkers();
+      }
     } catch (err) {
-      offlineDegraded = true;
-      renderOfflineList();
-      syncBottomDockVisibility();
-      host.reportError(err, 'leaflet-fallback');
+      if (_host && _host.reportError) _host.reportError(err, 'map_init_v82');
     }
   }
 
   function mount(params) {
-    mounted = true;
-    buildRecords();
-    if (params && params.returnTabLabel) ui.returnTabLabel = params.returnTabLabel;
-    updateReturnButton();
-    if (map) {
-      applyBaseTile();
-      drawRouteOverlay();
-      recoverWebKitCanvas();
-    } else if (offlineDegraded) {
-      renderOfflineList();
+    try {
+      if (params && params.returnTabLabel) Store.returnTabLabel = params.returnTabLabel;
+      buildRecords();
+      if (_physics) _physics.recalcBounds();
+      if (_map && _map.invalidateSize) _map.invalidateSize();
+      renderMarkers();
+      // 외부 앱 전환 후 복귀 시 저장된 활성 경로 자동 복원
+      const E = eng();
+      if (E && !Store.stops.length && Store.mode === 'Explore') {
+        const prev = E.loadActiveSession();
+        if (prev && Array.isArray(prev.stops) && prev.stops.length) {
+          Store.stops = prev.stops;
+          Store.travelMode = prev.travelMode || 'driving';
+          Store.tripMode = prev.tripMode || 'round';
+          renderMiniPill();
+        }
+      }
+    } catch (err) {
+      if (_host && _host.reportError) _host.reportError(err, 'map_mount_v82');
     }
-    renderChips();
-    renderSubbar();
-    syncBottomDockVisibility();
   }
 
   function unmount() {
-    mounted = false;
-    toggleLayerPop(false, true);
-    hideSearchDropdown();
-    if (map && map.stop) map.stop();
+    try {
+      if (_routeAbort) { try { _routeAbort.abort(); } catch (_) {} _routeAbort = null; }
+      Store.layerPopOpen = false;
+      _container?.querySelector('.amap-layer-pop')?.classList.remove('open');
+      if (Store.mode === 'QuickDrawer') setMode('Explore', { immediate: true });
+    } catch (_) {}
   }
 
   function focusItem(titleOrId, opts) {
-    if (!mapData) return false;
-    const placeId = mapData.places[titleOrId] ? titleOrId : mapData.aliases[titleOrId];
-    if (!placeId) return false;
-    const rec = allRecords.find((r) => r.id === placeId);
-    if (!rec) return false;
+    try {
+      const rec = resolvePlaceByTitleOrId(titleOrId);
+      if (!rec) return false;
+      if (opts && opts.returnTabLabel) Store.returnTabLabel = opts.returnTabLabel;
+      Store.forcedId = rec.id;
+      openPlaceDetail(rec.id, { snap: 'half' });
+      return true;
+    } catch (_) { return false; }
+  }
 
-    ui.forcedId = placeId;
-    if (opts && opts.returnTabLabel) {
-      ui.returnTabLabel = opts.returnTabLabel;
-      updateReturnButton();
-    }
-    if (map) {
-      requestAnimationFrame(() => {
-        map.invalidateSize({ pan: false, animate: false });
-        map.flyTo([rec.lat, rec.lng], 16, { duration: 0.4 });
-        openPreviewCard(rec);
-      });
-    } else {
-      openPreviewCard(rec);
-    }
-    return true;
+  function hasOpenPopup() {
+    return Boolean(Store.layerPopOpen || Store.mode !== 'Explore' || Store.listModeOpen);
+  }
+
+  function closePopup() {
+    try {
+      if (Store.layerPopOpen) {
+        Store.layerPopOpen = false;
+        _container?.querySelector('.amap-layer-pop')?.classList.remove('open');
+        return;
+      }
+      if (Store.mode === 'QuickDrawer') { setMode('Explore'); return; }
+      if (Store.mode === 'PlaceDetail') {
+        if (Store.returnContext && Store.returnContext.mode === 'RouteBuilder') {
+          const ctx = Store.returnContext; Store.returnContext = null;
+          setMode('RouteBuilder', { snap: ctx.snap || 'half' });
+          return;
+        }
+        Store.activePlaceId = null;
+        Store.forcedId = null;
+        setMode('Explore');
+        return;
+      }
+      if (Store.mode === 'RouteBuilder') {
+        setMode('Explore');
+        return;
+      }
+      if (Store.listModeOpen) {
+        Store.listModeOpen = false;
+        setMode('Explore');
+      }
+    } catch (_) {}
   }
 
   function destroy() {
-    mounted = false;
-    if (map) {
-      try { map.remove(); } catch (e) {}
-      map = null;
-    }
-    if (rootEl) rootEl.innerHTML = '';
+    try {
+      unmount();
+      if (_map && _map.remove) _map.remove();
+      _map = null;
+      if (_container) _container.innerHTML = '';
+    } catch (_) {}
   }
 
-  window.HawaiiMapModule = Object.freeze({
+  global.HawaiiMapModule = Object.freeze({
     CONTRACT_VERSION: 1,
+    VERSION: VER,
     init,
     mount,
     unmount,
     focusItem,
     hasOpenPopup,
     closePopup,
-    destroy
+    destroy,
+    // 테스트 및 진단용 읽기 전용 상태 접근자
+    getState: () => ({ ...Store, sheetSnap: _physics ? _physics.getSnap() : 'closed' })
   });
-})();
-/* EOF: map-core.js | VER: v64 */
-/* v79_CORE_OK */
-/* v80_CORE_OK */
-/* v81_CORE_OK */
+})(typeof window !== 'undefined' ? window : globalThis);
