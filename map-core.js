@@ -1,5 +1,5 @@
 /**
- * Hawaii 2026 PWA — map-core.js (VER: v82 · Clean-Slate Unified Map Controller)
+ * Hawaii 2026 PWA — map-core.js (VER: v83 · Clean-Slate Unified Map Controller)
  * Zero-Build Vanilla ES6+ / Leaflet 1.9.4 / Single State Machine / 60fps rAF 3-Snap Drag Sheet
  *
  * 호스트 계약 (index.html 1:1 준수):
@@ -10,7 +10,7 @@
 (function (global) {
   'use strict';
 
-  const VER = 'v82';
+  const VER = 'v83';
   const DEFAULT_CARTO_KEY = 'cb1_5lqc_1_b1c8abcda0e967a920c481a3';
   const CARTO_KEY_STORAGE = 'hawaii_map_carto_key';
   const ROUTE_PANE = 'alohaRoutePane';
@@ -1516,10 +1516,10 @@
   /* -----------------------------------------------------------------------
    * 10. Public HawaiiMapModule Lifecycle (CONTRACT_VERSION: 1)
    * ----------------------------------------------------------------------- */
-    function ensureLeafletLoaded() {
+  function ensureLeafletLoaded() {
     if (global.L && typeof global.L.map === 'function') return Promise.resolve(global.L);
     if (typeof document === 'undefined' || !document.head) return Promise.resolve(null);
-    if (!document.querySelector('link[href*="leaflet"]')) {
+    if (!document.querySelector || !document.querySelector('link[href*="leaflet"]')) {
       const link = document.createElement('link');
       link.rel = 'stylesheet';
       link.href = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';
@@ -1528,13 +1528,14 @@
     const loadJs = (src) => new Promise((resolve) => {
       const s = document.createElement('script');
       s.src = src; s.async = true;
-      const t = setTimeout(() => resolve(null), 4500);
+      const t = setTimeout(() => resolve(null), 4000);
       s.onload = () => { clearTimeout(t); resolve(global.L || null); };
       s.onerror = () => { clearTimeout(t); resolve(null); };
       document.head.appendChild(s);
     });
     return loadJs('https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js')
-      .then((L) => (L && typeof L.map === 'function') ? L : loadJs('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'));
+      .then((L) => (L && typeof L.map === 'function') ? L : loadJs('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'))
+      .then((L) => (L && typeof L.map === 'function') ? L : loadJs('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'));
   }
 
   async function init(containerEl, hostApi, dataObj) {
@@ -1678,9 +1679,16 @@
 
         applyBaseTile(typeof navigator !== 'undefined' && navigator.onLine === false ? 'offline_idb' : 'carto');
         renderMarkers();
+        setTimeout(() => { if (_map && _map.invalidateSize) _map.invalidateSize(); }, 120);
+        setTimeout(() => { if (_map && _map.invalidateSize) _map.invalidateSize(); }, 450);
+      } else {
+        DIAG.fallbackReason = 'leaflet_cdn_failed';
+        showToast('⚠️ 지도 엔진(Leaflet) 로드 지연 — 네트워크 확인 후 새로고침해 주세요');
       }
     } catch (err) {
-      if (_host && _host.reportError) _host.reportError(err, 'map_init_v82');
+      DIAG.fallbackReason = String(err && err.message ? err.message : err);
+      showToast('⚠️ 지도 초기화 오류: ' + DIAG.fallbackReason);
+      if (_host && _host.reportError) _host.reportError(err, 'map_init_v83');
     }
   }
 
