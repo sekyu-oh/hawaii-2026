@@ -1,5 +1,5 @@
 /**
- * Hawaii 2026 PWA — map-routing.js (VER: v91 · Clean-Slate Headless Engine)
+ * Hawaii 2026 PWA — map-routing.js (VER: v92 · Clean-Slate Headless Engine)
  * Zero-Build Vanilla ES6+ / Zero Leaflet Monkey-Patch / Zero MutationObserver / Offline-First
  *
  * 책임 경계 (Single Source of Truth):
@@ -10,7 +10,7 @@
 (function (global) {
   'use strict';
 
-  const VER = 'v91';
+  const VER = 'v92';
   const ROAD_CACHE_PREFIX = 'hawaii_road_v82_';
   const FULLPACK_CACHE = 'aloha-offline-fullpack-v1';
   const TILE_DB_NAME = 'AlohaOfflineTilesV78';
