@@ -3845,6 +3845,12 @@ body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]
 .helper-util-row:has(#btn-app-refresh) { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
 .helper-util-row:has(#btn-app-refresh) > * { min-width: 0 !important; }
 </style>
+<style id="aloha-v86-ui-fixes">
+.map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) !important; bottom: calc(61px + env(safe-area-inset-bottom, 0px)) !important; }
+@media (max-width: 767px) { .inp, .ph-search-inp { font-size: 16px !important; } }
+.helper-util-row:has(#btn-app-refresh) { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
+.helper-util-row:has(#btn-app-refresh) > * { min-width: 0 !important; }
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -3936,11 +3942,11 @@ body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v85"></script>
+<script src="schedule-data.js?v=v86"></script>
 <script>
 (function () {
-  const DATA_VER = 'v85'; window.DATA_VER = DATA_VER;
-  const APP_VER = 'v85';
+  const DATA_VER = 'v86'; window.DATA_VER = DATA_VER;
+  const APP_VER = 'v86';
   const APP_UPDATED = '2026.12.06 16:14';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
@@ -8144,7 +8150,7 @@ body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]
 })();
 
 </script>
-  <script src="./map-routing.js?v=v85"></script>
+  <script src="./map-routing.js?v=v86"></script>
 <script id="aloha-offline-slot-v82">
 (function(){
   if (window.__mountAlohaOfflineSlotV82) return;
@@ -8188,6 +8194,159 @@ body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]
   document.addEventListener('click', function(e){
     if (e.target && e.target.closest && e.target.closest('#btn-pass')) setTimeout(window.__mountAlohaOfflineSlotV82, 40);
   }, true);
+})();
+<\/script>
+<script id="aloha-offline-slot-v86">
+(function(){
+  if (window.__alohaOfflineMounterV86) return;
+  window.__alohaOfflineMounterV86 = true;
+
+  var LAZY_SCRIPTS = ['explore-data.js','dining-tips-data.js','shopping-data.js','guidebook-data.js','phrases-data.js','map-data.js'];
+  function preloadAllLazyScripts(){
+    var ver = window.DATA_VER || 'v86';
+    return Promise.allSettled(LAZY_SCRIPTS.map(function(src){
+      var exists = document.querySelector('script[src*="' + src + '"]');
+      if (exists) return Promise.resolve();
+      return new Promise(function(res){
+        var s = document.createElement('script');
+        s.src = './' + src + '?v=' + ver;
+        s.async = true;
+        s.onload = res; s.onerror = res;
+        document.head.appendChild(s);
+      });
+    }));
+  }
+
+  function collectDomImgs(){
+    var arr = [];
+    document.querySelectorAll('img[src^="https://"]').forEach(function(im){ if (im.src) arr.push(im.src); });
+    return arr;
+  }
+
+  function renderOfflineCard(host){
+    var pack = window.HawaiiOfflinePack;
+    if (!host || !pack) return;
+    var st = pack.getStatus();
+    var m = st.metrics || {};
+    var totalT = pack.buildOahuFullpackTileList().length;
+    var ready = st.state === 'ready';
+    var dl = st.state === 'downloading';
+    var paused = st.state === 'paused' || st.state === 'partial';
+    var forceOff = pack.isForceOffline && pack.isForceOffline();
+    var standalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
+    var tilesSaved = m.tilesSaved || 0;
+    var imgsSaved = m.imgsSaved || 0;
+    var routesSaved = m.routesSaved || 0;
+    var estMB = m.estMB ? (' · ' + m.estMB) : '';
+    var persistBadge = m.persisted ? ' · 🔒영구보존' : '';
+
+    host.innerHTML = ''
+      + '<div class="aloha-off-card" style="margin:12px 0;padding:15px;border-radius:18px;background:var(--card,#fff);border:1.5px solid rgba(15,110,110,0.24);box-shadow:0 4px 14px rgba(15,23,42,0.06);">'
+      + '  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">'
+      + '    <strong style="font-size:15px;color:var(--ink,#0f172a);">✈️ 비행기 모드 완전 오프라인 풀팩</strong>'
+      + '    <span style="font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;background:' + (ready ? '#0f6e6e;color:#fff' : (dl ? '#0369a1;color:#fff' : '#fef5d4;color:#7c5812')) + ';">'
+      +        (dl ? ('저장 중 ' + st.pct + '%') : (ready ? '✓ 비행기 준비 완료' : (paused ? '이어받기 가능' : '초고화질 · 무제한')))
+      + '    </span>'
+      + '  </div>'
+      + '  <div style="margin-top:6px;font-size:12px;color:var(--muted,#475569);line-height:1.45;">'
+      + '    오아후 전 섬 초고화질 지도(z10–z16 ' + totalT.toLocaleString() + '장) + 14일 일정·5대코스 도로경로 + 앱 전체 고화질 사진 + 영어·가이드 100% 일괄 저장'
+      + '  </div>'
+      + (!standalone ? '<div style="margin-top:7px;padding:7px 10px;border-radius:10px;background:rgba(217,119,6,0.1);font-size:11.5px;color:#b45309;font-weight:700;">💡 Chrome/Safari 메뉴 → <b>홈 화면에 추가(앱 설치)</b> 후 받아두시면 14일 동안 캐시가 지워지지 않습니다.</div>' : '')
+      + '  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0;">'
+      + '    <div style="padding:7px 8px;border-radius:10px;background:rgba(15,110,110,0.07);text-align:center;"><div style="font-size:10.5px;opacity:0.75;">고화질 지도</div><div style="font-size:12.5px;font-weight:800;color:#0f6e6e;">' + tilesSaved.toLocaleString() + '/' + totalT.toLocaleString() + '</div></div>'
+      + '    <div style="padding:7px 8px;border-radius:10px;background:rgba(15,110,110,0.07);text-align:center;"><div style="font-size:10.5px;opacity:0.75;">여행 사진</div><div style="font-size:12.5px;font-weight:800;color:#0f6e6e;">' + imgsSaved.toLocaleString() + '장</div></div>'
+      + '    <div style="padding:7px 8px;border-radius:10px;background:rgba(15,110,110,0.07);text-align:center;"><div style="font-size:10.5px;opacity:0.75;">도로 경로</div><div style="font-size:12.5px;font-weight:800;color:#0f6e6e;">' + routesSaved + '코스</div></div>'
+      + '  </div>'
+      + '  <div style="margin:6px 0;font-size:11.5px;opacity:0.85;">' + (st.text || '') + estMB + persistBadge + '</div>'
+      + '  <div style="height:9px;border-radius:999px;background:rgba(148,163,184,0.28);overflow:hidden;margin-bottom:10px;"><div style="height:100%;width:' + (st.pct || 0) + '%;background:linear-gradient(90deg,#0f6e6e,#14b8a6);transition:width .2s;"></div></div>'
+      + '  <div style="display:flex;gap:7px;flex-wrap:wrap;">'
+      + '    <button type="button" data-off-go style="flex:1;min-width:170px;min-height:44px;border:none;border-radius:12px;background:#0f6e6e;color:#fff;font-size:13.5px;font-weight:800;cursor:pointer;">'
+      +        (dl ? '⏹️ 다운로드 잠시 중단' : (ready ? '🔄 풀팩 최신화 · 누락 보완' : (paused ? '📥 이어받기 (기존 완료분 스킵)' : '📥 초고화질 풀팩 일괄 다운로드'))) + '</button>'
+      + ((ready || paused || tilesSaved > 0) ? '<button type="button" data-off-test style="min-height:44px;padding:0 11px;border:1.5px solid ' + (forceOff ? '#dc2626' : '#0f6e6e') + ';border-radius:12px;background:' + (forceOff ? '#dc2626;color:#fff' : 'transparent;color:#0f6e6e') + ';font-size:12px;font-weight:800;cursor:pointer;">' + (forceOff ? '✈️ 오프라인 ON' : '✈️ 지도 테스트') + '</button>' : '')
+      + ((ready || paused || tilesSaved > 0) ? '<button type="button" data-off-clr style="min-height:44px;padding:0 11px;border:1px solid #fecaca;border-radius:12px;background:#fff;color:#b91c1c;font-size:12px;font-weight:800;cursor:pointer;">🗑️</button>' : '')
+      + '  </div>'
+      + '</div>';
+
+    var go = host.querySelector('[data-off-go]');
+    if (go) go.onclick = function(){
+      if (pack.getStatus().state === 'downloading') { pack.abortDownload(); return; }
+      preloadAllLazyScripts().finally(function(){
+        pack.downloadFullPack({ extraImageUrls: collectDomImgs() });
+      });
+    };
+    var tst = host.querySelector('[data-off-test]');
+    if (tst) tst.onclick = function(){
+      var next = pack.setForceOffline(!pack.isForceOffline());
+      window.dispatchEvent(new CustomEvent('aloha-force-offline-changed', { detail: { enabled: next } }));
+      renderAllSlots();
+    };
+    var clr = host.querySelector('[data-off-clr]');
+    if (clr) clr.onclick = function(){
+      if (clr.dataset.c !== '1') {
+        clr.dataset.c = '1'; clr.textContent = '정말 삭제?';
+        setTimeout(function(){ if (clr) { clr.dataset.c = ''; clr.textContent = '🗑️'; } }, 4000);
+        return;
+      }
+      pack.clearPack();
+    };
+  }
+
+  function ensureGuideSlot(){
+    if (document.body.classList.contains('map-tab-active')) return null;
+    var existing = document.getElementById('guide-offline-slot');
+    if (existing) return existing;
+    var main = document.querySelector('main, #app, #view, #content') || document.body;
+    // 탐험 → 가이드 서브탭 활성 또는 가이드 전용 키워드 영역 탐색 (일정 탭 오삽입 방지)
+    var activeSeg = document.querySelector('.seg-btn.active, .seg.active, [data-sub].active, button.active');
+    var isGuideActive = activeSeg && /가이드/.test(activeSeg.textContent || '');
+    var anchor = null;
+    if (isGuideActive) {
+      var nodes = Array.from(main.querySelectorAll('h1, h2, h3, .card, .e-card, section, article'));
+      anchor = nodes.find(function(el){
+        if (el.closest('#sheet-bg, #map-shell, .leaflet-container, .topbar, .bnav, .sticky-filter-dock, .seg-bar')) return false;
+        return el.offsetParent !== null;
+      });
+    } else {
+      var heads = Array.from(main.querySelectorAll('h2, h3, .sec-t, .card-t'));
+      var h = heads.find(function(el){
+        if (el.closest('#sheet-bg, #map-shell, .leaflet-container')) return false;
+        return /출국s*전|인천공항s*(T2)|입국s*신고|MPC|비행기s*가이드|T2s*가이드/.test(el.textContent || '');
+      });
+      if (h) anchor = h.closest('.card, .e-card, section, article') || h;
+    }
+    if (!anchor || !anchor.parentElement) return null;
+    var slot = document.createElement('div');
+    slot.id = 'guide-offline-slot';
+    anchor.parentElement.insertBefore(slot, anchor);
+    return slot;
+  }
+
+  function renderAllSlots(){
+    var helperHost = document.getElementById('helper-offline-slot');
+    if (helperHost) renderOfflineCard(helperHost);
+    var guideHost = ensureGuideSlot();
+    if (guideHost) renderOfflineCard(guideHost);
+  }
+
+  var _subDone = false;
+  function bindPackSub(){
+    if (_subDone || !window.HawaiiOfflinePack) return;
+    _subDone = true;
+    window.HawaiiOfflinePack.subscribe(renderAllSlots);
+  }
+
+  window.__mountAlohaOfflineSlotV86 = function(){
+    bindPackSub();
+    renderAllSlots();
+  };
+
+  // 도우미 버튼 · 탐험/가이드 탭 전환 클릭 시 즉시 마운트
+  document.addEventListener('click', function(){
+    setTimeout(window.__mountAlohaOfflineSlotV86, 50);
+    setTimeout(window.__mountAlohaOfflineSlotV86, 220);
+  }, true);
+  window.addEventListener('hashchange', function(){ setTimeout(window.__mountAlohaOfflineSlotV86, 80); });
+  window.addEventListener('load', function(){ setTimeout(window.__mountAlohaOfflineSlotV86, 150); });
 })();
 <\/script>
 </body>
