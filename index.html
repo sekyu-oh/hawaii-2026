@@ -3261,7 +3261,7 @@ body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]
 /* === V57_PC_MODE_CSS_END === */
 
   </style>
-<style id="aloha-v93-ui-fixes">
+<style id="aloha-v94-ui-fixes">
 /* 모바일 및 모바일뷰 모드에서만 하단 61px 탭바 여백 적용 (PC 220px 좌측 레일 모드에서는 bottom: 0 유지) */
 body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) !important; bottom: calc(61px + env(safe-area-inset-bottom, 0px)) !important; }
 @media (max-width: 1023px) { .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) !important; bottom: calc(61px + env(safe-area-inset-bottom, 0px)) !important; } }
@@ -3360,12 +3360,12 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v93"></script>
+<script src="schedule-data.js?v=v94"></script>
 <script>
 (function () {
-  const DATA_VER = 'v93'; window.DATA_VER = DATA_VER;
-  const APP_VER = 'v93';
-  const APP_UPDATED = '2026.12.07 22:25';
+  const DATA_VER = 'v94'; window.DATA_VER = DATA_VER;
+  const APP_VER = 'v94';
+  const APP_UPDATED = '2026.12.07 22:32';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
   const S = window.SCHEDULE_DATA;
@@ -4933,7 +4933,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
       loadWaikikiWeather(false);
       const wrap = document.getElementById('modal-ph-wrap');
       bindPhraseExplorer(wrap, 'modal');
-      if (typeof window.__mountAlohaOfflineSlotV93 === 'function') window.__mountAlohaOfflineSlotV93();
+      if (typeof window.__mountAlohaOfflineSlotV94 === 'function') window.__mountAlohaOfflineSlotV94();
 
       // Live 15s clock refresh while helper sheet is open
       helperClockTimer = setInterval(() => {
@@ -7574,15 +7574,15 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
 })();
 
 </script>
-  <script src="./map-routing.js?v=v93"></script>
-<script id="aloha-offline-slot-v93">
+  <script src="./map-routing.js?v=v94"></script>
+<script id="aloha-offline-slot-v94">
 (function(){
   if (window.__alohaOfflineMounterV90) return;
   window.__alohaOfflineMounterV90 = true;
 
   var LAZY_SCRIPTS = ['explore-data.js','dining-tips-data.js','shopping-data.js','guidebook-data.js','phrases-data.js','map-data.js'];
   function preloadAllLazyScripts(){
-    var ver = window.DATA_VER || 'v93';
+    var ver = window.DATA_VER || 'v94';
     return Promise.allSettled(LAZY_SCRIPTS.map(function(src){
       var exists = document.querySelector('script[src*="' + src + '"]');
       if (exists) return Promise.resolve();
@@ -7742,12 +7742,12 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     }
   }
 
-  window.__mountAlohaOfflineSlotV93 = function(){
+  window.__mountAlohaOfflineSlotV94 = function(){
     bindPackSub();
     renderAllSlots();
   };
-  window.__mountAlohaOfflineSlotV91 = window.__mountAlohaOfflineSlotV93;
-  window.__mountAlohaOfflineSlotV90 = window.__mountAlohaOfflineSlotV93; // 하위 호환 별칭
+  window.__mountAlohaOfflineSlotV91 = window.__mountAlohaOfflineSlotV94;
+  window.__mountAlohaOfflineSlotV90 = window.__mountAlohaOfflineSlotV94; // 하위 호환 별칭
 
   var _slotClickTimer = null;
   document.addEventListener('click', function(){
@@ -7755,7 +7755,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     _slotClickTimer = setTimeout(mountIfMissing, 90);
   }, true);
   window.addEventListener('hashchange', function(){ setTimeout(mountIfMissing, 80); });
-  window.addEventListener('load', function(){ setTimeout(window.__mountAlohaOfflineSlotV93, 150); });
+  window.addEventListener('load', function(){ setTimeout(window.__mountAlohaOfflineSlotV94, 150); });
 })();
 </script>
 </body>
