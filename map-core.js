@@ -10,7 +10,7 @@
 (function (global) {
   'use strict';
 
-  const VER = 'v84';
+  const VER = 'v85';
   const DEFAULT_CARTO_KEY = 'cb1_5lqc_1_b1c8abcda0e967a920c481a3';
   const CARTO_KEY_STORAGE = 'hawaii_map_carto_key';
   const ROUTE_PANE = 'alohaRoutePane';
@@ -147,6 +147,16 @@
         background: var(--am-surface); border: 1px solid var(--am-border); box-shadow: var(--am-shadow);
       }
       .amap-extra-filters.open { display: flex; }
+      .amap-day-strip { display: none; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px 0 4px; pointer-events: auto; -webkit-overflow-scrolling: touch; }
+      .amap-day-strip::-webkit-scrollbar { display: none; }
+      .amap-day-strip.open { display: flex; }
+      .amap-day-pill { flex: 0 0 auto; min-height: 32px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--am-sand); background: var(--am-surf); color: var(--am-text); font-size: 11.5px; font-weight: 800; cursor: pointer; box-shadow: 0 2px 6px rgba(15,23,42,0.08); white-space: nowrap; }
+      .amap-day-pill.active { background: var(--am-teal); color: #fff; border-color: var(--am-teal); }
+      .amap-day-pill.today { border-color: var(--am-coral); color: var(--am-coral); }
+      .amap-day-pill.active.today { background: var(--am-coral); color: #fff; border-color: var(--am-coral); }
+      .amap-day-pill.empty { opacity: 0.65; }
+      .amap-sched-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; margin-bottom: 10px; border-radius: 12px; background: var(--am-teal-soft); border: 1px solid rgba(15,101,104,0.18); }
+      .amap-sched-nav { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; padding: 6px 8px; border-radius: 11px; background: var(--am-teal-soft); border: 1px solid rgba(15,101,104,0.18); }
       .amap-rebounds-pill {
         align-self: center; display: none; align-items: center; gap: 4px;
         min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--am-teal);
@@ -559,6 +569,8 @@
   let _physics = null;
   let _records = [];
   let _recordById = new Map();
+  let _scheduleDays = [];
+  let _placeToDays = new Map();
   let _visitedIds = new Set();
   let _routeReqSeq = 0;
   let _routeAbort = null;
@@ -632,6 +644,7 @@
     });
     DIAG.placeCount = _records.length;
     DIAG.aliasCount = (_data && _data.aliases) ? Object.keys(_data.aliases).length : 0;
+    buildScheduleDays();
   }
 
   function isRecFav(rec) {
@@ -657,6 +670,186 @@
     return null;
   }
 
+  const TRIP_FALLBACK_DAYS = [
+    { dayNum: 1, key: '12/14', dateISO: '2026-12-14', weekday: '월', title: '호놀룰루 도착 · 렌터카 · 체크인', kw: ['공항', 'Hertz', 'Aston', '와이키키'] },
+    { dayNum: 2, key: '12/15', dateISO: '2026-12-15', weekday: '화', title: '학회 1일차 · 와이키키 도보', kw: ['힐튼', '와이키키 비치', '동물원'] },
+    { dayNum: 3, key: '12/16', dateISO: '2026-12-16', weekday: '수', title: '학회 2일차 · 아쿠아리움/공원', kw: ['힐튼', '아쿠아리움', '카피올라니'] },
+    { dayNum: 4, key: '12/17', dateISO: '2026-12-17', weekday: '목', title: '학회 3일차 · 알라모아나', kw: ['힐튼', '알라모아나'] },
+    { dayNum: 5, key: '12/18', dateISO: '2026-12-18', weekday: '금', title: '학회 4일차 · 힐튼 불꽃놀이', kw: ['힐튼', '와이키키'] },
+    { dayNum: 6, key: '12/19', dateISO: '2026-12-19', weekday: '토', title: '오아후 가족 드라이브', kw: ['카일루아', '라니카이'] },
+    { dayNum: 7, key: '12/20', dateISO: '2026-12-20', weekday: '일', title: '거북이 스노클링 · 선셋', kw: ['할레이바', '거북이', '노스쇼어'] },
+    { dayNum: 8, key: '12/21', dateISO: '2026-12-21', weekday: '월', title: '다이아몬드 헤드 · 동부 해안', kw: ['다이아몬드', '카할라', '마카푸우'] },
+    { dayNum: 9, key: '12/22', dateISO: '2026-12-22', weekday: '화', title: '폴리네시안 문화센터(PCC)', kw: ['폴리네시안', '트로피컬', '쿠알로아'] },
+    { dayNum: 10, key: '12/23', dateISO: '2026-12-23', weekday: '수', title: '씨라이프 파크 돌핀 알로하', kw: ['씨라이프', '와이마날로', '마카푸우'] },
+    { dayNum: 11, key: '12/24', dateISO: '2026-12-24', weekday: '목', title: '하나우마 베이 · 성탄 이브', kw: ['하나우마', '할로나', '코코마리나'] },
+    { dayNum: 12, key: '12/25', dateISO: '2026-12-25', weekday: '금', title: '성탄절 와이키키 여유 일정', kw: ['로열 하와이안', '와이키키 비치', '인터내셔널'] },
+    { dayNum: 13, key: '12/26', dateISO: '2026-12-26', weekday: '토', title: '서부 드라이브 · 아울렛/코올리나', kw: ['와이켈레', '코올리나', '진주만'] },
+    { dayNum: 14, key: '12/27', dateISO: '2026-12-27', weekday: '일', title: '체크아웃 · KE052 귀국', kw: ['Hertz', '공항'] }
+  ];
+
+  const SCHED_KW_HINTS = [
+    ['hnl', 'hnl_airport'], ['공항', 'hnl_airport'], ['렌터카', 'hertz_conrac'], ['hertz', 'hertz_conrac'],
+    ['aston', 'aston_waikiki_sunset'], ['와이키키 선셋', 'aston_waikiki_sunset'], ['숙소', 'aston_waikiki_sunset'],
+    ['힐튼', 'hilton_hawaiian_village'], ['학회', 'hilton_hawaiian_village'], ['불꽃놀이', 'hilton_hawaiian_village'],
+    ['다이아몬드', 'fc_diamond_head'], ['하나우마', 'fc_hanauma_bay'], ['할로나', 'fc_halona_sandy'],
+    ['마카푸우', 'fc_makapuu_lookout'], ['씨라이프', 'fc_sealife'], ['돌핀', 'fc_sealife'],
+    ['와이마날로', 'fc_waimanalo_beach'], ['카일루아', 'fc_kailua_beach'], ['라니카이', 'fc_lanikai'],
+    ['쿠알로아', 'fc_kualoa_ranch'], ['폴리네시안', 'fc_pcc'], ['pcc', 'fc_pcc'],
+    ['트로피컬', 'fc_tropical_farms'], ['마카다미아', 'fc_tropical_farms'], ['호오말루히아', 'fc_hoomaluhia'],
+    ['뵤도인', 'fc_byodoin'], ['돌 플랜테이션', 'fc_dole_plantation'], ['할레이바', 'fc_haleiwa_town'],
+    ['와이메아', 'fc_waimea_valley'], ['카후쿠', 'fc_kahuku_sugar_mill'], ['거북이', 'fc_laniakea_turtle'],
+    ['진주만', 'fc_pearl_harbor'], ['와이켈레', 'fc_waikele'], ['코올리나', 'fc_koolina'],
+    ['알라모아나', 'mk_alamoana_magic'], ['동물원', 'mk_honolulu_zoo'], ['아쿠아리움', 'mk_waikiki_aquarium'],
+    ['카피올라니', 'mk_kapiolani_park'], ['로열 하와이안', 'mk_royal_hawaiian'], ['돈키호테', 'mart_don_quijote']
+  ];
+
+  function normalizeDateKey(raw, idx) {
+    const s = String(raw || '');
+    const m1 = s.match(/12[\/\-\.](\d{1,2})/);
+    if (m1) return `12/${m1[1].padStart(2, '0')}`;
+    const m2 = s.match(/(\d{1,2})월\s*(\d{1,2})일/);
+    if (m2) return `${m2[1]}/${m2[2].padStart(2, '0')}`;
+    const fb = TRIP_FALLBACK_DAYS[idx];
+    return fb ? fb.key : `Day ${idx + 1}`;
+  }
+
+  function matchEventToRecord(ev, schedIndexMap) {
+    if (!ev) return null;
+    if (typeof ev === 'string') return resolvePlaceByTitleOrId(ev);
+    const directIds = [ev.placeId, ev.mapId, ev.place_id, ev.spotId];
+    for (const did of directIds) {
+      if (did && _recordById.has(did)) return _recordById.get(did);
+    }
+    if (schedIndexMap) {
+      const mapped = (ev.id && schedIndexMap[ev.id]) || (ev.title && schedIndexMap[ev.title]) || (ev.name && schedIndexMap[ev.name]);
+      if (mapped) {
+        const mid = typeof mapped === 'string' ? mapped : (mapped.id || mapped.placeId);
+        if (mid && _recordById.has(mid)) return _recordById.get(mid);
+      }
+    }
+    const candidates = [ev.place, ev.location, ev.venue, ev.title, ev.name, ev.desc];
+    for (const c of candidates) {
+      if (!c) continue;
+      const hit = resolvePlaceByTitleOrId(c);
+      if (hit) return hit;
+    }
+    const blob = candidates.filter(Boolean).join(' ').toLowerCase();
+    for (const [kw, pid] of SCHED_KW_HINTS) {
+      if (blob.includes(kw)) {
+        if (_recordById.has(pid)) return _recordById.get(pid);
+        const byKw = resolvePlaceByTitleOrId(kw);
+        if (byKw) return byKw;
+      }
+    }
+    return null;
+  }
+
+  function buildScheduleDays() {
+    _scheduleDays = [];
+    _placeToDays.clear();
+    const hostData = (_host && typeof _host.getData === 'function') ? (_host.getData() || {}) : {};
+    const S = hostData.schedule || global.SCHEDULE_DATA || global.S || null;
+    const rawRoutes = global.HAWAII_SCHEDULE_ROUTES || (_data && (_data.scheduleRoutes || _data.routes)) || {};
+    const schedIndexMap = (_data && _data.indexMaps && _data.indexMaps.scheduleEvents) || null;
+    const allEvents = Array.isArray(S && S.events) ? S.events : [];
+    const rawDays = Array.isArray(S && S.days) ? S.days : [];
+    const E = eng();
+
+    const dayCount = rawDays.length ? rawDays.length : TRIP_FALLBACK_DAYS.length;
+    for (let i = 0; i < dayCount; i++) {
+      const d = rawDays[i] || {};
+      const fb = TRIP_FALLBACK_DAYS[i] || { dayNum: i + 1, key: `12/${14 + i}`, dateISO: `2026-12-${14 + i}`, weekday: '', title: `Day ${i + 1}`, kw: [] };
+      const key = normalizeDateKey(d.date || d.label || d.id || fb.key, i);
+      const dayNum = Number(d.day || d.dayNum || (i + 1));
+      const dateISO = d.dateISO || (key.startsWith('12/') ? `2026-12-${key.slice(3).padStart(2, '0')}` : fb.dateISO);
+      const weekday = d.weekday || d.dow || fb.weekday;
+      const title = d.title || d.theme || d.summary || d.sub || fb.title;
+      const sub = d.sub || d.note || '';
+
+      const dayEvents = Array.isArray(d.events) ? d.events
+        : (Array.isArray(d.items) ? d.items
+          : allEvents.filter((ev) => {
+            if (!ev) return false;
+            if (ev.day != null && Number(ev.day) === dayNum) return true;
+            if (ev.dayIdx != null && Number(ev.dayIdx) === i) return true;
+            if (ev.date && normalizeDateKey(ev.date, i) === key) return true;
+            return false;
+          }));
+
+      const stops = [];
+      const seenStop = new Set();
+      const pushStop = (rec, evMeta) => {
+        if (!rec || seenStop.has(rec.id)) return;
+        seenStop.add(rec.id);
+        stops.push({
+          ...rec,
+          schedTime: (evMeta && (evMeta.time || evMeta.startTime)) || '',
+          schedTitle: (evMeta && (evMeta.title || evMeta.name)) || rec.name
+        });
+      };
+
+      const rObj = rawRoutes[key] || rawRoutes[`Day ${dayNum}`] || rawRoutes[dateISO] || null;
+      if (rObj) {
+        const ids = Array.isArray(rObj.stops) ? rObj.stops : (Array.isArray(rObj.via) ? rObj.via : []);
+        ids.forEach((k) => pushStop(resolvePlaceByTitleOrId(k)));
+      }
+
+      dayEvents.forEach((ev) => {
+        const rec = matchEventToRecord(ev, schedIndexMap);
+        if (rec) pushStop(rec, ev);
+      });
+
+      if (!stops.length && !rawDays.length && Array.isArray(fb.kw)) {
+        fb.kw.forEach((kw) => {
+          const rec = matchEventToRecord(kw, schedIndexMap);
+          if (rec) pushStop(rec);
+        });
+      }
+
+      const nonHome = stops.filter((s) => s.id !== 'aston_waikiki_sunset');
+      const finalStops = nonHome.length ? nonHome : stops;
+
+      const isConfDay = ['12/15', '12/16', '12/17', '12/18'].includes(key);
+      const allWalkable = isConfDay && finalStops.length > 0 && E && finalStops.every((s) => E.haversineM(E.HOME_ANCHOR.lat, E.HOME_ANCHOR.lng, s.lat, s.lng) <= 2600);
+      const recommendedMode = allWalkable ? 'walking' : 'driving';
+      const tripMode = (dayNum === 1 || dayNum === 14) ? 'oneway' : 'round';
+
+      const dayObj = {
+        key, dayNum, dateISO, weekday, title, sub,
+        eventCount: dayEvents.length,
+        stops: finalStops,
+        recommendedMode,
+        tripMode,
+        isXmas: key === '12/25',
+        isConfDay
+      };
+      _scheduleDays.push(dayObj);
+      finalStops.forEach((s) => {
+        if (!_placeToDays.has(s.id)) _placeToDays.set(s.id, []);
+        _placeToDays.get(s.id).push(dayObj);
+      });
+    }
+    return _scheduleDays;
+  }
+
+  function renderDayStrip() {
+    const strip = _container && _container.querySelector('.amap-day-strip');
+    if (!strip) return;
+    if (!_scheduleDays.length) buildScheduleDays();
+    const todayISO = Store.dateISO;
+    strip.innerHTML = _scheduleDays.map((d) => {
+      const isActive = Store.activeDayKey === d.key;
+      const isToday = d.dateISO === todayISO;
+      const cls = [
+        'amap-day-pill',
+        isActive ? 'active' : '',
+        isToday ? 'today' : '',
+        !d.stops.length ? 'empty' : ''
+      ].filter(Boolean).join(' ');
+      return `<button type="button" class="${cls}" data-action="load-day" data-val="${esc(d.key)}">${esc(d.key)}(${esc(d.weekday)})${d.stops.length ? ` · ${d.stops.length}` : ''}</button>`;
+    }).join('');
+  }
+
   function getFilteredRecords() {
     const E = eng();
     return _records.filter((r) => {
@@ -673,6 +866,7 @@
       if (f === 'mart') return (r.cat || '').toLowerCase() === 'mart' || (r.cat || '').toLowerCase() === 'shopping';
       if (f === 'quick') return Boolean(r.quickStop);
       if (f === 'restroom') return r.restroomGrade === 'A';
+      if (f === 'schedule') return _placeToDays.has(r.id);
       if (f === 'xmas') return E ? E.isOpenOnChristmas(r) : true;
       return true;
     });
@@ -1004,6 +1198,19 @@
       if ((rec.tags || []).includes('indoor') || rec.shade === true) badges.push('<span class="amap-badge">실내·그늘</span>');
       const wazeUrl = `https://waze.com/ul?ll=${rec.lat},${rec.lng}&navigate=yes`;
       scroll.innerHTML = `
+        ${(() => {
+          const days = _placeToDays.get(rec.id) || [];
+          if (!days.length) return '';
+          const d0 = days[0];
+          const label = days.map((d) => `Day ${d.dayNum}(${d.key})`).join(' · ');
+          return `<div class="amap-sched-bar">
+            <div style="min-width:0;">
+              <div style="font-size:11.5px;font-weight:800;color:var(--am-teal);">📅 내 일정 포함 · ${esc(label)}</div>
+              <div style="font-size:11px;color:var(--am-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(d0.title)}</div>
+            </div>
+            <button type="button" class="amap-btn-sm" style="background:var(--am-teal);color:#fff;border-color:var(--am-teal);flex-shrink:0;" data-action="load-day" data-val="${esc(d0.key)}">이 날 경로 ›</button>
+          </div>`;
+        })()}
         <div class="amap-badges" style="margin-bottom:10px;">${badges.slice(0, 2).join('')}</div>
         ${rec.tip ? `<p style="margin:0 0 10px;font-size:13px;line-height:1.5;color:var(--am-text);">${esc(rec.tip)}</p>` : ''}
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
@@ -1206,6 +1413,20 @@
     const prevSL = (opts && opts.keepCardsScroll && prevCards) ? prevCards.scrollLeft : 0;
 
     if (scroll) {
+      const activeDayObj = Store.activeDayKey ? _scheduleDays.find((d) => d.key === Store.activeDayKey) : null;
+      const dayIdx = activeDayObj ? _scheduleDays.indexOf(activeDayObj) : -1;
+      const prevDay = dayIdx > 0 ? _scheduleDays[dayIdx - 1] : null;
+      const nextDay = (dayIdx >= 0 && dayIdx < _scheduleDays.length - 1) ? _scheduleDays[dayIdx + 1] : null;
+      const schedNavHtml = activeDayObj ? `
+        <div class="amap-sched-nav">
+          <button type="button" class="amap-btn-sm" ${prevDay ? `data-action="load-day" data-val="${esc(prevDay.key)}"` : 'disabled style="opacity:0.4;"'}>‹ 이전</button>
+          <div style="flex:1;min-width:0;text-align:center;">
+            <div style="font-size:12px;font-weight:800;color:var(--am-teal);">📅 Day ${activeDayObj.dayNum} · ${esc(activeDayObj.key)}(${esc(activeDayObj.weekday)})${activeDayObj.isXmas ? ' 🎄' : ''}</div>
+            <div style="font-size:11px;color:var(--am-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(activeDayObj.title)}</div>
+          </div>
+          <button type="button" class="amap-btn-sm" ${nextDay ? `data-action="load-day" data-val="${esc(nextDay.key)}"` : 'disabled style="opacity:0.4;"'}>다음 ›</button>
+        </div>
+      ` : '';
       const stripHtml = [
         `<span class="amap-stop-chip home">🏠 숙소</span>`,
         ...Store.stops.map((s, i) => `
@@ -1240,6 +1461,7 @@
         : '<div style="padding:12px;font-size:12.5px;color:var(--am-muted);">조건에 맞는 경유지가 없습니다. [전체] 필터를 눌러보세요.</div>';
 
       scroll.innerHTML = `
+        ${schedNavHtml}
         <div class="amap-strip-wrap">
           <div class="amap-strip">${stripHtml}</div>
           ${Store.stops.length >= 2 ? '<button type="button" class="amap-btn-sm" data-action="opt-order" title="2-opt 최적 순서">⇅</button>' : ''}
@@ -1290,14 +1512,31 @@
       </div>
     `;
     if (Store.drawerTab === 'schedule') {
-      const sched = global.HAWAII_SCHEDULE_ROUTES || {};
-      const keys = Object.keys(sched);
-      html += keys.length ? keys.map((k) => `
-        <div class="amap-list-row" data-action="load-day" data-val="${esc(k)}">
-          <div><div style="font-size:13.5px;font-weight:800;">${esc(k)}</div><div style="font-size:11.5px;color:var(--am-muted);">${esc((sched[k] && sched[k].title) || '일정 동선 보기')}</div></div>
-          <span style="font-weight:800;color:var(--am-teal);">보기 ›</span>
-        </div>
-      `).join('') : '<div style="padding:14px;font-size:12.5px;color:var(--am-muted);">일정 데이터를 불러오는 중입니다.</div>';
+      buildScheduleDays();
+      const todayISO = Store.dateISO;
+      html += _scheduleDays.map((d) => {
+        const preview = d.stops.length
+          ? d.stops.slice(0, 3).map((s) => s.name).join(' → ') + (d.stops.length > 3 ? ` 외 ${d.stops.length - 3}` : '')
+          : '숙소 주변 자유 일정 (핀으로 경로 추가 가능)';
+        const badges = [];
+        if (d.dateISO === todayISO) badges.push('<span class="amap-badge" style="background:rgba(217,79,48,0.14);color:var(--am-coral);">오늘</span>');
+        if (d.isXmas) badges.push('<span class="amap-badge">🎄 성탄절</span>');
+        if (d.recommendedMode === 'walking') badges.push('<span class="amap-badge">🚶 도보</span>');
+        const activeStyle = Store.activeDayKey === d.key ? 'border-color:var(--am-teal);background:var(--am-teal-soft);' : '';
+        return `
+          <div class="amap-list-row" style="${activeStyle}" data-action="load-day" data-val="${esc(d.key)}">
+            <div style="min-width:0;flex:1;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span style="font-size:13px;font-weight:800;">Day ${d.dayNum} · ${esc(d.key)}(${esc(d.weekday)})</span>
+                ${badges.join('')}
+              </div>
+              <div style="font-size:12px;font-weight:700;color:var(--am-text);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(d.title)}</div>
+              <div style="font-size:11px;color:var(--am-muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(preview)}</div>
+            </div>
+            <span style="font-weight:800;color:var(--am-teal);flex-shrink:0;">${d.stops.length ? `${d.stops.length}곳 ›` : '보기 ›'}</span>
+          </div>
+        `;
+      }).join('');
     } else if (Store.drawerTab === 'drive' && E) {
       html += E.DRIVE_PRESETS.map((p) => `
         <div class="amap-list-row" data-action="load-preset" data-val="${esc(p.id)}">
@@ -1356,7 +1595,18 @@
     if (act === 'toggle-extra-filters') { Store.extraFiltersOpen = !Store.extraFiltersOpen; _container.querySelector('.amap-extra-filters')?.classList.toggle('open', Store.extraFiltersOpen); return; }
     if (act === 'set-filter') {
       if (val === 'drive') { Store.drawerTab = 'drive'; setMode('QuickDrawer'); return; }
-      if (val === 'schedule') { Store.drawerTab = 'schedule'; setMode('QuickDrawer'); return; }
+      if (val === 'schedule') {
+        buildScheduleDays();
+        Store.filter = 'schedule';
+        _container.querySelectorAll('[data-action="set-filter"]').forEach((c) => c.classList.toggle('active', c.getAttribute('data-val') === 'schedule'));
+        renderDayStrip();
+        _container.querySelector('.amap-day-strip')?.classList.add('open');
+        renderMarkers();
+        renderMiniPill();
+        showToast('📅 날짜를 눌러 그날의 일정 경로를 바로 확인하세요');
+        return;
+      }
+      _container.querySelector('.amap-day-strip')?.classList.remove('open');
       Store.filter = val;
       _container.querySelectorAll('[data-action="set-filter"]').forEach((c) => c.classList.toggle('active', c.getAttribute('data-val') === val));
       Store.extraFiltersOpen = false; _container.querySelector('.amap-extra-filters')?.classList.remove('open');
@@ -1490,15 +1740,26 @@
     }
     if (act === 'load-preset' && E) {
       const p = E.DRIVE_PRESETS.find((x) => x.id === val);
-      if (p) startRouteWithStops(p.stops, { travelMode: p.mode, tripMode: p.mode === 'driving' ? 'round' : 'oneway' });
+      if (p) startRouteWithStops(p.stops, { dayKey: null, travelMode: p.mode, tripMode: p.mode === 'driving' ? 'round' : 'oneway' });
       return;
     }
     if (act === 'load-day') {
-      const sched = (global.HAWAII_SCHEDULE_ROUTES || {})[val];
-      if (sched) {
-        const ids = Array.isArray(sched.stops) ? sched.stops : (Array.isArray(sched.via) ? sched.via : []);
-        const pts = ids.map((k) => _recordById.get(k)).filter(Boolean);
-        if (pts.length) startRouteWithStops(pts, { dayKey: val, tripMode: 'round' });
+      if (!_scheduleDays.length) buildScheduleDays();
+      const dayObj = _scheduleDays.find((d) => d.key === val);
+      if (!dayObj) { showToast('해당 날짜 일정을 찾을 수 없습니다'); return; }
+      Store.activeDayKey = dayObj.key;
+      Store.dateISO = dayObj.dateISO || Store.dateISO;
+      renderDayStrip();
+      if (dayObj.stops && dayObj.stops.length) {
+        startRouteWithStops(dayObj.stops, {
+          dayKey: dayObj.key,
+          travelMode: dayObj.recommendedMode || 'driving',
+          tripMode: dayObj.tripMode || 'round'
+        });
+      } else {
+        setMode('Explore');
+        if (_map && E) _map.flyTo([E.HOME_ANCHOR.lat, E.HOME_ANCHOR.lng], 15, { duration: 0.35 });
+        showToast(`📅 ${dayObj.key}(${dayObj.weekday})은 숙소 주변 자유 일정입니다 · 핀을 눌러 + 경유로 경로를 만들어 보세요`);
       }
       return;
     }
@@ -1610,6 +1871,7 @@
             <div class="amap-extra-filters">
               ${EXTRA_FILTERS.map((f) => `<button type="button" class="amap-chip" data-action="set-filter" data-val="${f.id}">${f.label}</button>`).join('')}
             </div>
+            <div class="amap-day-strip" role="tablist" aria-label="14일 일정 동선"></div>
             <button type="button" class="amap-rebounds-pill" data-action="rebounds-search">↻ 이 지역에서 검색</button>
             <div class="amap-slim-bar">
               <button type="button" class="amap-btn-sm" data-action="slim-back">← 지도</button>
