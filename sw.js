@@ -1,23 +1,27 @@
-/* v79_FULLPACK_FETCH */
-function matchWithFullpack(req) {
-  return caches.match(req).then((r) => r || caches.open(FULLPACK_CACHE).then((c) => c.match(req, { ignoreSearch: true }))).then((r) => r || caches.match(req, { ignoreSearch: true }));
-}
-const FULLPACK_CACHE = 'aloha-offline-fullpack-v1';
-/* FILE: sw.js | VER: v78 */
-const CACHE_VERSION = 'v90';
+/* =========================================================================
+ * FILE: sw.js | VER: v91 (Aloha 2026 Offline-First Service Worker)
+ * [목차]
+ * 1. 캐시 버전 및 자산 목록 (코어 9종 + 선택 지도 3종 + 아이콘 2종)
+ * 2. install / message / activate (FULLPACK_CACHE 영구 보존)
+ * 3. fetch 라우팅:
+ *    - 외부 Leaflet CDN (jsdelivr/unpkg/cdnjs) : MAP_ASSETS_CACHE + FULLPACK_CACHE
+ *    - 외부 지도 타일 (CARTO/OSM/Esri)          : 브라우저 네이티브 패스스루 (Referer 보존)
+ *    - 외부 갤러리 이미지                        : FULLPACK_CACHE -> CORS/Opaque 캐시
+ *    - 네비게이션 (index.html)                  : Network-First(2.5s) -> CACHE_NAME -> FULLPACK_CACHE
+ *    - 동일 출처 JS/JSON 정적 자산              : Stale-While-Revalidate + FULLPACK_CACHE
+ * ========================================================================= */
+
+const CACHE_VERSION = 'v91';
 const CACHE_NAME = `aloha-2026-${CACHE_VERSION}`;
 const MAP_ASSETS_CACHE = `aloha-map-assets-${CACHE_VERSION}`;
-const MAP_TILES_CACHE = 'aloha-map-tiles-v3';
+const FULLPACK_CACHE = 'aloha-offline-fullpack-v1';
 const STATIC_CACHE = 'aloha-static-v1';
 const IMG_CORS_CACHE = 'aloha-img-cors-v1';
 const IMG_OPAQUE_CACHE = 'aloha-img-opaque-v2';
 const MAX_CORS_IMGS = 150;
 const MAX_OPAQUE_IMGS = 15;
-const MAP_TILES_TARGET = 260;
-const MAP_TILES_CAP = 350;
-let tilePutCount = 0;
 
-// CORE_CACHE: strictly existing 9 core files (map failures can NEVER break core 1-6 tabs)
+// CORE_CACHE: 코어 1–6탭 필수 자산 (지도 모듈 장애가 코어 탭을 막지 않도록 분리)
 const ASSETS = [
   './',
   './index.html',
@@ -31,12 +35,18 @@ const ASSETS = [
 ];
 
 const MAP_OPTIONAL_ASSETS = [
-  `./map-routing.js?v=${typeof CACHE_VERSION !== 'undefined' ? CACHE_VERSION : 'v80'}`, 
+  `./map-routing.js?v=${CACHE_VERSION}`,
   `./map-data.js?v=${CACHE_VERSION}`,
   `./map-core.js?v=${CACHE_VERSION}`
 ];
 
 const STATIC_ASSETS = ['./icon-192.png', './icon-512.png'];
+
+function matchWithFullpack(req) {
+  return caches.match(req)
+    .then((r) => r || caches.open(FULLPACK_CACHE).then((c) => c.match(req, { ignoreSearch: true })))
+    .then((r) => r || caches.match(req, { ignoreSearch: true }));
+}
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -58,7 +68,8 @@ self.addEventListener('message', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
-  const keep = new Set([CACHE_NAME, MAP_ASSETS_CACHE, MAP_TILES_CACHE, STATIC_CACHE, IMG_CORS_CACHE, IMG_OPAQUE_CACHE, FULLPACK_CACHE]);
+  // FULLPACK_CACHE는 앱 버전 업그레이드 시에도 사용자가 받은 풀팩 보존을 위해 유지
+  const keep = new Set([CACHE_NAME, MAP_ASSETS_CACHE, STATIC_CACHE, IMG_CORS_CACHE, IMG_OPAQUE_CACHE, FULLPACK_CACHE]);
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(keys.filter((k) => !keep.has(k)).map((k) => caches.delete(k))))
@@ -101,19 +112,30 @@ function isMapTileHost(hostname) {
     hostname === 'server.arcgisonline.com';
 }
 
+function isLeafletCdn(url) {
+  const isHost = url.hostname === 'cdn.jsdelivr.net' ||
+    url.hostname === 'unpkg.com' ||
+    url.hostname === 'cdnjs.cloudflare.com';
+  return isHost && url.pathname.includes('/leaflet');
+}
+
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
 
   // External origins
   if (url.origin !== self.location.origin) {
-    // 1) Leaflet CDN (jsDelivr): Cache-First with strict CORS 200 guard (prevents SRI deadlock)
-    if (url.hostname === 'cdn.jsdelivr.net' && url.pathname.includes('/leaflet@')) {
+    // 1) Leaflet 3중 CDN (jsDelivr/unpkg/cdnjs): MAP_ASSETS_CACHE -> FULLPACK_CACHE -> Network
+    if (isLeafletCdn(url)) {
       event.respondWith((async () => {
         const cache = await caches.open(MAP_ASSETS_CACHE);
         const cached = await cache.match(event.request);
         if (cached && cached.type === 'cors' && cached.status === 200) return cached;
         if (cached) await cache.delete(event.request);
+        // 오프라인 풀팩에 저장된 Leaflet 자산 우선 폴백
+        const fpCache = await caches.open(FULLPACK_CACHE);
+        const fpHit = await fpCache.match(event.request);
+        if (fpHit && fpHit.status === 200) return fpHit;
         try {
           const res = await fetch(new Request(event.request.url, { mode: 'cors', credentials: 'omit' }));
           if (res && res.type === 'cors' && res.status === 200 && !res.redirected) {
@@ -127,18 +149,23 @@ self.addEventListener('fetch', (event) => {
       return;
     }
 
-    // 2) Map Tiles: Pass CARTO/OSM/Esri natively so browser sends exact page Referer (prevents CARTO API KEY REQUIRED on desktop)
+    // 2) Map Tiles: CARTO/OSM/Esri 네이티브 패스스루 (Referer 보존으로 워터마크 방지)
     if (isMapTileHost(url.hostname)) {
       return;
     }
 
-    // 3) External gallery images (existing v50 CORS/Opaque logic with tighter 15-item opaque cap)
+    // 3) External gallery images: FULLPACK_CACHE -> CORS/Opaque 캐시 -> Network
     if (event.request.destination === 'image') {
       const isWiki = url.hostname === 'commons.wikimedia.org' || url.hostname === 'upload.wikimedia.org';
       event.respondWith((async () => {
+        // 비행기 모드 풀팩에 저장된 고화질 사진 최우선 반환
+        const fpCache = await caches.open(FULLPACK_CACHE);
+        let cached = await fpCache.match(event.request);
+        if (cached) return cached;
+
         const primaryName = isWiki ? IMG_CORS_CACHE : IMG_OPAQUE_CACHE;
         const primaryCache = await caches.open(primaryName);
-        let cached = await primaryCache.match(event.request);
+        cached = await primaryCache.match(event.request);
         if (!cached && isWiki) {
           const fallbackCache = await caches.open(IMG_OPAQUE_CACHE);
           cached = await fallbackCache.match(event.request);
@@ -174,7 +201,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Navigation (index.html): Network-First with 2.5s timeout -> Cache Fallback
+  // Navigation (index.html): Network-First(2.5s) -> CACHE_NAME -> FULLPACK_CACHE
   if (event.request.mode === 'navigate') {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
@@ -185,12 +212,15 @@ self.addEventListener('fetch', (event) => {
           return netRes;
         }
       } catch (e) {}
-      return (await cache.match(event.request)) || (await cache.match('./index.html')) || new Response('Offline', { status: 503 });
+      return (await cache.match(event.request))
+        || (await cache.match('./index.html'))
+        || (await matchWithFullpack('./index.html'))
+        || new Response('Offline', { status: 503 });
     })());
     return;
   }
 
-  // Same-origin static/data assets: Stale-While-Revalidate
+  // Same-origin static/data assets: Stale-While-Revalidate + FULLPACK_CACHE
   const isStaticIcon = /\/icon-(192|512)\.png$/.test(url.pathname);
   const isMapAsset = /\/map-(data|core|routing)\.js$/.test(url.pathname);
   event.respondWith((async () => {
@@ -210,4 +240,4 @@ self.addEventListener('fetch', (event) => {
     return netRes || new Response('Offline', { status: 503, statusText: 'Offline' });
   })());
 });
-/* EOF: sw.js | VER: v78 */
+/* EOF: sw.js | VER: v91 */
