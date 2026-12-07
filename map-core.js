@@ -10,7 +10,7 @@
 (function (global) {
   'use strict';
 
-  const VER = 'v85';
+  const VER = 'v86';
   const DEFAULT_CARTO_KEY = 'cb1_5lqc_1_b1c8abcda0e967a920c481a3';
   const CARTO_KEY_STORAGE = 'hawaii_map_carto_key';
   const ROUTE_PANE = 'alohaRoutePane';
@@ -886,24 +886,47 @@
     Store.tileProvider = provider || Store.tileProvider || 'carto';
     if (_baseTile && _map.hasLayer(_baseTile)) _map.removeLayer(_baseTile);
 
+    if (!provider && off() && off().isForceOffline && off().isForceOffline()) {
+      Store.tileProvider = 'offline_idb';
+    }
     if (Store.tileProvider === 'offline_idb' && off()) {
       const OfflineLayer = L.TileLayer.extend({
         createTile: function (coords, done) {
           const img = document.createElement('img');
           img.alt = '';
-          const key = `${coords.z}/${coords.x}/${coords.y}`;
-          off().getTileBlob(key).then((blob) => {
-            if (blob && blob.size > 500) {
-              const u = URL.createObjectURL(blob);
+          const fetcher = off().getTileBlobWithParent
+            ? off().getTileBlobWithParent(coords.z, coords.x, coords.y)
+            : off().getTileBlob(`${coords.z}/${coords.x}/${coords.y}`).then((b) => (b ? { blob: b, scale: 1, dx: 0, dy: 0 } : null));
+          fetcher.then((hit) => {
+            if (!hit || !hit.blob) { img.src = MISSING_TILE_SVG; done(null, img); return; }
+            const u = URL.createObjectURL(hit.blob);
+            if (hit.scale === 1) {
               img.onload = () => { URL.revokeObjectURL(u); done(null, img); };
               img.onerror = () => { URL.revokeObjectURL(u); img.src = MISSING_TILE_SVG; done(null, img); };
               img.src = u;
-            } else { img.src = MISSING_TILE_SVG; done(null, img); }
+            } else {
+              const srcImg = new Image();
+              srcImg.onload = () => {
+                try {
+                  const cv = document.createElement('canvas');
+                  cv.width = 256; cv.height = 256;
+                  const ctx = cv.getContext('2d');
+                  const sw = srcImg.width / hit.scale;
+                  const sh = srcImg.height / hit.scale;
+                  ctx.drawImage(srcImg, hit.dx * sw, hit.dy * sh, sw, sh, 0, 0, 256, 256);
+                  img.onload = () => done(null, img);
+                  img.src = cv.toDataURL('image/jpeg', 0.86);
+                } catch (_) { img.src = MISSING_TILE_SVG; done(null, img); }
+                URL.revokeObjectURL(u);
+              };
+              srcImg.onerror = () => { URL.revokeObjectURL(u); img.src = MISSING_TILE_SVG; done(null, img); };
+              srcImg.src = u;
+            }
           }).catch(() => { img.src = MISSING_TILE_SVG; done(null, img); });
           return img;
         }
       });
-      _baseTile = new OfflineLayer('', { maxZoom: 16, maxNativeZoom: 15, minZoom: 9 });
+      _baseTile = new OfflineLayer('', { maxZoom: 18, maxNativeZoom: 16, minZoom: 9 });
       DIAG.activeProvider = 'OFFLINE_IDB';
     } else if (Store.tileProvider === 'esri') {
       _baseTile = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, attribution: 'Tiles © Esri' });
@@ -1556,11 +1579,27 @@
         </div>
       `).join('') : '<div style="padding:14px;font-size:12.5px;color:var(--am-muted);">저장된 동선이 없습니다.</div>';
     }
+    const P = off();
+    const ost = P ? P.getStatus() : null;
+    const isForceOff = Boolean(P && P.isForceOffline && P.isForceOffline());
+    const totalT = P ? P.buildOahuFullpackTileList().length : 0;
+    const savedT = (ost && ost.metrics && ost.metrics.tilesSaved) || 0;
     html += `
       <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--am-sand);display:flex;justify-content:space-between;align-items:center;">
         <span style="font-size:12.5px;font-weight:800;">운행 기준 모드</span>
         <button type="button" class="amap-btn-sm" data-action="toggle-context">${Store.contextMode === 'field' ? '🌺 현지 GPS' : '🇰🇷 계획(숙소)'}</button>
       </div>
+      ${P ? `
+      <div style="margin-top:10px;padding:11px;border-radius:12px;background:var(--am-teal-soft);border:1px solid rgba(15,101,104,0.2);">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+          <span style="font-size:12.5px;font-weight:800;">✈️ 오프라인 초고화질 지도</span>
+          <span style="font-size:11px;font-weight:800;color:var(--am-teal);">${ost.state === 'downloading' ? `저장 중 ${ost.pct}%` : (ost.state === 'ready' ? `✓ ${savedT}/${totalT}장` : `${savedT}/${totalT}장`)}</span>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:8px;">
+          <button type="button" class="amap-btn-sm" style="flex:1;background:var(--am-teal);color:#fff;border-color:var(--am-teal);" data-action="offline-dl-toggle">${ost.state === 'downloading' ? '⏹️ 중단' : (ost.state === 'ready' ? '🔄 최신화' : '📥 풀팩 저장')}</button>
+          <button type="button" class="amap-btn-sm" style="${isForceOff ? 'background:var(--am-coral);color:#fff;border-color:var(--am-coral);' : ''}" data-action="toggle-force-offline">${isForceOff ? '✈️ 오프라인 ON' : '✈️ 테스트'}</button>
+        </div>
+      </div>` : ''}
     `;
     bodyEl.innerHTML = html;
   }
@@ -1803,6 +1842,21 @@
       showToast('💬 카톡 공유용 코스를 복사했습니다');
       return;
     }
+    if (act === 'offline-dl-toggle' && off()) {
+      const P = off();
+      if (P.getStatus().state === 'downloading') P.abortDownload();
+      else P.downloadFullPack();
+      renderQuickDrawer();
+      return;
+    }
+    if (act === 'toggle-force-offline' && off()) {
+      const P = off();
+      const next = P.setForceOffline(!P.isForceOffline());
+      applyBaseTile(next ? 'offline_idb' : 'carto');
+      showToast(next ? '✈️ 오프라인 저장 지도로 전환했습니다 (비행기 모드 테스트)' : '🌐 온라인 지도로 복귀했습니다');
+      renderQuickDrawer();
+      return;
+    }
     if (act === 'toggle-context' && E) {
       Store.contextMode = E.setContextMode(Store.contextMode === 'field' ? 'plan' : 'field');
       renderQuickDrawer();
@@ -1981,7 +2035,27 @@
           }
         });
 
-        applyBaseTile(typeof navigator !== 'undefined' && navigator.onLine === false ? 'offline_idb' : 'carto');
+        const initOff = (typeof navigator !== 'undefined' && navigator.onLine === false) || (off() && off().isForceOffline && off().isForceOffline());
+        applyBaseTile(initOff ? 'offline_idb' : 'carto');
+        if (off() && typeof off().subscribe === 'function') {
+          off().subscribe(() => {
+            if (Store.mode === 'QuickDrawer') renderQuickDrawer();
+          });
+        }
+        if (typeof global.addEventListener === 'function') {
+          global.addEventListener('offline', () => {
+            if (off() && _map) off().countStoredTiles().then((cnt) => { if (cnt > 0) { applyBaseTile('offline_idb'); showToast(`✈️ 오프라인 지도(${cnt}장)로 자동 전환`); } });
+          });
+          global.addEventListener('online', () => {
+            if (_map && Store.tileProvider === 'offline_idb' && !(off() && off().isForceOffline && off().isForceOffline())) {
+              applyBaseTile('carto');
+            }
+          });
+          global.addEventListener('aloha-force-offline-changed', (ev) => {
+            const on = Boolean(ev && ev.detail && ev.detail.enabled);
+            if (_map) applyBaseTile(on ? 'offline_idb' : 'carto');
+          });
+        }
         renderMarkers();
         setTimeout(() => { if (_map && _map.invalidateSize) _map.invalidateSize(); }, 120);
         setTimeout(() => { if (_map && _map.invalidateSize) _map.invalidateSize(); }, 450);
