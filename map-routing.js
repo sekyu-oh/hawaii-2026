@@ -1,8 +1,8 @@
 /**
- * Hawaii 2026 PWA — map-routing.js (VER: v78 · 하단 도크 격리 + 비행기 완전 오프라인 풀팩)
+ * Hawaii 2026 PWA — map-routing.js (VER: v79 · 도우미 오프라인 통합 + 전수감사 P0/P1/P2 완전 수정)
  * Zero-Build Vanilla ES6+ / Leaflet 1.9.4 / Offline-First
  *
- * v78 핵심 업그레이드:
+ * v79 핵심 업그레이드:
  * 1. [상단 메뉴 가림 100% 해결]
  *    - 상단 고정 허브(top: 62px) 완전 폐기 → 지도 탭 전용 하단 슬림 도크(bottom: 66px, 엄지 영역)로 이동
  *    - 지도 컨테이너 및 모든 조상 요소의 실제 가시성(display/visibility/opacity/viewport) 이중 검증 → 탐험·일정·맛집 등 타 탭 노출 0%
@@ -20,12 +20,12 @@
 (function (global) {
   'use strict';
 
-  const VER = 'v78';
-  const CACHE_PREFIX = 'hawaii_road_v78_';
-  const FULLPACK_CACHE = 'aloha-offline-fullpack-v78';
+  const VER = 'v79';
+  const CACHE_PREFIX = 'hawaii_road_v79_';
+  const FULLPACK_CACHE = 'aloha-offline-fullpack-v1';
   const TILE_DB_NAME = 'AlohaOfflineTilesV78';
   const TILE_STORE = 'tiles';
-  const OFFLINE_META_KEY = 'aloha_v78_offline_meta';
+  const OFFLINE_META_KEY = 'aloha_v79_offline_meta';
   const COURSE_STORAGE_KEY = 'aloha2026_courses_v75';
   const CACHE_MAX = 80;
   const OSRM_BASE = 'https://router.project-osrm.org/route/v1';
@@ -47,44 +47,45 @@
     {
       id: 'east_oahu', title: '동부 해안 6스팟', sub: 'HI-72 · HI-83 · 순수 88분', mode: 'driving',
       stops: [
-        { id: 'diamond_head', name: '다이아몬드헤드', lat: 21.263798, lng: -157.804094, cat: 'explore' },
-        { id: 'hanauma_bay', name: '하나우마베이', lat: 21.271301, lng: -157.694901, cat: 'explore' },
-        { id: 'kailua_beach', name: '카일루아 비치', lat: 21.397396, lng: -157.727218, cat: 'explore' },
-        { id: 'hoomaluhia', name: '호오말루히아 식물원', lat: 21.387168, lng: -157.803824, cat: 'explore' },
-        { id: 'kualoa_ranch', name: '쿠알로아 랜치', lat: 21.518663, lng: -157.853346, cat: 'explore' }
+        { id: 'fc_diamond_head', name: '다이아몬드헤드', lat: 21.263798, lng: -157.804094, cat: 'explore' },
+        { id: 'fc_hanauma_bay', name: '하나우마베이', lat: 21.271301, lng: -157.694901, cat: 'explore' },
+        { id: 'fc_halona_sandy', name: '할로나·샌디비치', lat: 21.285610, lng: -157.674320, cat: 'explore' },
+        { id: 'fc_makapuu_lookout', name: '마카푸우 전망대', lat: 21.310620, lng: -157.649810, cat: 'explore' },
+        { id: 'fc_kailua_beach', name: '카일루아 비치', lat: 21.397396, lng: -157.727218, cat: 'explore' },
+        { id: 'fc_kualoa_ranch', name: '쿠알로아 랜치', lat: 21.518663, lng: -157.853346, cat: 'explore' }
       ]
     },
     {
-      id: 'windward_family', title: '동북부 힐링 (뵤도인·쿠알로아)', sub: 'HI-63 · HI-83 · 유아 추천', mode: 'driving',
+      id: 'windward_family', title: '동북부 힐링 (호오말루히아·뵤도인·쿠알로아)', sub: 'HI-63 · HI-83 · 유아 추천', mode: 'driving',
       stops: [
-        { id: 'hoomaluhia', name: '호오말루히아 식물원', lat: 21.387168, lng: -157.803824, cat: 'explore' },
-        { id: 'byodo_in', name: '뵤도인 사원', lat: 21.430900, lng: -157.831800, cat: 'explore' },
-        { id: 'kualoa_ranch', name: '쿠알로아 랜치', lat: 21.518663, lng: -157.853346, cat: 'explore' }
+        { id: 'fc_hoomaluhia', name: '호오말루히아 식물원', lat: 21.387168, lng: -157.803824, cat: 'explore' },
+        { id: 'fc_byodo_in', name: '뵤도인 사원', lat: 21.430900, lng: -157.831800, cat: 'explore' },
+        { id: 'fc_kualoa_ranch', name: '쿠알로아 랜치', lat: 21.518663, lng: -157.853346, cat: 'explore' }
       ]
     },
     {
       id: 'north_shore', title: '노스쇼어 일주 (12월 빅스웰)', sub: 'H-2 · HI-83 · 입수금지/관람', mode: 'driving',
       stops: [
-        { id: 'dole_plantation', name: '돌 플랜테이션', lat: 21.526052, lng: -158.037648, cat: 'explore' },
-        { id: 'haleiwa_town', name: '할레이바 타운', lat: 21.592800, lng: -158.103400, cat: 'dining' },
-        { id: 'waimea_bay', name: '와이메아 베이', lat: 21.639827, lng: -158.063359, cat: 'explore' },
-        { id: 'kahuku_shrimp', name: '카후쿠 새우트럭', lat: 21.677350, lng: -157.948704, cat: 'dining' }
+        { id: 'fc_dole_plantation', name: '돌 플랜테이션', lat: 21.526052, lng: -158.037648, cat: 'explore' },
+        { id: 'fc_haleiwa_town', name: '할레이바 타운', lat: 21.592800, lng: -158.103400, cat: 'dining' },
+        { id: 'fc_waimea_valley', name: '와이메아 밸리', lat: 21.639827, lng: -158.063359, cat: 'explore' },
+        { id: 'fc_kahuku_sugar_mill', name: '카후쿠 새우트럭', lat: 21.677350, lng: -157.948704, cat: 'dining' }
       ]
     },
     {
-      id: 'west_koolina', title: '서부 (진주만·아울렛·코올리나)', sub: 'H-1 서행 · 토요일 쾌적', mode: 'driving',
+      id: 'west_koolina', title: '서부 (진주만·와이켈레·코올리나)', sub: 'H-1 서행 · 토요일 쾌적', mode: 'driving',
       stops: [
-        { id: 'pearl_harbor', name: '진주만 기념관', lat: 21.367599, lng: -157.938858, cat: 'explore' },
-        { id: 'waikele_outlets', name: '와이켈레 아울렛', lat: 21.402280, lng: -158.006757, cat: 'mart' },
-        { id: 'koolina_aulani', name: '코올리나 라군', lat: 21.339328, lng: -158.123529, cat: 'explore' }
+        { id: 'fc_pearl_harbor', name: '진주만 기념관', lat: 21.367599, lng: -157.938858, cat: 'explore' },
+        { id: 'fc_waikele', name: '와이켈레 아울렛', lat: 21.402280, lng: -158.006757, cat: 'mart' },
+        { id: 'fc_koolina', name: '코올리나 라군', lat: 21.339328, lng: -158.123529, cat: 'explore' }
       ]
     },
     {
       id: 'mom_kids_walk', title: '엄마+아이 동부 도보·유모차', sub: '12/15–18 학회 기간 · 평지 32분', mode: 'walking',
       stops: [
-        { id: 'waikiki_wall', name: '쿠히오 방파제(Waikiki Wall)', lat: 21.271388, lng: -157.823012, cat: 'momKids' },
-        { id: 'honolulu_zoo', name: '호놀룰루 동물원', lat: 21.271090, lng: -157.821478, cat: 'momKids' },
-        { id: 'waikiki_aquarium', name: '와이키키 아쿠아리움', lat: 21.265812, lng: -157.821645, cat: 'momKids' }
+        { id: 'kuhio_beach_wall', name: '쿠히오 방파제(Waikiki Wall)', lat: 21.271388, lng: -157.823012, cat: 'momKids' },
+        { id: 'fc_honolulu_zoo', name: '호놀룰루 동물원', lat: 21.271090, lng: -157.821478, cat: 'momKids' },
+        { id: 'fc_waikiki_aquarium', name: '와이키키 아쿠아리움', lat: 21.265812, lng: -157.821645, cat: 'momKids' }
       ]
     }
   ]);
@@ -92,7 +93,7 @@
   const TRIP_DATE_TAGS = [
     '12/19(토)', '12/20(일)', '12/21(월)', '12/22(화)', '12/23(수)',
     '12/24(목)', '12/25(금)', '12/26(토)', '12/15(화)', '12/16(수)',
-    '12/17(목)', '12/18(금)', '후보'
+    '12/17(목)', '12/18(금)', '12/14(월)', '12/27(일)', '후보'
   ];
 
   const OAHU_REF_LAT = 21.45;
@@ -124,6 +125,7 @@
     departMin: 540,
     subTab: 'corridor',
     catFilter: 'explore',
+    corridorRadiusM: 1000,
     previewSpot: null,
     showDateTray: false,
     corridorSpots: [],
@@ -214,6 +216,8 @@
       // 와이키키 · 호놀룰루 · 다이아몬드헤드 · 공항 상세 (z14–15)
       { minLat: 21.255, maxLat: 21.335, minLng: -157.935, maxLng: -157.795, zooms: [14] },
       { minLat: 21.262, maxLat: 21.298, minLng: -157.855, maxLng: -157.800, zooms: [15] },
+      // 진주만 · H-1 아이에아/펄시티 · H-2 밀릴라니 연결부 z14 (v79 커버리지 공백 해소)
+      { minLat: 21.335, maxLat: 21.415, minLng: -157.995, maxLng: -157.915, zooms: [14] },
       // 동부 해안 (하나우마베이 · 카일루아 · 호오말루히아 · 뵤도인 · 쿠알로아) z14
       { minLat: 21.265, maxLat: 21.530, minLng: -157.865, maxLng: -157.650, zooms: [14] },
       // 노스쇼어 (돌 · 할레이바 · 와이메아 · 샤크스 코브 · 카후쿠) z14
@@ -242,18 +246,30 @@
     return tiles;
   }
 
-  // 앱 전역 데이터에서 사진·이미지 URL 자동 수집
+  function toWikiThumbUrl(u, w) {
+    if (!u || !u.includes('commons.wikimedia.org/wiki/Special:FilePath/')) return u;
+    return u.includes('width=') ? u.replace(/width=\d+/, `width=${w}`) : `${u}${u.includes('?') ? '&' : '?'}width=${w}`;
+  }
+
+  // 앱 전역 데이터(TIPS_DATA 포함)에서 사진·썸네일 URL 자동 수집
   function collectAllAppImageUrls() {
     const urls = new Set();
     const visited = new WeakSet();
     const imgRe = /^https:\/\/.+\.(jpg|jpeg|png|webp)(\?.*)?$/i;
 
+    function addImg(u) {
+      if (!u || typeof u !== 'string') return;
+      if (u.includes('commons.wikimedia.org/wiki/Special:FilePath/')) {
+        urls.add(toWikiThumbUrl(u, 240));
+        urls.add(toWikiThumbUrl(u, 360));
+      } else if (imgRe.test(u) || u.includes('upload.wikimedia.org/')) {
+        urls.add(u);
+      }
+    }
+
     function scan(obj, depth) {
       if (!obj || depth > 5) return;
-      if (typeof obj === 'string') {
-        if (imgRe.test(obj) || obj.includes('upload.wikimedia.org/')) urls.add(obj);
-        return;
-      }
+      if (typeof obj === 'string') { addImg(obj); return; }
       if (typeof obj !== 'object' || visited.has(obj)) return;
       visited.add(obj);
       if (Array.isArray(obj)) {
@@ -264,40 +280,73 @@
       }
     }
 
-    // 앱 데이터 전역 변수 및 현재 DOM 이미지 스캔
     const roots = [
-      global.HAWAII_MAP_DATA, global.T, global.EXPLORE_DATA, global.DINING_DATA,
-      global.SHOPPING_DATA, global.GUIDEBOOK_DATA, global.SCHEDULE_DATA
+      global.HAWAII_MAP_DATA, global.T, global.TIPS_DATA, global.EXPLORE_DATA,
+      global.DINING_DATA, global.SHOPPING_DATA, global.GUIDEBOOK_DATA, global.SCHEDULE_DATA
     ];
     roots.forEach((r) => scan(r, 0));
     if (typeof document !== 'undefined') {
-      document.querySelectorAll('img[src^="https://"]').forEach((img) => urls.add(img.src));
+      document.querySelectorAll('img[src^="https://"]').forEach((img) => addImg(img.src));
     }
-    return Array.from(urls).slice(0, 260);
+    return Array.from(urls).slice(0, 320);
   }
 
-  // 비행기 오프라인 풀팩 일괄 다운로드 실행기
+  async function clearOfflineFullpack() {
+    try {
+      if (typeof caches !== 'undefined') {
+        await caches.delete(FULLPACK_CACHE);
+        await caches.delete('aloha-offline-fullpack-v79');
+      }
+    } catch (_) {}
+    try {
+      const db = await openTileDB();
+      await new Promise((resolve) => {
+        const tx = db.transaction(TILE_STORE, 'readwrite');
+        tx.objectStore(TILE_STORE).clear();
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      });
+    } catch (_) {}
+    try {
+      global.localStorage.removeItem(OFFLINE_META_KEY);
+      for (let i = global.localStorage.length - 1; i >= 0; i--) {
+        const k = global.localStorage.key(i);
+        if (k && k.startsWith(CACHE_PREFIX)) global.localStorage.removeItem(k);
+      }
+    } catch (_) {}
+    if (MapState.offlineMapActive) activateOfflineTileLayer(false);
+    return true;
+  }
+
+  // 비행기 오프라인 풀팩 일괄 다운로드 실행기 (v79: WakeLock · 캡티브포털 방어 · 14일 일정 포함 · no-cors 쿼터 상한)
   async function runOfflineFullpackDownload(onProgress) {
-    if (_isDownloading) return;
+    if (_isDownloading) return { aborted: false };
     _isDownloading = true;
     _downloadAbort = false;
+    let wakeLock = null;
+    let persisted = false;
 
-    const report = (pct, text) => { if (typeof onProgress === 'function') onProgress(pct, text); };
+    const report = (pct, text, step, metrics) => {
+      if (typeof onProgress === 'function') onProgress(pct, text, step, metrics);
+    };
 
     try {
-      // 0) 영구 저장소 보호 요청
+      if (navigator.wakeLock && typeof navigator.wakeLock.request === 'function') {
+        try { wakeLock = await navigator.wakeLock.request('screen'); } catch (_) {}
+      }
       if (navigator.storage && navigator.storage.persist) {
-        try { await navigator.storage.persist(); } catch (_) {}
+        try { persisted = await navigator.storage.persist(); } catch (_) {}
       }
 
+      const dataVer = global.DATA_VER || VER;
       // 1) 앱 본체 + 전체 데이터 JS + Leaflet CDN (0% → 12%)
-      report(3, '1/4 앱 본체 · 일정 · 영어 · Leaflet 엔진 저장 중...');
+      report(4, '1/4 앱 본체 · 14일 일정 · 영어 · Leaflet 엔진 저장 중...', 1);
       const coreUrls = [
         './', './index.html', './manifest.json', './icon-192.png', './icon-512.png',
-        `./schedule-data.js?v=${VER}`, `./explore-data.js?v=${VER}`,
-        `./dining-tips-data.js?v=${VER}`, `./shopping-data.js?v=${VER}`,
-        `./guidebook-data.js?v=${VER}`, `./phrases-data.js?v=${VER}`,
-        `./map-data.js?v=${VER}`, `./map-routing.js?v=${VER}`, `./map-core.js?v=${VER}`,
+        `./schedule-data.js?v=${dataVer}`, `./explore-data.js?v=${dataVer}`,
+        `./dining-tips-data.js?v=${dataVer}`, `./shopping-data.js?v=${dataVer}`,
+        `./guidebook-data.js?v=${dataVer}`, `./phrases-data.js?v=${dataVer}`,
+        `./map-data.js?v=${dataVer}`, `./map-routing.js?v=${VER}`, `./map-core.js?v=${dataVer}`,
         'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js',
         'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css'
       ];
@@ -305,68 +354,97 @@
         const cache = await caches.open(FULLPACK_CACHE);
         await Promise.allSettled(coreUrls.map((u) => fetch(u).then((r) => (r.ok ? cache.put(u, r) : null)).catch(() => null)));
       }
-      if (_downloadAbort) return;
+      if (_downloadAbort) return { aborted: true };
 
       // 2) 오아후 5대 코스 + 14일 일정 실제 도로 경로 OSRM 저장 (12% → 25%)
-      report(14, '2/4 오아후 5대 코스 실제 도로 경로 저장 중...');
+      const schedRoutes = Array.isArray(global.HAWAII_SCHEDULE_ROUTES) ? global.HAWAII_SCHEDULE_ROUTES : [];
+      const totalRouteJobs = DRIVE_PRESETS.length + Math.min(schedRoutes.length, 10);
+      report(14, `2/4 오아후 5대 코스·일정 실제 도로 경로 저장 중...`, 2);
       let routesSaved = 0;
       for (let i = 0; i < DRIVE_PRESETS.length; i++) {
-        if (_downloadAbort) return;
+        if (_downloadAbort) return { aborted: true };
         const p = DRIVE_PRESETS[i];
         const stops = p.mode === 'driving' ? [HOME_ANCHOR, ...p.stops, HOME_ANCHOR] : [HOME_ANCHOR, ...p.stops];
         const res = await resolveRealRoadRoute(stops, p.mode);
         if (res && res.isRealRoad) routesSaved++;
-        report(14 + Math.round(((i + 1) / DRIVE_PRESETS.length) * 11), `2/4 실제 도로 경로 (${i + 1}/${DRIVE_PRESETS.length}) 저장 중...`);
-        await new Promise((r) => setTimeout(r, 250));
+        report(14 + Math.round(((i + 1) / Math.max(1, totalRouteJobs)) * 11), `2/4 실제 도로 경로 (${routesSaved}/${DRIVE_PRESETS.length}코스) 저장 중...`, 2, { routesSaved });
+        await new Promise((r) => setTimeout(r, 220));
+      }
+      const placesObj = (global.HAWAII_MAP_DATA && global.HAWAII_MAP_DATA.places) || {};
+      for (let i = 0; i < Math.min(schedRoutes.length, 10); i++) {
+        if (_downloadAbort) return { aborted: true };
+        const sr = schedRoutes[i];
+        const ids = Array.isArray(sr && sr.stops) ? sr.stops : [];
+        const pts = ids.map((id) => placesObj[id]).filter((p) => p && Number.isFinite(p.lat) && Number.isFinite(p.lng));
+        if (pts.length >= 2) {
+          await resolveRealRoadRoute(pts, 'driving');
+          await new Promise((r) => setTimeout(r, 200));
+        }
       }
 
-      // 3) 앱 내 모든 사진·썸네일 프리캐시 (25% → 45%)
+      // 3) 앱 내 사진·썸네일 프리캐시 (25% → 45%, opaque 패딩 폭증 방지 상한 20건)
       const imgUrls = collectAllAppImageUrls();
       let imgsSaved = 0;
+      let opaqueUsed = 0;
+      const MAX_OPAQUE = 20;
       if (imgUrls.length && typeof caches !== 'undefined') {
         const imgCache = await caches.open(FULLPACK_CACHE);
         const CONC = 6;
         for (let i = 0; i < imgUrls.length; i += CONC) {
-          if (_downloadAbort) return;
+          if (_downloadAbort) return { aborted: true };
           const batch = imgUrls.slice(i, i + CONC);
           await Promise.allSettled(batch.map(async (u) => {
             try {
               const hit = await imgCache.match(u);
               if (hit) { imgsSaved++; return; }
               const res = await fetch(u, { mode: 'cors' });
-              if (res && res.ok) { await imgCache.put(u, res); imgsSaved++; }
+              const ct = (res && res.headers && res.headers.get('content-type')) || '';
+              if (res && res.ok && (!ct || ct.startsWith('image/'))) {
+                await imgCache.put(u, res);
+                imgsSaved++;
+                return;
+              }
             } catch (_) {
-              try {
-                const res2 = await fetch(u, { mode: 'no-cors' });
-                if (res2) { await imgCache.put(u, res2); imgsSaved++; }
-              } catch (__) {}
+              if (opaqueUsed < MAX_OPAQUE) {
+                try {
+                  const res2 = await fetch(u, { mode: 'no-cors' });
+                  if (res2 && res2.type === 'opaque') {
+                    opaqueUsed++;
+                    await imgCache.put(u, res2);
+                    imgsSaved++;
+                  }
+                } catch (__) {}
+              }
             }
           }));
-          report(25 + Math.round((Math.min(i + CONC, imgUrls.length) / imgUrls.length) * 20), `3/4 여행 사진 저장 중 (${imgsSaved}/${imgUrls.length})...`);
+          report(25 + Math.round((Math.min(i + CONC, imgUrls.length) / imgUrls.length) * 20), `3/4 여행 사진 저장 중 (${imgsSaved}/${imgUrls.length}장)...`, 3, { routesSaved, imgsSaved });
         }
       }
 
-      // 4) 오아후 고화질 오프라인 지도 타일 풀팩 (45% → 98%)
+      // 4) 오아후 고화질 오프라인 지도 타일 풀팩 (45% → 98%, 캡티브 포털 HTML 오염 방어)
       const tiles = buildOahuFullpackTileList();
       let tilesSaved = 0;
       const TILE_CONC = 8;
       for (let i = 0; i < tiles.length; i += TILE_CONC) {
-        if (_downloadAbort) return;
+        if (_downloadAbort) return { aborted: true };
         const batch = tiles.slice(i, i + TILE_CONC);
         await Promise.allSettled(batch.map(async (t) => {
           const existing = await getTileBlob(t.key);
-          if (existing) { tilesSaved++; return; }
+          if (existing && existing.size > 500) { tilesSaved++; return; }
           const url = ESRI_TILE_URL.replace('{z}', t.z).replace('{y}', t.y).replace('{x}', t.x);
           try {
-            const res = await fetch(url);
-            if (res && res.ok) {
+            const res = await fetch(url, { mode: 'cors' });
+            const ct = (res && res.headers && res.headers.get('content-type')) || '';
+            if (res && res.ok && ct.startsWith('image/')) {
               const blob = await res.blob();
-              await saveTileBlob(t.key, blob);
-              tilesSaved++;
+              if (blob && blob.size > 500) {
+                await saveTileBlob(t.key, blob);
+                tilesSaved++;
+              }
             }
           } catch (_) {}
         }));
-        report(45 + Math.round((Math.min(i + TILE_CONC, tiles.length) / tiles.length) * 53), `4/4 오아후 고화질 지도 타일 (${tilesSaved}/${tiles.length}장)...`);
+        report(45 + Math.round((Math.min(i + TILE_CONC, tiles.length) / tiles.length) * 53), `4/4 오아후 고화질 지도 타일 (${tilesSaved}/${tiles.length}장)...`, 4, { routesSaved, imgsSaved, tilesSaved, totalTiles: tiles.length });
       }
 
       let estMB = '';
@@ -383,12 +461,18 @@
         imgsSaved,
         tilesSaved,
         totalTiles: tiles.length,
-        estMB
+        estMB,
+        persisted,
+        partial: tilesSaved < Math.round(tiles.length * 0.85)
       };
       try { global.localStorage.setItem(OFFLINE_META_KEY, JSON.stringify(meta)); } catch (_) {}
-      report(100, `✅ 기내 오프라인 풀팩 완료! (타일 ${tilesSaved}장 · 사진 ${imgsSaved}장 · ${estMB || '저장됨'})`);
+      report(100, meta.partial
+        ? `⚠️ 일부 누락 (타일 ${tilesSaved}/${tiles.length}장 · 다시 받아 보완 가능)`
+        : `✅ 비행기 준비 완료! (타일 ${tilesSaved}장 · 사진 ${imgsSaved}장 · ${estMB || '저장됨'})`, 4, meta);
+      return { aborted: false, meta };
     } finally {
       _isDownloading = false;
+      if (wakeLock) { try { await wakeLock.release(); } catch (_) {} }
     }
   }
 
@@ -397,7 +481,34 @@
     catch (_) { return null; }
   }
 
-  // 오프라인(비행기 모드) 시 IndexedDB 타일을 바로 그려주는 Leaflet 커스텀 타일 레이어
+  const MISSING_TILE_SVG = 'data:image/svg+xml,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#eceae2"/></svg>'
+  );
+
+  function createOfflineTileLayer(L) {
+    const OfflineLayer = L.TileLayer.extend({
+      createTile: function (coords, done) {
+        const tile = document.createElement('img');
+        tile.alt = '';
+        const key = `${coords.z}/${coords.x}/${coords.y}`;
+        getTileBlob(key).then((blob) => {
+          if (blob && blob.size > 500) {
+            const objUrl = URL.createObjectURL(blob);
+            tile.onload = () => { URL.revokeObjectURL(objUrl); done(null, tile); };
+            tile.onerror = () => { URL.revokeObjectURL(objUrl); tile.src = MISSING_TILE_SVG; done(null, tile); };
+            tile.src = objUrl;
+          } else {
+            tile.src = MISSING_TILE_SVG;
+            done(null, tile);
+          }
+        }).catch(() => { tile.src = MISSING_TILE_SVG; done(null, tile); });
+        return tile;
+      }
+    });
+    return new OfflineLayer('', { maxZoom: 16, maxNativeZoom: 14, minZoom: 9, zIndex: 250 });
+  }
+
+  // 오프라인(비행기 모드 및 기내 Wi-Fi Lie-Fi) 시 IndexedDB 타일을 바로 그려주는 Leaflet 커스텀 타일 레이어
   function activateOfflineTileLayer(enable) {
     if (!_leafletMap || !global.L) return;
     if (!enable) {
@@ -408,31 +519,40 @@
       return;
     }
     if (!_offlineTileLayer) {
-      const OfflineLayer = global.L.TileLayer.extend({
-        createTile: function (coords, done) {
-          const tile = document.createElement('img');
-          tile.alt = '';
-          const key = `${coords.z}/${coords.x}/${coords.y}`;
-          getTileBlob(key).then((blob) => {
-            if (blob) {
-              const objUrl = URL.createObjectURL(blob);
-              tile.onload = () => { URL.revokeObjectURL(objUrl); done(null, tile); };
-              tile.onerror = () => { URL.revokeObjectURL(objUrl); done(null, tile); };
-              tile.src = objUrl;
-            } else {
-              tile.style.background = '#e2e8f0';
-              done(null, tile);
-            }
-          }).catch(() => done(null, tile));
-          return tile;
-        }
-      });
-      _offlineTileLayer = new OfflineLayer('', { maxZoom: 16, minZoom: 9, zIndex: 250 });
+      _offlineTileLayer = createOfflineTileLayer(global.L);
     }
     if (!_leafletMap.hasLayer(_offlineTileLayer)) {
       _offlineTileLayer.addTo(_leafletMap);
     }
     MapState.offlineMapActive = true;
+  }
+
+  // 기내 Wi-Fi(캡티브 포털: navigator.onLine === true인데 타일 응답 없음) 자동 감지 폴백
+  let _tileErrTimes = [];
+  function attachTileErrorAutoFallback(map) {
+    if (!map || map.__v79TileFallbackBound) return;
+    map.__v79TileFallbackBound = true;
+    const hookLayer = (lyr) => {
+      if (!lyr || lyr === _offlineTileLayer || typeof lyr.on !== 'function' || lyr.__v79ErrHooked) return;
+      lyr.__v79ErrHooked = true;
+      lyr.on('tileerror', () => {
+        if (MapState.offlineMapActive) return;
+        const now = Date.now();
+        _tileErrTimes = _tileErrTimes.filter((t) => now - t < 5000);
+        _tileErrTimes.push(now);
+        if (_tileErrTimes.length >= 4) {
+          _tileErrTimes = [];
+          countStoredTiles().then((cnt) => {
+            if (cnt > 0) {
+              activateOfflineTileLayer(true);
+              showMiniToast(`✈️ 네트워크 응답 없음 — 오프라인 지도(${cnt}장) 자동 전환`);
+            }
+          });
+        }
+      });
+    };
+    map.eachLayer(hookLayer);
+    map.on('layeradd', (e) => hookLayer(e && e.layer));
   }
 
   if (typeof global.addEventListener === 'function') {
@@ -456,18 +576,18 @@
   let _routeRenderer = null;
   let _overlayGroup = null;
   let _ghostGroup = null;
-  const HOOKED = '__alohaV78Hooked';
+  const HOOKED = '__alohaV79Hooked';
 
   function ensureRoutePanes(map) {
     if (!map || typeof map.getPane !== 'function') return;
     let rp = map.getPane(ROUTE_PANE);
     if (!rp) rp = map.createPane(ROUTE_PANE);
-    rp.style.zIndex = '625';
+    rp.style.zIndex = '430';
     rp.style.pointerEvents = 'none';
 
     let bp = map.getPane(BADGE_PANE);
     if (!bp) bp = map.createPane(BADGE_PANE);
-    bp.style.zIndex = '640';
+    bp.style.zIndex = '615';
     bp.style.pointerEvents = 'none';
 
     if (!_routeRenderer && global.L && typeof global.L.svg === 'function') {
@@ -522,7 +642,7 @@
       const poly = origPoly.call(this, latlngs, options);
       try {
         const opts = options || {};
-        if (!opts._v78Own && Array.isArray(latlngs) && latlngs.length >= 2 && latlngs.length <= 25) {
+        if (!opts._v79Own && Array.isArray(latlngs) && latlngs.length >= 2 && latlngs.length <= 25) {
           const stops = latlngs.map((pt) => {
             if (Array.isArray(pt)) return { lat: Number(pt[0]), lng: Number(pt[1]) };
             if (pt && typeof pt.lat === 'number') return { lat: pt.lat, lng: pt.lng };
@@ -600,16 +720,16 @@
     style.id = 'hmap-v72-style';
     style.textContent = `
       :root {
-        --mr-primary: #0b5fff; --mr-accent: #0f766e; --mr-accent-soft: #f0fdfa;
-        --mr-alert: #d93025; --mr-surface: #ffffff; --mr-subtle: #f8fafc;
+        --mr-primary: #0f6e6e; --mr-accent: #0f6e6e; --mr-accent-soft: #f0fdfa;
+        --mr-alert: #d93025; --mr-surface: #ffffff; --mr-subtle: #f7f6f2;
         --mr-border: rgba(15,23,42,0.12); --mr-text: #0f172a; --mr-muted: #475569; --mr-bw: 1px;
       }
-      [data-theme="dark"] {
+      body.dark-mode, [data-theme="dark"] {
         --mr-primary: #38bdf8; --mr-accent: #2dd4bf; --mr-accent-soft: #134e4a;
         --mr-alert: #f87171; --mr-surface: #1e293b; --mr-subtle: #0f172a;
         --mr-border: #334155; --mr-text: #f1f5f9; --mr-muted: #94a3b8;
       }
-      [data-theme="sun"] {
+      body.sun-mode, [data-theme="sun"] {
         --mr-primary: #00449e; --mr-accent: #064e3b; --mr-accent-soft: #e6fffa;
         --mr-alert: #b91c1c; --mr-surface: #ffffff; --mr-subtle: #f1f5f9;
         --mr-border: #000000; --mr-text: #000000; --mr-muted: #1e293b; --mr-bw: 2px;
@@ -618,7 +738,122 @@
       .hmap-v76-top-hidden, .hmap-v75-hidden { display: none !important; }
 
       /* [핵심 수정] 지도 탭 전용 하단 슬림 도크 — 상단 메뉴/검색바 침범 0px, 엄지 영역 최적화 */
-      #aloha-v78-dock {
+      
+      /* v79: 지도 이중 도크 충돌 방지 + z-index 정규화(.sheet-bg 60 아래) + 44px 엄지 터치 영역 */
+      #map-shell .hmap-bottom-dock { bottom: 66px !important; }
+      #aloha-v79-dock {
+        position: fixed; left: 10px; right: 10px; bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+        z-index: 48; max-width: 520px; margin: 0 auto;
+        display: none; align-items: center; justify-content: space-between; gap: 6px;
+        padding: 5px 7px; border-radius: 999px;
+        background: var(--mr-surface); backdrop-filter: blur(14px);
+        border: 1px solid rgba(15, 110, 110, 0.16);
+        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
+        font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      }
+      @media (min-width: 1024px) {
+        body.pc-mode #aloha-v79-dock { left: 416px; right: auto; bottom: 20px; width: 450px; margin: 0; }
+        body.pc-mode #map-shell .hmap-bottom-dock { bottom: 72px !important; }
+      }
+      .v79-dock-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; flex: 1; min-width: 0; }
+      .v79-dock-btn {
+        min-height: 38px; border: none; background: transparent; color: var(--mr-ink);
+        padding: 0 6px; border-radius: 999px; font-size: 12px; font-weight: 800;
+        cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        transition: background-color 0.15s ease, color 0.15s ease;
+      }
+      .v79-dock-btn.active { background: #0f6e6e; color: #ffffff; }
+      body.dark-mode .v79-dock-btn.active { background: #2dd4bf; color: #0b1615; }
+      .v79-ctx-btn {
+        flex: 0 0 auto; min-height: 38px; min-width: 72px; border: 1px solid var(--mr-border);
+        background: var(--mr-subtle); color: var(--mr-ink); padding: 0 10px;
+        border-radius: 999px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
+      }
+      .v79-ctx-btn.field { background: #fef5d4; border-color: #f59e0b; color: #7c5812; }
+      body.dark-mode .v79-ctx-btn.field { background: rgba(245, 158, 11, 0.2); border-color: #f59e0b; color: #fcd34d; }
+
+      #aloha-v79-drawer {
+        position: fixed; left: 10px; right: 10px; bottom: calc(122px + env(safe-area-inset-bottom, 0px));
+        z-index: 49; max-width: 520px; margin: 0 auto;
+        border-radius: 18px; background: var(--mr-surface); backdrop-filter: blur(16px);
+        border: 1px solid rgba(15, 110, 110, 0.16);
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.22);
+        padding: 12px; display: none; flex-direction: column; gap: 8px;
+        max-height: 58dvh; overflow-y: auto;
+      }
+      #aloha-v79-drawer.open { display: flex; }
+      @media (min-width: 1024px) {
+        body.pc-mode #aloha-v79-drawer { left: 416px; right: auto; bottom: 76px; width: 450px; margin: 0; }
+      }
+
+      /* v79: 도우미 페이지 네이티브 통합 오프라인 풀팩 카드 (Light / Dark / Sun 완전 대응) */
+      .aloha-off-card {
+        --ao-surface: #ffffff; --ao-cream: #f7f6f2; --ao-sand: #f0eee9;
+        --ao-teal: #0f6e6e; --ao-teal-soft: #e6f4f3; --ao-ink: #1a2421; --ao-muted: #5a6662;
+        --ao-border: rgba(15, 110, 110, 0.18);
+        --ao-warn-bg: #fef5d4; --ao-warn-fg: #7c5812;
+        --ao-danger-bg: #fef2f2; --ao-danger-fg: #b91c1c; --ao-danger-bd: #fecaca;
+        margin: 12px 0 14px; padding: 15px; border-radius: 18px;
+        background: var(--ao-surface); border: 1px solid var(--ao-border);
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06); color: var(--ao-ink); box-sizing: border-box;
+      }
+      body.dark-mode .aloha-off-card {
+        --ao-surface: #1b2428; --ao-cream: #131b1e; --ao-sand: #233036;
+        --ao-teal: #2dd4bf; --ao-teal-soft: rgba(45, 212, 191, 0.14); --ao-ink: #f1f5f4; --ao-muted: #9eb0ab;
+        --ao-border: rgba(45, 212, 191, 0.26);
+        --ao-warn-bg: rgba(245, 158, 11, 0.18); --ao-warn-fg: #fcd34d;
+        --ao-danger-bg: rgba(239, 68, 68, 0.16); --ao-danger-fg: #fca5a5; --ao-danger-bd: rgba(239, 68, 68, 0.35);
+      }
+      body.sun-mode .aloha-off-card {
+        --ao-surface: #ffffff; --ao-cream: #f4f4f0; --ao-sand: #e5e5df;
+        --ao-teal: #064e3b; --ao-ink: #000000; --ao-muted: #1f2937; --ao-border: #000000;
+        border-width: 2px; box-shadow: none;
+      }
+      .aloha-off-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+      .aloha-off-eyebrow { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: 0.03em; color: var(--ao-teal); margin-bottom: 2px; }
+      .aloha-off-title { margin: 0; font-size: 15px; font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; }
+      .aloha-off-badge {
+        flex: 0 0 auto; padding: 5px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+        white-space: nowrap; background: var(--ao-warn-bg); color: var(--ao-warn-fg);
+      }
+      .aloha-off-card[data-state="downloading"] .aloha-off-badge { background: var(--ao-teal-soft); color: var(--ao-teal); }
+      .aloha-off-card[data-state="ready"] .aloha-off-badge { background: var(--ao-teal); color: #ffffff; }
+      body.dark-mode .aloha-off-card[data-state="ready"] .aloha-off-badge { color: #0b1615; }
+      .aloha-off-card[data-state="partial"] .aloha-off-badge { background: var(--ao-danger-bg); color: var(--ao-danger-fg); }
+      .aloha-off-sub { margin: 7px 0 11px; font-size: 12.5px; line-height: 1.48; color: var(--ao-muted); word-break: keep-all; }
+      .aloha-off-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-bottom: 11px; }
+      @media (min-width: 420px) { .aloha-off-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+      .aloha-off-metric { padding: 8px 10px; border-radius: 12px; background: var(--ao-cream); border: 1px solid rgba(15, 23, 42, 0.05); }
+      .aloha-off-m-lbl { display: block; font-size: 11px; font-weight: 600; color: var(--ao-muted); margin-bottom: 2px; }
+      .aloha-off-m-val { display: block; font-size: 13px; font-weight: 800; color: var(--ao-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .aloha-off-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 5px; font-size: 11px; font-weight: 700; color: var(--ao-muted); text-align: center; }
+      .aloha-off-steps span.active { color: var(--ao-teal); }
+      .aloha-off-steps span.done { color: var(--ao-ink); }
+      .aloha-off-bar-track { width: 100%; height: 8px; border-radius: 999px; background: var(--ao-sand); overflow: hidden; }
+      .aloha-off-bar-fill { width: 100%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--ao-teal), #159494); transform-origin: left center; transition: transform 0.22s ease; }
+      .aloha-off-status-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0 11px; font-size: 12px; }
+      .aloha-off-status-txt { color: var(--ao-muted); font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .aloha-off-pct { font-weight: 800; color: var(--ao-teal); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+      .aloha-off-actions { display: flex; gap: 7px; }
+      .aloha-off-btn {
+        min-height: 44px; padding: 0 13px; border-radius: 13px; font-size: 13px; font-weight: 800;
+        cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      }
+      .aloha-off-btn.primary { flex: 1 1 auto; border: none; background: var(--ao-teal); color: #ffffff; }
+      body.dark-mode .aloha-off-btn.primary { color: #0b1615; }
+      .aloha-off-card[data-state="downloading"] .aloha-off-btn.primary { background: var(--ao-danger-bg); color: var(--ao-danger-fg); border: 1px solid var(--ao-danger-bd); }
+      .aloha-off-btn.ghost-danger { flex: 0 0 auto; border: 1px solid var(--ao-danger-bd); background: var(--ao-surface); color: var(--ao-danger-fg); font-size: 12px; }
+      .aloha-off-btn.ghost-danger.confirming { background: var(--ao-danger-fg); color: #ffffff; border-color: var(--ao-danger-fg); }
+      .aloha-off-guide { margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--ao-sand); font-size: 12px; color: var(--ao-muted); }
+      .aloha-off-guide summary { cursor: pointer; font-weight: 700; color: var(--ao-ink); min-height: 30px; display: flex; align-items: center; justify-content: space-between; list-style: none; }
+      .aloha-off-guide ol { margin: 6px 0 0; padding-left: 18px; line-height: 1.58; }
+      .mr-stop-name { max-width: 108px !important; }
+      .mr-dep-btn { min-height: 30px; padding: 0 8px; font-size: 11.5px; }
+      .mr-pill-btn { min-height: 34px; }
+      .mr-nav-btn, .mr-act-btn { min-height: 44px; }
+      @media (prefers-reduced-motion: reduce) { .mr-ghost-line, .mr-pin.pulse::after { animation: none !important; } }
+    
+      #aloha-v79-dock {
         position: fixed; left: 10px; right: 10px; bottom: 68px; z-index: 440;
         display: none; align-items: center; justify-content: space-between; gap: 4px;
         padding: 5px 7px; border-radius: 999px;
@@ -627,25 +862,25 @@
         max-width: 460px; margin: 0 auto; box-sizing: border-box;
       }
       @media (min-width: 900px) {
-        #aloha-v78-dock { left: 432px; right: auto; bottom: 20px; width: 450px; margin: 0; }
+        #aloha-v79-dock { left: 432px; right: auto; bottom: 20px; width: 450px; margin: 0; }
       }
-      .v78-dock-seg { display: flex; gap: 3px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
-      .v78-dock-seg::-webkit-scrollbar { display: none; }
-      .v78-dock-btn {
+      .v79-dock-seg { display: flex; gap: 3px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+      .v79-dock-seg::-webkit-scrollbar { display: none; }
+      .v79-dock-btn {
         flex: 0 0 auto; height: 32px; padding: 0 9px; border-radius: 999px;
         border: var(--mr-bw) solid transparent; background: transparent; color: var(--mr-text);
         font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
       }
-      .v78-dock-btn.active { background: var(--mr-accent); color: #fff; }
-      .v78-ctx-btn {
+      .v79-dock-btn.active { background: var(--mr-accent); color: #fff; }
+      .v79-ctx-btn {
         flex: 0 0 auto; height: 32px; padding: 0 9px; border-radius: 999px;
         border: var(--mr-bw) solid var(--mr-border); background: var(--mr-subtle); color: var(--mr-text);
         font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap;
       }
-      .v78-ctx-btn.field { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+      .v79-ctx-btn.field { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
 
       /* 하단 도크 바로 위로 열리는 콤팩트 드로어 */
-      #aloha-v78-drawer {
+      #aloha-v79-drawer {
         position: fixed; left: 10px; right: 10px; bottom: 116px; z-index: 441;
         max-width: 460px; margin: 0 auto; padding: 12px; border-radius: 18px;
         background: var(--mr-surface); border: var(--mr-bw) solid var(--mr-border);
@@ -654,31 +889,31 @@
         display: none; flex-direction: column; gap: 8px; color: var(--mr-text);
       }
       @media (min-width: 900px) {
-        #aloha-v78-drawer { left: 432px; right: auto; bottom: 68px; width: 450px; margin: 0; }
+        #aloha-v79-drawer { left: 432px; right: auto; bottom: 68px; width: 450px; margin: 0; }
       }
-      #aloha-v78-drawer.open { display: flex; }
+      #aloha-v79-drawer.open { display: flex; }
 
       /* 가이드 탭 상단 ✈️ 비행기 오프라인 풀팩 다운로드 카드 */
-      .v78-offline-card {
+      .v79-offline-card {
         margin: 10px 0 14px; padding: 14px; border-radius: 16px;
         background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%);
         border: 1.5px solid #0f766e; color: #0f172a; box-sizing: border-box;
       }
-      [data-theme="dark"] .v78-offline-card {
+      body.dark-mode, [data-theme="dark"] .v79-offline-card {
         background: linear-gradient(135deg, #0f292a 0%, #172554 100%);
         border-color: #2dd4bf; color: #f8fafc;
       }
-      .v78-off-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-      .v78-off-title { font-size: 14px; font-weight: 800; }
-      .v78-off-desc { font-size: 12px; opacity: 0.85; line-height: 1.45; margin-bottom: 10px; }
-      .v78-off-bar-bg { width: 100%; height: 8px; border-radius: 99px; background: rgba(15,23,42,0.12); overflow: hidden; margin: 8px 0 6px; }
-      .v78-off-bar-fill { height: 100%; background: linear-gradient(90deg, #0f766e, #0b5fff); transition: width 0.2s ease; }
-      .v78-off-btn {
+      .v79-off-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+      .v79-off-title { font-size: 14px; font-weight: 800; }
+      .v79-off-desc { font-size: 12px; opacity: 0.85; line-height: 1.45; margin-bottom: 10px; }
+      .v79-off-bar-bg { width: 100%; height: 8px; border-radius: 99px; background: rgba(15,23,42,0.12); overflow: hidden; margin: 8px 0 6px; }
+      .v79-off-bar-fill { height: 100%; background: linear-gradient(90deg, #0f766e, #0b5fff); transition: width 0.2s ease; }
+      .v79-off-btn {
         width: 100%; padding: 11px 12px; border-radius: 12px; border: none;
         background: #0f766e; color: #ffffff; font-size: 13px; font-weight: 800; cursor: pointer;
       }
-      .v78-off-btn:disabled { opacity: 0.6; }
-      .v78-off-checklist {
+      .v79-off-btn:disabled { opacity: 0.6; }
+      .v79-off-checklist {
         margin-top: 9px; padding-top: 8px; border-top: 1px dashed rgba(15,23,42,0.2);
         font-size: 11.5px; line-height: 1.55; opacity: 0.9;
       }
@@ -765,7 +1000,7 @@
       .mr-cards { display: flex; gap: 7px; width: 100%; overflow-x: auto; padding: 2px 0 4px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; touch-action: pan-x; }
       .mr-card { width: 174px; min-width: 174px; max-width: 174px; flex: 0 0 auto; scroll-snap-align: start; padding: 8px 9px; border-radius: 11px; border: 1.5px solid var(--mr-border); background: var(--mr-surface); color: var(--mr-text); display: flex; flex-direction: column; justify-content: space-between; gap: 5px; cursor: pointer; }
       .mr-card.previewing { border-color: #ea580c; background: #fff7ed; }
-      [data-theme="dark"] .mr-card.previewing { background: #431407; border-color: #fb923c; }
+      body.dark-mode, [data-theme="dark"] .mr-card.previewing { background: #431407; border-color: #fb923c; }
       .mr-card-title { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .mr-card-badges { display: flex; gap: 3px; flex-wrap: wrap; }
       .mr-tag { padding: 1px 5px; border-radius: 5px; font-size: 9.5px; font-weight: 700; background: var(--mr-accent-soft); color: var(--mr-accent); }
@@ -805,112 +1040,220 @@
   }
 
   /* -----------------------------------------------------------------------
-   * 5. 엄격한 지도 탭 가시성 판별 + 하단 슬림 도크 + 가이드 오프라인 카드 주입
+   * 5. 이벤트 기반 지도 탭 가시성 + 도우미 오프라인 풀팩 이관 + 지도 4버튼 슬림 도크 (v79)
    * ----------------------------------------------------------------------- */
   function isMapTabTrulyActive() {
     if (typeof document === 'undefined') return false;
+    // 모달/도우미/계산기/검색/사진 라이트박스가 열려 있으면 지도 도크 즉시 숨김 (z-index 충돌 0%)
+    if (document.body.classList.contains('modal-open')) return false;
+    const sheetBg = document.getElementById('sheet-bg');
+    if (sheetBg && sheetBg.classList.contains('open')) return false;
+    const lb = document.getElementById('lb-overlay');
+    if (lb && lb.classList.contains('open')) return false;
+
+    const shell = document.getElementById('map-shell');
+    if (shell) {
+      return document.body.classList.contains('map-tab-active') && shell.classList.contains('is-active');
+    }
     const mapEl = document.querySelector('.leaflet-container');
     if (!mapEl) return false;
-
-    // 1) 모든 조상 요소의 display / visibility / opacity 검사
-    let cur = mapEl;
-    while (cur && cur !== document.body) {
-      const st = global.getComputedStyle(cur);
-      if (st.display === 'none' || st.visibility === 'hidden' || parseFloat(st.opacity || '1') < 0.1) {
-        return false;
-      }
-      cur = cur.parentElement;
-    }
-
-    // 2) 실제 화면 중앙 픽셀에서 지도가 최상단에 보이는지 확인 (다른 탭이 덮고 있으면 false!)
     const rect = mapEl.getBoundingClientRect();
-    if (rect.width < 140 || rect.height < 140) return false;
-    if (rect.right <= 0 || rect.left >= global.innerWidth || rect.bottom <= 0 || rect.top >= global.innerHeight) return false;
-
-    if (typeof document.elementFromPoint === 'function') {
-      const cx = Math.round(Math.max(10, Math.min(global.innerWidth - 10, rect.left + rect.width * 0.5)));
-      const cy = Math.round(Math.max(80, Math.min(global.innerHeight - 100, rect.top + rect.height * 0.42)));
-      const topEl = document.elementFromPoint(cx, cy);
-      if (topEl && !mapEl.contains(topEl) && !topEl.closest('#aloha-v78-dock, #aloha-v78-drawer, #hmap-v72-panel, [class*="sheet"], [class*="card"]')) {
-        return false;
-      }
-    }
-    return true;
+    return rect.width >= 140 && rect.height >= 140;
   }
 
   function renderOfflineCenterHtml(containerId) {
     const meta = readOfflineMeta();
-    const statusLine = meta
-      ? `✅ 마지막 저장: ${meta.savedAt} · 타일 ${meta.tilesSaved}장 · 사진 ${meta.imgsSaved}장 ${meta.estMB ? `(${meta.estMB})` : ''}`
-      : '아직 저장 전입니다. 인천공항 T2 또는 집 Wi-Fi에서 1번만 다운로드해 두세요.';
+    const state = meta ? (meta.partial ? 'partial' : 'ready') : 'idle';
+    const badgeTxt = state === 'ready' ? '✓ 비행기 준비 완료' : (state === 'partial' ? '일부 미완료' : '출발 전 준비 필요');
+    const totalTilesEst = buildOahuFullpackTileList().length;
+    const sizeVal = meta && meta.estMB ? meta.estMB : '약 30–55MB';
+    const tileVal = meta ? `${meta.tilesSaved} / ${meta.totalTiles || totalTilesEst}장` : `0 / ${totalTilesEst}장`;
+    const imgVal = meta ? `${meta.imgsSaved}장` : '자동 수집';
+    const routeVal = meta ? `${meta.routesSaved} / ${DRIVE_PRESETS.length}코스` : `0 / ${DRIVE_PRESETS.length}코스`;
+    const statusTxt = meta
+      ? `마지막 저장: ${meta.savedAt}${meta.persisted === false ? ' · 홈 화면 설치 권장' : ''}`
+      : '인천공항 T2 또는 집 Wi-Fi에서 1회 받아두세요.';
+    const btnTxt = state === 'ready'
+      ? '🔄 오프라인 풀팩 최신화'
+      : (state === 'partial' ? '📥 이어서 다시 받기' : '📥 오프라인 풀팩 일괄 다운로드');
+
     return `
-      <div class="v78-offline-card" id="${containerId}">
-        <div class="v78-off-head">
-          <span class="v78-off-title">✈️ 비행기 모드 완전 오프라인 풀팩</span>
-          <span style="font-size:11px;font-weight:800;color:#0f766e;">Wi-Fi 권장</span>
+      <section class="aloha-off-card" id="${containerId}" data-state="${state}" aria-live="polite">
+        <div class="aloha-off-head">
+          <div>
+            <span class="aloha-off-eyebrow">OFFLINE FULLPACK · Wi-Fi 권장</span>
+            <h3 class="aloha-off-title">✈️ 비행기 모드 완전 오프라인</h3>
+          </div>
+          <span class="aloha-off-badge" data-off-badge>${badgeTxt}</span>
         </div>
-        <div class="v78-off-desc">
-          앱 본체 + 14일 일정 + 영어 515문장 + <strong>전체 사진</strong> + <strong>5대 실제 도로 경로</strong> + <strong>오아후 고화질 오프라인 지도 타일(~600장, 약 25–50MB)</strong>을 한 번에 기기에 저장합니다.
+        <p class="aloha-off-sub">
+          앱 본체 · 14일 일정 · 영어 515문장 · 전체 사진 · 5대 실제 도로 경로 · 오아후 고화질 지도 타일(${totalTilesEst}장)을 기기에 저장합니다. 기내 Wi-Fi에서도 오프라인 지도로 자동 전환됩니다.
+        </p>
+        <div class="aloha-off-metrics">
+          <div class="aloha-off-metric"><span class="aloha-off-m-lbl">저장 용량</span><strong class="aloha-off-m-val" data-m-size>${sizeVal}</strong></div>
+          <div class="aloha-off-metric"><span class="aloha-off-m-lbl">지도 타일</span><strong class="aloha-off-m-val" data-m-tiles>${tileVal}</strong></div>
+          <div class="aloha-off-metric"><span class="aloha-off-m-lbl">여행 사진</span><strong class="aloha-off-m-val" data-m-imgs>${imgVal}</strong></div>
+          <div class="aloha-off-metric"><span class="aloha-off-m-lbl">도로 경로</span><strong class="aloha-off-m-val" data-m-routes>${routeVal}</strong></div>
         </div>
-        <div class="v78-off-status" style="font-size:11.5px;font-weight:700;margin-bottom:4px;">${statusLine}</div>
-        <div class="v78-off-bar-bg"><div class="v78-off-bar-fill" style="width:${meta ? 100 : 0}%"></div></div>
-        <div style="display:flex;gap:6px;margin-top:8px;">
-          <button type="button" class="v78-off-btn" data-run-fullpack="1">📥 비행기 오프라인 풀팩 일괄 다운로드</button>
+        <div class="aloha-off-steps">
+          <span data-step="1">1. 앱·일정</span>
+          <span data-step="2">2. 경로</span>
+          <span data-step="3">3. 사진</span>
+          <span data-step="4">4. 지도타일</span>
         </div>
-        <div class="v78-off-checklist">
-          <strong>기내 사용 1분 준비:</strong> ① Chrome 메뉴 → <b>홈 화면에 추가(앱 설치)</b> → ② 홈 화면 아이콘으로 열기 → ③ 위 일괄 다운로드 100% 완료 → ④ 비행기 모드 켜고 앱 정상 실행 확인
+        <div class="aloha-off-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${state === 'ready' ? 100 : 0}">
+          <div class="aloha-off-bar-fill" data-off-fill style="transform:scaleX(${state === 'ready' ? 1 : 0})"></div>
         </div>
-      </div>
+        <div class="aloha-off-status-row">
+          <span class="aloha-off-status-txt" data-off-status>${statusTxt}</span>
+          <span class="aloha-off-pct" data-off-pct>${state === 'ready' ? '100%' : '0%'}</span>
+        </div>
+        <div class="aloha-off-actions">
+          <button type="button" class="aloha-off-btn primary" data-off-run>${btnTxt}</button>
+          <button type="button" class="aloha-off-btn ghost-danger" data-off-reset ${meta ? '' : 'hidden'}>🗑️ 초기화</button>
+        </div>
+        <details class="aloha-off-guide">
+          <summary>기내 사용 1분 준비 & 핵심 주의 체크리스트</summary>
+          <ol>
+            <li>Chrome 메뉴 → <strong>홈 화면에 추가(앱 설치)</strong> 후 홈 화면 아이콘으로 실행</li>
+            <li>Wi-Fi에서 위 일괄 다운로드 100% 완료 후 비행기 모드에서 지도·일정 확인</li>
+            <li><strong>출국 KE051</strong>(12/14 22:20 ICN T2) · <strong>귀국 KE052</strong> · Aston 도착 시 주차장 바로 진입 금지(프런트 <strong>게이트카드 $100 보증금</strong> 수령 후 입장)</li>
+          </ol>
+        </details>
+      </section>
     `;
   }
 
   function bindOfflineCardEvents(rootEl) {
-    const btn = rootEl.querySelector('[data-run-fullpack]');
-    const statusEl = rootEl.querySelector('.v78-off-status');
-    const fillEl = rootEl.querySelector('.v78-off-bar-fill');
-    if (!btn || btn.dataset.bound === '1') return;
-    btn.dataset.bound = '1';
-    btn.addEventListener('click', async () => {
-      if (_isDownloading) {
-        _downloadAbort = true;
-        btn.textContent = '중단 중...';
-        return;
-      }
-      btn.textContent = '⏳ 다운로드 중... (탭하면 중단)';
-      await runOfflineFullpackDownload((pct, msg) => {
-        if (fillEl) fillEl.style.width = `${pct}%`;
-        if (statusEl) statusEl.textContent = `${pct}% · ${msg}`;
+    if (!rootEl || rootEl.dataset.bound === '1') return;
+    rootEl.dataset.bound = '1';
+    const runBtn = rootEl.querySelector('[data-off-run]');
+    const resetBtn = rootEl.querySelector('[data-off-reset]');
+    const badgeEl = rootEl.querySelector('[data-off-badge]');
+    const statusEl = rootEl.querySelector('[data-off-status]');
+    const pctEl = rootEl.querySelector('[data-off-pct]');
+    const fillEl = rootEl.querySelector('[data-off-fill]');
+    const stepEls = Array.from(rootEl.querySelectorAll('[data-step]'));
+
+    if (runBtn) {
+      runBtn.addEventListener('click', async () => {
+        if (_isDownloading) {
+          _downloadAbort = true;
+          runBtn.textContent = '중단 중...';
+          return;
+        }
+        rootEl.setAttribute('data-state', 'downloading');
+        if (badgeEl) badgeEl.textContent = '저장 중 · 0%';
+        runBtn.textContent = '⏹️ 다운로드 중단';
+        if (resetBtn) resetBtn.hidden = true;
+
+        const res = await runOfflineFullpackDownload((pct, msg, step, m) => {
+          if (fillEl) fillEl.style.transform = `scaleX(${Math.max(0, Math.min(100, pct)) / 100})`;
+          if (pctEl) pctEl.textContent = `${pct}%`;
+          if (statusEl) statusEl.textContent = msg;
+          if (badgeEl) badgeEl.textContent = pct >= 100 ? '✓ 비행기 준비 완료' : `저장 중 · ${pct}%`;
+          stepEls.forEach((s) => {
+            const sn = Number(s.getAttribute('data-step'));
+            s.classList.toggle('done', sn < step);
+            s.classList.toggle('active', sn === step);
+          });
+          if (m) {
+            const setM = (sel, v) => { const el = rootEl.querySelector(sel); if (el && v) el.textContent = v; };
+            if (m.estMB) setM('[data-m-size]', m.estMB);
+            if (typeof m.tilesSaved === 'number') setM('[data-m-tiles]', `${m.tilesSaved} / ${m.totalTiles || buildOahuFullpackTileList().length}장`);
+            if (typeof m.imgsSaved === 'number') setM('[data-m-imgs]', `${m.imgsSaved}장`);
+            if (typeof m.routesSaved === 'number') setM('[data-m-routes]', `${m.routesSaved} / ${DRIVE_PRESETS.length}코스`);
+          }
+        });
+
+        if (res && res.aborted) {
+          rootEl.setAttribute('data-state', 'partial');
+          if (badgeEl) badgeEl.textContent = '다운로드 중단됨';
+          if (statusEl) statusEl.textContent = '중단되었습니다. 이어서 다시 받을 수 있습니다.';
+          runBtn.textContent = '📥 이어서 다시 받기';
+          if (resetBtn) resetBtn.hidden = false;
+        } else {
+          const isPartial = res && res.meta && res.meta.partial;
+          rootEl.setAttribute('data-state', isPartial ? 'partial' : 'ready');
+          if (badgeEl) badgeEl.textContent = isPartial ? '일부 미완료' : '✓ 비행기 준비 완료';
+          runBtn.textContent = isPartial ? '📥 이어서 다시 받기' : '🔄 오프라인 풀팩 최신화';
+          if (resetBtn) resetBtn.hidden = false;
+        }
       });
-      btn.textContent = '🔄 오프라인 풀팩 다시 받기 / 최신화';
-    });
+    }
+
+    if (resetBtn) {
+      let confirmTimer = null;
+      resetBtn.addEventListener('click', async () => {
+        if (!resetBtn.classList.contains('confirming')) {
+          resetBtn.classList.add('confirming');
+          resetBtn.textContent = '정말 삭제?';
+          confirmTimer = setTimeout(() => {
+            resetBtn.classList.remove('confirming');
+            resetBtn.textContent = '🗑️ 초기화';
+          }, 4000);
+          return;
+        }
+        if (confirmTimer) clearTimeout(confirmTimer);
+        resetBtn.disabled = true;
+        resetBtn.textContent = '삭제 중...';
+        await clearOfflineFullpack();
+        const parent = rootEl.parentElement;
+        if (parent) {
+          const wrap = document.createElement('div');
+          wrap.innerHTML = renderOfflineCenterHtml(rootEl.id);
+          const fresh = wrap.firstElementChild;
+          parent.replaceChild(fresh, rootEl);
+          bindOfflineCardEvents(fresh);
+        }
+        showMiniToast('🗑️ 오프라인 캐시를 초기화했습니다');
+      });
+    }
   }
 
-  // 탐험 → 가이드 서브탭 상단에 자동으로 오프라인 일괄 다운로드 카드 삽입
-  function injectOfflineCardIntoGuideIfPresent() {
-    if (typeof document === 'undefined' || document.getElementById('v78-guide-offline-card')) return;
-    const candidates = Array.from(document.querySelectorAll('h1, h2, h3, button, div'));
-    const anchor = candidates.find((el) => el.children.length <= 2 && /인천공항\s*\(T2\)|비행기|T2\s*가이드/.test(el.textContent || ''));
-    if (!anchor) return;
-    // 지도 탭 내부가 아닌 경우에만 삽입
-    if (anchor.closest('.leaflet-container')) return;
-    const host = anchor.closest('section, article, div');
-    if (!host || !host.parentElement) return;
+  // 도우미 페이지(#sheet-body #helper-clock-box)에 오프라인 풀팩 카드 네이티브 마운트
+  function injectOfflineCardIntoHelperIfPresent() {
+    if (typeof document === 'undefined') return;
+    const sheetBody = document.getElementById('sheet-body');
+    if (!sheetBody || !sheetBody.querySelector('#helper-clock-box')) return;
+    if (sheetBody.querySelector('#aloha-helper-offline-card')) return;
+
+    const refreshRow = sheetBody.querySelector('#btn-app-refresh')?.closest('.helper-util-row');
+    const target = refreshRow || sheetBody.querySelector('#helper-wx-wrap') || sheetBody.querySelector('#helper-clock-box');
+    if (!target) return;
+
     injectStyles();
     const wrap = document.createElement('div');
-    wrap.innerHTML = renderOfflineCenterHtml('v78-guide-offline-card');
-    host.parentElement.insertBefore(wrap.firstElementChild, host);
-    bindOfflineCardEvents(document.getElementById('v78-guide-offline-card'));
+    wrap.innerHTML = renderOfflineCenterHtml('aloha-helper-offline-card');
+    const card = wrap.firstElementChild;
+    target.insertAdjacentElement('afterend', card);
+    bindOfflineCardEvents(card);
   }
+
+  // 외부 연동용 전역 오프라인 풀팩 API
+  global.HawaiiOfflinePack = Object.freeze({
+    countStoredTiles,
+    readOfflineMeta,
+    runOfflineFullpackDownload,
+    clearOfflineFullpack,
+    createOfflineTileLayer,
+    mountInto(containerEl) {
+      if (!containerEl) return;
+      injectStyles();
+      containerEl.innerHTML = renderOfflineCenterHtml('aloha-helper-offline-card');
+      bindOfflineCardEvents(containerEl.querySelector('#aloha-helper-offline-card'));
+    }
+  });
 
   function mountMapBottomDock() {
     if (typeof document === 'undefined' || !document.body) return;
     injectStyles();
-    if (document.getElementById('aloha-v78-dock')) return;
+    if (document.getElementById('aloha-v79-dock')) return;
 
     const dock = document.createElement('div');
-    dock.id = 'aloha-v78-dock';
+    dock.id = 'aloha-v79-dock';
     const drawer = document.createElement('div');
-    drawer.id = 'aloha-v78-drawer';
+    drawer.id = 'aloha-v79-drawer';
     document.body.appendChild(dock);
     document.body.appendChild(drawer);
 
@@ -924,18 +1267,25 @@
       const isField = MapState.contextMode === 'field';
       const savedCnt = loadCourses().length;
       dock.innerHTML = `
-        <div class="v78-dock-seg">
-          <button type="button" class="v78-dock-btn ${MapState.activeDockMenu === 'drive' ? 'active' : ''}" data-dm="drive">🚗 5대코스</button>
-          <button type="button" class="v78-dock-btn ${MapState.activeDockMenu === 'plan' ? 'active' : ''}" data-dm="plan">⭐ 내동선${savedCnt ? `(${savedCnt})` : ''}</button>
-          <button type="button" class="v78-dock-btn ${MapState.activeDockMenu === 'offline' ? 'active' : ''}" data-dm="offline">✈️ 오프라인</button>
-          ${isField ? `<button type="button" class="v78-dock-btn ${MapState.activeDockMenu === 'field' ? 'active' : ''}" data-dm="field">⚡ 3초긴급</button>` : ''}
+        <div class="v79-dock-seg">
+          <button type="button" class="v79-dock-btn ${!MapState.activeDockMenu ? 'active' : ''}" data-dm="explore">🗺️ 탐색</button>
+          <button type="button" class="v79-dock-btn ${MapState.activeDockMenu === 'drive' ? 'active' : ''}" data-dm="drive">🚗 5대코스</button>
+          <button type="button" class="v79-dock-btn ${MapState.activeDockMenu === 'plan' ? 'active' : ''}" data-dm="plan">⭐ 내동선${savedCnt ? `(${savedCnt})` : ''}</button>
         </div>
-        <button type="button" class="v78-ctx-btn ${isField ? 'field' : ''}" id="v78-ctx-toggle">${isField ? '🌺 현지' : '🇰🇷 계획'}</button>
+        <button type="button" class="v79-ctx-btn ${isField ? 'field' : ''}" id="v79-ctx-toggle">${isField ? '🌺 현지' : '🇰🇷 계획'}</button>
       `;
 
       dock.querySelectorAll('[data-dm]').forEach((b) => {
         b.addEventListener('click', () => {
           const m = b.getAttribute('data-dm');
+          if (m === 'explore') {
+            MapState.activeDockMenu = null;
+            drawer.classList.remove('open');
+            const listBtn = document.getElementById('hmap-list-btn');
+            if (listBtn) listBtn.click();
+            renderDock();
+            return;
+          }
           if (MapState.activeDockMenu === m && drawer.classList.contains('open')) {
             MapState.activeDockMenu = null;
             drawer.classList.remove('open');
@@ -948,7 +1298,7 @@
         });
       });
 
-      dock.querySelector('#v78-ctx-toggle')?.addEventListener('click', () => {
+      dock.querySelector('#v79-ctx-toggle')?.addEventListener('click', () => {
         MapState.contextMode = MapState.contextMode === 'plan' ? 'field' : 'plan';
         showMiniToast(MapState.contextMode === 'field' ? '🌺 현지 모드: 3초 긴급 퀵바 활성화' : '🇰🇷 계획 모드: 숙소 기준 동선 조립');
         if (MapState.contextMode === 'field') {
@@ -964,39 +1314,11 @@
     }
 
     function renderDockDrawer(menu) {
-      if (menu === 'offline') {
-        drawer.innerHTML = `
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong style="font-size:13px;">✈️ 비행기 모드 완전 오프라인</strong>
-            <button type="button" class="mr-pill-btn" id="v78-close-dr">닫기</button>
-          </div>
-          ${renderOfflineCenterHtml('v78-map-offline-card')}
-          <button type="button" class="v77-preset-item" style="justify-content:center;font-weight:800;" id="v78-toggle-offmap">
-            ${MapState.offlineMapActive ? '🌐 온라인 CARTO 지도로 복귀' : '🗺️ 저장된 오프라인 지도 미리보기'}
-          </button>
-        `;
-        bindOfflineCardEvents(drawer.querySelector('#v78-map-offline-card'));
-        drawer.querySelector('#v78-close-dr')?.addEventListener('click', () => { MapState.activeDockMenu = null; drawer.classList.remove('open'); renderDock(); });
-        drawer.querySelector('#v78-toggle-offmap')?.addEventListener('click', async () => {
-          if (MapState.offlineMapActive) {
-            activateOfflineTileLayer(false);
-            showMiniToast('🌐 온라인 지도로 복귀했습니다');
-          } else {
-            const cnt = await countStoredTiles();
-            if (cnt === 0) { showMiniToast('먼저 위 일괄 다운로드를 실행해 주세요'); return; }
-            activateOfflineTileLayer(true);
-            showMiniToast(`✈️ 오프라인 지도 활성화 (저장 타일 ${cnt}장)`);
-          }
-          renderDockDrawer('offline');
-        });
-        return;
-      }
-
       if (menu === 'drive') {
         drawer.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <strong style="font-size:13px;">🚗 오아후 5대 검증 코스 (1탭 실제도로)</strong>
-            <button type="button" class="mr-pill-btn" id="v78-close-dr">닫기</button>
+            <button type="button" class="mr-pill-btn" id="v79-close-dr">닫기</button>
           </div>
           ${DRIVE_PRESETS.map((p) => `
             <button type="button" class="v77-preset-item" data-preset="${p.id}">
@@ -1005,7 +1327,7 @@
             </button>
           `).join('')}
         `;
-        drawer.querySelector('#v78-close-dr')?.addEventListener('click', () => { MapState.activeDockMenu = null; drawer.classList.remove('open'); renderDock(); });
+        drawer.querySelector('#v79-close-dr')?.addEventListener('click', () => { MapState.activeDockMenu = null; drawer.classList.remove('open'); renderDock(); });
         drawer.querySelectorAll('[data-preset]').forEach((b) => b.addEventListener('click', () => {
           const p = DRIVE_PRESETS.find((x) => x.id === b.getAttribute('data-preset'));
           if (!p) return;
@@ -1020,7 +1342,7 @@
         drawer.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <strong style="font-size:13px;">⭐ 저장된 내 동선 (${list.length}개)</strong>
-            <button type="button" class="mr-pill-btn" id="v78-close-dr">닫기</button>
+            <button type="button" class="mr-pill-btn" id="v79-close-dr">닫기</button>
           </div>
           ${list.length ? list.map((c) => `
             <div class="v77-preset-item" style="flex-direction:column;align-items:stretch;">
@@ -1034,7 +1356,7 @@
             </div>
           `).join('') : `<div style="padding:14px;text-align:center;color:var(--mr-muted);font-size:12px;">핀을 눌러 묶음을 조립하고 ⭐ 저장해 보세요!</div>`}
         `;
-        drawer.querySelector('#v78-close-dr')?.addEventListener('click', () => { MapState.activeDockMenu = null; drawer.classList.remove('open'); renderDock(); });
+        drawer.querySelector('#v79-close-dr')?.addEventListener('click', () => { MapState.activeDockMenu = null; drawer.classList.remove('open'); renderDock(); });
         drawer.querySelectorAll('[data-open-c]').forEach((b) => b.addEventListener('click', () => {
           const c = loadCourses().find((x) => x.id === b.getAttribute('data-open-c'));
           if (c && c.stops) { MapState.activeDockMenu = null; drawer.classList.remove('open'); renderDock(); openStandalonePlanner(c.stops, 'driving', c.roundTrip === false ? 'oneway' : 'round'); }
@@ -1054,28 +1376,28 @@
         drawer.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <strong style="font-size:13px;">🌺 하와이 현지 3초 긴급 퀵바</strong>
-            <button type="button" class="mr-pill-btn" id="v78-close-dr">닫기</button>
+            <button type="button" class="mr-pill-btn" id="v79-close-dr">닫기</button>
           </div>
           <div style="padding:8px 10px;border-radius:10px;background:#fef3c7;color:#92400e;font-size:11.5px;font-weight:700;">
-            ⚠️ 숙소(Aston Sunset) 높이 6ft(183cm) 제한 · Kūhiō → Paoakalani 일방통행 · 전면주차 필수
+            ⚠️ Aston Sunset 도착 시 주차장 바로 진입 금지 → 프런트 <b>게이트카드($100)</b> 수령 · 높이 6ft(183cm) · 전면주차
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
             <a class="v77-preset-item" style="text-decoration:none;justify-content:center;font-weight:800;" href="${homeUrl}" target="_blank" rel="noopener noreferrer">🏨 숙소 바로 복귀 ↗</a>
-            <button type="button" class="v77-preset-item" style="justify-content:center;font-weight:800;" id="v78-near-restroom">🚽 가까운 화장실A+</button>
+            <button type="button" class="v77-preset-item" style="justify-content:center;font-weight:800;" id="v79-near-restroom">🚽 가까운 화장실A</button>
           </div>
         `;
-        drawer.querySelector('#v78-close-dr')?.addEventListener('click', () => { MapState.activeDockMenu = null; drawer.classList.remove('open'); renderDock(); });
-        drawer.querySelector('#v78-near-restroom')?.addEventListener('click', () => {
+        drawer.querySelector('#v79-close-dr')?.addEventListener('click', () => { MapState.activeDockMenu = null; drawer.classList.remove('open'); renderDock(); });
+        drawer.querySelector('#v79-near-restroom')?.addEventListener('click', () => {
           const placesObj = global.HAWAII_MAP_DATA && global.HAWAII_MAP_DATA.places;
           if (!placesObj || !_leafletMap) return;
           const ctr = _leafletMap.getCenter();
           const list = Object.keys(placesObj).map((id) => ({ id, ...placesObj[id] }))
-            .filter((p) => p && ['S', 'A'].includes(p.restroomGrade))
+            .filter((p) => p && p.restroomGrade === 'A')
             .map((p) => ({ ...p, d: haversineM(ctr.lat, ctr.lng, p.lat, p.lng) }))
             .sort((a, b) => a.d - b.d).slice(0, 3);
           if (list.length) {
             MapState.activeDockMenu = null; drawer.classList.remove('open'); renderDock();
-            showMiniToast(`🚽 가까운 화장실A+: ${list[0].name} (${(list[0].d / 1000).toFixed(1)}km)`);
+            showMiniToast(`🚽 가까운 화장실A: ${list[0].name} (${(list[0].d / 1000).toFixed(1)}km)`);
             openStandalonePlanner([list[0]], 'driving', 'oneway');
           }
         });
@@ -1084,7 +1406,34 @@
 
     renderDock();
     syncDockVisibility();
-    setInterval(syncDockVisibility, 450);
+
+    // v79: 450ms 상시 폴링 폐기 → 클래스/시트/클릭 기반 경량 이벤트 동기화
+    const schedSync = () => requestAnimationFrame(syncDockVisibility);
+    const bodyObs = new MutationObserver(schedSync);
+    bodyObs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    const sheetBg = document.getElementById('sheet-bg');
+    if (sheetBg) {
+      const sheetObs = new MutationObserver(() => {
+        schedSync();
+        if (sheetBg.classList.contains('open')) {
+          setTimeout(injectOfflineCardIntoHelperIfPresent, 30);
+        }
+      });
+      sheetObs.observe(sheetBg, { attributes: true, attributeFilter: ['class'] });
+    }
+    const sheetBody = document.getElementById('sheet-body');
+    if (sheetBody) {
+      const sbObs = new MutationObserver(() => {
+        if (sheetBody.querySelector('#helper-clock-box')) injectOfflineCardIntoHelperIfPresent();
+      });
+      sbObs.observe(sheetBody, { childList: true });
+    }
+    document.addEventListener('click', (e) => {
+      if (e.target && e.target.closest && e.target.closest('.bnav-btn, #btn-pass, #sheet-close')) {
+        setTimeout(() => { syncDockVisibility(); injectOfflineCardIntoHelperIfPresent(); }, 60);
+      }
+    }, true);
+    global.addEventListener('resize', schedSync);
   }
 
   function openStandalonePlanner(stops, travelMode, tripMode) {
@@ -1092,7 +1441,7 @@
     if (!host) {
       host = document.createElement('div');
       host.id = 'aloha-v77-standalone-sheet';
-      host.style.cssText = 'position:fixed;left:8px;right:8px;bottom:64px;z-index:480;border-radius:18px;background:var(--mr-surface);border:var(--mr-bw) solid var(--mr-border);box-shadow:0 10px 30px rgba(15,23,42,0.24);max-width:520px;margin:0 auto;';
+      host.style.cssText = 'position:fixed;left:8px;right:8px;bottom:64px;z-index:52;border-radius:18px;background:var(--mr-surface);border:var(--mr-bw) solid var(--mr-border);box-shadow:0 10px 30px rgba(15,23,42,0.24);max-width:520px;margin:0 auto;';
       document.body.appendChild(host);
     }
     host.style.display = 'block';
@@ -1115,8 +1464,8 @@
    * 6. 스와이프 차단 + 간선도로 + OSRM + 공간 연산 + 3단 바텀시트 (검증 엔진)
    * ----------------------------------------------------------------------- */
   function attachSwipeBlockGuard(sheetEl) {
-    if (!sheetEl || sheetEl.dataset.v78SwipeBlocked === '1') return;
-    sheetEl.dataset.v78SwipeBlocked = '1';
+    if (!sheetEl || sheetEl.dataset.v79SwipeBlocked === '1') return;
+    sheetEl.dataset.v79SwipeBlocked = '1';
     let sx = 0, sy = 0, horiz = false;
     sheetEl.addEventListener('touchstart', (e) => {
       if (!e.touches || !e.touches.length) return;
@@ -1282,7 +1631,7 @@
             });
             const cachePayload = {
               encodedPath: r.geometry,
-              legs: legs.map((l) => ({ index: l.index, from: l.from, to: l.to, distanceM: l.distanceM, driveMin: l.driveMin })),
+              legs: legs.map((l) => ({ index: l.index, from: l.from, to: l.to, distanceM: l.distanceM, driveMin: l.driveMin, coords: l.coords.filter((_, idx) => idx === 0 || idx === l.coords.length - 1 || idx % 3 === 0) })),
               roads, totalDistM: Math.round(r.distance), totalDurSec: Math.round(r.duration)
             };
             writeCache(cacheKey, cachePayload);
@@ -1298,11 +1647,11 @@
       estDistM += d;
       estLegs.push({
         index: i, from: stops[i].name, to: stops[i + 1].name,
-        distanceM: Math.round(d), driveMin: Math.max(2, Math.round((d / 1000) * 1.45)),
+        distanceM: Math.round(d), driveMin: Math.max(2, Math.round((d / 1000) * (mode === 'walking' ? 14 : 1.45))),
         coords: [[stops[i].lat, stops[i].lng], [stops[i + 1].lat, stops[i + 1].lng]]
       });
     }
-    return { coords: stops.map((s) => [s.lat, s.lng]), legs: estLegs, roads: [], totalDistM: Math.round(estDistM), totalDurSec: Math.round((estDistM / 1000) * 88), isRealRoad: false };
+    return { coords: stops.map((s) => [s.lat, s.lng]), legs: estLegs, roads: [], totalDistM: Math.round(estDistM), totalDurSec: Math.round((estDistM / 1000) * (mode === 'walking' ? 840 : 88)), isRealRoad: false };
   }
 
   function haversineM(lat1, lng1, lat2, lng2) {
@@ -1429,7 +1778,7 @@
   function evaluateTimeBudget(departMin, legs, stopCount, isRoundTrip) {
     const legMins = (legs && legs.length) ? legs.map((l) => l.driveMin || 15) : [30];
     const oneWayDrive = legMins.reduce((a, b) => a + b, 0);
-    const totalDrive = isRoundTrip ? oneWayDrive : oneWayDrive * 2;
+    const totalDrive = oneWayDrive;
     const maxStretchMin = Math.max(...legMins);
     const dwellMin = stopCount * 55, bufferMin = stopCount * 10;
     const retMin = departMin + totalDrive + dwellMin + bufferMin;
@@ -1563,11 +1912,11 @@
     if (!_overlayGroup) _overlayGroup = L.layerGroup().addTo(_leafletMap);
     _overlayGroup.clearLayers();
 
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const isDark = (document.body.classList.contains('dark-mode') || document.documentElement.getAttribute('data-theme') === 'dark');
     const isRound = MapState.tripMode === 'round';
     const legs = (routeRes && routeRes.legs && routeRes.legs.length) ? routeRes.legs : null;
     const allCoords = (routeRes && routeRes.coords) || fullStops.map((s) => [s.lat, s.lng]);
-    const lineOpts = { pane: ROUTE_PANE, renderer: _routeRenderer || undefined, interactive: false, lineCap: 'round', lineJoin: 'round', _v78Own: true };
+    const lineOpts = { pane: ROUTE_PANE, renderer: _routeRenderer || undefined, interactive: false, lineCap: 'round', lineJoin: 'round', _v79Own: true };
 
     if (legs && legs.every((l) => l.coords && l.coords.length >= 2)) {
       legs.forEach((leg, i) => {
@@ -1628,9 +1977,12 @@
 
     try {
       const bnd = L.latLngBounds(allCoords);
-      const isPc = global.innerWidth >= 900;
-      const dockH = MapState.sheetSnap === 'peek' ? 84 : (MapState.sheetEl ? Math.round(MapState.sheetEl.getBoundingClientRect().height) : Math.round(global.innerHeight * 0.46));
-      _leafletMap.fitBounds(bnd, { paddingTopLeft: isPc ? [420, 52] : [22, 26], paddingBottomRight: [22, isPc ? 52 : dockH + 18], maxZoom: 14 });
+      const isPc = document.body.classList.contains('pc-mode') && global.innerWidth >= 1024;
+      const mapH = (_leafletMap.getSize && _leafletMap.getSize().y) || global.innerHeight;
+      const topPad = isPc ? 52 : 128;
+      const rawBottom = isPc ? 52 : (MapState.sheetSnap === 'peek' ? 96 : Math.round(mapH * 0.44));
+      const bottomPad = Math.min(rawBottom, Math.max(40, mapH - topPad - 120));
+      _leafletMap.fitBounds(bnd, { paddingTopLeft: isPc ? [420, topPad] : [22, topPad], paddingBottomRight: [22, bottomPad], maxZoom: 14 });
     } catch (_) {}
   }
 
@@ -1645,7 +1997,7 @@
 
     MapState.previewSpot = spot;
     const fullTest = [HOME_ANCHOR, ...optimizeStopOrder([...MapState.stops, spot])];
-    const gOpts = { pane: ROUTE_PANE, renderer: _routeRenderer || undefined, interactive: false, _v78Own: true };
+    const gOpts = { pane: ROUTE_PANE, renderer: _routeRenderer || undefined, interactive: false, _v79Own: true };
 
     L.polyline(fullTest.map((s) => [s.lat, s.lng]), { ...gOpts, color: '#ea580c', weight: 4.5, dashArray: '8, 8', className: 'mr-ghost-line' }).addTo(_ghostGroup);
     L.marker([spot.lat, spot.lng], {
@@ -1772,7 +2124,7 @@
           `).join('')}
         </div>
         <div class="mr-budget-mid">복귀 <strong>${budget.returnText}</strong> · ${budget.status.label}</div>
-        ${budget.needsRestroom ? `<span class="mr-rest-pill">🚻${budget.maxStretchMin}m</span>` : ''}
+        ${budget.needsRestroom ? `<span class="mr-rest-pill">🚻 ${budget.maxStretchMin}분</span>` : ''}
         <div class="mr-gauge-bg">
           <div class="mr-gauge-drv" style="width:${budget.driveRatio}%"></div>
           <div class="mr-gauge-stay" style="width:${Math.min(100 - budget.driveRatio, budget.stayRatio)}%"></div>
@@ -1910,7 +2262,7 @@
   }
 
   function enhanceBottomSheetIfPresent() {
-    injectOfflineCardIntoGuideIfPresent();
+    injectOfflineCardIntoHelperIfPresent();
 
     const shareBtn = Array.from(document.querySelectorAll('button, a')).find((el) => /공유복사/.test(el.textContent || ''));
     if (!shareBtn) {
@@ -1980,7 +2332,7 @@
     const startObs = () => {
       if (document.body) {
         obs.observe(document.body, { childList: true, subtree: true });
-        injectOfflineCardIntoGuideIfPresent();
+        injectOfflineCardIntoHelperIfPresent();
       }
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startObs);
