@@ -1,5 +1,5 @@
 /**
- * Hawaii 2026 PWA — map-core.js (VER: v84 · Clean-Slate Unified Map Controller)
+ * Hawaii 2026 PWA — map-core.js (VER: v91 · Clean-Slate Unified Map Controller)
  * Zero-Build Vanilla ES6+ / Leaflet 1.9.4 / Single State Machine / 60fps rAF 3-Snap Drag Sheet
  *
  * 호스트 계약 (index.html 1:1 준수):
@@ -10,7 +10,8 @@
 (function (global) {
   'use strict';
 
-  const VER = 'v86';
+  const VER = 'v91';
+  let _globalHandlersBound = false, _onGlobalOffline = null, _onGlobalOnline = null, _onGlobalForceOffline = null;
   const DEFAULT_CARTO_KEY = 'cb1_5lqc_1_b1c8abcda0e967a920c481a3';
   const CARTO_KEY_STORAGE = 'hawaii_map_carto_key';
   const ROUTE_PANE = 'alohaRoutePane';
@@ -862,7 +863,7 @@
       if (f === 'fav') return isRecFav(r);
       if (f === 'food') return ['dining', 'food', 'cafe'].includes((r.cat || '').toLowerCase());
       if (f === 'indoor') return (r.cat || '').toLowerCase() === 'indoor' || (r.tags || []).includes('indoor') || r.shade === true;
-      if (f === 'parking') return (r.cat || '').toLowerCase() === 'parking' || Boolean(r.parking);
+      if (f === 'parking') return (r.cat || '').toLowerCase() === 'parking' || Boolean(r.parking) || Boolean(r.freeParking) || r.parkingTier === 'free';
       if (f === 'mart') return (r.cat || '').toLowerCase() === 'mart' || (r.cat || '').toLowerCase() === 'shopping';
       if (f === 'quick') return Boolean(r.quickStop);
       if (f === 'restroom') return r.restroomGrade === 'A';
@@ -1877,9 +1878,16 @@
     if (global.L && typeof global.L.map === 'function') return Promise.resolve(global.L);
     if (typeof document === 'undefined' || !document.head) return Promise.resolve(null);
     if (!document.querySelector || !document.querySelector('link[href*="leaflet"]')) {
+      const cssUrls = [
+        'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css',
+        'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
+        'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'
+      ];
+      let cssIdx = 0;
       const link = document.createElement('link');
       link.rel = 'stylesheet';
-      link.href = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';
+      link.onerror = () => { if (++cssIdx < cssUrls.length) link.href = cssUrls[cssIdx]; };
+      link.href = cssUrls[0];
       document.head.appendChild(link);
     }
     const loadJs = (src) => new Promise((resolve) => {
@@ -2043,18 +2051,25 @@
           });
         }
         if (typeof global.addEventListener === 'function') {
-          global.addEventListener('offline', () => {
-            if (off() && _map) off().countStoredTiles().then((cnt) => { if (cnt > 0) { applyBaseTile('offline_idb'); showToast(`✈️ 오프라인 지도(${cnt}장)로 자동 전환`); } });
-          });
-          global.addEventListener('online', () => {
-            if (_map && Store.tileProvider === 'offline_idb' && !(off() && off().isForceOffline && off().isForceOffline())) {
-              applyBaseTile('carto');
-            }
-          });
-          global.addEventListener('aloha-force-offline-changed', (ev) => {
-            const on = Boolean(ev && ev.detail && ev.detail.enabled);
-            if (_map) applyBaseTile(on ? 'offline_idb' : 'carto');
-          });
+          // destroy() 시 해제할 수 있도록 전역 네트워크/강제오프라인 핸들러 참조 보관
+          if (!_globalHandlersBound) {
+            _onGlobalOffline = () => {
+              if (off() && _map) off().countStoredTiles().then((cnt) => { if (cnt > 0) { applyBaseTile('offline_idb'); showToast(`✈️ 오프라인 지도(${cnt}장)로 자동 전환`); } });
+            };
+            _onGlobalOnline = () => {
+              if (_map && Store.tileProvider === 'offline_idb' && !(off() && off().isForceOffline && off().isForceOffline())) {
+                applyBaseTile('carto');
+              }
+            };
+            _onGlobalForceOffline = (ev) => {
+              const on = Boolean(ev && ev.detail && ev.detail.enabled);
+              if (_map) applyBaseTile(on ? 'offline_idb' : 'carto');
+            };
+            global.addEventListener('offline', _onGlobalOffline);
+            global.addEventListener('online', _onGlobalOnline);
+            global.addEventListener('aloha-force-offline-changed', _onGlobalForceOffline);
+            _globalHandlersBound = true;
+          }
         }
         renderMarkers();
         setTimeout(() => { if (_map && _map.invalidateSize) _map.invalidateSize(); }, 120);
@@ -2150,6 +2165,12 @@
   function destroy() {
     try {
       unmount();
+      if (_globalHandlersBound && typeof global.removeEventListener === 'function') {
+        if (_onGlobalOffline) global.removeEventListener('offline', _onGlobalOffline);
+        if (_onGlobalOnline) global.removeEventListener('online', _onGlobalOnline);
+        if (_onGlobalForceOffline) global.removeEventListener('aloha-force-offline-changed', _onGlobalForceOffline);
+        _globalHandlersBound = false;
+      }
       if (_map && _map.remove) _map.remove();
       _map = null;
       if (_container) _container.innerHTML = '';
