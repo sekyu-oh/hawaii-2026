@@ -1,3 +1,8 @@
+/* v79_FULLPACK_FETCH */
+function matchWithFullpack(req) {
+  return caches.match(req).then((r) => r || caches.open(FULLPACK_CACHE).then((c) => c.match(req, { ignoreSearch: true }))).then((r) => r || caches.match(req, { ignoreSearch: true }));
+}
+const FULLPACK_CACHE = 'aloha-offline-fullpack-v1';
 /* FILE: sw.js | VER: v78 */
 const CACHE_VERSION = 'v78';
 const CACHE_NAME = `aloha-2026-${CACHE_VERSION}`;
@@ -52,7 +57,7 @@ self.addEventListener('message', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
-  const keep = new Set([CACHE_NAME, MAP_ASSETS_CACHE, MAP_TILES_CACHE, STATIC_CACHE, IMG_CORS_CACHE, IMG_OPAQUE_CACHE]);
+  const keep = new Set([CACHE_NAME, MAP_ASSETS_CACHE, MAP_TILES_CACHE, STATIC_CACHE, IMG_CORS_CACHE, IMG_OPAQUE_CACHE, FULLPACK_CACHE]);
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(keys.filter((k) => !keep.has(k)).map((k) => caches.delete(k))))
@@ -186,10 +191,10 @@ self.addEventListener('fetch', (event) => {
 
   // Same-origin static/data assets: Stale-While-Revalidate
   const isStaticIcon = /\/icon-(192|512)\.png$/.test(url.pathname);
-  const isMapAsset = /\/map-(data|core)\.js$/.test(url.pathname);
+  const isMapAsset = /\/map-(data|core|routing)\.js$/.test(url.pathname);
   event.respondWith((async () => {
     const targetCacheName = isStaticIcon ? STATIC_CACHE : (isMapAsset ? MAP_ASSETS_CACHE : CACHE_NAME);
-    const cached = await caches.match(event.request);
+    const cached = await matchWithFullpack(event.request);
     const cache = await caches.open(targetCacheName);
     const networkPromise = fetch(event.request).then((res) => {
       if (res && res.status === 200) cache.put(event.request, res.clone());
