@@ -1136,7 +1136,8 @@
       global.SCHEDULE_DATA, global.S, global.PHRASES_DATA
     ].forEach((r) => scan(r, 0));
     if (Array.isArray(extraUrls)) extraUrls.forEach(addImg);
-    return Array.from(urls).slice(0, 1500);
+    // 앱 전체 1,087개 고유 사진(Wikimedia 다중 해상도 포함 2,423개 URL)이 뒤쪽 탭까지 1장도 누락되지 않도록 상한 해제
+    return Array.from(urls);
   }
 
   async function clearOfflineFullpack() {
