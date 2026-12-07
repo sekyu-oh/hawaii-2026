@@ -1,5 +1,5 @@
 /**
- * Hawaii 2026 PWA — map-core.js (VER: v95 · Clean-Slate Unified Map Controller)
+ * Hawaii 2026 PWA — map-core.js (VER: v96 · Clean-Slate Unified Map Controller)
  * Zero-Build Vanilla ES6+ / Leaflet 1.9.4 / Single State Machine / 60fps rAF 3-Snap Drag Sheet
  *
  * 호스트 계약 (index.html 1:1 준수):
@@ -10,7 +10,7 @@
 (function (global) {
   'use strict';
 
-  const VER = 'v95';
+  const VER = 'v96';
   let _globalHandlersBound = false, _onGlobalOffline = null, _onGlobalOnline = null, _onGlobalForceOffline = null;
   const DEFAULT_CARTO_KEY = 'cb1_5lqc_1_b1c8abcda0e967a920c481a3';
   const CARTO_KEY_STORAGE = 'hawaii_map_carto_key';
@@ -73,7 +73,7 @@
     st.textContent = `
       .amap-root {
         --am-bg: #f7f6f2; --am-surface: #ffffff; --am-sand: #f0eee9;
-        --am-teal: #0f6e6e; --am-teal-soft: #e6f4f3; --am-text: #1a2421; --am-muted: #5a6662;
+        --am-teal: #0f6e6e; --am-teal-soft: #e6f4f3; --am-coral: #d94f30; --am-text: #1a2421; --am-muted: #5a6662;
         --am-border: rgba(15, 110, 110, 0.16);
         --am-warn-bg: #fff3eb; --am-warn-fg: #c2410c;
         --am-danger-bg: #fef2f2; --am-danger-fg: #b91c1c;
@@ -152,9 +152,9 @@
       .amap-day-strip::-webkit-scrollbar { display: none; }
       .amap-day-strip.open { display: flex; }
       .amap-day-pill { flex: 0 0 auto; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--am-border); background: var(--am-surface); color: var(--am-text); font-size: 12px; font-weight: 800; cursor: pointer; box-shadow: 0 2px 8px rgba(15,23,42,0.15); white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; }
-      .amap-day-pill.active { background: var(--am-teal); color: #fff; border-color: var(--am-teal); }
-      .amap-day-pill.today { border-color: var(--am-coral); color: var(--am-coral); }
-      .amap-day-pill.active.today { background: var(--am-coral); color: #fff; border-color: var(--am-coral); }
+      .amap-day-pill.active { background: #0f6e6e !important; color: #ffffff !important; border-color: #0f6e6e !important; box-shadow: 0 3px 10px rgba(15,110,110,0.35); }
+      .amap-day-pill.today { border-color: #d94f30; color: #d94f30; }
+      .amap-day-pill.active.today { background: #d94f30 !important; color: #ffffff !important; border-color: #d94f30 !important; box-shadow: 0 3px 10px rgba(217,79,48,0.38); }
       .amap-day-pill.empty { opacity: 0.9; color: var(--am-muted); }
       .amap-sched-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; margin-bottom: 10px; border-radius: 12px; background: var(--am-teal-soft); border: 1px solid rgba(15,101,104,0.18); }
       .amap-sched-nav { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; padding: 6px 8px; border-radius: 11px; background: var(--am-teal-soft); border: 1px solid rgba(15,101,104,0.18); }
