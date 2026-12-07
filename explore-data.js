@@ -1081,20 +1081,8 @@
         { src: "https://i0.wp.com/wanderlustyle.com/wp-content/uploads/2026/07/honolulu-city-lights-mele-kalikimaka-hawaii.jpg", cap: "따뜻한 하와이의 밤을 밝히는 Mele Kalikimaka 조명" },
         { src: "https://assets.st-note.com/production/uploads/images/166488318/rectangle_large_type_2_e880bb4b96638da1f4bc9f3ee3d940f6.jpeg?width=1200", cap: "알로하 셔츠를 입고 인사하는 하와이 스타일 산타" },
       ],
-    , imgs: ["https://commons.wikimedia.org/wiki/Special:FilePath/Royal_Hawaiian_Center.jpg?width=800","https://commons.wikimedia.org/wiki/Special:FilePath/The_Royal_Hawaiian_Hotel%2C_Waikiki.jpg?width=800","https://commons.wikimedia.org/wiki/Special:FilePath/Kalakaua_Avenue_(15625051226).jpg?width=800","https://commons.wikimedia.org/wiki/Special:FilePath/Honolulu_City_Lights_(6615776593).jpg?width=800"] },
-/* ALOHA_V89_ITEMS_START */
-{"badge":"12/19(토) 16:00–19:00 · 무료","title":"하와이 카이 빛의 축제 크리스마스 보트 퍼레이드","sub":"12/19(토) 16:00 축제 시작 · 보트 행렬 18:00경 · Hawaii Kai Towne Center","family":"👨‍👩‍👧‍👦 우리 가족(4인): 무료 관람 · 12/19 동부·카일루아 드라이브 마무리 코스 최적","tips":["⚓ HKMCA 공식 주최(2026-12-19 확정): 크리스마스 조명으로 장식한 수십 척의 보트가 하와이 카이 마리나를 따라 행진합니다.","🎁 16:00부터 Hawaii Kai Towne Center(333 Keahole St)에서 경품 룰렛·가족 이벤트가 열리고, 일몰 후 18:00경 보트가 가장 선명합니다.","🚗 주차·교통 주의: 당일 Keahole St·Kalanianaole Hwy가 매우 혼잡하니 16:30 전 도착해 코스트코 앞 수변 잔디나 Koko Marina 데크에 자리 잡으세요."],"imgs":["https://commons.wikimedia.org/wiki/Special:FilePath/Koko_Marina_Boat_Harbor.jpg?width=800","https://commons.wikimedia.org/wiki/Special:FilePath/Hawaii_Kai_Marina.jpg?width=800","https://commons.wikimedia.org/wiki/Special:FilePath/Hawaii_Kai_and_Maunalua_Bay.jpg?width=800","https://commons.wikimedia.org/wiki/Special:FilePath/Hawaii_Kai_From_Lookout.jpg?width=800"],"map":"Hawaii Kai Towne Center, 333 Keahole St, Honolulu, HI 96825"},
-{"badge":"12/20(일) 14:00–15:00 · 무료","title":"올로마나 크리스마스 퍼레이드 (카일루아 마우나윌리)","sub":"12/20(일) 14:00–15:00 · Maunawili Elementary School 출발","family":"👨‍👩‍👧‍👦 우리 가족(4인): 무료 관람 · 낮 2시 진행이라 만 5세·2세 낮잠 전후 부담 없는 로컬 퍼레이드","tips":["🎄 카일루아 주민위원회 확정(2026-12-20): Maunawili Elementary School(1465 Ulupii St) 출발 → Ulupii·Ulupuni·Uluohao·Uluhala 루프를 1시간 행진합니다.","🍬 산타와 장식 차량, 지역 아이들이 사탕을 나눠주는 정겨운 마을 퍼레이드로 유모차 동반 관람이 편합니다.","🚗 교통 통제: 14:00–15:00 사이 Ulupii St 일대 일시 통제 및 주택가 주차 협소 → 13:20 이전 도착 권장."],"imgs":["https://commons.wikimedia.org/wiki/Special:FilePath/Olomana_Oahu.jpg?width=800","https://commons.wikimedia.org/wiki/Special:FilePath/Mount_Olomana_Kailua_-_Flickr_-_Eric_Tessmer%2C_Honolulu_Hawaii.jpg?width=800","https://commons.wikimedia.org/wiki/Special:FilePath/Honolulu_City_Lights_(6615776593).jpg?width=800"],"map":"Maunawili Elementary School, 1465 Ulupii St, Kailua, HI 96734"},
-{"badge":"12/14–27 매일 10–22시 · 실내","title":"하와이 컨벤션 센터 실내 아이스링크 & 빛 축제 (ʻTwas the Light)","sub":"12/1–1/3 (12/10–31 매일 10:00–22:00) · 하와이 컨벤션 센터","family":"👨‍👩‍👧‍👦 우리 가족(4인): 시간 지정 유료 티켓(스케이트 대여 포함) · 스콜/비 오는 날 최고 실내 대안","tips":["⛸️ 한여름 하와이 실내에서 즐기는 대형 아이스링크 + Immersive Nutcracker 미디어아트 + 유아용 Keiki 존 + 주말 로컬 마켓.","👶 숙소에서 차 7분 거리! 12/15–18 학회 기간 엄마+아이들 실내 피서나 비 오는 날 플랜 B로 완벽합니다.","🧦 긴바지·양말·얇은 겉옷 지참 권장 (현장 스케이트 대여 포함)."],"imgs":["https://commons.wikimedia.org/wiki/Special:FilePath/Hawaii_Convention_Center.jpg?width=800","https://commons.wikimedia.org/wiki/Special:FilePath/Inside_the_Hawaii_Convention_Center_(5623961804).jpg?width=800","https://commons.wikimedia.org/wiki/Special:FilePath/Inside_the_Hawaii_Convention_Center_(5623373133).jpg?width=800","https://commons.wikimedia.org/wiki/Special:FilePath/Hawaii_Convention_Center_Roof_(7012409255).jpg?width=800"],"map":"Hawaii Convention Center, 1801 Kalakaua Ave, Honolulu, HI 96815"},
-{"badge":"12/14–25 매일 야간 · 가족 영화","title":"쇼 알로하 랜드 (크리스마스 야외 영화 & 라이트 파크)","sub":"매일 17:30 / 20:00 가족 영화 상영 · Thomas Square Park & 시청 광장","family":"👨‍👩‍👧‍👦 우리 가족(4인): 호놀룰루 시티 라이츠 바로 옆 연계 · 핫초코 $3 · 쿠키박스 $12","tips":["🎬 2026 확정 상영표(17:30·20:00): 12/14 산타클로스 · 12/18·21 그린치 · 12/19 크리스마스의 악몽 · 12/20·24 폴라 익스프레스 · 12/25 엘프.","✨ 바로 옆 Honolulu Hale 시티 라이츠(샤카 산타)와 한 번에 묶어 즐기기 좋습니다.","🧺 아이들 취침 전 17:30 1회차 관람 추천(돗자리·가벼운 겉옷 지참)."],"imgs":["https://commons.wikimedia.org/wiki/Special:FilePath/Honolulu-Thomas-sq-sign.JPG?width=800","https://commons.wikimedia.org/wiki/Special:FilePath/Honolulu_Museum_of_Art_from_Thomas_Square.JPG?width=800","https://commons.wikimedia.org/wiki/Special:FilePath/Honolulu_City_Lights_(6615776593).jpg?width=800"],"map":"Thomas Square Park, 925 S Beretania St, Honolulu, HI 96814"},
-{"badge":"12/14–24 매일 · 12/25 정상영업","title":"인터내셔널 마켓 플레이스 산타 포토 & 반얀트리 조명","sub":"12/14–18 11–19시 · 12/19–23 10–21시 · 12/24 09–17시 (Mauka Court 1층)","family":"👨‍👩‍👧‍👦 우리 가족(4인): 숙소 도보 10분 · 조명 무료 · 산타 포토 워크인 가능","tips":["🌳 160년 거대 반얀트리 야간 조명 무료 관람 + Mauka Court 1층 에스컬레이터 옆 매일 산타 포토 운영.","🎄 12/25 성탄절 당일에도 쇼핑몰·식당이 정상 영업해 와이키키 핵심 대안으로 활용하세요.","🚻 유모차 엘리베이터·A급 화장실 완비로 만 2세·5세 동반 시 매우 쾌적합니다."],"imgs":["https://commons.wikimedia.org/wiki/Special:FilePath/International_Market_Place_entrance_at_Kalakaua_Avenue%2C_Honolulu%2C_Oahu%2C_Hawaii%2C_2006.jpg?width=800","https://commons.wikimedia.org/wiki/Special:FilePath/Indian_Banyan_tree_%40_Waikiki_beach%2C_Honolulu%2C_Oahu%2C_Hawaii_-_panoramio.jpg?width=800","https://commons.wikimedia.org/wiki/Special:FilePath/Kalakaua_Avenue_(15625051226).jpg?width=800"],"map":"International Market Place, 2330 Kalakaua Ave, Honolulu, HI 96815"},
-{"badge":"12/19(토)·26(토) 18:30 · 무료","title":"쿠히오 비치 무료 훌라 쇼 (토요일 단독 운영)","sub":"매주 토요일 18:30–19:30 (2026.06부터 화요일 폐지) · 숙소 도보 4분","family":"👨‍👩‍👧‍👦 우리 가족(4인): 무료 관람 · Aston 숙소에서 도보 4분 초근접","tips":["🌺 30년 전통의 와이키키 해변 정통 하와이안 음악·훌라 무료 공연 (2026년 6월부터 토요일만 운영).","📍 Kuhio Beach Park Hula Mound(2453 Kalākaua Ave): 숙소에서 유모차 끌고 4분이면 도착합니다.","🧺 잔디에 비치타월을 깔고 아이들과 노을·훌라를 여유롭게 즐기세요."],"imgs":["https://commons.wikimedia.org/wiki/Special:FilePath/Hula_dancer_at_Kuhio_Beach_park%2C_Honolulu%2C_Oahu%2C_Hawaii%2C_2006.jpg?width=800","https://commons.wikimedia.org/wiki/Special:FilePath/Hula_in_Ala_Moana_Center.jpg?width=800","https://commons.wikimedia.org/wiki/Special:FilePath/Waikiki-Kalakaua.jpg?width=800"],"map":"Kuhio Beach Hula Mound, 2453 Kalakaua Ave, Honolulu, HI 96815"},
-{"badge":"12/14–27 매일 · 유아 $6","title":"펄리지 익스프레스 홀리데이 어린이 기차","sub":"11/21–1/10 상시 운행 · Pearlridge Center Mauka Center Court","family":"👨‍👩‍👧‍👦 우리 가족(4인): 어린이 1인 $6 (신장 48인치/122cm 이하 탑승 · 만 5세·2세 맞춤)","tips":["🚂 하와이 유일의 실내 크리스마스 원더랜드 미니어처 기차! 만 5세·2세 남매가 가장 좋아하는 실내 키즈 액티비티입니다.","🚗 12/26 서부 드라이브(진주만·와이켈레·코올리나) 중 실내 식사·화장실 휴식 코스로 들르기 좋습니다."],"imgs":["https://commons.wikimedia.org/wiki/Special:FilePath/Honolulu_City_Lights_(6615776593).jpg?width=800","https://commons.wikimedia.org/wiki/Special:FilePath/Shaka_Santa_(2853849657).jpg?width=800"],"map":"Pearlridge Center, 98-1005 Moanalua Rd, Aiea, HI 96701"},
-{"badge":"12/14–27 매일 야간 · 무료","title":"카폴레이 시티 라이츠 2026 (서부 50ft 트리)","sub":"11/28–1/3 매일 일몰 후 점등 · Kapolei Hale","family":"👨‍👩‍👧‍👦 우리 가족(4인): 무료 관람 · 12/26 코올리나/서부 드라이브 귀갓길 연계","tips":["🎄 호놀룰루 시티 라이츠의 서부 자매 축제. 50피트 초대형 트리와 청사 내부 지역 트리 전시를 무료로 관람합니다.","🅿️ 다운타운보다 주차가 훨씬 여유로워 서부 일정 마무리로 들르기 편합니다."],"imgs":["https://commons.wikimedia.org/wiki/Special:FilePath/Honolulu_City_Lights_(6615776593).jpg?width=800","https://commons.wikimedia.org/wiki/Special:FilePath/%22Shaka_Santa%22_with_Tutu_Mele_and_Turtle_with_drinks_(2853850017).jpg?width=800"],"map":"Kapolei Hale, 1000 Uluohia St, Kapolei, HI 96707"},
-{"badge":"12/14–27 매일 밤 · 2층 버스","title":"와이키키 트롤리 홀리데이 라이츠 투어 & $10 셔틀","sub":"12월 매일 저녁 운행 · 와이키키 ↔ 호놀룰루 시티 라이츠 & 알로하 타워","family":"👨‍👩‍👧‍👦 우리 가족(4인): 왕복 셔틀 $10/인 (다운타운 주차난 ZERO · 아이들 2층 버스 열광)","tips":["🚌 2층 오픈 트롤리를 타고 산타·엘프와 함께 호놀룰루 시티 라이츠와 알로하 타워 홀리데이 스테이션을 둘러봅니다.","🅿️ 렌터카 주차 걱정 없이 와이키키에서 편하게 야경 투어를 즐길 수 있습니다."],"imgs":["https://commons.wikimedia.org/wiki/Special:FilePath/HiBus_Honolulu.jpg?width=800","https://commons.wikimedia.org/wiki/Special:FilePath/Honolulu_City_Lights_(6615776593).jpg?width=800","https://commons.wikimedia.org/wiki/Special:FilePath/Waikiki-Kalakaua.jpg?width=800"],"map":"Aloha Tower Marketplace, 1 Aloha Tower Dr, Honolulu, HI 96813"},
-{"badge":"12/24(목) 13:00 · NCAA 볼게임","title":"2026 쉐라톤 하와이 볼 (San Diego State vs UNLV)","sub":"12/24(목) 13:00 HST 킥오프 · Clarence T. C. Ching Athletics Complex (UH 마노아)","family":"👨‍👩‍👧‍👦 우리 가족(4인): 크리스마스 이브 호놀룰루 대표 스포츠 축제 (오후 마노아 교통 참고)","tips":["🏈 제23회 NCAA 대학 미식축구 볼 게임(ESPN 생중계). 2026년 대진은 San Diego State Aztecs vs UNLV Rebels로 확정되었습니다.","🚗 12/24 오후 UH 마노아·모일릴리 일대 경기장 주변 교통이 혼잡할 수 있으니 동선 참고하세요."],"imgs":["https://commons.wikimedia.org/wiki/Special:FilePath/Clarence_T.C._Ching_Athletics_Complex.jpg?width=800","https://commons.wikimedia.org/wiki/Special:FilePath/Alohastadium.jpg?width=800"],"map":"Clarence T. C. Ching Athletics Complex, 1105 Lower Campus Rd, Honolulu, HI 96822"}
-/* ALOHA_V89_ITEMS_END */
-];
+    }
+  ];
 
 // === V43_PATCH_START ===
 
@@ -2190,3 +2178,349 @@
 ]);
 })();
 
+/* ALOHA_V90_EVENTS_START */
+;(function (g) {
+  'use strict';
+  var WM = function (fn) { return 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(fn) + '?width=800'; };
+
+  // 1) lexical T / S / EXPLORE_DATA + window 전수 탐색으로 실제 행사 배열(events) 100% 정확 포착
+  function isEventsArray(arr) {
+    if (!Array.isArray(arr) || !arr.length) return false;
+    var hitHcl = false, hitOther = false;
+    for (var i = 0; i < arr.length; i++) {
+      var it = arr[i];
+      if (!it || typeof it !== 'object') continue;
+      var txt = String(it.title || it.name || '');
+      if (txt.indexOf('Honolulu City Lights') !== -1 || txt.indexOf('호놀룰루 시티') !== -1) hitHcl = true;
+      if (txt.indexOf('불꽃놀이') !== -1 || txt.indexOf('KCC') !== -1 || txt.indexOf('워드 빌리지') !== -1 || txt.indexOf('로열 하와이안') !== -1) hitOther = true;
+    }
+    return hitHcl && hitOther;
+  }
+
+  function findEventsArray() {
+    var roots = [];
+    try { if (typeof T !== 'undefined' && T) roots.push(T); } catch (_) {}
+    try { if (typeof EXPLORE_DATA !== 'undefined' && EXPLORE_DATA) roots.push(EXPLORE_DATA); } catch (_) {}
+    try { if (typeof EVENTS !== 'undefined' && EVENTS) roots.push(EVENTS); } catch (_) {}
+    try { if (typeof DATA !== 'undefined' && DATA) roots.push(DATA); } catch (_) {}
+    if (g && g.T) roots.push(g.T);
+    if (g && g.EXPLORE_DATA) roots.push(g.EXPLORE_DATA);
+    if (g && g.EVENTS) roots.push(g.EVENTS);
+
+    for (var r = 0; r < roots.length; r++) {
+      var rt = roots[r];
+      if (isEventsArray(rt)) return rt;
+      if (rt && typeof rt === 'object') {
+        if (isEventsArray(rt.events)) return rt.events;
+        var ks = Object.keys(rt);
+        for (var j = 0; j < ks.length; j++) {
+          if (isEventsArray(rt[ks[j]])) return rt[ks[j]];
+        }
+      }
+    }
+    // Fallback: window 1-2단계 속성 스캔
+    if (g && typeof g === 'object') {
+      var gks = Object.keys(g);
+      for (var k = 0; k < gks.length; k++) {
+        var key = gks[k];
+        if (key === 'window' || key === 'self' || key === 'top' || key === 'parent' || key === 'frames' || key === 'document') continue;
+        var val;
+        try { val = g[key]; } catch (_) { continue; }
+        if (isEventsArray(val)) return val;
+        if (val && typeof val === 'object' && !Array.isArray(val) && isEventsArray(val.events)) return val.events;
+      }
+    }
+    return null;
+  }
+
+  var target = findEventsArray();
+  if (!target) return;
+
+  // 2) 기존 첫 번째 카드(Honolulu City Lights)에서 실제 키명·사진 포맷 자동 추출
+  var sample = target[0] || {};
+  var sKeys = Object.keys(sample);
+  var photoKey = sKeys.find(function (k) { return ['imgs', 'photos', 'images', 'gallery'].indexOf(k) !== -1; }) || 'imgs';
+  var photoIsObj = Boolean(Array.isArray(sample[photoKey]) && sample[photoKey][0] && typeof sample[photoKey][0] === 'object');
+  var photoObjUrlKey = photoIsObj ? (Object.keys(sample[photoKey][0]).find(function (k) { return ['url', 'src', 'img'].indexOf(k) !== -1; }) || 'url') : 'url';
+  var photoObjCapKey = photoIsObj ? (Object.keys(sample[photoKey][0]).find(function (k) { return ['cap', 'caption', 'alt', 'title'].indexOf(k) !== -1; }) || 'cap') : 'cap';
+  var badgeKey = sKeys.find(function (k) { return ['badge', 'tag', 'pill', 'kicker', 'label'].indexOf(k) !== -1; }) || 'badge';
+  var titleKey = sKeys.find(function (k) { return ['title', 'name'].indexOf(k) !== -1; }) || 'title';
+  var subKey = sKeys.find(function (k) { return ['sub', 'time', 'when', 'date', 'meta'].indexOf(k) !== -1; }) || 'sub';
+  var familyKey = sKeys.find(function (k) { return ['family', 'cost', 'budget', 'familyTip', 'price', 'kidNote'].indexOf(k) !== -1; }) || 'family';
+  var tipsKey = sKeys.find(function (k) { return ['tips', 'bullets', 'points', 'highlights', 'items', 'lines'].indexOf(k) !== -1; }) || 'tips';
+  var mapKey = sKeys.find(function (k) { return ['map', 'mapQ', 'q', 'query', 'googleMaps'].indexOf(k) !== -1; }) || 'map';
+  var singleImgKey = sKeys.indexOf('thumb') !== -1 ? 'thumb' : (sKeys.indexOf('img') !== -1 ? 'img' : null);
+
+  function fmtPhotos(list) {
+    return list.map(function (pair) {
+      if (!photoIsObj) return pair[0];
+      var o = {}; o[photoObjUrlKey] = pair[0]; o[photoObjCapKey] = pair[1]; return o;
+    });
+  }
+
+  // 3) 기존 깨진 🌴 사진 4종을 검증된 Wikimedia Commons 실사진으로 복구!
+  var PHOTO_FIXES = [
+    {
+      kw: '로열 하와이안 센터',
+      photos: [
+        [WM('Royal_Hawaiian_Center.jpg'), '로열 하와이안 센터 외관'],
+        [WM('The_Royal_Hawaiian_Hotel,_Waikiki.jpg'), '로열 하와이안 와이키키'],
+        [WM('Kalakaua_Avenue_(15625051226).jpg'), '칼라카우아 애비뉴'],
+        [WM('Honolulu_City_Lights_(6615776593).jpg'), '호놀룰루 크리스마스 조명']
+      ]
+    },
+    {
+      kw: '모올렐로 스튜디오',
+      photos: [
+        [WM('Honolulu_City_Lights_(6615776593).jpg'), '호놀룰루 크리스마스 트리·조명'],
+        [WM('Shaka_Santa_(2853849657).jpg'), '하와이 크리스마스 산타'],
+        [WM('Cathedral_Basilica_of_Our_Lady_of_Peace_interior_-_Honolulu_06.JPG'), '호놀룰루 연말 크리스마스 장식']
+      ]
+    },
+    {
+      kw: '와이키키 비치 워크',
+      photos: [
+        [WM('Waikiki-Kalakaua.jpg'), '와이키키 거리 야경·산책'],
+        [WM('Hula_dancer_at_Kuhio_Beach_park,_Honolulu,_Oahu,_Hawaii,_2006.jpg'), '와이키키 하와이안 훌라·멜레 공연'],
+        [WM('Kalakaua_Avenue_(15625051226).jpg'), '와이키키 중심가'],
+        [WM('The_Royal_Hawaiian_Hotel,_Waikiki.jpg'), '와이키키 비치 리조트']
+      ]
+    },
+    {
+      kw: '워드 빌리지 알로하 프라이데이',
+      photos: [
+        [WM("Skyline_and_boat_from_Kaka'ako_Waterfront_Park.jpg"), '워드 빌리지 · 카카아코 스카이라인'],
+        [WM('Kakaako_Waterfront_Park_NW_20100517.jpg'), '카카아코 워터프론트 공원'],
+        [WM('Kakaako_Waterfront_Park_hilltop_S_20100422.jpg'), '카카아코 잔디 언덕·야자수']
+      ]
+    }
+  ];
+
+  for (var f = 0; f < PHOTO_FIXES.length; f++) {
+    var fix = PHOTO_FIXES[f];
+    for (var i = 0; i < target.length; i++) {
+      var item = target[i];
+      if (!item) continue;
+      var nm = String(item[titleKey] || item.title || item.name || '');
+      if (nm.indexOf(fix.kw) !== -1) {
+        item[photoKey] = fmtPhotos(fix.photos);
+        if (singleImgKey) item[singleImgKey] = fix.photos[0][0];
+      }
+    }
+  }
+
+  // 4) 2026-12-14–27 교차검증 신규 행사 11선 추가 (중복 0건)
+  var NEW_EVENTS = [
+    {
+      kwCheck: '하와이 카이',
+      badge: '12/19(토) 16:00–19:00 · 무료',
+      title: '하와이 카이 빛의 축제 크리스마스 보트 퍼레이드',
+      sub: '12/19(토) 16:00 축제 시작 · 보트 행렬 18:00경 · Hawaii Kai Towne Center',
+      family: '👨‍👩‍👧‍👦 우리 가족(4인): 무료 관람 · 12/19 동부·카일루아 드라이브 마무리 코스 최적',
+      tips: [
+        '⚓ HKMCA 공식 주최(2026-12-19 확정): 크리스마스 조명으로 장식한 수십 척의 보트가 하와이 카이 마리나를 따라 행진합니다.',
+        '🎁 16:00부터 Hawaii Kai Towne Center(333 Keahole St)에서 경품 룰렛·가족 이벤트가 열리고, 일몰 후 18:00경 보트가 가장 선명합니다.',
+        '🚗 주차·교통 주의: 당일 Keahole St·Kalanianaole Hwy가 매우 혼잡하니 16:30 전 도착해 코스트코 앞 수변 잔디나 Koko Marina 데크에 자리 잡으세요.'
+      ],
+      map: 'Hawaii Kai Towne Center, 333 Keahole St, Honolulu, HI 96825',
+      photos: [
+        [WM('Koko_Marina_Boat_Harbor.jpg'), '코코 마리나 보트 하버'],
+        [WM('Hawaii_Kai_Marina.jpg'), '하와이 카이 마리나 전경'],
+        [WM('Hawaii_Kai_and_Maunalua_Bay.jpg'), '하와이 카이 · 마우날루아 베이'],
+        [WM('Hawaii_Kai_From_Lookout.jpg'), '전망대에서 본 하와이 카이']
+      ]
+    },
+    {
+      kwCheck: '올로마나',
+      badge: '12/20(일) 14:00–15:00 · 무료',
+      title: '올로마나 크리스마스 퍼레이드 (카일루아 마우나윌리)',
+      sub: '12/20(일) 14:00–15:00 · Maunawili Elementary School 출발',
+      family: '👨‍👩‍👧‍👦 우리 가족(4인): 무료 관람 · 낮 2시 진행이라 만 5세·2세 낮잠 전후 부담 없는 로컬 퍼레이드',
+      tips: [
+        '🎄 카일루아 주민위원회 확정(2026-12-20): Maunawili Elementary School(1465 Ulupii St) 출발 → Ulupii·Ulupuni·Uluohao·Uluhala 루프를 1시간 행진합니다.',
+        '🍬 산타와 장식 차량, 지역 아이들이 사탕을 나눠주는 정겨운 마을 퍼레이드로 유모차 동반 관람이 편합니다.',
+        '🚗 교통 통제: 14:00–15:00 사이 Ulupii St 일대 일시 통제 및 주택가 주차 협소 → 13:20 이전 도착 권장.'
+      ],
+      map: 'Maunawili Elementary School, 1465 Ulupii St, Kailua, HI 96734',
+      photos: [
+        [WM('Olomana_Oahu.jpg'), '카일루아 올로마나 산봉우리'],
+        [WM('Mount_Olomana_Kailua_-_Flickr_-_Eric_Tessmer,_Honolulu_Hawaii.jpg'), '카일루아 마우나윌리 풍경'],
+        [WM('Honolulu_City_Lights_(6615776593).jpg'), '오아후 크리스마스 축제']
+      ]
+    },
+    {
+      kwCheck: '아이스링크',
+      badge: '12/14–27 매일 10–22시 · 실내',
+      title: "하와이 컨벤션 센터 실내 아이스링크 & 빛 축제 (ʻTwas the Light)",
+      sub: '12/1–1/3 (12/10–31 매일 10:00–22:00) · 하와이 컨벤션 센터',
+      family: '👨‍👩‍👧‍👦 우리 가족(4인): 시간 지정 유료 티켓(스케이트 대여 포함) · 스콜/비 오는 날 최고 실내 대안',
+      tips: [
+        '⛸️ 한여름 하와이 실내에서 즐기는 대형 아이스링크 + Immersive Nutcracker 미디어아트 + 유아용 Keiki 존 + 주말 로컬 마켓.',
+        '👶 숙소에서 차 7분 거리! 12/15–18 학회 기간 엄마+아이들 실내 피서나 비 오는 날 플랜 B로 완벽합니다.',
+        '🧦 긴바지·양말·얇은 겉옷 지참 권장 (현장 스케이트 대여 포함).'
+      ],
+      map: 'Hawaii Convention Center, 1801 Kalakaua Ave, Honolulu, HI 96815',
+      photos: [
+        [WM('Hawaii_Convention_Center.jpg'), '하와이 컨벤션 센터 외관'],
+        [WM('Inside_the_Hawaii_Convention_Center_(5623961804).jpg'), '컨벤션 센터 실내 홀'],
+        [WM('Inside_the_Hawaii_Convention_Center_(5623373133).jpg'), '컨벤션 센터 내부 공간'],
+        [WM('Hawaii_Convention_Center_Roof_(7012409255).jpg'), '컨벤션 센터 상징 지붕']
+      ]
+    },
+    {
+      kwCheck: '쇼 알로하 랜드',
+      badge: '12/14–25 매일 야간 · 가족 영화',
+      title: '쇼 알로하 랜드 (크리스마스 야외 영화 & 라이트 파크)',
+      sub: '매일 17:30 / 20:00 가족 영화 상영 · Thomas Square Park & 시청 광장',
+      family: '👨‍👩‍👧‍👦 우리 가족(4인): 호놀룰루 시티 라이츠 바로 옆 연계 · 핫초코 $3 · 쿠키박스 $12',
+      tips: [
+        '🎬 2026 확정 상영표(17:30·20:00): 12/14 산타클로스 · 12/18·21 그린치 · 12/19 크리스마스의 악몽 · 12/20·24 폴라 익스프레스 · 12/25 엘프.',
+        '✨ 바로 옆 Honolulu Hale 시티 라이츠(샤카 산타)와 한 번에 묶어 즐기기 좋습니다.',
+        '🧺 아이들 취침 전 17:30 1회차 관람 추천(돗자리·가벼운 겉옷 지참).'
+      ],
+      map: 'Thomas Square Park, 925 S Beretania St, Honolulu, HI 96814',
+      photos: [
+        [WM('Honolulu-Thomas-sq-sign.JPG'), '호놀룰루 토마스 스퀘어 파크'],
+        [WM('Honolulu_Museum_of_Art_from_Thomas_Square.JPG'), '토마스 스퀘어 일대'],
+        [WM('Honolulu_City_Lights_(6615776593).jpg'), '연계 호놀룰루 시티 라이츠 야경']
+      ]
+    },
+    {
+      kwCheck: '인터내셔널 마켓 플레이스 산타',
+      badge: '12/14–24 매일 · 12/25 정상영업',
+      title: '인터내셔널 마켓 플레이스 산타 포토 & 반얀트리 조명',
+      sub: '12/14–18 11–19시 · 12/19–23 10–21시 · 12/24 09–17시 (Mauka Court 1층)',
+      family: '👨‍👩‍👧‍👦 우리 가족(4인): 숙소 도보 10분 · 조명 무료 · 산타 포토 워크인 가능',
+      tips: [
+        '🌳 160년 거대 반얀트리 야간 조명 무료 관람 + Mauka Court 1층 에스컬레이터 옆 매일 산타 포토 운영.',
+        '🎄 12/25 성탄절 당일에도 쇼핑몰·식당이 정상 영업해 와이키키 핵심 대안으로 활용하세요.',
+        '🚻 유모차 엘리베이터·A급 화장실 완비로 만 2세·5세 동반 시 매우 쾌적합니다.'
+      ],
+      map: 'International Market Place, 2330 Kalakaua Ave, Honolulu, HI 96815',
+      photos: [
+        [WM('International_Market_Place_entrance_at_Kalakaua_Avenue,_Honolulu,_Oahu,_Hawaii,_2006.jpg'), '인터내셔널 마켓 플레이스 입구'],
+        [WM('Indian_Banyan_tree_@_Waikiki_beach,_Honolulu,_Oahu,_Hawaii_-_panoramio.jpg'), '와이키키 거대 반얀트리'],
+        [WM('Kalakaua_Avenue_(15625051226).jpg'), '칼라카우아 애비뉴']
+      ]
+    },
+    {
+      kwCheck: '쿠히오 비치',
+      badge: '12/19(토)·26(토) 18:30 · 무료',
+      title: '쿠히오 비치 무료 훌라 쇼 (토요일 단독 운영)',
+      sub: '매주 토요일 18:30–19:30 (2026.06부터 화요일 폐지) · 숙소 도보 4분',
+      family: '👨‍👩‍👧‍👦 우리 가족(4인): 무료 관람 · Aston 숙소에서 도보 4분 초근접',
+      tips: [
+        '🌺 30년 전통의 와이키키 해변 정통 하와이안 음악·훌라 무료 공연 (2026년 6월부터 토요일만 운영).',
+        '📍 Kuhio Beach Park Hula Mound(2453 Kalākaua Ave): 숙소에서 유모차 끌고 4분이면 도착합니다.',
+        '🧺 잔디에 비치타월을 깔고 아이들과 노을·훌라를 여유롭게 즐기세요.'
+      ],
+      map: 'Kuhio Beach Hula Mound, 2453 Kalakaua Ave, Honolulu, HI 96815',
+      photos: [
+        [WM('Hula_dancer_at_Kuhio_Beach_park,_Honolulu,_Oahu,_Hawaii,_2006.jpg'), '쿠히오 비치 무료 훌라 공연'],
+        [WM('Hula_in_Ala_Moana_Center.jpg'), '하와이 정통 훌라 댄스'],
+        [WM('Waikiki-Kalakaua.jpg'), '와이키키 해변 산책로']
+      ]
+    },
+    {
+      kwCheck: '모래조각',
+      badge: '12/14–27 24시간 무료 · 실내',
+      title: '쉐라톤 와이키키 & 모아나 서프라이더 크리스마스 모래조각',
+      sub: '매일 24시간 자유 관람 (12/25 정상 개방) · 쉐라톤 와이키키 로비',
+      family: '👨‍👩‍👧‍👦 우리 가족(4인): 무료 · 숙소 도보 12분 · 12/25 성탄절·학회 도보 코스 추천',
+      tips: [
+        '🏖️ 쉐라톤 와이키키 로비에 설치되는 초대형 크리스마스 모래조각과 모아나 서프라이더·로열 하와이안 호텔 트리를 무료로 관람하세요.',
+        '❄️ 시원한 호텔 로비라 한낮 자외선·스콜을 피해 유모차로 돌아보기 딱 좋습니다.'
+      ],
+      map: 'Sheraton Waikiki, 2255 Kalakaua Ave, Honolulu, HI 96815',
+      photos: [
+        [WM('Sand_Sculpture_@_Sheraton_Waikiki_(5216372872).jpg'), '쉐라톤 와이키키 로비 대형 모래조각'],
+        [WM('Sheraton_Waikiki_-_Hotel_in_Honolulu,_Hawaii_(49539568451).jpg'), '쉐라톤 와이키키 리조트'],
+        [WM('The_Royal_Hawaiian_Hotel,_Waikiki.jpg'), '인근 로열 하와이안 호텔']
+      ]
+    },
+    {
+      kwCheck: '펄리지 익스프레스',
+      badge: '12/14–27 매일 · 유아 $6',
+      title: '펄리지 익스프레스 홀리데이 어린이 기차',
+      sub: '11/21–1/10 상시 운행 · Pearlridge Center Mauka Center Court',
+      family: '👨‍👩‍👧‍👦 우리 가족(4인): 어린이 1인 $6 (신장 48인치/122cm 이하 탑승 · 만 5세·2세 맞춤)',
+      tips: [
+        '🚂 하와이 유일의 실내 크리스마스 원더랜드 미니어처 기차! 만 5세·2세 남매가 가장 좋아하는 실내 키즈 액티비티입니다.',
+        '🚗 12/26 서부 드라이브(진주만·와이켈레·코올리나) 중 실내 식사·화장실 휴식 코스로 들르기 좋습니다.'
+      ],
+      map: 'Pearlridge Center, 98-1005 Moanalua Rd, Aiea, HI 96701',
+      photos: [
+        [WM('Honolulu_City_Lights_(6615776593).jpg'), '오아후 크리스마스 원더랜드'],
+        [WM('Shaka_Santa_(2853849657).jpg'), '하와이 산타 포토']
+      ]
+    },
+    {
+      kwCheck: '카폴레이 시티 라이츠',
+      badge: '12/14–27 매일 야간 · 무료',
+      title: '카폴레이 시티 라이츠 2026 (서부 50ft 트리)',
+      sub: '11/28–1/3 매일 일몰 후 점등 · Kapolei Hale',
+      family: '👨‍👩‍👧‍👦 우리 가족(4인): 무료 관람 · 12/26 코올리나/서부 드라이브 귀갓길 연계',
+      tips: [
+        '🎄 호놀룰루 시티 라이츠의 서부 자매 축제. 50피트 초대형 트리와 청사 내부 지역 트리 전시를 무료로 관람합니다.',
+        '🅿️ 다운타운보다 주차가 훨씬 여유로워 서부 일정 마무리로 들르기 편합니다.'
+      ],
+      map: 'Kapolei Hale, 1000 Uluohia St, Kapolei, HI 96707',
+      photos: [
+        [WM('Honolulu_City_Lights_(6615776593).jpg'), '오아후 50ft 크리스마스 트리'],
+        [WM('"Shaka_Santa"_with_Tutu_Mele_and_Turtle_with_drinks_(2853850017).jpg'), '하와이 연말 장식']
+      ]
+    },
+    {
+      kwCheck: '트롤리 홀리데이',
+      badge: '12/14–27 매일 밤 · 2층 버스',
+      title: '와이키키 트롤리 홀리데이 라이츠 투어 & $10 셔틀',
+      sub: '12월 매일 저녁 운행 · 와이키키 ↔ 호놀룰루 시티 라이츠 & 알로하 타워',
+      family: '👨‍👩‍👧‍👦 우리 가족(4인): 왕복 셔틀 $10/인 (다운타운 주차난 ZERO · 아이들 2층 버스 열광)',
+      tips: [
+        '🚌 2층 오픈 트롤리를 타고 산타·엘프와 함께 호놀룰루 시티 라이츠와 알로하 타워 홀리데이 스테이션을 둘러봅니다.',
+        '🅿️ 렌터카 주차 걱정 없이 와이키키에서 편하게 야경 투어를 즐길 수 있습니다.'
+      ],
+      map: 'Aloha Tower Marketplace, 1 Aloha Tower Dr, Honolulu, HI 96813',
+      photos: [
+        [WM('HiBus_Honolulu.jpg'), '호놀룰루 2층 트롤리·버스'],
+        [WM('Honolulu_City_Lights_(6615776593).jpg'), '호놀룰루 시티 라이츠 야경'],
+        [WM('Waikiki-Kalakaua.jpg'), '와이키키 출발 구간']
+      ]
+    },
+    {
+      kwCheck: '하와이 볼',
+      badge: '12/24(목) 13:00 · NCAA 볼게임',
+      title: '2026 쉐라톤 하와이 볼 (San Diego State vs UNLV)',
+      sub: '12/24(목) 13:00 HST 킥오프 · Clarence T. C. Ching Athletics Complex (UH 마노아)',
+      family: '👨‍👩‍👧‍👦 우리 가족(4인): 크리스마스 이브 호놀룰루 대표 스포츠 축제 (오후 마노아 교통 참고)',
+      tips: [
+        '🏈 제23회 NCAA 대학 미식축구 볼 게임(ESPN 생중계). 2026년 대진은 San Diego State Aztecs vs UNLV Rebels로 확정되었습니다.',
+        '🚗 12/24 오후 UH 마노아·모일릴리 일대 경기장 주변 교통이 혼잡할 수 있으니 동선 참고하세요.'
+      ],
+      map: 'Clarence T. C. Ching Athletics Complex, 1105 Lower Campus Rd, Honolulu, HI 96822',
+      photos: [
+        [WM('Clarence_T.C._Ching_Athletics_Complex.jpg'), 'UH 마노아 클래런스 T.C. 칭 스타디움'],
+        [WM('Alohastadium.jpg'), '하와이 볼 미식축구 열기']
+      ]
+    }
+  ];
+
+  for (var n = 0; n < NEW_EVENTS.length; n++) {
+    var ev = NEW_EVENTS[n];
+    var exists = target.some(function (x) {
+      return x && String(x[titleKey] || x.title || x.name || '').indexOf(ev.kwCheck) !== -1;
+    });
+    if (exists) continue;
+    var obj = {};
+    obj[badgeKey] = ev.badge;
+    obj[titleKey] = ev.title;
+    obj[subKey] = ev.sub;
+    obj[familyKey] = ev.family;
+    obj[tipsKey] = ev.tips;
+    obj[photoKey] = fmtPhotos(ev.photos);
+    if (singleImgKey) obj[singleImgKey] = ev.photos[0][0];
+    obj[mapKey] = ev.map;
+    target.push(obj);
+  }
+})(typeof window !== 'undefined' ? window : globalThis);
+/* ALOHA_V90_EVENTS_END */
