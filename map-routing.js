@@ -1,5 +1,5 @@
 /**
- * Hawaii 2026 PWA — map-routing.js (VER: v92 · Clean-Slate Headless Engine)
+ * Hawaii 2026 PWA — map-routing.js (VER: v93 · Clean-Slate Headless Engine)
  * Zero-Build Vanilla ES6+ / Zero Leaflet Monkey-Patch / Zero MutationObserver / Offline-First
  *
  * 책임 경계 (Single Source of Truth):
@@ -10,7 +10,7 @@
 (function (global) {
   'use strict';
 
-  const VER = 'v92';
+  const VER = 'v93';
   const ROAD_CACHE_PREFIX = 'hawaii_road_v82_';
   const FULLPACK_CACHE = 'aloha-offline-fullpack-v1';
   const TILE_DB_NAME = 'AlohaOfflineTilesV78';
@@ -1206,9 +1206,13 @@
       if (typeof caches !== 'undefined' && typeof fetch === 'function') {
         const cache = await caches.open(FULLPACK_CACHE);
         await Promise.allSettled(coreUrls.map(async (u) => {
-          const hit = await cache.match(u);
-          if (hit) return; // 체크포인트 스킵
-          const r = await fetch(u).catch(() => null);
+          const isExternal = /^https?:\/\//.test(u);
+          // 외부 CDN(Leaflet)은 체크포인트 스킵, 동일 출처 앱 본체/스크립트는 최신 버전으로 항상 갱신
+          if (isExternal) {
+            const hit = await cache.match(u);
+            if (hit) return;
+          }
+          const r = await fetch(u, isExternal ? { mode: 'cors' } : { cache: 'reload' }).catch(() => null);
           if (r && r.ok) await cache.put(u, r);
         }));
       }
@@ -1308,14 +1312,18 @@
           if (existing && existing.size > 500) { tilesSaved++; tilesSkipped++; return; }
           const url = ESRI_TILE_URL.replace('{z}', t.z).replace('{y}', t.y).replace('{x}', t.x);
           for (let attempt = 0; attempt < 2; attempt++) {
+            if (_downloadAbort) return;
+            const tCtrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            const tTimer = tCtrl ? setTimeout(() => { try { tCtrl.abort(); } catch (_) {} }, 8000) : null;
             try {
-              const res = tileFetcher ? await tileFetcher(url, t) : await fetch(url, { mode: 'cors' });
+              const res = tileFetcher ? await tileFetcher(url, t) : await fetch(url, { mode: 'cors', signal: tCtrl ? tCtrl.signal : undefined });
+              if (tTimer) clearTimeout(tTimer);
               const ct = (res && res.headers && res.headers.get('content-type')) || '';
               if (res && res.ok && ct.startsWith('image/')) {
                 const blob = await res.blob();
                 if (blob && blob.size > 500) { await saveTileBlob(t.key, blob); tilesSaved++; return; }
               }
-            } catch (_) {}
+            } catch (_) { if (tTimer) clearTimeout(tTimer); }
             if (attempt === 0) await new Promise((r) => setTimeout(r, 250));
           }
           tilesFailed++;
