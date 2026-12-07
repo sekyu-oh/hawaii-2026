@@ -1,5 +1,5 @@
 /**
- * Hawaii 2026 PWA — map-core.js (VER: v92 · Clean-Slate Unified Map Controller)
+ * Hawaii 2026 PWA — map-core.js (VER: v95 · Clean-Slate Unified Map Controller)
  * Zero-Build Vanilla ES6+ / Leaflet 1.9.4 / Single State Machine / 60fps rAF 3-Snap Drag Sheet
  *
  * 호스트 계약 (index.html 1:1 준수):
@@ -10,7 +10,7 @@
 (function (global) {
   'use strict';
 
-  const VER = 'v92';
+  const VER = 'v95';
   let _globalHandlersBound = false, _onGlobalOffline = null, _onGlobalOnline = null, _onGlobalForceOffline = null;
   const DEFAULT_CARTO_KEY = 'cb1_5lqc_1_b1c8abcda0e967a920c481a3';
   const CARTO_KEY_STORAGE = 'hawaii_map_carto_key';
@@ -151,11 +151,11 @@
       .amap-day-strip { display: none; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px 0 4px; pointer-events: auto; -webkit-overflow-scrolling: touch; }
       .amap-day-strip::-webkit-scrollbar { display: none; }
       .amap-day-strip.open { display: flex; }
-      .amap-day-pill { flex: 0 0 auto; min-height: 32px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--am-sand); background: var(--am-surf); color: var(--am-text); font-size: 11.5px; font-weight: 800; cursor: pointer; box-shadow: 0 2px 6px rgba(15,23,42,0.08); white-space: nowrap; }
+      .amap-day-pill { flex: 0 0 auto; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--am-border); background: var(--am-surface); color: var(--am-text); font-size: 12px; font-weight: 800; cursor: pointer; box-shadow: 0 2px 8px rgba(15,23,42,0.15); white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; }
       .amap-day-pill.active { background: var(--am-teal); color: #fff; border-color: var(--am-teal); }
       .amap-day-pill.today { border-color: var(--am-coral); color: var(--am-coral); }
       .amap-day-pill.active.today { background: var(--am-coral); color: #fff; border-color: var(--am-coral); }
-      .amap-day-pill.empty { opacity: 0.65; }
+      .amap-day-pill.empty { opacity: 0.9; color: var(--am-muted); }
       .amap-sched-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; margin-bottom: 10px; border-radius: 12px; background: var(--am-teal-soft); border: 1px solid rgba(15,101,104,0.18); }
       .amap-sched-nav { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; padding: 6px 8px; border-radius: 11px; background: var(--am-teal-soft); border: 1px solid rgba(15,101,104,0.18); }
       .amap-rebounds-pill {
@@ -225,9 +225,10 @@
       .amap-sheet-sub { font-size: 12.5px; font-weight: 700; color: var(--am-muted); margin-top: 3px; font-variant-numeric: tabular-nums; }
       .amap-sheet-actions-top { display: flex; gap: 6px; flex: 0 0 auto; }
       .amap-btn-sm {
-        min-height: 36px; min-width: 36px; padding: 0 10px; border-radius: 10px;
+        display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+        min-height: 34px; min-width: 36px; padding: 0 11px; border-radius: 10px;
         border: 1px solid var(--am-border); background: var(--am-sand); color: var(--am-text);
-        font-size: 12.5px; font-weight: 800; cursor: pointer;
+        font-size: 12.5px; font-weight: 800; line-height: 1; white-space: nowrap; cursor: pointer;
       }
       .amap-scroll {
         flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain;
@@ -657,7 +658,7 @@
     return String(s == null ? '' : s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   }
 
-  function showToast(msg, undoFn) {
+  function showToast(msg, undoFn, durationMs) {
     const el = _container && _container.querySelector('.amap-toast');
     if (!el) {
       if (_host && _host.showToast) _host.showToast(msg);
@@ -667,7 +668,8 @@
     el.__undoFn = undoFn || null;
     el.classList.add('show');
     if (_toastTimer) clearTimeout(_toastTimer);
-    _toastTimer = setTimeout(() => { el.classList.remove('show'); el.__undoFn = null; }, 3200);
+    const ms = Number(durationMs) > 0 ? Number(durationMs) : (undoFn ? 3000 : 1400);
+    _toastTimer = setTimeout(() => { el.classList.remove('show'); el.__undoFn = null; }, ms);
   }
 
   /* -----------------------------------------------------------------------
@@ -1592,7 +1594,7 @@
     if (slimTitle) slimTitle.textContent = `출발 ${depH}:${depM} · ${isRound ? '복귀' : '도착'} ${budget.returnText} (${budget.status.label})`;
     if (slimRight) {
       slimRight.style.display = 'inline-flex';
-      slimRight.textContent = '접기';
+      slimRight.textContent = '접기 ▾';
       slimRight.setAttribute('data-action', 'close-sheet');
     }
 
@@ -1822,7 +1824,7 @@
         if (_routeGroup) _routeGroup.clearLayers();
         persistActiveSession();
         setMode('Explore');
-        showToast(`"${removed.name}" 제거 · 경로를 종료했습니다`, () => startRouteWithStops(prevStops, { travelMode: Store.travelMode, tripMode: Store.tripMode }));
+        showToast('경로를 종료했습니다', null, 1100);
         return;
       }
       persistActiveSession();
@@ -1834,6 +1836,34 @@
         renderRouteBuilderSlots();
         recalculateRouteInBackground();
       });
+      return;
+    }
+    if (act === 'toast-undo') { const t = _container.querySelector('.amap-toast'); if (t && t.__undoFn) t.__undoFn(); if (t) t.classList.remove('show'); return; }
+    if (act === 'open-drawer') { setMode('QuickDrawer'); return; }
+    if (act === 'close-drawer') { setMode('Explore'); return; }
+    if (act === 'drawer-tab') { Store.drawerTab = val; renderQuickDrawer(); return; }
+    if (act === 'toggle-layer-pop') {
+      Store.layerPopOpen = !Store.layerPopOpen;
+      _container.querySelector('.amap-layer-pop')?.classList.toggle('open', Store.layerPopOpen);
+      if (Store.layerPopOpen) {
+        _container.querySelectorAll('.amap-style-grid [data-action="set-style"]').forEach((b) => {
+          b.classList.toggle('active', b.getAttribute('data-val') === Store.tileProvider);
+        });
+      }
+      return;
+    }
+    if (act === 'set-style') {
+      applyBaseTile(val);
+      _container.querySelectorAll('.amap-style-grid [data-action="set-style"]').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-val') === val);
+      });
+      return;
+    }
+    if (act === 'jump-region') {
+      const rg = REGIONS.find((r) => r.id === val);
+      if (rg && _map && _map.flyTo) _map.flyTo([rg.lat, rg.lng], rg.zoom, { duration: 0.35 });
+      Store.layerPopOpen = false;
+      _container.querySelector('.amap-layer-pop')?.classList.remove('open');
       return;
     }
     if (act === 'toggle-sun') { if (_host && _host.toggleSunMode) _host.toggleSunMode(); return; }
@@ -1929,9 +1959,7 @@
       if (_routeGroup) _routeGroup.clearLayers();
       persistActiveSession();
       setMode('Explore');
-      showToast('경로를 종료했습니다', () => {
-        if (prevStops.length) startRouteWithStops(prevStops, { dayKey: prevDay, travelMode: prevMode, tripMode: prevTrip });
-      });
+      showToast('경로를 종료했습니다', null, 1100);
       return;
     }
     if (act === 'set-travel' || act === 'toggle-travel') {
