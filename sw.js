@@ -4,7 +4,7 @@ function matchWithFullpack(req) {
 }
 const FULLPACK_CACHE = 'aloha-offline-fullpack-v1';
 /* FILE: sw.js | VER: v78 */
-const CACHE_VERSION = 'v78';
+const CACHE_VERSION = 'v80';
 const CACHE_NAME = `aloha-2026-${CACHE_VERSION}`;
 const MAP_ASSETS_CACHE = `aloha-map-assets-${CACHE_VERSION}`;
 const MAP_TILES_CACHE = 'aloha-map-tiles-v3';
@@ -31,6 +31,7 @@ const ASSETS = [
 ];
 
 const MAP_OPTIONAL_ASSETS = [
+  `./map-routing.js?v=${typeof CACHE_VERSION !== 'undefined' ? CACHE_VERSION : 'v80'}`, 
   `./map-data.js?v=${CACHE_VERSION}`,
   `./map-core.js?v=${CACHE_VERSION}`
 ];
