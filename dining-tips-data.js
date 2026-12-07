@@ -1062,3 +1062,42 @@
     note: '코스트코 햇반($8.99–$12.99) · 월마트($5.99–$17.86)/타겟($20–$29.99)/ABC($10.99–$24.99) 보냉백·일회용 통 첫날 구매'
   });
 })();
+
+/* ALOHA_V96_IMG_ENRICH_START */
+;(function (g) {
+  'use strict';
+  var T = (g && g.TIPS_DATA) || null;
+  if (!T || !Array.isArray(T.restaurants)) return;
+  var POOLS = {"food_poke_fish": ["https://commons.wikimedia.org/wiki/Special:FilePath/Poke bowl at home.jpg?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Ahi_poke_hawaiian-style.jpg?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Different_sorts_of_Poke_fish%2C_Hawaii_%2845553685834%29.jpg?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Poke_bowl_Maui_Hawaii_%2845689701672%29.jpg?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Ahi_tuna_Poke.jpeg?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Poke_bowls.jpg?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Kalani%CA%BB%C5%8Dpu%CA%BBu_%CA%BBAhu_%CA%BBula_and_mahiole.jpg?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Ahi Belly with shoyu ginger sauce (15693064173).jpg?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Train_Tour_at_Dole_Plantation_Wahiawa,_HI_(5373547430).jpg?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Jellyfish_at_Waikiki_Aquarium.jpg?width=800"], "food_breakfast": ["https://commons.wikimedia.org/wiki/Special:FilePath/Macadamia_nut_pancakes_-Raina_Huang_from_Instagram_(cropped?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Pancake_Breakfast_(Unsplash?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Slicing_Pancakes_with_Fork_374819.jpg?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/The small acai bowl..in a cup.jpg?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Leonard%27s_malasadas.jpg?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Island Vintage Coffee, Haleʻiwa (2024)-104A4167.jpg?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Growing_Kona_Coffee_%285077679000%29.jpg?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Black_Coffee_for_Breakfast_in_White_Porcelain_Cup.jpg?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Kona_Coffee_fruits(2?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Kona_coffee_beans_green_unroasted.jpg?width=800"], "food_shave_ice": ["https://commons.wikimedia.org/wiki/Special:FilePath/Ore_Haleiwa_Hawaii_Oahu_Matsumoto_Shave_Ice_(33673668945?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Matsumoto_Shave_Ice_(4571070822).jpg?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/North_Shore_Haleiwa_Hawaii_Oahu_Matsumoto_Shave_Ice_(33673668515?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Holding_famous_Matsumoto_shave_ice.jpg?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Ore_Haleiwa_Hawaii_Oahu_Matsumoto_Shave_Ice_(33673670325?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Matsumoto Shave Ice (4571070822).jpg?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Family sharing Matsumoto Shave Ice (2083772912).jpg?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Ore Haleiwa Hawaii Oahu Matsumoto Shave Ice (33673670325).jpg?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Ore Haleiwa Hawaii Oahu Matsumoto Shave Ice (33673668945).jpg?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Holding famous Matsumoto shave ice.jpg?width=800"], "food_hawaiian": ["https://commons.wikimedia.org/wiki/Special:FilePath/Loco_Moco.jpg?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Loco_Moco_at_Ethel%27s_Grill,_Honolulu,_Hawaii.jpg?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Homestyle_Hawaiian_loco_moco.jpg?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Spam_musubi.jpg?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Spam_Omusubi_at_Marugame_Udon_(2023-12-17?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Kake Udon and Spam omusubi from Marugame Udon (2024-06-11).jpg?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Spam_and_egg_musubi.jpg?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/SPAM_omusubi%40ABC_stores_%28163504179%29.jpg?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Spam_musubi_001.jpg?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/SPAM_musubi.jpg?width=800"], "waikiki": ["https://commons.wikimedia.org/wiki/Special:FilePath/Diamond_Head_from_Waikiki.jpg?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Diamond_Head_from_Waikiki_Beach.jpg?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Waikiki_Beach_View_From_Diamond_Head_(15544503191?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/View_of_Waikiki_from_Diamond_Head.jpg?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Diamond_Head_Summit_Waikiki_Panorama.jpg?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Statue_of_Prince_Jonah_Kuhio_Kalanianaole_in_Waikiki_(28868895943?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Prince_Kuhio_statue_in_Waikiki.jpg?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Hilton_Waikiki_Hawaii._(16545672009?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Waikiki_from_Kapiolani_Park_(4671606548?width=800", "https://commons.wikimedia.org/wiki/Special:FilePath/Jellyfish_at_Waikiki_Aquarium.jpg?width=800"]};
+
+  function pickFoodPool(title) {
+    var s = String(title || '');
+    if (/포케|피시|씨푸드|새우|로미스|파야|오노/.test(s)) return POOLS.food_poke_fish.concat(POOLS.food_hawaiian);
+    if (/쉐이브|스노우|아사이|볼스|팜스/.test(s)) return POOLS.food_shave_ice.concat(POOLS.food_breakfast);
+    if (/에그슨|보가츠|코코 헤드|오버 이지|헤븐리|카페/.test(s)) return POOLS.food_breakfast.concat(POOLS.food_hawaiian);
+    return POOLS.food_hawaiian.concat(POOLS.food_poke_fish, POOLS.waikiki);
+  }
+
+  T.restaurants.forEach(function (it) {
+    if (!it || typeof it !== 'object') return;
+    if (!Array.isArray(it.gallery)) it.gallery = [];
+    var existing = new Set();
+    if (it.img) existing.add(it.img);
+    it.gallery.forEach(function (x) {
+      var u = typeof x === 'string' ? x : (x && (x.src || x.url));
+      if (u) existing.add(u);
+    });
+    var total = existing.size;
+    if (total >= 4) return;
+    var pool = pickFoodPool(it.title || it.name);
+    var titleShort = String(it.title || it.name || '하와이 맛집').split('(')[0].trim();
+    for (var i = 0; i < pool.length && total < 4; i++) {
+      var u = pool[i];
+      if (existing.has(u)) continue;
+      existing.add(u);
+      it.gallery.push({ src: u, cap: titleShort + ' 대표 메뉴·분위기' });
+      total++;
+    }
+  });
+})(typeof window !== 'undefined' ? window : globalThis);
+/* ALOHA_V96_IMG_ENRICH_END */
