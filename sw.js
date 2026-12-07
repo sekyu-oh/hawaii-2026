@@ -1,9 +1,9 @@
 /* =========================================================================
- * FILE: sw.js | VER: v92 (Aloha 2026 Offline-First Service Worker)
+ * FILE: sw.js | VER: v93 (Aloha 2026 Offline-First Service Worker)
  * [목차]
  * 1. 캐시 버전 및 자산 목록 (코어 9종 + 선택 지도 3종 + 아이콘 2종)
  * 2. install / message / activate (FULLPACK_CACHE 영구 보존)
- * 3. fetch 라우팅 :
+ * 3. fetch 라우팅:
  *    - 외부 Leaflet CDN (jsdelivr/unpkg/cdnjs) : MAP_ASSETS_CACHE + FULLPACK_CACHE
  *    - 외부 지도 타일 (CARTO/OSM/Esri)          : 브라우저 네이티브 패스스루 (Referer 보존)
  *    - 외부 갤러리 이미지                        : FULLPACK_CACHE -> CORS/Opaque 캐시
@@ -11,7 +11,7 @@
  *    - 동일 출처 JS/JSON 정적 자산              : Stale-While-Revalidate + FULLPACK_CACHE
  * ========================================================================= */
 
-const CACHE_VERSION = 'v92';
+const CACHE_VERSION = 'v93';
 const CACHE_NAME = `aloha-2026-${CACHE_VERSION}`;
 const MAP_ASSETS_CACHE = `aloha-map-assets-${CACHE_VERSION}`;
 const FULLPACK_CACHE = 'aloha-offline-fullpack-v1';
@@ -240,4 +240,4 @@ self.addEventListener('fetch', (event) => {
     return netRes || new Response('Offline', { status: 503, statusText: 'Offline' });
   })());
 });
-/* EOF: sw.js | VER: v92 */
+/* EOF: sw.js | VER: v93 */
