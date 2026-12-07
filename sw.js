@@ -4,7 +4,7 @@ function matchWithFullpack(req) {
 }
 const FULLPACK_CACHE = 'aloha-offline-fullpack-v1';
 /* FILE: sw.js | VER: v78 */
-const CACHE_VERSION = 'v82';
+const CACHE_VERSION = 'v83';
 const CACHE_NAME = `aloha-2026-${CACHE_VERSION}`;
 const MAP_ASSETS_CACHE = `aloha-map-assets-${CACHE_VERSION}`;
 const MAP_TILES_CACHE = 'aloha-map-tiles-v3';
