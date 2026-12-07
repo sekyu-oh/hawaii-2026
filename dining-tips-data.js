@@ -674,7 +674,7 @@
   window.TIPS_DATA.drivingCards = [
     {
       title: '🚗 Hertz HNL CONRAC 픽업·반납 완벽 가이드',
-      badge: 'Gold Plus Rewards · 12/14–12/27',
+      badge: 'Gold Plus Rewards · 예약번호 L753EEB8316 · 12/14–12/27',
       hours: 'Hertz HNL 매일 05:30–23:59 (808-837-7100)',
       fee: 'Midsize SUV · 배우자 무료 추가 운전자 · 29분 유예',
       img: 'https://airports.hawaii.gov/hnl/wp-content/uploads/sites/6/2017/03/CAR-RENTAL-SHUTTLE-01.jpg',
@@ -683,6 +683,7 @@
       mapUrl: M + 'Hertz+Car+Rental+300+Rodgers+Blvd+Honolulu',
       review: '대한항공 KE051(12/14 11:10 도착) 수하물 수취 후 CONRAC 2층에서 픽업하고, 12/27 KE052(14:25 출발) 전 11:00 반납하는 핵심 동선입니다.',
       bullets: [
+        '🎫 예약번호: L753EEB8316 (Hertz Midsize SUV · HNL CONRAC 픽업)',
         '📍 위치: HNL 통합 렌터카 센터 CONRAC (300 Rodgers Blvd, Honolulu, HI 96819)',
         '🚌 국제선 도착(Baggage Claims 16–18): 청색·백색 연석(Blue & White Curb) 렌터카 셔틀(04–24시) 탑승 → CONRAC 2층',
         '⏱️ 반납 29분 유예: 30분 초과 시 시간당 추가 요금 (선택 보험은 유예 없이 1일 추가 과금 주의!)',
@@ -692,7 +693,7 @@
         '픽업 체크리스트: 차량 외관·유리·타이어 스크래치를 스마트폰 영상으로 360도 촬영해 두고, 연료 게이지(Full)와 계기판 주행거리를 사진으로 남기세요.',
         '숙소 차고 높이 확인: Aston Waikiki Sunset 주차장 높이 제한이 6ft(183cm)이므로 픽업 시 Midsize SUV가 과도하게 높은 대형 트럭/풀사이즈 SUV로 무료 업그레이드되지 않도록 차고를 확인하세요.',
         '출국일 반납(12/27 11:00): HNL 공항은 국제선 출발 2시간 전 도착 + 렌터카 반납·셔틀 이동 최소 30분 여유를 권장합니다. KE052(14:25) 기준 11:00 반납은 아주 넉넉합니다.',
-        '필수 서류: 예약자 실물 신용카드, 한국 운전면허증, 국제운전면허증(IDP), 여권, Hertz 예약 확인서.'
+        '필수 서류: 예약자 실물 신용카드, 한국 운전면허증, 국제운전면허증(IDP), 여권, Hertz 예약 확인서(L753EEB8316).'
       ],
       gallery: [
         { src: 'https://airports.hawaii.gov/hnl/wp-content/uploads/sites/6/2017/03/CAR-RENTAL-SHUTTLE-01.jpg', cap: 'HNL 공항 공식 렌터카 셔틀(청색·백색 연석 탑승)' },
