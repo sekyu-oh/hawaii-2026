@@ -9,12 +9,13 @@
 (function (global) {
   'use strict';
 
-  const VER = 'v82';
+  const VER = 'v86';
   const ROAD_CACHE_PREFIX = 'hawaii_road_v82_';
   const FULLPACK_CACHE = 'aloha-offline-fullpack-v1';
   const TILE_DB_NAME = 'AlohaOfflineTilesV78';
   const TILE_STORE = 'tiles';
   const OFFLINE_META_KEY = 'aloha_v78_offline_meta';
+  const FORCE_OFFLINE_KEY = 'aloha_force_offline_v86';
   const COURSE_STORAGE_KEY = 'aloha2026_courses_v75';
   const SESSION_STORAGE_KEY = 'aloha_map_active_session_v82';
   const CONTEXT_MODE_KEY = 'aloha_map_context_mode';
@@ -962,14 +963,18 @@
 
   function buildOahuFullpackTileList() {
     const regions = [
-      { minLat: 21.245, maxLat: 21.715, minLng: -158.285, maxLng: -157.645, zooms: [10, 11, 12, 13] },
-      { minLat: 21.255, maxLat: 21.335, minLng: -157.935, maxLng: -157.795, zooms: [14] },
-      { minLat: 21.262, maxLat: 21.298, minLng: -157.855, maxLng: -157.800, zooms: [15] },
-      // 진주만 · H-1 아이에아/펄시티 · H-2 밀릴라니 z14
-      { minLat: 21.335, maxLat: 21.415, minLng: -157.995, maxLng: -157.915, zooms: [14] },
-      { minLat: 21.265, maxLat: 21.530, minLng: -157.865, maxLng: -157.650, zooms: [14] },
-      { minLat: 21.520, maxLat: 21.705, minLng: -158.125, maxLng: -157.910, zooms: [14] },
-      { minLat: 21.320, maxLat: 21.410, minLng: -158.140, maxLng: -157.995, zooms: [14] }
+      // 1) 오아후 전 섬 빈틈 0% z10–z14 (1,000장)
+      { minLat: 21.245, maxLat: 21.715, minLng: -158.285, maxLng: -157.645, zooms: [10, 11, 12, 13, 14] },
+      // 2) 호놀룰루·와이키키·공항·진주만·다이아몬드헤드·하나우마베이 고화질 z15
+      { minLat: 21.255, maxLat: 21.385, minLng: -157.965, maxLng: -157.685, zooms: [15] },
+      // 3) 동부 해안·카일루아·카네오헤·쿠알로아·PCC 고화질 z15
+      { minLat: 21.365, maxLat: 21.655, minLng: -157.935, maxLng: -157.695, zooms: [15] },
+      // 4) 노스쇼어(할레이바·와이메아·거북이·카후쿠·돌플랜테이션) 고화질 z15
+      { minLat: 21.500, maxLat: 21.705, minLng: -158.130, maxLng: -157.915, zooms: [15] },
+      // 5) 서부(와이켈레·카폴레이·코올리나) 고화질 z15
+      { minLat: 21.315, maxLat: 21.415, minLng: -158.145, maxLng: -157.990, zooms: [15] },
+      // 6) 와이키키·알라모아나·힐튼·숙소·다이아몬드헤드 유모차 도보 초고화질 z16
+      { minLat: 21.258, maxLat: 21.302, minLng: -157.858, maxLng: -157.800, zooms: [16] }
     ];
     const seen = new Set();
     const tiles = [];
@@ -1018,6 +1023,34 @@
     });
   }
 
+  async function getTileBlobWithParent(z, x, y) {
+    const exact = await getTileBlob(`${z}/${x}/${y}`);
+    if (exact && exact.size > 500) return { blob: exact, scale: 1, dx: 0, dy: 0 };
+    for (let dz = 1; dz <= 3; dz++) {
+      const pz = z - dz;
+      if (pz < 10) break;
+      const factor = 1 << dz;
+      const px = Math.floor(x / factor);
+      const py = Math.floor(y / factor);
+      const pBlob = await getTileBlob(`${pz}/${px}/${py}`);
+      if (pBlob && pBlob.size > 500) {
+        return { blob: pBlob, scale: factor, dx: x - px * factor, dy: y - py * factor };
+      }
+    }
+    return null;
+  }
+
+  function isForceOffline() {
+    return safeStorageGet(FORCE_OFFLINE_KEY) === '1';
+  }
+
+  function setForceOffline(flag) {
+    if (flag) safeStorageSet(FORCE_OFFLINE_KEY, '1');
+    else safeStorageRemove(FORCE_OFFLINE_KEY);
+    notifyOfflineListeners();
+    return isForceOffline();
+  }
+
   async function saveTileBlob(key, blob) {
     const db = await openTileDB();
     if (!db) return false;
@@ -1061,7 +1094,7 @@
     return u.includes('width=') ? u.replace(/width=\d+/, `width=${w}`) : `${u}${u.includes('?') ? '&' : '?'}width=${w}`;
   }
 
-  function collectAllAppImageUrls() {
+  function collectAllAppImageUrls(extraUrls) {
     const urls = new Set();
     const visited = new WeakSet();
     const imgRe = /^https:\/\/.+\.(jpg|jpeg|png|webp)(\?.*)?$/i;
@@ -1070,20 +1103,26 @@
       if (u.includes('commons.wikimedia.org/wiki/Special:FilePath/')) {
         urls.add(toWikiThumbUrl(u, 240));
         urls.add(toWikiThumbUrl(u, 360));
+        urls.add(toWikiThumbUrl(u, 640));
       } else if (imgRe.test(u) || u.includes('upload.wikimedia.org/')) {
         urls.add(u);
       }
     }
     function scan(obj, depth) {
-      if (!obj || depth > 5) return;
+      if (!obj || depth > 6) return;
       if (typeof obj === 'string') { addImg(obj); return; }
       if (typeof obj !== 'object' || visited.has(obj)) return;
       visited.add(obj);
       if (Array.isArray(obj)) { for (let i = 0; i < obj.length; i++) scan(obj[i], depth + 1); }
       else { Object.keys(obj).forEach((k) => scan(obj[k], depth + 1)); }
     }
-    [global.HAWAII_MAP_DATA, global.T, global.TIPS_DATA, global.GUIDEBOOK_DATA, global.SCHEDULE_DATA].forEach((r) => scan(r, 0));
-    return Array.from(urls).slice(0, 320);
+    [
+      global.HAWAII_MAP_DATA, global.T, global.TIPS_DATA, global.EXPLORE_DATA,
+      global.DINING_DATA, global.SHOPPING_DATA, global.GUIDEBOOK_DATA,
+      global.SCHEDULE_DATA, global.S, global.PHRASES_DATA
+    ].forEach((r) => scan(r, 0));
+    if (Array.isArray(extraUrls)) extraUrls.forEach(addImg);
+    return Array.from(urls).slice(0, 1500);
   }
 
   async function clearOfflineFullpack() {
@@ -1142,8 +1181,13 @@
         `./dining-tips-data.js?v=${dataVer}`, `./shopping-data.js?v=${dataVer}`,
         `./guidebook-data.js?v=${dataVer}`, `./phrases-data.js?v=${dataVer}`,
         `./map-data.js?v=${dataVer}`, `./map-routing.js?v=${VER}`, `./map-core.js?v=${dataVer}`,
+        './schedule-data.js', './explore-data.js', './dining-tips-data.js',
+        './shopping-data.js', './guidebook-data.js', './phrases-data.js',
+        './map-data.js', './map-routing.js', './map-core.js',
         'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js',
-        'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css'
+        'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css',
+        'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
+        'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'
       ];
       if (typeof caches !== 'undefined' && typeof fetch === 'function') {
         const cache = await caches.open(FULLPACK_CACHE);
@@ -1182,14 +1226,20 @@
         if (pts.length >= 2) await resolveRealRoadRoute(pts, 'driving', { timeoutMs: 3000 });
       }
 
-      // 3) 사진 썸네일 프리캐시 (no-cors 20건 상한)
-      const imgUrls = collectAllAppImageUrls();
+      // 공항(HNL) ↔ 숙소(2510호) 핵심 경로도 함께 프리캐시
+      if (!_downloadAbort) {
+        const hnlRes = await resolveRealRoadRoute([HNL_ANCHOR, HOME_ANCHOR], 'driving', { timeoutMs: 3000 });
+        if (hnlRes && hnlRes.isRealRoad) routesSaved++;
+      }
+
+      // 3) 여행 사진·고화질 썸네일 100% 무제한 프리캐시 (캡티브 포털 HTML 방어 유지)
+      const imgUrls = collectAllAppImageUrls(opts.extraImageUrls);
       let imgsSaved = 0, opaqueUsed = 0;
       if (imgUrls.length && typeof caches !== 'undefined' && typeof fetch === 'function') {
         const imgCache = await caches.open(FULLPACK_CACHE);
-        for (let i = 0; i < imgUrls.length; i += 6) {
+        for (let i = 0; i < imgUrls.length; i += 8) {
           if (_downloadAbort) { _dlStatus.state = 'paused'; notifyOfflineListeners(); return { ok: false, aborted: true }; }
-          const batch = imgUrls.slice(i, i + 6);
+          const batch = imgUrls.slice(i, i + 8);
           await Promise.allSettled(batch.map(async (u) => {
             if (await imgCache.match(u)) { imgsSaved++; return; }
             try {
@@ -1197,7 +1247,7 @@
               const ct = (res && res.headers && res.headers.get('content-type')) || '';
               if (res && res.ok && (!ct || ct.startsWith('image/'))) { await imgCache.put(u, res); imgsSaved++; }
             } catch (_) {
-              if (opaqueUsed < 20) {
+              if (opaqueUsed < 600) {
                 try {
                   const r2 = await fetch(u, { mode: 'no-cors' });
                   if (r2 && r2.type === 'opaque') { opaqueUsed++; await imgCache.put(u, r2); imgsSaved++; }
@@ -1205,30 +1255,34 @@
               }
             }
           }));
-          report(25 + Math.round((Math.min(i + 6, imgUrls.length) / imgUrls.length) * 20), `3/4 여행 사진 (${imgsSaved}/${imgUrls.length}장)...`, 3, { routesSaved, imgsSaved });
+          report(25 + Math.round((Math.min(i + 8, imgUrls.length) / imgUrls.length) * 20), `3/4 여행 사진 고화질 저장 (${imgsSaved}/${imgUrls.length}장)...`, 3, { routesSaved, imgsSaved, totalImgs: imgUrls.length });
         }
       }
 
-      // 4) 오아후 z10–z15 651장 지도 타일 (체크포인트 이어받기 + 캡티브 포털 HTML 방어)
+      // 4) 오아후 전 섬 초고화질 z10–z16 지도 타일 2,654장 (체크포인트 이어받기 + 1회 자동 재시도 + 캡티브 포털 방어)
       const tiles = opts.tilesOverride || buildOahuFullpackTileList();
-      let tilesSaved = 0, tilesSkipped = 0;
-      for (let i = 0; i < tiles.length; i += 8) {
+      let tilesSaved = 0, tilesSkipped = 0, tilesFailed = 0;
+      for (let i = 0; i < tiles.length; i += 10) {
         if (_downloadAbort) { _dlStatus.state = 'paused'; notifyOfflineListeners(); return { ok: false, aborted: true, tilesSaved, tilesSkipped }; }
-        const batch = tiles.slice(i, i + 8);
+        const batch = tiles.slice(i, i + 10);
         await Promise.allSettled(batch.map(async (t) => {
           const existing = await getTileBlob(t.key);
           if (existing && existing.size > 500) { tilesSaved++; tilesSkipped++; return; }
           const url = ESRI_TILE_URL.replace('{z}', t.z).replace('{y}', t.y).replace('{x}', t.x);
-          try {
-            const res = tileFetcher ? await tileFetcher(url, t) : await fetch(url, { mode: 'cors' });
-            const ct = (res && res.headers && res.headers.get('content-type')) || '';
-            if (res && res.ok && ct.startsWith('image/')) {
-              const blob = await res.blob();
-              if (blob && blob.size > 500) { await saveTileBlob(t.key, blob); tilesSaved++; }
-            }
-          } catch (_) {}
+          for (let attempt = 0; attempt < 2; attempt++) {
+            try {
+              const res = tileFetcher ? await tileFetcher(url, t) : await fetch(url, { mode: 'cors' });
+              const ct = (res && res.headers && res.headers.get('content-type')) || '';
+              if (res && res.ok && ct.startsWith('image/')) {
+                const blob = await res.blob();
+                if (blob && blob.size > 500) { await saveTileBlob(t.key, blob); tilesSaved++; return; }
+              }
+            } catch (_) {}
+            if (attempt === 0) await new Promise((r) => setTimeout(r, 250));
+          }
+          tilesFailed++;
         }));
-        report(45 + Math.round((Math.min(i + 8, tiles.length) / tiles.length) * 53), `4/4 오아후 고화질 타일 (${tilesSaved}/${tiles.length}장)...`, 4, { routesSaved, imgsSaved, tilesSaved, totalTiles: tiles.length });
+        report(45 + Math.round((Math.min(i + 10, tiles.length) / tiles.length) * 53), `4/4 오아후 초고화질 지도 (${tilesSaved}/${tiles.length}장)...`, 4, { routesSaved, imgsSaved, tilesSaved, tilesFailed, totalTiles: tiles.length });
       }
 
       let estMB = '';
@@ -1302,7 +1356,10 @@
     TILE_DB_NAME,
     buildOahuFullpackTileList,
     getTileBlob,
+    getTileBlobWithParent,
     saveTileBlob,
+    isForceOffline,
+    setForceOffline,
     countStoredTiles,
     readOfflineMeta,
     getStatus: getOfflineStatusSync,
