@@ -1883,7 +1883,7 @@
         ui.userAcc = accuracy;
         const bb = mapData.BBOX;
         const inOahu = latitude >= bb.minLat && latitude <= bb.maxLat && longitude >= bb.minLng && longitude <= bb.maxLng;
-        if (!inOahu) {
+        if (!inOahu) { ui.userPos = null; ui.userAcc = null;
           const h = mapData.places[mapData.anchors.home];
           if (map) map.flyTo([h.lat, h.lng], 15, { duration: 0.35 });
           showStatusPill('현재 오아후 외부 → 숙소(2510호) 중심으로 표시');
@@ -2158,3 +2158,4 @@
   });
 })();
 /* EOF: map-core.js | VER: v64 */
+/* v79_CORE_OK */
