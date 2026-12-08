@@ -3261,7 +3261,9 @@ body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]
 /* === V57_PC_MODE_CSS_END === */
 
   </style>
-<style id="aloha-v103-ui-fixes">
+<style id="aloha-v104-ui-fixes">
+.rtbl-wrap[data-view="card"] .rtbl-val { display: block; min-width: 0; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+.rtbl-wrap[data-view="card"] .rtbl-val .hl-price { display: inline !important; width: auto !important; padding: 1px 5px !important; margin: 0 1px !important; white-space: nowrap; }
 .ck-steps-wrap { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
 .ck-step-card { background: var(--surf, #fff); border: 1px solid var(--line, #e2e8f0); border-radius: 14px; padding: 13px 14px; }
 .ck-step-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
@@ -3377,12 +3379,12 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v103"></script>
+<script src="schedule-data.js?v=v104"></script>
 <script>
 (function () {
-  const DATA_VER = 'v103'; window.DATA_VER = DATA_VER;
-  const APP_VER = 'v103';
-  const APP_UPDATED = '2026.12.08 17:40';
+  const DATA_VER = 'v104'; window.DATA_VER = DATA_VER;
+  const APP_VER = 'v104';
+  const APP_UPDATED = '2026.12.08 18:00';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
   const S = window.SCHEDULE_DATA;
@@ -4963,7 +4965,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
       loadWaikikiWeather(false);
       const wrap = document.getElementById('modal-ph-wrap');
       bindPhraseExplorer(wrap, 'modal');
-      if (typeof window.__mountAlohaOfflineSlotV103 === 'function') window.__mountAlohaOfflineSlotV103();
+      if (typeof window.__mountAlohaOfflineSlotV104 === 'function') window.__mountAlohaOfflineSlotV104();
 
       // Live 15s clock refresh while helper sheet is open
       helperClockTimer = setInterval(() => {
@@ -5794,7 +5796,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
             <tbody>
               ${rows.map((r) => `<tr>${r.map((c, ci) => {
                 const meta = classifyColRole(headers, ci);
-                return `<td data-label="${esc(headers[ci] || '')}" data-role="${meta.role}"${meta.tone ? ` data-tone="${meta.tone}"` : ''}>${ci === 0 ? `<strong>${fmt(c)}</strong>` : fmt(c)}</td>`;
+                return `<td data-label="${esc(headers[ci] || '')}" data-role="${meta.role}"${meta.tone ? ` data-tone="${meta.tone}"` : ''}>${ci === 0 ? `<strong>${fmt(c)}</strong>` : `<span class="rtbl-val">${fmt(c)}</span>`}</td>`;
               }).join('')}</tr>`).join('')}
             </tbody>
           </table>
@@ -7721,15 +7723,15 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
 })();
 
 </script>
-  <script src="./map-routing.js?v=v103"></script>
-<script id="aloha-offline-slot-v103">
+  <script src="./map-routing.js?v=v104"></script>
+<script id="aloha-offline-slot-v104">
 (function(){
   if (window.__alohaOfflineMounterV90) return;
   window.__alohaOfflineMounterV90 = true;
 
   var LAZY_SCRIPTS = ['explore-data.js','dining-tips-data.js','shopping-data.js','guidebook-data.js','phrases-data.js','map-data.js'];
   function preloadAllLazyScripts(){
-    var ver = window.DATA_VER || 'v103';
+    var ver = window.DATA_VER || 'v104';
     return Promise.allSettled(LAZY_SCRIPTS.map(function(src){
       var exists = document.querySelector('script[src*="' + src + '"]');
       if (exists) return Promise.resolve();
@@ -7855,16 +7857,17 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     }
   }
 
-  window.__mountAlohaOfflineSlotV103 = function(){
+  window.__mountAlohaOfflineSlotV104 = function(){
     bindPackSub();
     renderAllSlots();
   };
-  window.__mountAlohaOfflineSlotV102 = window.__mountAlohaOfflineSlotV103;
-  window.__mountAlohaOfflineSlotV101 = window.__mountAlohaOfflineSlotV103;
-  window.__mountAlohaOfflineSlotV100 = window.__mountAlohaOfflineSlotV103;
-  window.__mountAlohaOfflineSlotV96 = window.__mountAlohaOfflineSlotV103;
-  window.__mountAlohaOfflineSlotV95 = window.__mountAlohaOfflineSlotV103;
-  window.__mountAlohaOfflineSlotV90 = window.__mountAlohaOfflineSlotV103;
+  window.__mountAlohaOfflineSlotV103 = window.__mountAlohaOfflineSlotV104;
+  window.__mountAlohaOfflineSlotV102 = window.__mountAlohaOfflineSlotV104;
+  window.__mountAlohaOfflineSlotV101 = window.__mountAlohaOfflineSlotV104;
+  window.__mountAlohaOfflineSlotV100 = window.__mountAlohaOfflineSlotV104;
+  window.__mountAlohaOfflineSlotV96 = window.__mountAlohaOfflineSlotV104;
+  window.__mountAlohaOfflineSlotV95 = window.__mountAlohaOfflineSlotV104;
+  window.__mountAlohaOfflineSlotV90 = window.__mountAlohaOfflineSlotV104;
 
   var _slotClickTimer = null;
   document.addEventListener('click', function(){
@@ -7872,7 +7875,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     _slotClickTimer = setTimeout(mountIfMissing, 90);
   }, true);
   window.addEventListener('hashchange', function(){ setTimeout(mountIfMissing, 80); });
-  window.addEventListener('load', function(){ setTimeout(window.__mountAlohaOfflineSlotV103, 150); });
+  window.addEventListener('load', function(){ setTimeout(window.__mountAlohaOfflineSlotV104, 150); });
 })();
 </script>
 </body>
