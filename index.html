@@ -3261,7 +3261,7 @@ body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]
 /* === V57_PC_MODE_CSS_END === */
 
   </style>
-<style id="aloha-v100-ui-fixes">
+<style id="aloha-v101-ui-fixes">
 .is-shop-5 { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 2px !important; padding: 3px !important; }
 .is-shop-5 .seg-item, .is-shop-5 button { padding: 8px 2px !important; font-size: 12px !important; white-space: nowrap !important; text-align: center !important; min-width: 0 !important; flex: none !important; }
 /* 모바일 및 모바일뷰 모드에서만 하단 61px 탭바 여백 적용 (PC 220px 좌측 레일 모드에서는 bottom: 0 유지) */
@@ -3362,12 +3362,12 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v100"></script>
+<script src="schedule-data.js?v=v101"></script>
 <script>
 (function () {
-  const DATA_VER = 'v100'; window.DATA_VER = DATA_VER;
-  const APP_VER = 'v100';
-  const APP_UPDATED = '2026.12.08 08:16';
+  const DATA_VER = 'v101'; window.DATA_VER = DATA_VER;
+  const APP_VER = 'v101';
+  const APP_UPDATED = '2026.12.08 09:35';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
   const S = window.SCHEDULE_DATA;
@@ -4948,7 +4948,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
       loadWaikikiWeather(false);
       const wrap = document.getElementById('modal-ph-wrap');
       bindPhraseExplorer(wrap, 'modal');
-      if (typeof window.__mountAlohaOfflineSlotV100 === 'function') window.__mountAlohaOfflineSlotV100();
+      if (typeof window.__mountAlohaOfflineSlotV101 === 'function') window.__mountAlohaOfflineSlotV101();
 
       // Live 15s clock refresh while helper sheet is open
       helperClockTimer = setInterval(() => {
@@ -5434,6 +5434,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
       if (tab === 'hotel') state.hotelCat = 'all';
     if (tab === 'dining') { state.diningArea = '전체'; state.dinGenre = '전체'; state.dinFilter = '전체'; }
     if (tab === 'explore') { state.expFilter = '전체'; }
+    if (tab === 'shopping') { state.shopMode = 'cat'; state.shopInstantCat = '전체'; state.shopGrocCat = '전체'; state.shopGiftCat = '전체'; state.shopDealCat = '전체'; state.shopSouvenirCat = '전체'; }
     render();
     requestAnimationFrame(() => {
       let el = null;
@@ -6627,7 +6628,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
         </div>
         <div class="beach-grid">
           ${filteredB.map((b) => `
-            <article class="beach-card" id="bcard-${b.id}">
+            <article class="beach-card" id="bcard-${b.id}" data-card-sid="${stableCardId(b.name + ' (' + b.en + ')')}">
               <div class="beach-img-wrap" data-blb="${esc(b.img)}" data-blbcap="${esc(b.name + ' · ' + b.en)}">
                 <img src="${esc(b.img)}" alt="${esc(b.name)}" loading="lazy" referrerpolicy="no-referrer">
                 <span class="beach-area-tag">${esc(b.area)}</span>
@@ -7298,7 +7299,14 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
         if (myToken !== renderToken) return;
         renderSync();
       }).catch(() => {
-        showToast('데이터를 불러오지 못했습니다. 네트워크를 확인해 주세요');
+        if (state.tab === 'map' && mapShellEl) {
+          document.body.classList.add('map-tab-active');
+          mapShellEl.classList.add('is-active');
+          mapShellEl.setAttribute('aria-hidden', 'false');
+          showMapFallbackUI('지도 모듈을 불러오지 못했습니다. 네트워크 확인 후 다시 시도해 주세요.');
+        } else {
+          showToast('데이터를 불러오지 못했습니다. 네트워크를 확인해 주세요');
+        }
       });
       return;
     }
@@ -7388,7 +7396,11 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     if (rb) rb.addEventListener('click', () => {
       try { sessionStorage.removeItem('hawaii_map_tripped'); localStorage.removeItem('hawaii_map_disabled'); } catch (e) {}
       mapErrCount = 0; mapInitialized = false; mapInitPromise = null;
-      activateMapShell();
+      ensureData(['map-data.js', 'map-core.js']).then(() => {
+        activateMapShell();
+      }).catch(() => {
+        showMapFallbackUI('지도 모듈 재로딩에 실패했습니다. 네트워크 연결 후 다시 시도해 주세요.');
+      });
     });
     const gb = mapShellEl.querySelector('#hmap-go-schedule');
     if (gb) gb.addEventListener('click', () => { state.tab = 'schedule'; render(); });
@@ -7631,15 +7643,15 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
 })();
 
 </script>
-  <script src="./map-routing.js?v=v100"></script>
-<script id="aloha-offline-slot-v100">
+  <script src="./map-routing.js?v=v101"></script>
+<script id="aloha-offline-slot-v101">
 (function(){
   if (window.__alohaOfflineMounterV90) return;
   window.__alohaOfflineMounterV90 = true;
 
   var LAZY_SCRIPTS = ['explore-data.js','dining-tips-data.js','shopping-data.js','guidebook-data.js','phrases-data.js','map-data.js'];
   function preloadAllLazyScripts(){
-    var ver = window.DATA_VER || 'v100';
+    var ver = window.DATA_VER || 'v101';
     return Promise.allSettled(LAZY_SCRIPTS.map(function(src){
       var exists = document.querySelector('script[src*="' + src + '"]');
       if (exists) return Promise.resolve();
@@ -7765,13 +7777,14 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     }
   }
 
-  window.__mountAlohaOfflineSlotV100 = function(){
+  window.__mountAlohaOfflineSlotV101 = function(){
     bindPackSub();
     renderAllSlots();
   };
-  window.__mountAlohaOfflineSlotV96 = window.__mountAlohaOfflineSlotV100;
-  window.__mountAlohaOfflineSlotV95 = window.__mountAlohaOfflineSlotV100;
-  window.__mountAlohaOfflineSlotV90 = window.__mountAlohaOfflineSlotV100;
+  window.__mountAlohaOfflineSlotV100 = window.__mountAlohaOfflineSlotV101;
+  window.__mountAlohaOfflineSlotV96 = window.__mountAlohaOfflineSlotV101;
+  window.__mountAlohaOfflineSlotV95 = window.__mountAlohaOfflineSlotV101;
+  window.__mountAlohaOfflineSlotV90 = window.__mountAlohaOfflineSlotV101;
 
   var _slotClickTimer = null;
   document.addEventListener('click', function(){
@@ -7779,7 +7792,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     _slotClickTimer = setTimeout(mountIfMissing, 90);
   }, true);
   window.addEventListener('hashchange', function(){ setTimeout(mountIfMissing, 80); });
-  window.addEventListener('load', function(){ setTimeout(window.__mountAlohaOfflineSlotV100, 150); });
+  window.addEventListener('load', function(){ setTimeout(window.__mountAlohaOfflineSlotV101, 150); });
 })();
 </script>
 </body>
