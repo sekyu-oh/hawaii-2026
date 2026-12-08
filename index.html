@@ -3261,7 +3261,12 @@ body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]
 /* === V57_PC_MODE_CSS_END === */
 
   </style>
-<style id="aloha-v107-ui-fixes">
+<style id="aloha-v108-ui-fixes">
+.dining-qf-row .qfilter-btn.active .qf-cnt { background: rgba(15, 110, 110, 0.14) !important; color: #075963 !important; }
+body.dark-mode .dining-qf-row .qfilter-btn.active .qf-cnt { background: rgba(45, 212, 191, 0.22) !important; color: #5eead4 !important; }
+.qp-extra-wrap[hidden] { display: none !important; }
+.qp-more-btn { width: 100%; margin-top: 8px; padding: 9px 12px; border-radius: 10px; border: 1px dashed rgba(15, 110, 110, 0.35); background: rgba(15, 110, 110, 0.05); color: #0f6e6e; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+body.dark-mode .qp-more-btn { color: #5eead4; border-color: rgba(94, 234, 212, 0.35); }
 .rtbl-wrap[data-view="card"] .rtbl-val { display: block; min-width: 0; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
 .rtbl-wrap[data-view="card"] .rtbl-val .hl-price { display: inline !important; width: auto !important; padding: 1px 5px !important; margin: 0 1px !important; white-space: nowrap; }
 .ck-steps-wrap { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
@@ -3379,12 +3384,12 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v107"></script>
+<script src="schedule-data.js?v=v108"></script>
 <script>
 (function () {
-  const DATA_VER = 'v107'; window.DATA_VER = DATA_VER;
-  const APP_VER = 'v107';
-  const APP_UPDATED = '2026.12.08 21:50';
+  const DATA_VER = 'v108'; window.DATA_VER = DATA_VER;
+  const APP_VER = 'v108';
+  const APP_UPDATED = '2026.12.08 22:55';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
   const S = window.SCHEDULE_DATA;
@@ -4965,7 +4970,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
       loadWaikikiWeather(false);
       const wrap = document.getElementById('modal-ph-wrap');
       bindPhraseExplorer(wrap, 'modal');
-      if (typeof window.__mountAlohaOfflineSlotV107 === 'function') window.__mountAlohaOfflineSlotV107();
+      if (typeof window.__mountAlohaOfflineSlotV108 === 'function') window.__mountAlohaOfflineSlotV108();
 
       // Live 15s clock refresh while helper sheet is open
       helperClockTimer = setInterval(() => {
@@ -5668,25 +5673,56 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     open: { label: '자유', icon: '🌿', modalTag: '<span class="tag muted">🌿 자유 · 휴식</span>' }
   };
 
-  function renderQuickPhrasesBox(phrases, heading) {
+  function resolveEntityPhrases(obj) {
+    if (!obj) return [];
+    const out = [];
+    const seen = new Set();
+    const pushItem = (ph) => {
+      if (!ph || !ph.en) return;
+      const k = String(ph.en).trim().toLowerCase();
+      if (seen.has(k)) return;
+      seen.add(k);
+      out.push(ph);
+    };
+    if (Array.isArray(obj.phrasePacks) && window.PHRASE_PACKS) {
+      obj.phrasePacks.forEach((pk) => {
+        const pack = window.PHRASE_PACKS[pk];
+        if (pack && Array.isArray(pack.items)) pack.items.forEach(pushItem);
+      });
+    }
+    if (Array.isArray(obj.quickPhrases)) obj.quickPhrases.forEach(pushItem);
+    return out;
+  }
+
+  function renderQuickPhrasesBox(phrases, heading, defaultLimit) {
     if (!phrases || !phrases.length) return '';
+    const lim = defaultLimit || 3;
+    const renderOne = (ph, pi) => `
+      <div class="ck-phrase-box" style="margin-top:0;">
+        <div class="ck-phrase-lbl">${esc(ph.label || '실전 표현')}</div>
+        <div class="ck-en">${esc(ph.en)}</div>
+        <div class="ck-ko">${esc(ph.ko)}</div>
+        <div class="ck-phrase-acts">
+          <button type="button" class="ck-act-btn" data-qp-speak="${pi}">🔊 듣기</button>
+          <button type="button" class="ck-act-btn" data-qp-big="${pi}">📱 크게 보기</button>
+          <button type="button" class="ck-act-btn" data-qp-copy="${pi}">📋 복사</button>
+        </div>
+      </div>
+    `;
+    const headList = phrases.slice(0, lim);
+    const extraList = phrases.slice(lim);
     return `
       <div class="sec-box">
-        <div class="sec-head">${esc(heading || '🗣️ 현장에서 바로 쓰는 초보 영어')}</div>
+        <div class="sec-head">${esc(heading || '🗣️ 현장에서 바로 쓰는 초보 영어')} (${phrases.length}문장)</div>
         <div class="ck-steps-wrap" style="gap:8px;margin-top:6px;">
-          ${phrases.map((ph, pi) => `
-            <div class="ck-phrase-box" style="margin-top:0;">
-              <div class="ck-phrase-lbl">${esc(ph.label || '실전 표현')}</div>
-              <div class="ck-en">${esc(ph.en)}</div>
-              <div class="ck-ko">${esc(ph.ko)}</div>
-              <div class="ck-phrase-acts">
-                <button type="button" class="ck-act-btn" data-qp-speak="${pi}">🔊 듣기</button>
-                <button type="button" class="ck-act-btn" data-qp-big="${pi}">📱 크게 보기</button>
-                <button type="button" class="ck-act-btn" data-qp-copy="${pi}">📋 복사</button>
-              </div>
-            </div>
-          `).join('')}
+          ${headList.map((ph, pi) => renderOne(ph, pi)).join('')}
         </div>
+        ${extraList.length ? `
+          <div class="ck-steps-wrap qp-extra-wrap" style="gap:8px;margin-top:8px;" hidden>
+            ${extraList.map((ph, ei) => renderOne(ph, lim + ei)).join('')}
+          </div>
+          <button type="button" class="qp-more-btn" data-qp-toggle="${extraList.length}">▼ 나머지 ${extraList.length}문장 더 보기</button>
+        ` : ''}
       </div>
     `;
   }
@@ -5705,10 +5741,22 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
       const ph = phrases[Number(b.getAttribute('data-qp-copy'))];
       if (ph && ph.en) copyText(ph.en, '영어 문장을 복사했습니다');
     }));
+    const tgl = rootEl.querySelector('[data-qp-toggle]');
+    const exWrap = rootEl.querySelector('.qp-extra-wrap');
+    if (tgl && exWrap) {
+      tgl.addEventListener('click', () => {
+        const opening = exWrap.hidden;
+        exWrap.hidden = !opening;
+        const cnt = tgl.getAttribute('data-qp-toggle');
+        tgl.textContent = opening ? '▲ 영어 문장 접기' : `▼ 나머지 ${cnt}문장 더 보기`;
+      });
+    }
   }
 
   async function renderEventModal(ev) {
     if (ev.exploreRefs && ev.exploreRefs.length && !(T.familyCourses && T.familyCourses.length)) { try { await ensureData(['explore-data.js']); } catch (e) {} }
+    if (ev.phrasePacks && ev.phrasePacks.length && !window.PHRASE_PACKS) { try { await ensureData(['phrases-data.js']); } catch (e) {} }
+    const evPhrases = resolveEntityPhrases(ev);
     const st = EV_STATUS[ev.type] || EV_STATUS.open;
     const tagMap = {
       confirmed: st.modalTag,
@@ -5736,7 +5784,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
       ${(ev.bring && ev.bring.length) ? `<div class="sec-box"><div class="sec-head">챙길 것</div>${renderStructList(ev.bring)}</div>` : ''}
       ${(ev.tips && ev.tips.length) ? `<div class="sec-box"><div class="sec-head">동선 · 실전 팁</div>${renderStructList(ev.tips)}</div>` : ''}
       ${(ev.warn && ev.warn.length) ? `<div class="sec-box warn"><div class="sec-head">꼭 주의할 점</div>${renderStructList(ev.warn)}</div>` : ''}
-      ${renderQuickPhrasesBox(ev.quickPhrases, '🗣️ 이 일정에서 바로 쓰는 초보 영어')}
+      ${renderQuickPhrasesBox(evPhrases, '🗣️ 이 일정에서 바로 쓰는 초보 영어', 3)}
       ${(() => {
         const refs = (ev.exploreRefs || []).map((r) => {
           const list = (window.TIPS_DATA && window.TIPS_DATA[r.sub]) || [];
@@ -5768,7 +5816,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
       </div>
     `);
     document.getElementById('sheet-close').addEventListener('click', () => closeSheet(false));
-    if (ev.quickPhrases && ev.quickPhrases.length) bindQuickPhrasesBox(sheetBody, ev.quickPhrases, () => renderEventModal(ev));
+    if (evPhrases.length) bindQuickPhrasesBox(sheetBody, evPhrases, () => renderEventModal(ev));
     const evHero = sheetBody.querySelector('.sheet-img');
     if (evHero && ev.img) evHero.addEventListener('click', () => openLightbox([{ src: ev.img, cap: ev.title || '' }], 0));
     document.querySelectorAll('[data-exp-ref]').forEach((btn) => {
@@ -5847,6 +5895,10 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
   }
 
   function renderInfoModal(item, opts) {
+    if (item && item.phrasePacks && item.phrasePacks.length && !window.PHRASE_PACKS) {
+      ensureData(['phrases-data.js']).then(() => renderInfoModal(item, opts)).catch(() => {});
+    }
+    const itemPhrases = resolveEntityPhrases(item);
     const fromEvent = opts && opts.fromEvent;
     const fromSub = opts && opts.sub;
     const fromMap = opts && opts.fromMap;
@@ -5910,7 +5962,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
           ` : ''}
         </div>
       ` : ''}
-      ${renderQuickPhrasesBox(item.quickPhrases, '🗣️ 현장에서 바로 쓰는 초보 영어')}
+      ${renderQuickPhrasesBox(itemPhrases, '🗣️ 현장에서 바로 쓰는 초보 영어', 3)}
       ${(item.details && item.details.length) ? `<div class="sec-box ${item.warn ? 'warn' : ''}"><div class="sec-head">${item.warn ? '상세 주의사항' : '상세 가이드'}</div>${renderStructList(item.details)}</div>` : ''}
       ${item.review ? `<div class="sec-box is-review"><div class="sec-head">추천 이유 · 한줄 후기</div><div style="font-size:13px;line-height:1.55;">${fmt(item.review)}</div></div>` : ''}${(item.gallery && item.gallery.length) ? `<div class="sec-box"><div class="gal-head-row"><div class="sec-head" id="gal-head-lbl">참고 사진 (${item.gallery.length}장 · ${state.galGridMode ? '모아보기' : '좌우 스와이프'})</div>${item.gallery.length >= 2 ? `<button type="button" class="gal-mode-btn" id="gal-mode-toggle">${state.galGridMode ? '↔ 스와이프' : '⊞ 모아보기'}</button>` : ''}</div><div class="gal-strip ${state.galGridMode ? 'is-grid' : ''}" id="detail-gal-strip">${item.gallery.map((g, idx) => `<div class="gal-card" data-gal-idx="${idx}"><img class="gal-img" src="${esc(g.src)}" alt="${esc(g.cap || item.title || item.name)}" loading="${idx === 0 ? 'eager' : 'lazy'}" ${idx === 0 ? 'fetchpriority="high"' : ''} decoding="async" referrerpolicy="no-referrer" data-fb="gal"><div class="gal-meta"><span>${esc(g.cap || '')}</span><span class="gal-idx">${idx + 1} / ${item.gallery.length}</span></div></div>`).join('')}</div></div>` : ''}
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
@@ -5949,7 +6001,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
         openMapWithFocus(item.title || item.name || '', prevTab, tabNames[prevTab] || '이전 탭');
       });
     }
-    if (item.quickPhrases && item.quickPhrases.length) bindQuickPhrasesBox(sheetBody, item.quickPhrases, () => renderInfoModal(item, opts));
+    if (itemPhrases.length) bindQuickPhrasesBox(sheetBody, itemPhrases, () => renderInfoModal(item, opts));
         if (item.checkinSteps && item.checkinSteps.length) {
       const getStepPh = (key) => {
         const parts = String(key || '').split(':');
@@ -7766,15 +7818,15 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
 })();
 
 </script>
-  <script src="./map-routing.js?v=v107"></script>
-<script id="aloha-offline-slot-v107">
+  <script src="./map-routing.js?v=v108"></script>
+<script id="aloha-offline-slot-v108">
 (function(){
   if (window.__alohaOfflineMounterV90) return;
   window.__alohaOfflineMounterV90 = true;
 
   var LAZY_SCRIPTS = ['explore-data.js','dining-tips-data.js','shopping-data.js','guidebook-data.js','phrases-data.js','map-data.js'];
   function preloadAllLazyScripts(){
-    var ver = window.DATA_VER || 'v107';
+    var ver = window.DATA_VER || 'v108';
     return Promise.allSettled(LAZY_SCRIPTS.map(function(src){
       var exists = document.querySelector('script[src*="' + src + '"]');
       if (exists) return Promise.resolve();
@@ -7894,20 +7946,21 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     }
   }
 
-  window.__mountAlohaOfflineSlotV107 = function(){
+  window.__mountAlohaOfflineSlotV108 = function(){
     bindPackSub();
     renderAllSlots();
   };
-  window.__mountAlohaOfflineSlotV106 = window.__mountAlohaOfflineSlotV107;
-  window.__mountAlohaOfflineSlotV105 = window.__mountAlohaOfflineSlotV107;
-  window.__mountAlohaOfflineSlotV104 = window.__mountAlohaOfflineSlotV107;
-  window.__mountAlohaOfflineSlotV103 = window.__mountAlohaOfflineSlotV107;
-  window.__mountAlohaOfflineSlotV102 = window.__mountAlohaOfflineSlotV107;
-  window.__mountAlohaOfflineSlotV101 = window.__mountAlohaOfflineSlotV107;
-  window.__mountAlohaOfflineSlotV100 = window.__mountAlohaOfflineSlotV107;
-  window.__mountAlohaOfflineSlotV96 = window.__mountAlohaOfflineSlotV107;
-  window.__mountAlohaOfflineSlotV95 = window.__mountAlohaOfflineSlotV107;
-  window.__mountAlohaOfflineSlotV90 = window.__mountAlohaOfflineSlotV107;
+  window.__mountAlohaOfflineSlotV107 = window.__mountAlohaOfflineSlotV108;
+  window.__mountAlohaOfflineSlotV106 = window.__mountAlohaOfflineSlotV108;
+  window.__mountAlohaOfflineSlotV105 = window.__mountAlohaOfflineSlotV108;
+  window.__mountAlohaOfflineSlotV104 = window.__mountAlohaOfflineSlotV108;
+  window.__mountAlohaOfflineSlotV103 = window.__mountAlohaOfflineSlotV108;
+  window.__mountAlohaOfflineSlotV102 = window.__mountAlohaOfflineSlotV108;
+  window.__mountAlohaOfflineSlotV101 = window.__mountAlohaOfflineSlotV108;
+  window.__mountAlohaOfflineSlotV100 = window.__mountAlohaOfflineSlotV108;
+  window.__mountAlohaOfflineSlotV96 = window.__mountAlohaOfflineSlotV108;
+  window.__mountAlohaOfflineSlotV95 = window.__mountAlohaOfflineSlotV108;
+  window.__mountAlohaOfflineSlotV90 = window.__mountAlohaOfflineSlotV108;
 
   var _slotClickTimer = null;
   document.addEventListener('click', function(){
@@ -7915,7 +7968,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     _slotClickTimer = setTimeout(mountIfMissing, 90);
   }, true);
   window.addEventListener('hashchange', function(){ setTimeout(mountIfMissing, 80); });
-  window.addEventListener('load', function(){ setTimeout(window.__mountAlohaOfflineSlotV107, 150); });
+  window.addEventListener('load', function(){ setTimeout(window.__mountAlohaOfflineSlotV108, 150); });
 })();
 </script>
 </body>
