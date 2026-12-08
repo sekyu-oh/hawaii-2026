@@ -1,12 +1,12 @@
 # 🌺 Aloha 2026 — 코드·기능 상세 설명서 및 AI/유지보수 인수인계 자료
 
 > **처음 이 저장소를 여는 Gemini 또는 개발자라면 반드시 이 파일(`GEMINI_HANDOVER.md`)을 가장 먼저 읽으세요.**
-> 본 문서는 **Aloha 2026 (`v107`, 2026-12-08 기준)** 저장소의 전체 코드 구조, 메뉴별 기능, 지도·오프라인 풀팩 아키텍처, 절대 변경 금지 가족·예약 데이터, 로컬 검증 및 배포 절차, 그리고 `v90–v107` 동안 실제로 발생했던 모든 장애 이력과 근본 해결책을 망라한 공식 인수인계 매뉴얼입니다.
+> 본 문서는 **Aloha 2026 (`v108`, 2026-12-08 기준)** 저장소의 전체 코드 구조, 메뉴별 기능, 지도·오프라인 풀팩 아키텍처, 절대 변경 금지 가족·예약 데이터, 로컬 검증 및 배포 절차, 그리고 `v90–v108` 동안 실제로 발생했던 모든 장애 이력과 근본 해결책을 망라한 공식 인수인계 매뉴얼입니다.
 
 - **GitHub 저장소:** `https://github.com/sekyu-oh/hawaii-2026` (Public, `main` 브랜치)
 - **실서비스 URL (GitHub Pages):** `https://sekyu-oh.github.io/hawaii-2026/`
 - **기술 스택:** Zero-Build Vanilla HTML5 / CSS3 / ES6+ JavaScript · Leaflet 1.9.4 · Offline-First PWA (Service Worker + Cache API + IndexedDB)
-- **현재 최신 안정 버전:** `v107` (총 16개 파일, `GEMINI_HANDOVER.md` 포함)
+- **현재 최신 안정 버전:** `v108` (총 16개 파일, `GEMINI_HANDOVER.md` 포함)
 
 ---
 
@@ -50,30 +50,30 @@
 
 ---
 
-## 2. 아키텍처 및 16개 파일 전체 명세 (`v107` 기준)
+## 2. 아키텍처 및 16개 파일 전체 명세 (`v108` 기준)
 
 ### 2.1 파일 인벤토리
 
 | 파일명 | 크기 | 라인 수 | 역할 및 핵심 내용 |
 | :--- | ---: | ---: | :--- |
-| `index.html` | 326.8 KB | 7,923 | 앱 셸, 전체 CSS, 상단 바, 7개 탭 렌더러, 공통 초보 영어 카드(`renderQuickPhrasesBox` — 일정·운전·숙소 일관 적용), Lazy Script 로더, 오프라인 풀팩 슬롯(`aloha-offline-slot-v107`) |
-| `sw.js` | 10.5 KB | 268 | Service Worker (`CACHE_VERSION = 'v107'`). 코어/지도/이미지/풀팩 캐시 분리, Wikimedia 풀팩 해상도 폴백(`ignoreSearch`), 구버전 풀팩 JS 자동 정리 |
+| `index.html` | 329.4 KB | 7,976 | 앱 셸, 전체 CSS(맛집 `전체 48` 카운트 대비 보정 포함), 7개 탭 렌더러, SSOT 영어 팩 리졸버(`resolveEntityPhrases` + 3문장 기본·접기/펼치기), 오프라인 풀팩 슬롯(`aloha-offline-slot-v108`) |
+| `sw.js` | 10.5 KB | 268 | Service Worker (`CACHE_VERSION = 'v108'`). 코어/지도/이미지/풀팩 캐시 분리, Wikimedia 풀팩 해상도 폴백(`ignoreSearch`), 구버전 풀팩 JS 자동 정리 |
 | `manifest.json` | 0.8 KB | 38 | PWA 매니페스트 (앱 이름, 아이콘, standalone 표시 설정) |
-| `schedule-data.js` | 56.3 KB | 1,365 | **초기 즉시 로드 유일 데이터.** 14일(`days: 14`) 및 41개 일정(`events: 41`, 28개 핵심 일정에 현장 초보 영어 카드 `quickPhrases` 내장) → `window.SCHEDULE_DATA` |
-| `explore-data.js` | 307.1 KB | 2,585 | 엄마+아이 코스(`momKids: 16`), 가족 코스(`familyCourses: 52`), 해변(`beaches: 14`), 시즌 이벤트(`events: 20`) → `window.TIPS_DATA` (전 항목 `Special:FilePath?width=800` 썸네일 통일, 이미지 4장 이상) |
+| `schedule-data.js` | 48.6 KB | 1,308 | **초기 즉시 로드 유일 데이터.** 14일(`days: 14`) 및 41개 일정(`events: 41`, 28개 핵심 일정을 `phrases-data.js` SSOT `phrasePacks`에 연결) → `window.SCHEDULE_DATA` |
+| `explore-data.js` | 308.5 KB | 2,622 | 엄마+아이(`16`), 가족 코스(`52`), 해변(`14`), 행사(`20`) → `window.TIPS_DATA` (동물원·HoMA·키즈카페·주요 투어·해변 SSOT 영어 팩 연결) |
 | `dining-tips-data\.js` | 253.1 KB | 1,255 | 맛집(`restaurants: 48`), 운전(`drivingCards: 4`, `safetyTips: 5`), 숙소(`hotelInfo: 9` — 최상단 STEP 1–6 순차 체크인·대칭 비교표·초보 영어 말풍선 카드 포함, `parkingTable: 19`, `packing: 34`) → `window.TIPS_DATA` |
-| `shopping-data.js` | 268.3 KB | 3,855 | 쇼핑 5개 서브탭: 간편식(`instant: 14`), 과일·재료(`groceries: 9`), 선물(`gifts: 9`), 득템(`mustBuys: 10`), 순수 추억 기념품(`souvenirs: 10`) → `window.TIPS_DATA.shopping` |
+| `shopping-data.js` | 269.0 KB | 3,872 | 쇼핑 5개 서브탭(`간편식 14`·`식재료 9`·`선물 9`·`득템 10`·`기념품 10`) → `window.TIPS_DATA.shopping` (마트/포케·아울렛·약국 SSOT 영어 팩 연결) |
 | `guidebook-data.js` | 92.8 KB | 937 | 탐험 내 가이드북 데이터(`meta`, `domesticPkg`, `globalBooks`, `domesticBooks`, `globalTours`, `crossCompare`, `incheonAirport`) → `window.GUIDEBOOK_DATA` |
-| `phrases-data.js` | 155.3 KB | 4,209 | 현장 실전 여행 영어 **524문장** DB (체크인 단일 카드 분리결제·숙박인원·12/19 키 재인식 9문장 포함, 음성 TTS 연동) → `window.PHRASES_DB` |
+| `phrases-data.js` | 184.3 KB | 4,492 | 현장 실전 여행 영어 **632문장** DB + **26개 상황별 SSOT 영어 팩(`window.PHRASE_PACKS`)** 중앙 원본 (일정·운전·숙소·탐험·쇼핑·도우미 100% 자동 동기화) → `window.PHRASES_DB` |
 | `map-data.js` | 91.1 KB | 3,106 | 오아후 장소 **147곳**(`places`, `kuhio_beach_wall` 포함), 앵커 2곳(`home`, `conference`), 드라이브 루트 4종(`driveRoutes`), 별칭(`aliases`), 외곽선(`oahuOutline`) → `window.HAWAII_MAP_DATA` |
 | `map-core.js` | 126.4 KB | 2,508 | Leaflet 1.9.4 기반 지도 UI·상태·바텀시트 물리엔진·마커·내 위치 파란 점·드로어·경로 빌더 → `window.HawaiiMapModule` (`CONTRACT_VERSION: 1`) |
 | `map-routing\.js` | 64.2 KB | 1,450 | OSRM 실도로 경로·오프라인 경로 추정·화장실 A SOS·오프라인 풀팩 다운로더(`240/360/640/800px` + 즉시 중단/이어받기 상태 전환 + IndexedDB 타일 2,654장) → `window.HawaiiRoadEngine`, `window.HawaiiOfflinePack` |
 | `icon-192.png` / `icon-512.png` | 60.1 / 338.3 KB | - | PWA 홈 화면 아이콘 (영구 정적 캐시 `aloha-static-v1`) |
-| `GEMINI_HANDOVER.md` | 40.6 KB | 319 | **공식 코드·아키텍처·장애 이력(Post-Mortem) 인수인계 매뉴얼.** 매 업데이트마다 버전·진행현황·인벤토리를 필수 동기화 |
+| `GEMINI_HANDOVER.md` | 41.6 KB | 320 | **공식 코드·아키텍처·장애 이력(Post-Mortem) 인수인계 매뉴얼.** 매 업데이트마다 버전·진행현황·인벤토리를 필수 동기화 |
 | `README.md` | 0.0 KB | 1 | 기본 리드미 |
 
 ### 2.2 데이터 지연 로딩(Lazy Loading) 구조
-초기 첫 화면 로딩 속도를 극대화하기 위해 `index.html`은 `schedule-data.js?v=v107`과 `map-routing.js?v=v107`만 즉시 로드하고, 나머지 데이터 파일은 탭 진입 시 `ensureData(TAB_DATA_DEPS[tab])`를 통해 동적으로 `<script src="${file}?v=${DATA_VER}">`로 주입합니다.
+초기 첫 화면 로딩 속도를 극대화하기 위해 `index.html`은 `schedule-data.js?v=v108`과 `map-routing.js?v=v108`만 즉시 로드하고, 나머지 데이터 파일은 탭 진입 시 `ensureData(TAB_DATA_DEPS[tab])`를 통해 동적으로 `<script src="${file}?v=${DATA_VER}">`로 주입합니다.
 
 ```text
 schedule  → (추가 로드 없음, schedule-data.js 즉시 사용)
@@ -95,7 +95,7 @@ map       → map-data.js, map-core.js (+ 상세 정보 연동 시 explore/dinin
    - **와이키키 실시간 날씨 (`Open-Meteo`):** 현재 기온·체감·일출/일몰·강수확률·UV 지수·5일 예보 (오프라인 시 `aloha2026_weather_v1` 캐시 표시).
    - **퀵 액션:** `숙소 길안내 ↗` (Google Maps), `사진 앨범` (앱 전체 사진 모아보기), `야외 고대비`(`body.sun-mode`), `야간 모드`(`body.dark-mode`), **`🔄 앱 최신화` (`manualAppRefresh`)**.
    - **오프라인 풀팩 다운로드/관리 카드 (`#helper-offline-slot`):** **오직 이 위치에만 마운트**됩니다. 풀팩 원클릭 다운로드, 즉시 일시중단·이어받기, 진행률, 캐시 초기화 제공(`지도 테스트` 버튼은 `v105`에서 제거).
-   - **실전 여행 영어 검색 (524문장):** 키워드 검색·카테고리 필터·찜(`★`)·Web Speech API(`speakEnglish`) 원어민 발음 듣기.
+   - **실전 여행 영어 검색 (632문장):** 키워드 검색·카테고리 필터·찜(`★`)·Web Speech API(`speakEnglish`) 원어민 발음 듣기.
 2. **`계산기`:**
    - 실시간 USD/KRW 환율 조회(`aloha2026_fx_v1` 캐시 + 수동 조정 가능), 하와이 GET 소비세 **4.712%** 자동 계산, 팁 비율(15% / 18% / 20%) 포함 1인/총액 계산.
 3. **`검색`:**
@@ -170,20 +170,20 @@ map       → map-data.js, map-core.js (+ 상세 정보 연동 시 explore/dinin
 
 | 저장소 / 캐시명 | 관리 주체 | 저장 대상 | 버전 업그레이드 시 동작 |
 | :--- | :--- | :--- | :--- |
-| `aloha-2026-v107` (`CACHE_NAME`) | `sw.js` | `index.html`, `manifest.json`, 코어 데이터 JS 6종 (`?v=v107`) | 이전 버전 자동 삭제 |
-| `aloha-map-assets-v107` (`MAP_ASSETS_CACHE`) | `sw.js` | `map-routing/data/core.js?v=v107` + Leaflet 3중 CDN (`jsdelivr`/`unpkg`/`cdnjs`) | 이전 버전 자동 삭제 |
+| `aloha-2026-v108` (`CACHE_NAME`) | `sw.js` | `index.html`, `manifest.json`, 코어 데이터 JS 6종 (`?v=v108`) | 이전 버전 자동 삭제 |
+| `aloha-map-assets-v108` (`MAP_ASSETS_CACHE`) | `sw.js` | `map-routing/data/core.js?v=v108` + Leaflet 3중 CDN (`jsdelivr`/`unpkg`/`cdnjs`) | 이전 버전 자동 삭제 |
 | `aloha-static-v1` (`STATIC_CACHE`) | `sw.js` | `icon-192.png`, `icon-512.png` | 영구 유지 |
 | `aloha-img-cors-v1` / `aloha-img-opaque-v2` | `sw.js` | 일반 브라우징 중 자동 캐시된 외부 이미지 (최대 150 / 15개 트리밍) | 영구 유지 |
 | `aloha-offline-fullpack-v1` (`FULLPACK_CACHE`) | `map-routing.js` + `sw.js` | **오프라인 풀팩 사진 전체(고유 1,087장 / 다중 해상도 약 2,423 URL, `.slice` 제한 없음)** + Leaflet CDN | **사진·CDN은 영구 보존**, 동일 출처 구버전 `.js`/`.html`/`.json`만 `activate` 및 `앱 최신화` 시 자동 정리 (`v100` 추가) |
 | `AlohaOfflineTilesV78` (IndexedDB) | `map-routing.js` | **오아후 전역 Esri 지도 타일 2,654장** (타일별 8초 `AbortController` 타임아웃, 부모 타일 업스케일 폴백 `getTileBlobWithParent`, `onerror`/`onblocked`/`tx.onabort` 복구 내장) | 영구 유지 (초기화 버튼으로만 삭제) |
 
-### 5.2 `sw.js` (`v107`) 요청 라우팅 우선순위
+### 5.2 `sw.js` (`v108`) 요청 라우팅 우선순위
 1. **외부 Leaflet 3중 CDN:** `MAP_ASSETS_CACHE` → `FULLPACK_CACHE` → Network.
 2. **외부 지도 타일 (CARTO / OSM / Esri):** 브라우저 네이티브 패스스루 (Referer 보존) — 오프라인 시 `map-core.js`가 IndexedDB(`AlohaOfflineTilesV78`)에서 직접 타일 Blob을 렌더링.
 3. **외부 갤러리 이미지 (Wikimedia Commons 등):** `FULLPACK_CACHE` 최우선 → `IMG_CORS_CACHE` / `IMG_OPAQUE_CACHE` → Network (`referrerPolicy: 'no-referrer'`).
 4. **네비게이션 (`index.html`):** **Network-First (2.5초 타임아웃)** → `CACHE_NAME` → `FULLPACK_CACHE`.
 5. **동일 출처 정적/데이터 JS (`v100` 핵심 개선):**
-   - **1순위:** `CACHE_NAME` / `MAP_ASSETS_CACHE`에서 **정확히 일치하는 최신 버전(`?v=v107`)**만 조회.
+   - **1순위:** `CACHE_NAME` / `MAP_ASSETS_CACHE`에서 **정확히 일치하는 최신 버전(`?v=v108`)**만 조회.
    - **2순위:** 캐시에 없으면 **반드시 네트워크에서 최신본을 먼저 수신**해 저장.
    - **3순위:** 네트워크가 완전히 실패한 **오프라인(비행기 모드)일 때만** `FULLPACK_CACHE` / `{ ignoreSearch: true }` 폴백 사용.
 
@@ -204,7 +204,7 @@ map       → map-data.js, map-core.js (+ 상세 정보 연동 시 explore/dinin
   - `window.HawaiiMapModule` (`CONTRACT_VERSION: 1`, `VERSION`, `init`, `mount`, `unmount`, `focusItem`, `hasOpenPopup`, `closePopup`, `destroy`, `getState`)
   - `window.HawaiiRoadEngine` (경로 계산·최적화·화장실 SOS·시간 예산 평가)
   - `window.HawaiiOfflinePack` (`FULLPACK_CACHE`, `isForceOffline`, `setForceOffline`, `countStoredTiles`, `readOfflineMeta`, `getStatus`, `downloadFullPack`, `abortDownload`, `clearPack`, `subscribe`)
-  - `window.__mountAlohaOfflineSlotV107` (레거시 별칭 `V106`/`V105`/`V104`/`V103`/`V102`/`V101`/`V100`/`V96`/`V95`/`V90` 함께 유지)
+  - `window.__mountAlohaOfflineSlotV108` (레거시 별칭 `V107`/`V106`/`V105`/`V104`/`V103`/`V102`/`V101`/`V100`/`V96`/`V95`/`V90` 함께 유지)
 
 ---
 
@@ -249,7 +249,7 @@ EOF
 
 ### 7.3 실서버(GitHub Pages) 확인
 - GitHub 커밋 후 GitHub Pages 빌드는 보통 **1–2분** 소요됩니다.
-- 실기기(안드로이드/아이폰 PWA)에서는 **도우미 → 🔄 앱 최신화**를 눌러 상단 배지가 목표 버전(`v107` 등)으로 바뀌었는지 확인합니다.
+- 실기기(안드로이드/아이폰 PWA)에서는 **도우미 → 🔄 앱 최신화**를 눌러 상단 배지가 목표 버전(`v108` 등)으로 바뀌었는지 확인합니다.
 - 외부 공개 URL(`https://sekyu-oh.github.io/hawaii-2026/`) 점검 시 로그인 페이지(`github.com/login`)에는 절대 접근하지 마세요.
 
 ---
@@ -276,7 +276,7 @@ EOF
 
 ---
 
-## 9. 과거 장애·버그 발생 이력 및 근본 해결 방법 (Post-Mortem: v90–v107)
+## 9. 과거 장애·버그 발생 이력 및 근본 해결 방법 (Post-Mortem: v90–v108)
 
 향후 유지보수 시 **절대 같은 실수를 반복하지 않도록** 실제 발생했던 모든 장애와 해결책을 기록합니다.
 
@@ -297,6 +297,7 @@ EOF
 | `v105` | ① 오프라인 풀팩 `다운로드 잠시 중단` 클릭 시 팝업을 닫았다 열기 전까지 버튼이 `이어받기`로 바뀌지 않고 `저장 중`으로 남아 혼란 유발 ② `이어받기 (기존 완료분 스킵)` 문구 중복·불필요한 `지도 테스트` 버튼 잔존 ③ 숙소 체크인 비교표에서 1구간(`kv`)·2구간(`wide`) 레이아웃 불균형으로 비용 텍스트 위치 어색 | ① `abortOfflineDownload` 및 중단 분기에서 `_isDownloading = false` 해제가 `finally`로 지연되어 `getOfflineStatusSync`가 계속 `'downloading'`을 반환 ② 불필요 문구 및 `data-off-test` 버튼 잔존 ③ `classifyColRole`이 3열 표 마지막 열(`2구간`)만 `wide`로 강제 분기 + `kv` 라벨폭 `76px` 협소 | **`v105` 정밀 다듬기:** ① `abortOfflineDownload()` 및 모든 중단 분기에서 `_isDownloading = false` 즉시 반영 → 중단 버튼 탭 즉시 배지(`이어받기 가능`)·버튼(`📥 이어받기`) 실시간 전환 ② `지도 테스트` 버튼·핸들러 안전 제거(기존 켜진 플래그 자동 해제 가드 포함) ③ `classifyColRole` 4열 이상일 때만 마지막 열 `wide` 적용 + `kv` 라벨폭 `114px` 확장으로 숙소 1·2구간 비용 표 대칭 정렬 |
 | `v106` | 오프라인 풀팩 중단 후 `이어받기` 시 사진 숫자가 `413` → `136` 등으로 되돌아갔다가 다시 올라가고, 총 사진 수가 `3,355장`으로 과다 불어남 | ① 루프가 매번 `imgsSaved = 0`, `i = 0`부터 시작해 캐시 히트를 배치마다 `report()`하며 숫자가 역행 ② Wikimedia 사진을 `240/360/640/800px` 4종 중복 저장 ③ 빠른 중단→재개 시 이전 루프 `finally` 충돌 가능 | **`v106` 근본 최적화:** ① 시작 전 `imgCache.keys()`·IndexedDB `getAllKeys()` 1회 사전 스캔으로 미완료 항목만 필터링해 중단 숫자에서 역행 없이 즉시 이어받기 ② `sw.js` `ignoreSearch` 폴백과 연동해 Wikimedia 사진을 `800px` 단일 고화질 1종만 저장(총 사진 수 약 3배 축소·속도 3배 향상) ③ `_dlRunSeq` 단조 실행 ID 락으로 중단→즉시 재개 레이스 컨디션 원천 차단 |
 | `v107` | 일정 상세 및 운전(렌터카·주유·주차) 카드에 현장 영어 문장이 없어 매번 `도우미`로 이동해 검색해야 하는 불편 | `renderEventModal`·`renderInfoModal`에 공통 초보 영어 카드 UI가 숙소 체크인 카드에만 국한됨 | **`v107` 기능 확장:** ① `index.html`에 공통 `renderQuickPhrasesBox`/`bindQuickPhrasesBox` 도입(`.ck-phrase-box` `16.5px` 영문 + 한국어 + `🔊 듣기`/`📱 크게 보기`/`📋 복사` 일관 디자인) ② `schedule-data.js` 하단 IIFE로 28개 핵심 일정(입국·Hertz·체크인·학회·엄마+아이·돌/와이메아/할레이바·스노클링·다이아몬드헤드·PCC·씨라이프·하나우마·쿠알로아·비숍·체크아웃/귀국)에 맞춤 영어 카드 내장 ③ `dining-tips-data.js` 하단 IIFE로 운전 카드 4종(Hertz 픽업·반납, 주유/코스트코, 주차/발리데이션, 긴급신고) 전체에 초보 영어 카드 내장 |
+| `v108` | ① 일정·상세 페이지에 영어 문장을 중복 저장 시 불일치 우려 ② 현장 후기 기반 실전 문장(숙소·렌터카·주유·고빈도 7곳) 부족 ③ 맛집 필터 `전체 48` 숫자 흐림 | ① `schedule-data.js`·`dining-tips-data.js`가 영어 문자열을 직접 보유 ② 4문장 이상일 때 접기/펼치기 부재 ③ `.qfilter-btn.active .qf-cnt` 흰 글씨 스타일이 밝은 배경과 겹침 | **`v108` SSOT 아키텍처 전환 & 대폭 보강:** ① `phrases-data.js`에 26개 상황별 **단일 원본 영어 팩(`window.PHRASE_PACKS`)** 중앙 등록 및 `PHRASES_DB`(632문장) 자동 동기화 ② 일정·운전·숙소·탐험·쇼핑은 `phrasePacks` ID만 참조(불일치 원천 차단) + 기본 3문장 표시·`더 보기` 접기/펼치기 추가 ③ 숙소(소파베드 침구·중간청소·체크아웃) 및 차량(외관360도·6ft교체·배우자무료·LATCH·주유가승인) 실전 팁 보강 ④ `.dining-qf-row .qfilter-btn.active .qf-cnt` 진한 틸 대비 보정 |
 
 ---
 
