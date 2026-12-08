@@ -1101,3 +1101,63 @@
   });
 })(typeof window !== 'undefined' ? window : globalThis);
 /* ALOHA_V96_IMG_ENRICH_END */
+
+/* ALOHA_V102_CHECKIN_BILLING_START */
+(function (g) {
+  var T = g.TIPS_DATA;
+  if (!T || !Array.isArray(T.hotelInfo)) return;
+  if (T.hotelInfo.some(function (x) { return x && x._v102CheckinBilling; })) return;
+  var base = T.hotelInfo[0] || {};
+  var gallery = Array.isArray(base.gallery) && base.gallery.length >= 4
+    ? base.gallery.slice(0, 4)
+    : [
+        { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kuhio_Beach_Park.jpg?width=800', cap: '와이키키 Aston Waikiki Sunset 인근 전경' },
+        { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kalakaua_Avenue_(15625051226).jpg?width=800', cap: '도보 5분 거리 칼라카우아 애비뉴' },
+        { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Waikiki_Beach,_Honolulu.JPG?width=800', cap: '와이키키 해변 메인 구역' },
+        { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Diamond_Head_from_Waikiki.jpg?width=800', cap: '와이키키에서 바라본 다이아몬드 헤드' }
+      ];
+  T.hotelInfo.unshift({
+    _v102CheckinBilling: true,
+    cat: 'checkin',
+    title: '💳 2510호 체크인 결제 · 예약번호 · 회사 정산(어메니티피 분리) & 초보 영어',
+    badge: '개인카드 1장 2건 분리결제 · 어메니티피 $207.75 회사청구 · 인보이스 숙박인원 필수',
+    emblem: '💳',
+    hours: '12/14(월) 16:00 체크인 · 12/19 방 이동 없음 · 12/27(일) 11:00 체크아웃',
+    fee: '12/14 현장 결제 $949.70 ($207.75 + $741.95 분리) + 주차카드 보증금 $100(환불)',
+    img: base.img || gallery[0].src,
+    imgQuery: 'Aston Waikiki Sunset lobby front desk Honolulu',
+    officialUrl: 'https://www.astonwaikikisunset.com/',
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Aston+Waikiki+Sunset+229+Paoakalani+Ave+Honolulu+HI+96815',
+    review: '12/14–12/27 13박 전 일정이 2510호 동일 객실로 연박 확정되었습니다. 1구간 현장 결제액 $949.70은 내 개인 신용카드 1장으로 결제하되, 회사 출장비 정산용 어메니티 피($207.75)와 개인 부담 업그레이드($741.95)를 반드시 2건으로 나눠 결제하고 별도 인보이스·영수증을 받아야 합니다.',
+    bullets: [
+      '📋 확정번호: 1구간(12/14–19 회사 5박) 호텔 #5710817 (Expedia @9105041123729 / 2549846121) · 2구간(12/19–27 개인 8박) 호텔 #5749912 (온라인 14882SH267156 · $3,479.44 완납 · 잔액 $0.00)',
+      '💳 개인 신용카드 1장으로 2건 분리 결제 필수: ① 회사 청구용 어메니티 피 5박 $207.75 ($35×5 + 세금 18.712%) ② 개인 부담 업그레이드 5박 $741.95 ($125×5 + 세금 18.712%) → 같은 카드로 2번 나눠 결제 & 영수증·인보이스 2장 따로 수령',
+      '🧾 회사 정산 필수 확인(핵심): 기본 인보이스(OH_1.pdf)에는 숙박인원 칸이 없음! 회사 구비서류(인보이스 내 숙박인원·결제금액 필수 + 결제영수증 + 카드 원화/현지화 청구내역서) 통과를 위해 어메니티 피 인보이스에 숙박인원 표기(또는 수기 기재·서명/스탬프)를 반드시 요청',
+      '🚗 도착 직후 주차 주의: 주차장 입구로 바로 들어가 종이 티켓을 뽑으면 유료 정산! 반드시 정문(Main Entrance) 앞 잠시 정차 → 체크인하며 무료 주차 게이트 카드(보증금 $100, 체크아웃 환불) 먼저 수령 후 입차 (높이 제한 6ft/183cm)'
+    ],
+    table: {
+      headers: ['구분', '1구간: 회사 출장 (5박)', '2구간: 개인 여행 (8박)'],
+      rows: [
+        ['투숙 기간', '2026-12-14(월) – 12-19(토)', '2026-12-19(토) – 12-27(일)'],
+        ['호텔 확정번호', '#5710817 (대행사 2549846121)', '#5749912 (온라인 14882SH267156)'],
+        ['객실·배정', 'Room 2510 (프리미엄 오션뷰 풀키친)', 'Room 2510 (12/19 방 이동 없음)'],
+        ['현장 결제액', '$949.70 (개인카드 1장으로 2건 분리)', '$0.00 ($3,479.44 사전 완납)'],
+        ['분리 결제 ①', '어메니티 피 $207.75 (회사 청구용)', '완납 포함'],
+        ['분리 결제 ②', '업그레이드 $741.95 (개인 부담)', '완납 포함']
+      ]
+    },
+    details: [
+      '📄 챙겨갈 인쇄물(바우처): 11월 6일 Randy S. 확정 메일 본문 + 첨부 OH_1.pdf(1구간 #5710817, $949.70) + OH_2.pdf(2구간 #5749912, $0.00)',
+      '💼 회사 출장비 정산 구비서류 체크리스트: ① 어메니티 피($207.75) 단독 호텔 최종 인보이스(Balance $0.00 · 숙박인원 표기 확인) ② $207.75 카드 결제 영수증 ③ 귀국 후 개인 신용카드 원화 청구 내역서(USD·KRW 동시 표기)',
+      '🗣️ [초보 영어 ① 가장 짧은 버전] "I will use this same card, but can you charge it twice separately? One for the amenity fee, and one for the room upgrade." (이 카드 하나로 2번 나눠 결제할 수 있나요? 하나는 어메니티 피, 하나는 업그레이드요.)',
+      '🗣️ [초보 영어 ② 금액·영수증 2장 요청] "I need two separate receipts for my company. Please charge $207.75 for the amenity fee first, and $741.95 for the upgrade second, on this same card." (회사 제출용이라 영수증 2장이 필요해요. 같은 카드로 $207.75 먼저, $741.95 나중에 따로 결제해 주세요.)',
+      '🗣️ [초보 영어 ③ 인보이스 2장 요청] "Can you make two separate invoices? I need one invoice with only the amenity fee ($207.75)." (인보이스를 2장으로 따로 만들어 주실 수 있나요? 어메니티 피만 나온 인보이스가 필요해요.)',
+      '🗣️ [초보 영어 ④ 숙박인원 표기 요청] "For my company, the amenity fee invoice needs to show the number of guests. Can you put the number of guests on it?" (회사 때문에 인보이스에 숙박인원이 나와야 해요. 숙박인원을 넣어주실 수 있나요?)',
+      '🗣️ [초보 영어 ⑤ 시스템 미출력 시 대안] "If the system can\'t print the number of guests, could you write it on the invoice and sign or stamp it?" (시스템에 안 찍히면 종이에 적어주시고 사인이나 도장 찍어주실 수 있나요?)',
+      '🗣️ [초보 영어 ⑥ 연박·주차카드 확인] "I have two bookings linked to Room 2510, Dec 14 to 27. Same room, right? Also, I parked in front of the entrance. Can I get the parking gate card?" (12/14–27 2510호 연박 맞죠? 정문 앞에 세웠는데 주차 게이트 카드 받을 수 있나요?)',
+      '📱 [프런트 직원에게 화면 그대로 보여주기] Hi! I will pay with this one credit card, but for my company expense report, could you please help with two things? (1) Please make two separate payments & invoices on this card: $207.75 for the 5-night Amenity Fee, and $741.95 for the Room Upgrade. (2) Please make sure the Amenity Fee invoice shows the number of guests (or write & sign on it). Thank you so much!'
+    ],
+    gallery: gallery
+  });
+})(typeof window !== 'undefined' ? window : globalThis);
+/* ALOHA_V102_CHECKIN_BILLING_END */
