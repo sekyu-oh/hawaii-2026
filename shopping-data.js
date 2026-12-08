@@ -3852,3 +3852,20 @@
   });
 })(typeof window !== 'undefined' ? window : globalThis);
 /* ALOHA_V98_SOUVENIRS_AND_IMG_ENRICH_END */
+
+/* ALOHA_V108_SHOPPING_PACK_LINKS_START */
+(function (g) {
+  var S = g.TIPS_DATA && g.TIPS_DATA.shopping;
+  if (!S) return;
+  ['instant', 'groceries'].forEach(function (k) {
+    (S[k] || []).forEach(function (it) { if (it && !it.phrasePacks) it.phrasePacks = ['mart_poke']; });
+  });
+  ['gifts', 'mustBuys', 'souvenirs'].forEach(function (k) {
+    (S[k] || []).forEach(function (it) {
+      if (!it || it.phrasePacks) return;
+      var hay = String((it.title || '') + ' ' + (it.badge || ''));
+      it.phrasePacks = /약국|롱스|Longs|타이레놀|연고/i.test(hay) ? ['pharmacy_kids', 'outlet_shopping'] : ['outlet_shopping'];
+    });
+  });
+})(typeof window !== 'undefined' ? window : globalThis);
+/* ALOHA_V108_SHOPPING_PACK_LINKS_END */
