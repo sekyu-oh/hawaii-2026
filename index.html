@@ -3261,7 +3261,22 @@ body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]
 /* === V57_PC_MODE_CSS_END === */
 
   </style>
-<style id="aloha-v102-ui-fixes">
+<style id="aloha-v103-ui-fixes">
+.ck-steps-wrap { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+.ck-step-card { background: var(--surf, #fff); border: 1px solid var(--line, #e2e8f0); border-radius: 14px; padding: 13px 14px; }
+.ck-step-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.ck-step-num { display: inline-block; background: #0f6e6e; color: #fff; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; letter-spacing: 0.02em; }
+.ck-step-title { font-size: 14.5px; font-weight: 800; color: var(--ink, #111827); line-height: 1.35; }
+.ck-step-desc { font-size: 12.8px; color: var(--ink-2, #4b5563); line-height: 1.55; margin: 0 0 10px; }
+.ck-phrase-box { background: rgba(15, 110, 110, 0.06); border: 1px solid rgba(15, 110, 110, 0.22); border-left: 4px solid #0f6e6e; border-radius: 10px; padding: 11px 12px; margin-top: 8px; }
+.ck-phrase-lbl { font-size: 11.5px; font-weight: 800; color: #0f6e6e; margin-bottom: 5px; }
+.ck-en { font-size: 16.5px; font-weight: 800; color: var(--ink, #0f172a); line-height: 1.5; letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere; }
+.ck-ko { font-size: 13px; color: var(--ink-2, #475569); line-height: 1.48; margin-top: 5px; }
+.ck-phrase-acts { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 9px; }
+.ck-act-btn { appearance: none; border: 1px solid rgba(15, 110, 110, 0.28); background: var(--surf, #fff); color: var(--ink, #0f172a); border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+.ck-memo-box { background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 14px; padding: 14px; margin-top: 12px; }
+body.dark-mode .ck-memo-box { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.5); }
+.ck-memo-text { font-size: 15.5px; font-weight: 700; line-height: 1.6; color: var(--ink, #111827); white-space: pre-line; margin: 8px 0 10px; }
 .is-shop-5 { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 2px !important; padding: 3px !important; }
 .is-shop-5 .seg-item, .is-shop-5 button { padding: 8px 2px !important; font-size: 12px !important; white-space: nowrap !important; text-align: center !important; min-width: 0 !important; flex: none !important; }
 /* 모바일 및 모바일뷰 모드에서만 하단 61px 탭바 여백 적용 (PC 220px 좌측 레일 모드에서는 bottom: 0 유지) */
@@ -3362,12 +3377,12 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v102"></script>
+<script src="schedule-data.js?v=v103"></script>
 <script>
 (function () {
-  const DATA_VER = 'v102'; window.DATA_VER = DATA_VER;
-  const APP_VER = 'v102';
-  const APP_UPDATED = '2026.12.08 17:00';
+  const DATA_VER = 'v103'; window.DATA_VER = DATA_VER;
+  const APP_VER = 'v103';
+  const APP_UPDATED = '2026.12.08 17:40';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
   const S = window.SCHEDULE_DATA;
@@ -4948,7 +4963,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
       loadWaikikiWeather(false);
       const wrap = document.getElementById('modal-ph-wrap');
       bindPhraseExplorer(wrap, 'modal');
-      if (typeof window.__mountAlohaOfflineSlotV102 === 'function') window.__mountAlohaOfflineSlotV102();
+      if (typeof window.__mountAlohaOfflineSlotV103 === 'function') window.__mountAlohaOfflineSlotV103();
 
       // Live 15s clock refresh while helper sheet is open
       helperClockTimer = setInterval(() => {
@@ -5814,6 +5829,44 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
       ` : ''}
       ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-head">핵심 포인트</div>${renderStructList(item.bullets)}</div>` : ''}
       ${(item.table && item.table.rows && item.table.rows.length) ? renderModalResponsiveTable(item.table) : ''}
+      ${(item.checkinSteps && item.checkinSteps.length) ? `
+        <div class="sec-box">
+          <div class="sec-head">🪜 체크인 순차 진행 & 초보 영어 카드 (STEP 1–${item.checkinSteps.length})</div>
+          <div class="ck-steps-wrap">
+            ${item.checkinSteps.map((st, si) => `
+              <div class="ck-step-card">
+                <div class="ck-step-head">
+                  <span class="ck-step-num">${esc(st.step)}</span>
+                  <span class="ck-step-title">${esc(st.title)}</span>
+                </div>
+                <p class="ck-step-desc">${esc(st.desc)}</p>
+                ${(st.phrases || []).map((ph, pi) => `
+                  <div class="ck-phrase-box">
+                    <div class="ck-phrase-lbl">${esc(ph.label)}</div>
+                    <div class="ck-en">${esc(ph.en)}</div>
+                    <div class="ck-ko">${esc(ph.ko)}</div>
+                    <div class="ck-phrase-acts">
+                      <button type="button" class="ck-act-btn" data-ck-speak="${si}:${pi}">🔊 듣기</button>
+                      <button type="button" class="ck-act-btn" data-ck-big="${si}:${pi}">📱 크게 보기</button>
+                      <button type="button" class="ck-act-btn" data-ck-copy="${si}:${pi}">📋 복사</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `).join('')}
+          </div>
+          ${item.frontDeskNote ? `
+            <div class="ck-memo-box">
+              <div class="ck-phrase-lbl" style="color:#b45309;">${esc(item.frontDeskNote.title)}</div>
+              <div class="ck-memo-text">${esc(item.frontDeskNote.text)}</div>
+              <div class="ck-phrase-acts">
+                <button type="button" class="ck-act-btn" id="ck-memo-big">📱 전체화면 크게 보기</button>
+                <button type="button" class="ck-act-btn" id="ck-memo-copy">📋 영문 메모 복사</button>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      ` : ''}
       ${(item.details && item.details.length) ? `<div class="sec-box ${item.warn ? 'warn' : ''}"><div class="sec-head">${item.warn ? '상세 주의사항' : '상세 가이드'}</div>${renderStructList(item.details)}</div>` : ''}
       ${item.review ? `<div class="sec-box is-review"><div class="sec-head">추천 이유 · 한줄 후기</div><div style="font-size:13px;line-height:1.55;">${fmt(item.review)}</div></div>` : ''}${(item.gallery && item.gallery.length) ? `<div class="sec-box"><div class="gal-head-row"><div class="sec-head" id="gal-head-lbl">참고 사진 (${item.gallery.length}장 · ${state.galGridMode ? '모아보기' : '좌우 스와이프'})</div>${item.gallery.length >= 2 ? `<button type="button" class="gal-mode-btn" id="gal-mode-toggle">${state.galGridMode ? '↔ 스와이프' : '⊞ 모아보기'}</button>` : ''}</div><div class="gal-strip ${state.galGridMode ? 'is-grid' : ''}" id="detail-gal-strip">${item.gallery.map((g, idx) => `<div class="gal-card" data-gal-idx="${idx}"><img class="gal-img" src="${esc(g.src)}" alt="${esc(g.cap || item.title || item.name)}" loading="${idx === 0 ? 'eager' : 'lazy'}" ${idx === 0 ? 'fetchpriority="high"' : ''} decoding="async" referrerpolicy="no-referrer" data-fb="gal"><div class="gal-meta"><span>${esc(g.cap || '')}</span><span class="gal-idx">${idx + 1} / ${item.gallery.length}</span></div></div>`).join('')}</div></div>` : ''}
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
@@ -5851,6 +5904,31 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
         closeSheet(false);
         openMapWithFocus(item.title || item.name || '', prevTab, tabNames[prevTab] || '이전 탭');
       });
+    }
+    if (item.checkinSteps && item.checkinSteps.length) {
+      const getStepPh = (key) => {
+        const parts = String(key || '').split(':');
+        const st = item.checkinSteps[Number(parts[0])];
+        return st && st.phrases ? st.phrases[Number(parts[1])] : null;
+      };
+      sheetBody.querySelectorAll('[data-ck-speak]').forEach((b) => b.addEventListener('click', () => {
+        const ph = getStepPh(b.getAttribute('data-ck-speak'));
+        if (ph && ph.en) speakEnglish(ph.en, b);
+      }));
+      sheetBody.querySelectorAll('[data-ck-big]').forEach((b) => b.addEventListener('click', () => {
+        const ph = getStepPh(b.getAttribute('data-ck-big'));
+        if (ph) openPhraseBig({ ko: ph.ko, en: ph.en, tip: ph.label }, () => renderInfoModal(item, opts));
+      }));
+      sheetBody.querySelectorAll('[data-ck-copy]').forEach((b) => b.addEventListener('click', () => {
+        const ph = getStepPh(b.getAttribute('data-ck-copy'));
+        if (ph && ph.en) copyText(ph.en, '영어 문장을 복사했습니다');
+      }));
+    }
+    if (item.frontDeskNote) {
+      const mb = document.getElementById('ck-memo-big');
+      const mc = document.getElementById('ck-memo-copy');
+      if (mb) mb.addEventListener('click', () => openPhraseBig({ ko: '프런트 직원에게 그대로 보여주세요 (2510호 분리 결제 · 숙박인원 표기)', en: item.frontDeskNote.text, tip: '개인 신용카드 1장 + 여권 + OH_1.pdf / OH_2.pdf 함께 제시' }, () => renderInfoModal(item, opts)));
+      if (mc) mc.addEventListener('click', () => copyText(item.frontDeskNote.text, '프런트 제시용 영문 메모를 복사했습니다'));
     }
     const mCopyBtn = document.getElementById('sheet-copy-info');
     if (mCopyBtn) {
@@ -7643,15 +7721,15 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
 })();
 
 </script>
-  <script src="./map-routing.js?v=v102"></script>
-<script id="aloha-offline-slot-v102">
+  <script src="./map-routing.js?v=v103"></script>
+<script id="aloha-offline-slot-v103">
 (function(){
   if (window.__alohaOfflineMounterV90) return;
   window.__alohaOfflineMounterV90 = true;
 
   var LAZY_SCRIPTS = ['explore-data.js','dining-tips-data.js','shopping-data.js','guidebook-data.js','phrases-data.js','map-data.js'];
   function preloadAllLazyScripts(){
-    var ver = window.DATA_VER || 'v102';
+    var ver = window.DATA_VER || 'v103';
     return Promise.allSettled(LAZY_SCRIPTS.map(function(src){
       var exists = document.querySelector('script[src*="' + src + '"]');
       if (exists) return Promise.resolve();
@@ -7777,15 +7855,16 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     }
   }
 
-  window.__mountAlohaOfflineSlotV102 = function(){
+  window.__mountAlohaOfflineSlotV103 = function(){
     bindPackSub();
     renderAllSlots();
   };
-  window.__mountAlohaOfflineSlotV101 = window.__mountAlohaOfflineSlotV102;
-  window.__mountAlohaOfflineSlotV100 = window.__mountAlohaOfflineSlotV102;
-  window.__mountAlohaOfflineSlotV96 = window.__mountAlohaOfflineSlotV102;
-  window.__mountAlohaOfflineSlotV95 = window.__mountAlohaOfflineSlotV102;
-  window.__mountAlohaOfflineSlotV90 = window.__mountAlohaOfflineSlotV102;
+  window.__mountAlohaOfflineSlotV102 = window.__mountAlohaOfflineSlotV103;
+  window.__mountAlohaOfflineSlotV101 = window.__mountAlohaOfflineSlotV103;
+  window.__mountAlohaOfflineSlotV100 = window.__mountAlohaOfflineSlotV103;
+  window.__mountAlohaOfflineSlotV96 = window.__mountAlohaOfflineSlotV103;
+  window.__mountAlohaOfflineSlotV95 = window.__mountAlohaOfflineSlotV103;
+  window.__mountAlohaOfflineSlotV90 = window.__mountAlohaOfflineSlotV103;
 
   var _slotClickTimer = null;
   document.addEventListener('click', function(){
@@ -7793,7 +7872,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     _slotClickTimer = setTimeout(mountIfMissing, 90);
   }, true);
   window.addEventListener('hashchange', function(){ setTimeout(mountIfMissing, 80); });
-  window.addEventListener('load', function(){ setTimeout(window.__mountAlohaOfflineSlotV102, 150); });
+  window.addEventListener('load', function(){ setTimeout(window.__mountAlohaOfflineSlotV103, 150); });
 })();
 </script>
 </body>
