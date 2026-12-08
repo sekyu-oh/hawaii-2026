@@ -3074,3 +3074,32 @@
 /* v76_SYNC_OK */
 /* v77_SYNC_OK */
 /* v78_SYNC_OK */
+
+/* ALOHA_V101_KUHIO_WALL_START */
+(function () {
+  if (typeof window === 'undefined' || !window.HAWAII_MAP_DATA) return;
+  const M = window.HAWAII_MAP_DATA;
+  M.places = M.places || {};
+  M.aliases = M.aliases || {};
+  if (!M.places.kuhio_beach_wall) {
+    M.places.kuhio_beach_wall = {
+      name: '쿠히오 방파제 (Waikiki Wall)',
+      lat: 21.271388,
+      lng: -157.823012,
+      area: '와이키키',
+      cat: 'momKids',
+      stroller: true,
+      indoor: false,
+      shade: false,
+      restroomGrade: 'B',
+      freeParking: false,
+      parkingTier: 'paid',
+      tags: ['beach', 'momKids', 'stroller', 'walk'],
+      tip: '숙소(2510호)에서 도보 4분 거리. 방파제 안쪽 잔잔한 파도로 만 2세·5세 유아 물놀이 최적, 해질녘 산책 코스.'
+    };
+  }
+  M.aliases['쿠히오 방파제(Waikiki Wall)'] = 'kuhio_beach_wall';
+  M.aliases['쿠히오 방파제 (Waikiki Wall)'] = 'kuhio_beach_wall';
+  M.aliases['쿠히오 방파제 동쪽 (Waikiki Wall)'] = 'kuhio_beach_wall';
+})();
+/* ALOHA_V101_KUHIO_WALL_END */
