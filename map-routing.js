@@ -866,6 +866,7 @@
       if (indoorOnly && !isIndoor) return;
       if (crossesMountainBarrier(orig.lat, orig.lng, pl.lat, pl.lng)) return;
       const dM = haversineM(orig.lat, orig.lng, pl.lat, pl.lng);
+      if (id === 'aston_waikiki_sunset' && dM < 25) return;
       const walkMin = Math.max(1, Math.round((dM * 1.18) / 53.3));
       const driveMin = Math.max(1, Math.round((dM * 1.32) / 680));
       list.push({
