@@ -3289,7 +3289,7 @@ body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]
 /* === V57_PC_MODE_CSS_END === */
 
   </style>
-<style id="aloha-v109-ui-fixes">
+<style id="aloha-v110-ui-fixes">
 .dining-qf-row .qfilter-btn.active .qf-cnt { background: rgba(15, 110, 110, 0.14) !important; color: #075963 !important; }
 body.dark-mode .dining-qf-row .qfilter-btn.active .qf-cnt { background: rgba(45, 212, 191, 0.22) !important; color: #5eead4 !important; }
 .qp-extra-wrap[hidden] { display: none !important; }
@@ -3412,12 +3412,12 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v109"></script>
+<script src="schedule-data.js?v=v110"></script>
 <script>
 (function () {
-  const DATA_VER = 'v109'; window.DATA_VER = DATA_VER;
-  const APP_VER = 'v109';
-  const APP_UPDATED = '2026.12.08 23:50';
+  const DATA_VER = 'v110'; window.DATA_VER = DATA_VER;
+  const APP_VER = 'v110';
+  const APP_UPDATED = '2026.12.09 08:10';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
   const S = window.SCHEDULE_DATA;
@@ -3920,7 +3920,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     applyLbTransform(animate);
   }
 
-  function openLightbox(items, startIdx) {
+  function openLightbox(items, startIdx, opts) {
     if (!items || !items.length) return;
     lbItems = items.map((it) => ({ ...it, src: it.src }));
     lbIdx = Math.max(0, Math.min(startIdx || 0, lbItems.length - 1));
@@ -3934,7 +3934,9 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     lbOverlay.setAttribute('aria-hidden', 'false');
     lbOverlay.classList.add('open');
     requestAnimationFrame(measureLbStage);
-    if (!lbHistPushed) {
+    if (opts && opts.skipHistory) {
+      lbHistPushed = true;
+    } else if (!lbHistPushed) {
       try { history.pushState({ alohaModal: 'lightbox' }, ''); lbHistPushed = true; } catch (e) {}
     }
   }
@@ -4792,7 +4794,9 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
       const c0 = document.getElementById('sheet-close');
       if (c0) c0.addEventListener('click', () => closeSheet(false));
     }
-    try { await ensureData(['explore-data.js', 'dining-tips-data.js', 'shopping-data.js']); } catch (e) {}
+    if (needsLoad) {
+      try { await ensureData(['explore-data.js', 'dining-tips-data.js', 'shopping-data.js']); } catch (e) {}
+    }
 
     const allPhotos = [];
     const catSeen = new Set();
@@ -5017,7 +5021,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
         if (topBtn) topBtn.classList.toggle('show', sheetBody.scrollTop > 320);
       }
       if (typeof restoreState.reopenIdx === 'number' && currentLbList[restoreState.reopenIdx]) {
-        openLightbox(currentLbList, restoreState.reopenIdx);
+        openLightbox(currentLbList, restoreState.reopenIdx, { skipHistory: true });
       }
     }
   }
@@ -5100,7 +5104,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
       loadWaikikiWeather(false);
       const wrap = document.getElementById('modal-ph-wrap');
       bindPhraseExplorer(wrap, 'modal');
-      if (typeof window.__mountAlohaOfflineSlotV109 === 'function') window.__mountAlohaOfflineSlotV109();
+      if (typeof window.__mountAlohaOfflineSlotV110 === 'function') window.__mountAlohaOfflineSlotV110();
 
       // Live 15s clock refresh while helper sheet is open
       helperClockTimer = setInterval(() => {
@@ -6105,7 +6109,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
         ${item.imgQuery ? `<a class="btn soft" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(item.imgQuery)}" target="_blank" rel="noopener noreferrer">구글 이미지 더보기 ↗</a>` : ''}
         ${fromSub ? `<button class="btn soft" id="sheet-go-explore">탐험 탭에서 보기 →</button>` : ''}
       </div>
-    `, { pushSub: !!fromEvent, onBack: fromAlbum ? (opts && opts.onBack) : (fromEvent ? () => renderEventModal(fromEvent) : null) });
+    `, { pushSub: !!(fromEvent || fromAlbum), onBack: fromAlbum ? (opts && opts.onBack) : (fromEvent ? () => renderEventModal(fromEvent) : null) });
     const goBackToAlbum = () => {
       if (sheetBackHandler) {
         try { history.back(); return; } catch (e) {}
@@ -7960,15 +7964,15 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
 })();
 
 </script>
-  <script src="./map-routing.js?v=v109"></script>
-<script id="aloha-offline-slot-v109">
+  <script src="./map-routing.js?v=v110"></script>
+<script id="aloha-offline-slot-v110">
 (function(){
   if (window.__alohaOfflineMounterV90) return;
   window.__alohaOfflineMounterV90 = true;
 
   var LAZY_SCRIPTS = ['explore-data.js','dining-tips-data.js','shopping-data.js','guidebook-data.js','phrases-data.js','map-data.js'];
   function preloadAllLazyScripts(){
-    var ver = window.DATA_VER || 'v109';
+    var ver = window.DATA_VER || 'v110';
     return Promise.allSettled(LAZY_SCRIPTS.map(function(src){
       var exists = document.querySelector('script[src*="' + src + '"]');
       if (exists) return Promise.resolve();
@@ -8088,22 +8092,23 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     }
   }
 
-  window.__mountAlohaOfflineSlotV109 = function(){
+  window.__mountAlohaOfflineSlotV110 = function(){
     bindPackSub();
     renderAllSlots();
   };
-  window.__mountAlohaOfflineSlotV108 = window.__mountAlohaOfflineSlotV109;
-  window.__mountAlohaOfflineSlotV107 = window.__mountAlohaOfflineSlotV109;
-  window.__mountAlohaOfflineSlotV106 = window.__mountAlohaOfflineSlotV109;
-  window.__mountAlohaOfflineSlotV105 = window.__mountAlohaOfflineSlotV109;
-  window.__mountAlohaOfflineSlotV104 = window.__mountAlohaOfflineSlotV109;
-  window.__mountAlohaOfflineSlotV103 = window.__mountAlohaOfflineSlotV109;
-  window.__mountAlohaOfflineSlotV102 = window.__mountAlohaOfflineSlotV109;
-  window.__mountAlohaOfflineSlotV101 = window.__mountAlohaOfflineSlotV109;
-  window.__mountAlohaOfflineSlotV100 = window.__mountAlohaOfflineSlotV109;
-  window.__mountAlohaOfflineSlotV96 = window.__mountAlohaOfflineSlotV109;
-  window.__mountAlohaOfflineSlotV95 = window.__mountAlohaOfflineSlotV109;
-  window.__mountAlohaOfflineSlotV90 = window.__mountAlohaOfflineSlotV109;
+  window.__mountAlohaOfflineSlotV109 = window.__mountAlohaOfflineSlotV110;
+  window.__mountAlohaOfflineSlotV108 = window.__mountAlohaOfflineSlotV110;
+  window.__mountAlohaOfflineSlotV107 = window.__mountAlohaOfflineSlotV110;
+  window.__mountAlohaOfflineSlotV106 = window.__mountAlohaOfflineSlotV110;
+  window.__mountAlohaOfflineSlotV105 = window.__mountAlohaOfflineSlotV110;
+  window.__mountAlohaOfflineSlotV104 = window.__mountAlohaOfflineSlotV110;
+  window.__mountAlohaOfflineSlotV103 = window.__mountAlohaOfflineSlotV110;
+  window.__mountAlohaOfflineSlotV102 = window.__mountAlohaOfflineSlotV110;
+  window.__mountAlohaOfflineSlotV101 = window.__mountAlohaOfflineSlotV110;
+  window.__mountAlohaOfflineSlotV100 = window.__mountAlohaOfflineSlotV110;
+  window.__mountAlohaOfflineSlotV96 = window.__mountAlohaOfflineSlotV110;
+  window.__mountAlohaOfflineSlotV95 = window.__mountAlohaOfflineSlotV110;
+  window.__mountAlohaOfflineSlotV90 = window.__mountAlohaOfflineSlotV110;
 
   var _slotClickTimer = null;
   document.addEventListener('click', function(){
@@ -8111,7 +8116,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     _slotClickTimer = setTimeout(mountIfMissing, 90);
   }, true);
   window.addEventListener('hashchange', function(){ setTimeout(mountIfMissing, 80); });
-  window.addEventListener('load', function(){ setTimeout(window.__mountAlohaOfflineSlotV109, 150); });
+  window.addEventListener('load', function(){ setTimeout(window.__mountAlohaOfflineSlotV110, 150); });
 })();
 </script>
 </body>
