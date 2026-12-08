@@ -1252,3 +1252,34 @@
   });
 })(typeof window !== 'undefined' ? window : globalThis);
 /* ALOHA_V103_CHECKIN_BILLING_END */
+
+/* ALOHA_V107_DRIVING_PHRASES_START */
+(function (g) {
+  var T = g.TIPS_DATA;
+  if (!T || !Array.isArray(T.drivingCards)) return;
+  var byIdx = [
+    [
+      { label: 'Hertz 픽업 (예약번호 제시)', en: 'Hi, I have a Hertz reservation under Sekyu Oh. The number is L753EEB8316.', ko: '안녕하세요, 오세규 이름으로 허츠 예약했어요. 예약번호는 L753EEB8316입니다.' },
+      { label: '전고 6ft 이하 SUV · 카시트 확인', en: 'We need a Midsize SUV under 6 feet tall for our hotel garage. Are our two car seats ready?', ko: '호텔 주차장 때문에 전고 6피트 이하 중형 SUV가 필요해요. 카시트 2개 준비됐나요?' },
+      { label: '추가 보험 · 선결제 주유 거절 (필수!)', en: 'No extra insurance and no prepaid fuel, please. I will return the car with a full tank.', ko: '추가 보험과 선결제 주유는 안 할게요. 기름 가득 채워서 반납할게요.' },
+      { label: '차량 반납 & 영수증 요청', en: "I'm returning this car with a full tank. Can I get a printed receipt?", ko: '기름 가득 채워 반납합니다. 종이 영수증 받을 수 있나요?' }
+    ],
+    [
+      { label: '주유소 선불 결제 (가장 쉬운 표현)', en: 'Hi, can I put $50 on pump number 4? Regular gas, please.', ko: '안녕하세요, 4번 주유기에 레귤러 50달러 넣어주세요.' },
+      { label: '한국 카드 ZIP 에러 시 매장 결제', en: "My Korean card didn't work at the pump. Can I pay inside for pump number 4?", ko: '주유기에서 한국 카드가 안 되네요. 안에서 4번 주유기 결제할 수 있나요?' },
+      { label: '거스름돈 + 반납용 영수증 요청', en: 'Can I get my change and a receipt for pump number 4, please?', ko: '4번 주유기 거스름돈이랑 영수증 받을 수 있나요?' },
+      { label: '코스트코 주유소 · 한국 회원카드 도움', en: 'Excuse me, I have a Korean Costco card. Can you help me scan it at the pump?', ko: '실례합니다, 한국 코스트코 카드인데 주유기에서 스캔 좀 도와주실 수 있나요?' }
+    ],
+    [
+      { label: '주차 가능 여부 · 요금 문의', en: 'Excuse me, is it okay to park here? How much is parking?', ko: '실례합니다, 여기 주차해도 되나요? 주차 요금이 얼마인가요?' },
+      { label: '주차 할인(발리데이션) 요청', en: 'Do you validate parking here? Here is my parking ticket.', ko: '여기서 주차 할인(발리데이션) 해주시나요? 여기 주차권입니다.' }
+    ],
+    [
+      { label: '차량 파손·도난 시 도움 요청', en: 'Excuse me, someone broke into our rental car. Could you help us call the police?', ko: '실례합니다, 누가 저희 렌터카 유리를 깼어요. 경찰에 신고 좀 도와주실 수 있나요?' }
+    ]
+  ];
+  for (var i = 0; i < byIdx.length; i++) {
+    if (T.drivingCards[i]) T.drivingCards[i].quickPhrases = byIdx[i];
+  }
+})(typeof window !== 'undefined' ? window : globalThis);
+/* ALOHA_V107_DRIVING_PHRASES_END */
