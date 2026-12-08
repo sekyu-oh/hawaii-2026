@@ -1253,33 +1253,53 @@
 })(typeof window !== 'undefined' ? window : globalThis);
 /* ALOHA_V103_CHECKIN_BILLING_END */
 
-/* ALOHA_V107_DRIVING_PHRASES_START */
+/* ALOHA_V108_DRIVING_HOTEL_ENHANCE_START */
 (function (g) {
   var T = g.TIPS_DATA;
-  if (!T || !Array.isArray(T.drivingCards)) return;
-  var byIdx = [
-    [
-      { label: 'Hertz 픽업 (예약번호 제시)', en: 'Hi, I have a Hertz reservation under Sekyu Oh. The number is L753EEB8316.', ko: '안녕하세요, 오세규 이름으로 허츠 예약했어요. 예약번호는 L753EEB8316입니다.' },
-      { label: '전고 6ft 이하 SUV · 카시트 확인', en: 'We need a Midsize SUV under 6 feet tall for our hotel garage. Are our two car seats ready?', ko: '호텔 주차장 때문에 전고 6피트 이하 중형 SUV가 필요해요. 카시트 2개 준비됐나요?' },
-      { label: '추가 보험 · 선결제 주유 거절 (필수!)', en: 'No extra insurance and no prepaid fuel, please. I will return the car with a full tank.', ko: '추가 보험과 선결제 주유는 안 할게요. 기름 가득 채워서 반납할게요.' },
-      { label: '차량 반납 & 영수증 요청', en: "I'm returning this car with a full tank. Can I get a printed receipt?", ko: '기름 가득 채워 반납합니다. 종이 영수증 받을 수 있나요?' }
-    ],
-    [
-      { label: '주유소 선불 결제 (가장 쉬운 표현)', en: 'Hi, can I put $50 on pump number 4? Regular gas, please.', ko: '안녕하세요, 4번 주유기에 레귤러 50달러 넣어주세요.' },
-      { label: '한국 카드 ZIP 에러 시 매장 결제', en: "My Korean card didn't work at the pump. Can I pay inside for pump number 4?", ko: '주유기에서 한국 카드가 안 되네요. 안에서 4번 주유기 결제할 수 있나요?' },
-      { label: '거스름돈 + 반납용 영수증 요청', en: 'Can I get my change and a receipt for pump number 4, please?', ko: '4번 주유기 거스름돈이랑 영수증 받을 수 있나요?' },
-      { label: '코스트코 주유소 · 한국 회원카드 도움', en: 'Excuse me, I have a Korean Costco card. Can you help me scan it at the pump?', ko: '실례합니다, 한국 코스트코 카드인데 주유기에서 스캔 좀 도와주실 수 있나요?' }
-    ],
-    [
-      { label: '주차 가능 여부 · 요금 문의', en: 'Excuse me, is it okay to park here? How much is parking?', ko: '실례합니다, 여기 주차해도 되나요? 주차 요금이 얼마인가요?' },
-      { label: '주차 할인(발리데이션) 요청', en: 'Do you validate parking here? Here is my parking ticket.', ko: '여기서 주차 할인(발리데이션) 해주시나요? 여기 주차권입니다.' }
-    ],
-    [
-      { label: '차량 파손·도난 시 도움 요청', en: 'Excuse me, someone broke into our rental car. Could you help us call the police?', ko: '실례합니다, 누가 저희 렌터카 유리를 깼어요. 경찰에 신고 좀 도와주실 수 있나요?' }
-    ]
-  ];
-  for (var i = 0; i < byIdx.length; i++) {
-    if (T.drivingCards[i]) T.drivingCards[i].quickPhrases = byIdx[i];
+  if (!T) return;
+  if (Array.isArray(T.drivingCards)) {
+    var dPacks = [['hertz_pickup'], ['gas_station'], ['parking_rules'], ['car_emergency']];
+    for (var i = 0; i < dPacks.length; i++) {
+      if (T.drivingCards[i]) {
+        T.drivingCards[i].phrasePacks = dPacks[i];
+        delete T.drivingCards[i].quickPhrases;
+      }
+    }
+    // Enrich Hertz pickup card with practical pre-departure checks
+    if (T.drivingCards[0] && Array.isArray(T.drivingCards[0].details)) {
+      var h0d = T.drivingCards[0].details;
+      if (!h0d.some(function (s) { return s.indexOf('배우자 무료 추가 운전자') !== -1; })) {
+        h0d.push('📸 출발 전 외관 360도 동영상·사진 필수: 긁힘이나 찌그러짐이 있으면 출구 직원에게 계약서 기록을 요청해야 반납 분쟁을 막을 수 있습니다.');
+        h0d.push('📏 전고 6ft(183cm) 체크: 숙소 주차장 높이 제한이 6ft이므로 배정 차량이 너무 높다면 픽업 현장에서 더 낮은 SUV/세단으로 즉시 교체를 요청하세요.');
+        h0d.push('👩‍✈️ 배우자 무료 추가 운전자: Hertz Gold Plus Rewards 회원은 배우자(서윤경님)를 무료 추가 운전자로 등록할 수 있습니다(운전 가능성 있으면 픽업 시 면허증 제시).');
+        h0d.push('👶 카시트 직접 설치: 미국 렌터카 직원은 법적 책임 때문에 직접 설치해 주지 않고 건네주기만 하므로, 2열 ISOFIX(LATCH) 고리 위치를 확인해 직접 장착하세요.');
+      }
+    }
+    // Enrich Gas card with Pre-authorization & 10-mile receipt tip
+    if (T.drivingCards[1] && Array.isArray(T.drivingCards[1].details)) {
+      var h1d = T.drivingCards[1].details;
+      if (!h1d.some(function (s) { return s.indexOf('가승인') !== -1; })) {
+        h1d.push('💳 주유기 카드 가승인 주의: 주유기에서 신용카드를 긁으면 실제 주유액과 무관하게 $100–$150가 임시 가승인 잡혔다가 며칠 뒤 실제 금액으로 자동 정산되니 놀라지 마세요.');
+        h1d.push('🧾 반납 전 주유 영수증 필수 보관: 공항 반경 10마일 내 주유소에서 만땅 주유 후 종이 영수증을 꼭 받아 반납 시까지 보관하세요(주유기에서 안 나오면 매장 안에서 출력 요청).');
+      }
+    }
+  }
+  if (Array.isArray(T.hotelInfo)) {
+    T.hotelInfo.forEach(function (h) {
+      if (!h || !h.title) return;
+      if (h.title.indexOf('층별 구조') !== -1) {
+        h.phrasePacks = ['hotel_stay_2510'];
+        if (Array.isArray(h.details) && !h.details.some(function (s) { return s.indexOf('소파베드 침구') !== -1; })) {
+          h.details.push('🛋️ 거실 퀸 소파베드 침구 요청: 2510호는 침실 트윈 2개 + 거실 퀸 소파베드 구성이므로, 체크인 당일 소파베드용 시트·이불·베개 추가를 프런트에 요청하세요.');
+          h.details.push('🧹 13박 무료 중간 청소 예약: 7박 이상 투숙 시 무료 중간 청소 1회가 제공되므로 원하는 날짜·오전 시간을 프런트에 미리 잡아두면 편합니다.');
+          h.details.push('🧳 12/27 체크아웃 실전 팁: 11:00 체크아웃 후 벨데스크에 짐 보관 가능하며, 주차장 무료 출차 마감 시간과 주차 게이트 카드($100) 환불을 꼭 확인하세요.');
+        }
+      } else if (h.title.indexOf('어메니티 피') !== -1) {
+        h.phrasePacks = ['bishop_museum', 'homa_free'];
+      } else if (h.title.indexOf('BBQ') !== -1) {
+        h.phrasePacks = ['bbq_deck6'];
+      }
+    });
   }
 })(typeof window !== 'undefined' ? window : globalThis);
-/* ALOHA_V107_DRIVING_PHRASES_END */
+/* ALOHA_V108_DRIVING_HOTEL_ENHANCE_END */
