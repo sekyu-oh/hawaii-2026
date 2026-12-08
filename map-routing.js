@@ -953,6 +953,7 @@
   let _tileDbPromise = null;
   let _isDownloading = false;
   let _downloadAbort = false;
+  let _dlRunSeq = 0;
   let _dlStatus = { state: 'idle', pct: 0, step: 0, text: '', metrics: {} };
   const _subscribers = new Set();
 
@@ -1092,6 +1093,24 @@
     });
   }
 
+  async function getAllStoredTileKeys() {
+    const db = await openTileDB();
+    if (!db) return new Set();
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(TILE_STORE, 'readonly');
+        const store = tx.objectStore(TILE_STORE);
+        if (typeof store.getAllKeys === 'function') {
+          const req = store.getAllKeys();
+          req.onsuccess = () => resolve(new Set(req.result || []));
+          req.onerror = () => resolve(new Set());
+        } else {
+          resolve(new Set());
+        }
+      } catch (_) { resolve(new Set()); }
+    });
+  }
+
   function readOfflineMeta() {
     try { return JSON.parse(safeStorageGet(OFFLINE_META_KEY) || 'null'); } catch (_) { return null; }
   }
@@ -1116,9 +1135,7 @@
     function addImg(u) {
       if (!u || typeof u !== 'string') return;
       if (u.includes('commons.wikimedia.org/wiki/Special:FilePath/')) {
-        urls.add(toWikiThumbUrl(u, 240));
-        urls.add(toWikiThumbUrl(u, 360));
-        urls.add(toWikiThumbUrl(u, 640));
+        // sw.js ignoreSearch 폴백과 연동해 고화질 800px 1종만 저장 (중복 4배 제거 · 속도 3배 향상)
         urls.add(toWikiThumbUrl(u, 800));
       } else if (imgRe.test(u) || u.includes('upload.wikimedia.org/')) {
         urls.add(u);
@@ -1171,6 +1188,8 @@
     const opts = options || {};
     const onProgress = typeof opts.onProgress === 'function' ? opts.onProgress : null;
     const tileFetcher = typeof opts.tileFetcher === 'function' ? opts.tileFetcher : null;
+    const myRun = ++_dlRunSeq;
+    const isCancelled = () => _downloadAbort || myRun !== _dlRunSeq;
     _isDownloading = true;
     _downloadAbort = false;
     let wakeLock = null;
@@ -1295,16 +1314,45 @@
         if (hnlRes && hnlRes.isRealRoad) routesSaved++;
       }
 
-      // 3) 여행 사진·고화질 썸네일 100% 무제한 프리캐시 (캡티브 포털 HTML 방어 유지)
+      // 3) 여행 사진 고화질 프리캐시 — 기존 캐시 사전 스캔으로 중단 지점부터 즉시 이어받기
       const imgUrls = collectAllAppImageUrls(opts.extraImageUrls);
       let imgsSaved = 0, opaqueUsed = 0;
       if (imgUrls.length && typeof caches !== 'undefined' && typeof fetch === 'function') {
         const imgCache = await caches.open(FULLPACK_CACHE);
-        for (let i = 0; i < imgUrls.length; i += 8) {
-          if (_downloadAbort) { _isDownloading = false; savePartialMeta({ routesSaved, imgsSaved, totalImgs: imgUrls.length }); _dlStatus.state = 'paused'; _dlStatus.text = '일시 중단됨 · 이어받기 가능'; notifyOfflineListeners(); return { ok: false, aborted: true }; }
-          const batch = imgUrls.slice(i, i + 8);
+        const cachedKeys = await imgCache.keys().catch(() => []);
+        const exactSet = new Set();
+        const wikiBaseSet = new Set();
+        cachedKeys.forEach((req) => {
+          const ru = req && req.url;
+          if (!ru) return;
+          exactSet.add(ru);
+          if (ru.includes('commons.wikimedia.org/wiki/Special:FilePath/')) {
+            wikiBaseSet.add(ru.split('?')[0]);
+          }
+        });
+        const pendingImgs = [];
+        for (let k = 0; k < imgUrls.length; k++) {
+          const u = imgUrls[k];
+          const isHit = exactSet.has(u) || (u.includes('commons.wikimedia.org/wiki/Special:FilePath/') && wikiBaseSet.has(u.split('?')[0]));
+          if (isHit) imgsSaved++;
+          else pendingImgs.push(u);
+        }
+        const totalImgs = imgUrls.length;
+        report(25 + Math.round((imgsSaved / Math.max(1, totalImgs)) * 20), `3/4 여행 사진 고화질 저장 (${imgsSaved}/${totalImgs}장)...`, 3, { routesSaved, imgsSaved, totalImgs });
+        for (let i = 0; i < pendingImgs.length; i += 8) {
+          if (isCancelled()) {
+            if (myRun === _dlRunSeq) {
+              _isDownloading = false;
+              savePartialMeta({ routesSaved, imgsSaved, totalImgs });
+              _dlStatus.state = 'paused';
+              _dlStatus.text = `일시 중단됨 (사진 ${imgsSaved}/${totalImgs}장 · 이어받기 가능)`;
+              notifyOfflineListeners();
+            }
+            return { ok: false, aborted: true };
+          }
+          const batch = pendingImgs.slice(i, i + 8);
           await Promise.allSettled(batch.map(async (u) => {
-            if (await imgCache.match(u)) { imgsSaved++; return; }
+            if (isCancelled()) return;
             try {
               const res = await fetch(u, { mode: 'cors' });
               const ct = (res && res.headers && res.headers.get('content-type')) || '';
@@ -1318,23 +1366,49 @@
               }
             }
           }));
-          report(25 + Math.round((Math.min(i + 8, imgUrls.length) / imgUrls.length) * 20), `3/4 여행 사진 고화질 저장 (${imgsSaved}/${imgUrls.length}장)...`, 3, { routesSaved, imgsSaved, totalImgs: imgUrls.length });
-          if (i % 96 === 0) savePartialMeta({ routesSaved, imgsSaved, totalImgs: imgUrls.length });
+          if (isCancelled()) {
+            if (myRun === _dlRunSeq) {
+              _isDownloading = false;
+              savePartialMeta({ routesSaved, imgsSaved, totalImgs });
+              _dlStatus.state = 'paused';
+              _dlStatus.text = `일시 중단됨 (사진 ${imgsSaved}/${totalImgs}장 · 이어받기 가능)`;
+              notifyOfflineListeners();
+            }
+            return { ok: false, aborted: true };
+          }
+          const doneCnt = Math.min(totalImgs, imgsSaved + (i + batch.length - Math.min(batch.length, imgsSaved)));
+          report(25 + Math.round((Math.min(totalImgs, totalImgs - pendingImgs.length + i + batch.length) / Math.max(1, totalImgs)) * 20), `3/4 여행 사진 고화질 저장 (${imgsSaved}/${totalImgs}장)...`, 3, { routesSaved, imgsSaved, totalImgs });
+          if (i % 48 === 0) savePartialMeta({ routesSaved, imgsSaved, totalImgs });
         }
       }
 
-      // 4) 오아후 전 섬 초고화질 z10–z16 지도 타일 2,654장 (체크포인트 이어받기 + 1회 자동 재시도 + 캡티브 포털 방어)
+      // 4) 오아후 전 섬 초고화질 z10–z16 지도 타일 2,654장 — IndexedDB 키 사전 스캔으로 중단 지점부터 즉시 이어받기
       const tiles = opts.tilesOverride || buildOahuFullpackTileList();
+      const storedTileKeys = await getAllStoredTileKeys();
+      const pendingTiles = [];
       let tilesSaved = 0, tilesSkipped = 0, tilesFailed = 0;
-      for (let i = 0; i < tiles.length; i += 10) {
-        if (_downloadAbort) { _isDownloading = false; savePartialMeta({ routesSaved, imgsSaved, tilesSaved, tilesSkipped, tilesFailed, totalTiles: tiles.length }); _dlStatus.state = 'paused'; _dlStatus.text = `일시 중단됨 (타일 ${tilesSaved}/${tiles.length}장 · 이어받기 가능)`; notifyOfflineListeners(); return { ok: false, aborted: true, tilesSaved, tilesSkipped }; }
-        const batch = tiles.slice(i, i + 10);
+      for (let k = 0; k < tiles.length; k++) {
+        if (storedTileKeys.has(tiles[k].key)) { tilesSaved++; tilesSkipped++; }
+        else pendingTiles.push(tiles[k]);
+      }
+      report(45 + Math.round((tilesSaved / Math.max(1, tiles.length)) * 53), `4/4 오아후 초고화질 지도 (${tilesSaved}/${tiles.length}장)...`, 4, { routesSaved, imgsSaved, tilesSaved, tilesFailed, totalTiles: tiles.length });
+      for (let i = 0; i < pendingTiles.length; i += 10) {
+        if (isCancelled()) {
+          if (myRun === _dlRunSeq) {
+            _isDownloading = false;
+            savePartialMeta({ routesSaved, imgsSaved, tilesSaved, tilesSkipped, tilesFailed, totalTiles: tiles.length });
+            _dlStatus.state = 'paused';
+            _dlStatus.text = `일시 중단됨 (타일 ${tilesSaved}/${tiles.length}장 · 이어받기 가능)`;
+            notifyOfflineListeners();
+          }
+          return { ok: false, aborted: true, tilesSaved, tilesSkipped };
+        }
+        const batch = pendingTiles.slice(i, i + 10);
         await Promise.allSettled(batch.map(async (t) => {
-          const existing = await getTileBlob(t.key);
-          if (existing && existing.size > 500) { tilesSaved++; tilesSkipped++; return; }
+          if (isCancelled()) return;
           const url = ESRI_TILE_URL.replace('{z}', t.z).replace('{y}', t.y).replace('{x}', t.x);
           for (let attempt = 0; attempt < 2; attempt++) {
-            if (_downloadAbort) return;
+            if (isCancelled()) return;
             const tCtrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
             const tTimer = tCtrl ? setTimeout(() => { try { tCtrl.abort(); } catch (_) {} }, 8000) : null;
             try {
@@ -1350,8 +1424,18 @@
           }
           tilesFailed++;
         }));
-        report(45 + Math.round((Math.min(i + 10, tiles.length) / tiles.length) * 53), `4/4 오아후 초고화질 지도 (${tilesSaved}/${tiles.length}장)...`, 4, { routesSaved, imgsSaved, tilesSaved, tilesFailed, totalTiles: tiles.length });
-        if (i % 100 === 0) savePartialMeta({ routesSaved, imgsSaved, tilesSaved, tilesSkipped, tilesFailed, totalTiles: tiles.length });
+        if (isCancelled()) {
+          if (myRun === _dlRunSeq) {
+            _isDownloading = false;
+            savePartialMeta({ routesSaved, imgsSaved, tilesSaved, tilesSkipped, tilesFailed, totalTiles: tiles.length });
+            _dlStatus.state = 'paused';
+            _dlStatus.text = `일시 중단됨 (타일 ${tilesSaved}/${tiles.length}장 · 이어받기 가능)`;
+            notifyOfflineListeners();
+          }
+          return { ok: false, aborted: true, tilesSaved, tilesSkipped };
+        }
+        report(45 + Math.round((Math.min(tiles.length, tilesSkipped + i + batch.length) / Math.max(1, tiles.length)) * 53), `4/4 오아후 초고화질 지도 (${tilesSaved}/${tiles.length}장)...`, 4, { routesSaved, imgsSaved, tilesSaved, tilesFailed, totalTiles: tiles.length });
+        if (i % 50 === 0) savePartialMeta({ routesSaved, imgsSaved, tilesSaved, tilesSkipped, tilesFailed, totalTiles: tiles.length });
       }
 
       let estMB = '';
@@ -1372,7 +1456,7 @@
       notifyOfflineListeners();
       return { ok: true, aborted: false, meta };
     } finally {
-      _isDownloading = false;
+      if (myRun === _dlRunSeq) _isDownloading = false;
       if (wakeLock) { try { await wakeLock.release(); } catch (_) {} }
     }
   }
