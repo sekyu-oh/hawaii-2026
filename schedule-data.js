@@ -1262,3 +1262,103 @@ window.SCHEDULE_DATA = {
     }
   ]
 };
+
+/* ALOHA_V107_SCHEDULE_PHRASES_START */
+(function (g) {
+  var S = g.SCHEDULE_DATA;
+  if (!S || !Array.isArray(S.events)) return;
+  var map = {
+    'd14-1': [
+      { label: '입국심사 · 방문 목적·기간', en: "I'm here for an academic conference and a family vacation for 13 nights.", ko: '학회 참석과 가족 여행으로 13박 머물 예정입니다.' },
+      { label: '숙소 이름 말하기', en: 'We are staying at Aston Waikiki Sunset in Waikiki.', ko: '와이키키의 애스톤 와이키키 선셋에 묵습니다.' },
+      { label: '세관 · 아이 간식 신고', en: 'We have some baby snacks and instant noodles. No meat and no fresh fruit.', ko: '아이 간식과 라면이 조금 있어요. 고기나 생과일은 없습니다.' }
+    ],
+    'd14-2': [
+      { label: 'Hertz 픽업 (예약번호)', en: 'Hi, I have a Hertz reservation under Sekyu Oh. The number is L753EEB8316.', ko: '안녕하세요, 오세규 이름으로 허츠 예약했어요. 번호는 L753EEB8316입니다.' },
+      { label: '추가 보험·선결제 주유 거절', en: 'No extra insurance and no prepaid fuel, please. I will return it full.', ko: '추가 보험과 선결제 주유는 안 할게요. 기름 가득 채워 반납할게요.' },
+      { label: '마트 계산대 · 봉투·카드', en: "Can I get two bags, please? I'll pay by credit card.", ko: '봉투 2장 주실 수 있나요? 신용카드로 결제할게요.' }
+    ],
+    'd14-3': [
+      { label: '연박 2건 확인 (#5710817 + #5749912)', en: 'Hi, I want to check in. Two linked bookings for Room 2510: #5710817 and #5749912.', ko: '체크인할게요. 2510호로 연결된 예약 2건(#5710817, #5749912)입니다.' },
+      { label: '개인카드 1장 2건 분리 결제', en: 'I will use this same card, but can you charge $207.75 and $741.95 separately with two receipts?', ko: '이 카드 하나로 $207.75와 $741.95를 따로 결제하고 영수증 2장 주실 수 있나요?' },
+      { label: '주차 게이트 카드 요청', en: 'I parked in front of the entrance. Can I get the parking gate card? I know about the $100 deposit.', ko: '정문 앞에 세워뒀어요. 주차 게이트 카드 받을 수 있나요? 보증금 $100 알고 있어요.' }
+    ],
+    '12/15-dad': [
+      { label: '학회 등록 · 명찰 수령', en: "Hi, I'm here to pick up my badge for IEEE CDC 2026. My name is Sekyu Oh.", ko: '안녕하세요, IEEE CDC 2026 명찰 받으러 왔습니다. 이름은 오세규입니다.' },
+      { label: '발표장·세션 위치 문의', en: 'Excuse me, where is the room for this session?', ko: '실례합니다, 이 세션 발표장이 어디인가요?' }
+    ],
+    '12/15-mom': [
+      { label: '식당 입장 · 아기 의자 요청', en: 'Table for one adult and two kids, please. Could we get a high chair?', ko: '어른 1명, 아이 2명 자리 부탁해요. 아기 의자 하나 주실 수 있나요?' },
+      { label: '긴급 화장실 찾기 (30개월 딸)', en: 'Excuse me, where is the nearest restroom? My little girl needs to go.', ko: '실례합니다, 제일 가까운 화장실이 어디인가요? 아이가 급해요.' },
+      { label: '남은 음식 포장', en: 'Could I get a to-go box for the rest, please?', ko: '남은 음식 싸갈 포장 용기 주실 수 있나요?' }
+    ],
+    'd19-1': [
+      { label: '돌 플랜테이션 기차 표 구매', en: 'Two adults and one child for the train, please. My daughter is two years old.', ko: '기차표 어른 2명, 아이 1명 주세요. 딸은 만 2세예요.' },
+      { label: '돌휩 아이스크림 주문', en: 'One Dole Whip cup, please. Can I get two extra spoons?', ko: '돌휩 컵 하나 주세요. 숟가락 2개 더 주실 수 있나요?' }
+    ],
+    'd19-2': [
+      { label: '와이메아 밸리 입장·셔틀 문의', en: 'Two adults and one child, please. Is the shuttle running to the waterfall?', ko: '어른 2명, 아이 1명 입장할게요. 폭포까지 가는 셔틀 운행하나요?' }
+    ],
+    'd19-3': [
+      { label: '할레이바 새우트럭 주문', en: 'One garlic shrimp plate and one butter shrimp plate, please. Not spicy for the kids.', ko: '갈릭 쉬림프 하나, 버터 쉬림프 하나 주세요. 아이들이 먹어서 안 맵게요.' }
+    ],
+    'd20-1': [
+      { label: '거북이 스노클링 픽업 확인', en: 'Hi, are you the turtle snorkeling tour? My name is Sekyu Oh, family of four.', ko: '안녕하세요, 거북이 스노클링 투어 맞나요? 오세규, 가족 4명입니다.' },
+      { label: '아이 구명조끼 요청', en: 'Do you have small life jackets for a 5-year-old and a 2-year-old?', ko: '만 5세랑 만 2세용 작은 구명조끼 있나요?' }
+    ],
+    'd21-1': [
+      { label: '다이아몬드 헤드 예약 입장', en: 'Hi, we have an 8 AM reservation for parking and entry. Here is our QR code.', ko: '안녕하세요, 오전 8시 주차·입장 예약했어요. 여기 QR코드입니다.' }
+    ],
+    'd21-2': [
+      { label: '몬사라트 브런치 주문', en: 'One acai bowl and one loco moco, please. For here.', ko: '아사이볼 하나, 로코모코 하나 주세요. 먹고 갈게요.' }
+    ],
+    'd21-3': [
+      { label: '알라모아나 쇼핑 · 사이즈·화장실', en: 'Do you have this in another size? Also, where is the family restroom?', ko: '이거 다른 사이즈 있나요? 그리고 가족 화장실이 어디인가요?' }
+    ],
+    'd22-2': [
+      { label: 'PCC 입장·유모차 대여', en: 'Hi, we have a reservation under Sekyu Oh. Can we rent a stroller here?', ko: '안녕하세요, 오세규 이름으로 예약했어요. 여기서 유모차 대여할 수 있나요?' }
+    ],
+    'd22-3': [
+      { label: 'HĀ 저녁 쇼 좌석 안내', en: 'Excuse me, which way is our seating section for the HA show?', ko: '실례합니다, HĀ 쇼 저희 좌석 구역이 어느 쪽인가요?' }
+    ],
+    'd23-1': [
+      { label: '씨라이프 파크 돌핀 알로하 체크인', en: 'Hi, we are here for the 10:30 Dolphin Aloha program under Sekyu Oh.', ko: '안녕하세요, 10시 30분 돌핀 알로하 프로그램 예약자 오세규입니다.' },
+      { label: '락커·탈의실·카드 결제 확인', en: 'Where are the lockers and changing rooms? Can I pay by card?', ko: '락커랑 탈의실이 어디인가요? 카드로 결제할 수 있나요?' }
+    ],
+    'd23-2': [
+      { label: '성탄 장보기 · 물건·영업 문의', en: 'Excuse me, where can I find milk and fruit? Are you open on Christmas Day?', ko: '실례합니다, 우유랑 과일이 어디 있나요? 크리스마스 당일에도 여나요?' }
+    ],
+    'd24-1': [
+      { label: '하나우마 베이 예약 입장·장비 대여', en: 'Hi, we have an online reservation under Sekyu Oh. Where can we rent snorkel gear?', ko: '안녕하세요, 오세규 이름으로 온라인 예약했어요. 스노클 장비는 어디서 빌리나요?' }
+    ],
+    'd25-2': [
+      { label: '6층 BBQ 그릴 점화·가스 문의', en: "Excuse me, the BBQ grill on the 6th floor won't turn on. Could someone check the gas?", ko: '실례합니다, 6층 BBQ 그릴이 안 켜져요. 가스 좀 확인해 주실 수 있나요?' }
+    ],
+    'd26-1': [
+      { label: '쿠알로아 랜치 투어 체크인', en: 'Hi, we are here for the Movie Sites tour under Sekyu Oh. Where do we board the bus?', ko: '안녕하세요, 무비 사이트 투어 예약자 오세규입니다. 버스는 어디서 타나요?' }
+    ],
+    'd26-3': [
+      { label: '비숍 박물관 · 애스톤 무료 입장', en: 'Hi, we are staying at Aston Waikiki Sunset. Can we use our room key for free admission?', ko: '안녕하세요, 애스톤 와이키키 선셋 투숙객이에요. 객실 키로 무료 입장할 수 있나요?' }
+    ],
+    'd27-1': [
+      { label: '체크아웃 & 주차카드 $100 환불', en: 'Hi, we are checking out of Room 2510. Here is the parking gate card for the $100 deposit refund.', ko: '2510호 체크아웃합니다. 보증금 $100 환불받으려고 주차 게이트 카드 반납할게요.' },
+      { label: '반납 전 주유 (영수증 필수)', en: 'Hi, $40 on pump number 4, regular gas, please. Can I get a receipt?', ko: '4번 주유기 레귤러 40달러 넣어주세요. 영수증도 받을 수 있나요?' },
+      { label: 'Hertz 차량 반납 & 영수증', en: "I'm returning this car with a full tank. Can I get a printed receipt?", ko: '기름 가득 채워서 반납합니다. 종이 영수증 받을 수 있나요?' }
+    ],
+    'd27-2': [
+      { label: 'KE052 수하물·유모차 게이트 체크', en: 'Hi, we are flying to Incheon on KE052. Can we gate-check our stroller?', ko: '인천행 KE052 탑승합니다. 유모차는 탑승구 앞에서 부칠 수 있나요?' }
+    ]
+  };
+  // Share identical dad/mom phrases across Dec 16-18
+  map['12/16-dad'] = map['12/15-dad'];
+  map['12/17-dad'] = map['12/15-dad'];
+  map['12/18-dad'] = map['12/15-dad'];
+  map['12/16-mom'] = map['12/15-mom'];
+  map['12/17-mom'] = map['12/15-mom'];
+  map['12/18-mom'] = map['12/15-mom'];
+
+  S.events.forEach(function (ev) {
+    if (ev && ev.id && map[ev.id]) ev.quickPhrases = map[ev.id];
+  });
+})(typeof window !== 'undefined' ? window : globalThis);
+/* ALOHA_V107_SCHEDULE_PHRASES_END */
