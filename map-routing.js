@@ -1237,7 +1237,7 @@
           if (r && r.ok) await cache.put(u, r);
         }));
       }
-      if (_downloadAbort) { _dlStatus.state = 'paused'; notifyOfflineListeners(); return { ok: false, aborted: true }; }
+      if (_downloadAbort) { _isDownloading = false; savePartialMeta({}); _dlStatus.state = 'paused'; _dlStatus.text = '일시 중단됨 · 이어받기 가능'; notifyOfflineListeners(); return { ok: false, aborted: true }; }
 
       // 2) 5대 코스 + 14일 일정(Object) OSRM 프리캐시
       // 지도 탭 미진입 상태에서 풀팩 실행 시에도 SCHEDULE_DATA + HAWAII_MAP_DATA로 14일 경로를 직접 매핑
@@ -1271,7 +1271,7 @@
       const totalRouteJobs = DRIVE_PRESETS.length + Math.min(schedRoutes.length, 14);
       let routesSaved = 0;
       for (let i = 0; i < DRIVE_PRESETS.length; i++) {
-        if (_downloadAbort) { _dlStatus.state = 'paused'; notifyOfflineListeners(); return { ok: false, aborted: true }; }
+        if (_downloadAbort) { _isDownloading = false; savePartialMeta({}); _dlStatus.state = 'paused'; _dlStatus.text = '일시 중단됨 · 이어받기 가능'; notifyOfflineListeners(); return { ok: false, aborted: true }; }
         const p = DRIVE_PRESETS[i];
         const stops = p.mode === 'driving' ? [HOME_ANCHOR, ...p.stops, HOME_ANCHOR] : [HOME_ANCHOR, ...p.stops];
         const res = await resolveRealRoadRoute(stops, p.mode, { timeoutMs: 3500 });
@@ -1280,7 +1280,7 @@
       }
       const placesObj = (global.HAWAII_MAP_DATA && global.HAWAII_MAP_DATA.places) || {};
       for (let i = 0; i < Math.min(schedRoutes.length, 14); i++) {
-        if (_downloadAbort) { _dlStatus.state = 'paused'; notifyOfflineListeners(); return { ok: false, aborted: true }; }
+        if (_downloadAbort) { _isDownloading = false; savePartialMeta({}); _dlStatus.state = 'paused'; _dlStatus.text = '일시 중단됨 · 이어받기 가능'; notifyOfflineListeners(); return { ok: false, aborted: true }; }
         const sr = schedRoutes[i];
         let pts = [];
         if (sr && Array.isArray(sr.stops)) pts = sr.stops.map((id) => placesObj[id]).filter(Boolean);
@@ -1301,7 +1301,7 @@
       if (imgUrls.length && typeof caches !== 'undefined' && typeof fetch === 'function') {
         const imgCache = await caches.open(FULLPACK_CACHE);
         for (let i = 0; i < imgUrls.length; i += 8) {
-          if (_downloadAbort) { savePartialMeta({ routesSaved, imgsSaved, totalImgs: imgUrls.length }); _dlStatus.state = 'paused'; _dlStatus.text = '일시 중단됨 · 이어받기 가능'; notifyOfflineListeners(); return { ok: false, aborted: true }; }
+          if (_downloadAbort) { _isDownloading = false; savePartialMeta({ routesSaved, imgsSaved, totalImgs: imgUrls.length }); _dlStatus.state = 'paused'; _dlStatus.text = '일시 중단됨 · 이어받기 가능'; notifyOfflineListeners(); return { ok: false, aborted: true }; }
           const batch = imgUrls.slice(i, i + 8);
           await Promise.allSettled(batch.map(async (u) => {
             if (await imgCache.match(u)) { imgsSaved++; return; }
@@ -1327,7 +1327,7 @@
       const tiles = opts.tilesOverride || buildOahuFullpackTileList();
       let tilesSaved = 0, tilesSkipped = 0, tilesFailed = 0;
       for (let i = 0; i < tiles.length; i += 10) {
-        if (_downloadAbort) { savePartialMeta({ routesSaved, imgsSaved, tilesSaved, tilesSkipped, tilesFailed, totalTiles: tiles.length }); _dlStatus.state = 'paused'; _dlStatus.text = `일시 중단됨 (타일 ${tilesSaved}/${tiles.length}장 · 이어받기 가능)`; notifyOfflineListeners(); return { ok: false, aborted: true, tilesSaved, tilesSkipped }; }
+        if (_downloadAbort) { _isDownloading = false; savePartialMeta({ routesSaved, imgsSaved, tilesSaved, tilesSkipped, tilesFailed, totalTiles: tiles.length }); _dlStatus.state = 'paused'; _dlStatus.text = `일시 중단됨 (타일 ${tilesSaved}/${tiles.length}장 · 이어받기 가능)`; notifyOfflineListeners(); return { ok: false, aborted: true, tilesSaved, tilesSkipped }; }
         const batch = tiles.slice(i, i + 10);
         await Promise.allSettled(batch.map(async (t) => {
           const existing = await getTileBlob(t.key);
@@ -1378,7 +1378,12 @@
   }
 
   function abortOfflineDownload() {
-    if (_isDownloading) _downloadAbort = true;
+    if (_isDownloading || _dlStatus.state === 'downloading') {
+      _downloadAbort = true;
+      _isDownloading = false;
+      _dlStatus = { ..._dlStatus, state: 'paused', text: '일시 중단됨 · 이어받기 가능' };
+      notifyOfflineListeners();
+    }
   }
 
   /* -----------------------------------------------------------------------
