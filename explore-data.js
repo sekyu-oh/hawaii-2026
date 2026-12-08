@@ -2582,3 +2582,40 @@
   ensureMin4(T.events, 'events');
 })(typeof window !== 'undefined' ? window : globalThis);
 /* ALOHA_V96_IMG_ENRICH_END */
+
+/* ALOHA_V108_EXPLORE_PACK_LINKS_START */
+(function (g) {
+  var T = g.TIPS_DATA;
+  if (!T) return;
+  var rules = [
+    [/동물원|아쿠아리움|Zoo|Aquarium/i, ['zoo_aquarium']],
+    [/호놀룰루 미술관|HoMA/i, ['homa_free']],
+    [/비숍 박물관|Bishop/i, ['bishop_museum']],
+    [/케이키 킹덤|키즈카페|디스커버리/i, ['kids_cafe']],
+    [/돌 플랜테이션|Dole/i, ['dole']],
+    [/와이메아 밸리|Waimea Valley/i, ['waimea']],
+    [/할레이바|Haleiwa/i, ['haleiwa']],
+    [/거북이 스노클링/i, ['turtle_snorkel']],
+    [/다이아몬드 헤드|Diamond Head/i, ['diamond_head']],
+    [/폴리네시안|PCC/i, ['pcc']],
+    [/씨 라이프|씨라이프|Sea Life/i, ['sea_life_park']],
+    [/하나우마|Hanauma/i, ['hanauma_bay']],
+    [/쿠알로아|Kualoa/i, ['kualoa']],
+    [/와이켈레|알라모아나|로열 하와이안|인터내셔널 마켓/i, ['outlet_shopping']],
+    [/비치|라군|Beach|Lagoon/i, ['beach_rental']]
+  ];
+  function apply(arr) {
+    if (!Array.isArray(arr)) return;
+    arr.forEach(function (it) {
+      if (!it || it.phrasePacks) return;
+      var t = String(it.title || it.name || '');
+      for (var i = 0; i < rules.length; i++) {
+        if (rules[i][0].test(t)) { it.phrasePacks = rules[i][1]; break; }
+      }
+    });
+  }
+  apply(T.momKids);
+  apply(T.familyCourses);
+  apply(T.events);
+})(typeof window !== 'undefined' ? window : globalThis);
+/* ALOHA_V108_EXPLORE_PACK_LINKS_END */
