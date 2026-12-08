@@ -609,7 +609,24 @@
   let _routeGroup = null;
   let _ghostGroup = null;
   let _walkRingGroup = null;
+  let _userPosGroup = null;
   let _physics = null;
+
+  function renderUserPosMarker() {
+    if (!_map || !global.L) return;
+    if (!_userPosGroup) _userPosGroup = global.L.layerGroup().addTo(_map);
+    _userPosGroup.clearLayers();
+    if (!Store.userPos || !Number.isFinite(Store.userPos.lat)) return;
+    const ll = [Store.userPos.lat, Store.userPos.lng];
+    global.L.circleMarker(ll, {
+      radius: 14, color: '#2563eb', weight: 1, opacity: 0.35,
+      fillColor: '#3b82f6', fillOpacity: 0.18, interactive: false, className: 'amap-user-halo'
+    }).addTo(_userPosGroup);
+    global.L.circleMarker(ll, {
+      radius: 7, color: '#ffffff', weight: 2.5, opacity: 1,
+      fillColor: '#2563eb', fillOpacity: 1, interactive: false, className: 'amap-user-dot'
+    }).addTo(_userPosGroup);
+  }
   let _records = [];
   let _recordById = new Map();
   let _scheduleDays = [];
@@ -1773,27 +1790,11 @@
         </div>
       `).join('') : '<div style="padding:14px;font-size:12.5px;color:var(--am-muted);">저장된 동선이 없습니다.</div>';
     }
-    const P = off();
-    const ost = P ? P.getStatus() : null;
-    const isForceOff = Boolean(P && P.isForceOffline && P.isForceOffline());
-    const totalT = P ? P.buildOahuFullpackTileList().length : 0;
-    const savedT = (ost && ost.metrics && ost.metrics.tilesSaved) || 0;
     html += `
       <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--am-sand);display:flex;justify-content:space-between;align-items:center;">
         <span style="font-size:12.5px;font-weight:800;">운행 기준 모드</span>
         <button type="button" class="amap-btn-sm" data-action="toggle-context">${Store.contextMode === 'field' ? '🌺 현지 GPS' : '🇰🇷 계획(숙소)'}</button>
       </div>
-      ${P ? `
-      <div style="margin-top:10px;padding:11px;border-radius:12px;background:var(--am-teal-soft);border:1px solid rgba(15,101,104,0.2);">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-          <span style="font-size:12.5px;font-weight:800;">✈️ 오프라인 초고화질 지도</span>
-          <span style="font-size:11px;font-weight:800;color:var(--am-teal);">${ost.state === 'downloading' ? `저장 중 ${ost.pct}%` : (ost.state === 'ready' ? `✓ ${savedT}/${totalT}장` : `${savedT}/${totalT}장`)}</span>
-        </div>
-        <div style="display:flex;gap:6px;margin-top:8px;">
-          <button type="button" class="amap-btn-sm" style="flex:1;background:var(--am-teal);color:#fff;border-color:var(--am-teal);" data-action="offline-dl-toggle">${ost.state === 'downloading' ? '⏹️ 중단' : (ost.state === 'ready' ? '🔄 최신화' : '📥 풀팩 저장')}</button>
-          <button type="button" class="amap-btn-sm" style="${isForceOff ? 'background:var(--am-coral);color:#fff;border-color:var(--am-coral);' : ''}" data-action="toggle-force-offline">${isForceOff ? '✈️ 오프라인 ON' : '✈️ 테스트'}</button>
-        </div>
-      </div>` : ''}
     `;
     bodyEl.innerHTML = html;
   }
@@ -2011,10 +2012,36 @@
       return;
     }
     if (act === 'sos-restroom' && E) {
-      const top3 = E.findNearestRestroomA(Store.userPos, { places: (_data && _data.places) || {} });
-      if (top3.length) {
-        showToast(`🚻 가장 가까운 화장실 A: ${top3[0].name} (도보 ${top3[0].walkMin}분)`);
-        openPlaceDetail(top3[0].id, { snap: 'half' });
+      const runSos = (origin, label) => {
+        const top3 = E.findNearestRestroomA(origin, { places: (_data && _data.places) || {} });
+        if (top3.length) {
+          showToast(`🚻 가장 가까운 화장실 A (${label}): ${top3[0].name} (도보 ${top3[0].walkMin}분)`);
+          openPlaceDetail(top3[0].id, { snap: 'half' });
+        }
+      };
+      const fallbackSos = () => {
+        const c = (_map && _map.getCenter) ? _map.getCenter() : null;
+        if (c && E.isInsideOahu(c.lat, c.lng) && E.haversineM(c.lat, c.lng, E.HOME_ANCHOR.lat, E.HOME_ANCHOR.lng) > 250) {
+          runSos({ lat: c.lat, lng: c.lng }, '현재 지도 기준');
+        } else {
+          runSos(E.HOME_ANCHOR, '숙소 기준');
+        }
+      };
+      if (Store.userPos && E.isInsideOahu(Store.userPos.lat, Store.userPos.lng)) {
+        runSos(Store.userPos, '현위치');
+      } else if (typeof navigator !== 'undefined' && navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition((pos) => {
+          const { latitude, longitude } = pos.coords;
+          if (E.isInsideOahu(latitude, longitude)) {
+            Store.userPos = { lat: latitude, lng: longitude };
+            renderUserPosMarker();
+            runSos(Store.userPos, '현위치 GPS');
+          } else {
+            fallbackSos();
+          }
+        }, () => fallbackSos(), { timeout: 2500, maximumAge: 60000 });
+      } else {
+        fallbackSos();
       }
       return;
     }
@@ -2043,11 +2070,13 @@
           const { latitude, longitude } = pos.coords;
           if (!E.isInsideOahu(latitude, longitude)) {
             Store.userPos = null;
+            renderUserPosMarker();
             showToast('현재 오아후 밖입니다 · 숙소 기준으로 표시합니다');
             if (_map && _map.flyTo) _map.flyTo([E.HOME_ANCHOR.lat, E.HOME_ANCHOR.lng], 14, { duration: 0.3 });
             return;
           }
           Store.userPos = { lat: latitude, lng: longitude };
+          renderUserPosMarker();
           if (_map && _map.flyTo) _map.flyTo([latitude, longitude], 15, { duration: 0.3 });
         }, () => showToast('위치 권한을 확인할 수 없습니다'));
       }
@@ -2456,6 +2485,7 @@
         _globalHandlersBound = false;
       }
       if (_map && _map.remove) _map.remove();
+      _userPosGroup = null;
       _map = null;
       if (_container) _container.innerHTML = '';
     } catch (_) {}
