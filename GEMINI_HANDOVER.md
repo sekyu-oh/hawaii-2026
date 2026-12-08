@@ -17,6 +17,7 @@
 3. **최소 파일 수정 & `sw.js` 마지막 커밋 원칙:** 수정이 필요한 파일만 최소한으로 제공하고, 사용자가 GitHub에 반영할 때는 **데이터 JS → `index.html` → `sw.js` (반드시 맨 마지막)** 순서를 지켜야 합니다.
 4. **응답·문서 포맷 주의사항 (사용자 선호):** 한국어 범위 표기 시 **절대 반각 물결표(tilde)를 사용하지 마세요** (Markdown 취소선 오동작 유발). 항상 en-dash(`–`) 또는 하이픈(`-`)을 사용하세요 (예: `12/14–12/27`, `$15–$35`, `1–2분`).
 5. **오프라인 풀팩 UI 위치 고정:** 오프라인 풀팩 다운로드/관리 카드는 **오직 상단 `도우미` 모달(`#helper-offline-slot`) 내부에만** 배치합니다. `가이드`나 `숙소` 탭에는 절대 넣지 마세요.
+6. **매 업데이트 시 `GEMINI_HANDOVER.md` 진행현황 필수 동기화:** 버전 업·기능 추가·버그 수정이 있을 때마다 반드시 이 문서(`GEMINI_HANDOVER.md`)의 최신 버전, 파일 인벤토리(크기·라인 수), 아키텍처 변경점, 섹션 9 Post-Mortem 진행현황을 함께 업데이트하고 배포 도우미 HTML(`sw.js` 직전 STEP)에 포함해 제공하세요.
 
 ---
 
@@ -49,25 +50,26 @@
 
 ---
 
-## 2. 아키텍처 및 15개 파일 전체 명세 (`v101` 기준)
+## 2. 아키텍처 및 16개 파일 전체 명세 (`v101` 기준)
 
 ### 2.1 파일 인벤토리
 
 | 파일명 | 크기 | 라인 수 | 역할 및 핵심 내용 |
 | :--- | ---: | ---: | :--- |
-| `index.html` | 318.8 KB | 7,800 | 앱 셸, 전체 CSS(모바일·PC 레일·다크/고대비), 상단 바(도우미·계산기·검색), 하단 7개 탭 렌더러, 라이트박스, 패스 월렛, Lazy Script 로더(지도 재시도 복구 포함), 오프라인 풀팩 슬롯 마운터(`aloha-offline-slot-v101`)
-| `sw.js` | 10.4 KB | 267 | Service Worker (`CACHE_VERSION = 'v101'`). 코어/지도/이미지/풀팩 캐시 분리, Leaflet 3중 CDN 폴백, 구버전 풀팩 JS 자동 정리(`purgeStaleFullpackCode`)
+| `index.html` | 318.8 KB | 7,800 | 앱 셸, 전체 CSS(모바일·PC 레일·다크/고대비), 상단 바(도우미·계산기·검색), 하단 7개 탭 렌더러, 라이트박스, 패스 월렛, Lazy Script 로더(지도 재시도 복구 포함), 오프라인 풀팩 슬롯 마운터(`aloha-offline-slot-v101`) |
+| `sw.js` | 10.4 KB | 267 | Service Worker (`CACHE_VERSION = 'v101'`). 코어/지도/이미지/풀팩 캐시 분리, Leaflet 3중 CDN 폴백, 구버전 풀팩 JS 자동 정리(`purgeStaleFullpackCode`) |
 | `manifest.json` | 0.8 KB | 38 | PWA 매니페스트 (앱 이름, 아이콘, standalone 표시 설정) |
 | `schedule-data.js` | 47.1 KB | 1,264 | **초기 즉시 로드 유일 데이터.** 14일(`days: 14`) 및 41개 일정(`events: 41`) → `window.SCHEDULE_DATA` |
-| `explore-data.js` | 307.1 KB | 2,585 | 엄마+아이 코스(`momKids: 16`), 가족 코스(`familyCourses: 52`), 해변(`beaches: 14`), 시즌 이벤트(`events: 20`) → `window.TIPS_DATA` (전 항목 `Special:FilePath?width=800` 썸네일 통일, 이미지 4장 이상)
-| `dining-tips-data.js` | 242.2 KB | 1,104 | 맛집(`restaurants: 48`), 운전 가이드(`drivingCards: 4`, `safetyTips: 5`), 숙소(`hotelInfo: 8`, `parkingTable: 19`, `packing: 34`) → `window.TIPS_DATA` (Hertz `L753EEB8316` 포함, 전 항목 `Special:FilePath?width=800` 통일)
+| `explore-data.js` | 307.1 KB | 2,585 | 엄마+아이 코스(`momKids: 16`), 가족 코스(`familyCourses: 52`), 해변(`beaches: 14`), 시즌 이벤트(`events: 20`) → `window.TIPS_DATA` (전 항목 `Special:FilePath?width=800` 썸네일 통일, 이미지 4장 이상) |
+| `dining-tips-data.js` | 242.2 KB | 1,104 | 맛집(`restaurants: 48`), 운전 가이드(`drivingCards: 4`, `safetyTips: 5`), 숙소(`hotelInfo: 8`, `parkingTable: 19`, `packing: 34`) → `window.TIPS_DATA` (Hertz `L753EEB8316` 포함, 전 항목 `Special:FilePath?width=800` 통일) |
 | `shopping-data.js` | 268.3 KB | 3,855 | 쇼핑 5개 서브탭: 간편식(`instant: 14`), 과일·재료(`groceries: 9`), 선물(`gifts: 9`), 득템(`mustBuys: 10`), 순수 추억 기념품(`souvenirs: 10`) → `window.TIPS_DATA.shopping` |
 | `guidebook-data.js` | 92.8 KB | 937 | 탐험 내 가이드북 데이터(`meta`, `domesticPkg`, `globalBooks`, `domesticBooks`, `globalTours`, `crossCompare`, `incheonAirport`) → `window.GUIDEBOOK_DATA` |
 | `phrases-data.js` | 150.0 KB | 4,127 | 현장 실전 여행 영어 **515문장** DB (카테고리·음성 TTS 연동) → `window.PHRASES_DB` |
-| `map-data.js` | 91.1 KB | 3,106 | 오아후 장소 **147곳**(`places`, `kuhio_beach_wall` 포함), 앵커 2곳(`home`, `conference`), 드라이브 루트 4종(`driveRoutes`), 별칭(`aliases`), 외곽선(`oahuOutline`) → `window.HAWAII_MAP_DATA`
-| `map-core.js` | 126.4 KB | 2,508 | Leaflet 1.9.4 기반 지도 UI·상태·바텀시트 물리엔진·마커·내 위치 파란 점·드로어·경로 빌더 → `window.HawaiiMapModule` (`CONTRACT_VERSION: 1`)
-| `map-routing.js` | 62.5 KB | 1,424 | OSRM 실도로 경로·오프라인 경로 추정·경로 최적화·화장실 A SOS(숙소 본인 제외)·코올라우 산맥 교차 판별(`crossesMountainBarrier`)·오프라인 풀팩 다운로더/IndexedDB 타일 엔진 → `window.HawaiiRoadEngine`, `window.HawaiiOfflinePack`
+| `map-data.js` | 91.1 KB | 3,106 | 오아후 장소 **147곳**(`places`, `kuhio_beach_wall` 포함), 앵커 2곳(`home`, `conference`), 드라이브 루트 4종(`driveRoutes`), 별칭(`aliases`), 외곽선(`oahuOutline`) → `window.HAWAII_MAP_DATA` |
+| `map-core.js` | 126.4 KB | 2,508 | Leaflet 1.9.4 기반 지도 UI·상태·바텀시트 물리엔진·마커·내 위치 파란 점·드로어·경로 빌더 → `window.HawaiiMapModule` (`CONTRACT_VERSION: 1`) |
+| `map-routing.js` | 62.5 KB | 1,424 | OSRM 실도로 경로·오프라인 경로 추정·경로 최적화·화장실 A SOS(숙소 본인 제외)·코올라우 산맥 교차 판별(`crossesMountainBarrier`)·오프라인 풀팩 다운로더/IndexedDB 타일 엔진 → `window.HawaiiRoadEngine`, `window.HawaiiOfflinePack` |
 | `icon-192.png` / `icon-512.png` | 60.1 / 338.3 KB | - | PWA 홈 화면 아이콘 (영구 정적 캐시 `aloha-static-v1`) |
+| `GEMINI_HANDOVER.md` | 34.5 KB | 313 | **공식 코드·아키텍처·장애 이력(Post-Mortem) 인수인계 매뉴얼.** 매 업데이트마다 버전·진행현황·인벤토리를 필수 동기화 |
 | `README.md` | 0.0 KB | 1 | 기본 리드미 |
 
 ### 2.2 데이터 지연 로딩(Lazy Loading) 구조
@@ -269,7 +271,8 @@ EOF
 2. **커밋 순서:**
    - **STEP 1:** 수정된 데이터/모듈 JS 파일 (`shopping-data.js`, `map-core.js`, `map-routing.js` 등)
    - **STEP 2:** `index.html`
-   - **STEP 3 (항상 맨 마지막!):** `sw.js` — `sw.js`를 먼저 커밋하면 아직 올라가지 않은 새 JS/HTML을 구버전 상태로 프리캐시하는 레이스 컨디션이 발생합니다.
+   - **STEP 3:** `GEMINI_HANDOVER.md` (해당 버전 진행현황·인벤토리·Post-Mortem 업데이트 반영)
+   - **STEP 4 (항상 맨 마지막!):** `sw.js` — `sw.js`를 먼저 커밋하면 아직 올라가지 않은 새 JS/HTML을 구버전 상태로 프리캐시하는 레이스 컨디션이 발생합니다.
 
 ---
 
@@ -304,5 +307,6 @@ EOF
 - [ ] `diff -u`로 의도치 않은 블록 삭제·분기 손상 없음 확인
 - [ ] `DATA_VER`, `APP_VER`, `CACHE_VERSION`, `aloha-vXX-ui-fixes`, `__mountAlohaOfflineSlotVXX` 버전 일치 확인
 - [ ] 고정 사실(`KE051`/`KE052`, `L753EEB8316`, `Aston Waikiki Sunset #2510` 6ft, 오프라인 풀팩 `도우미` 전용) 훼손 없음 확인
+- [ ] `GEMINI_HANDOVER.md`에 최신 버전·진행현황·파일 인벤토리·Post-Mortem 이력 반영 및 배포 도우미 HTML 포함 확인
 - [ ] 배포 도우미 HTML에서 `sw.js`가 **가장 마지막 STEP**에 배치되었는지 확인
 - [ ] 사용자 안내 메시지에 반각 물결표(tilde) 미사용 확인
