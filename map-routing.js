@@ -1119,6 +1119,7 @@
         urls.add(toWikiThumbUrl(u, 240));
         urls.add(toWikiThumbUrl(u, 360));
         urls.add(toWikiThumbUrl(u, 640));
+        urls.add(toWikiThumbUrl(u, 800));
       } else if (imgRe.test(u) || u.includes('upload.wikimedia.org/')) {
         urls.add(u);
       }
@@ -1134,7 +1135,7 @@
     [
       global.HAWAII_MAP_DATA, global.T, global.TIPS_DATA, global.EXPLORE_DATA,
       global.DINING_DATA, global.SHOPPING_DATA, global.GUIDEBOOK_DATA,
-      global.SCHEDULE_DATA, global.S, global.PHRASES_DATA
+      global.SCHEDULE_DATA, global.S, global.PHRASES_DB
     ].forEach((r) => scan(r, 0));
     if (Array.isArray(extraUrls)) extraUrls.forEach(addImg);
     // 앱 전체 1,087개 고유 사진(Wikimedia 다중 해상도 포함 2,423개 URL)이 뒤쪽 탭까지 1장도 누락되지 않도록 상한 해제
@@ -1175,6 +1176,24 @@
     let wakeLock = null;
     let persisted = false;
 
+    const prevMeta = readOfflineMeta() || {};
+    const savePartialMeta = (extra) => {
+      const m = {
+        savedAt: new Date().toLocaleString('ko-KR'),
+        routesSaved: prevMeta.routesSaved || 0,
+        imgsSaved: prevMeta.imgsSaved || 0,
+        tilesSaved: prevMeta.tilesSaved || 0,
+        totalTiles: (opts.tilesOverride || buildOahuFullpackTileList()).length,
+        tilesSkipped: 0,
+        estMB: prevMeta.estMB || '',
+        persisted,
+        partial: true,
+        ...(_dlStatus.metrics || {}),
+        ...(extra || {})
+      };
+      safeStorageSet(OFFLINE_META_KEY, JSON.stringify(m));
+      return m;
+    };
     const report = (pct, text, step, metrics) => {
       _dlStatus = { state: 'downloading', pct, step, text, metrics: { ..._dlStatus.metrics, ...(metrics || {}) } };
       if (onProgress) onProgress(pct, text, step, _dlStatus.metrics);
@@ -1282,7 +1301,7 @@
       if (imgUrls.length && typeof caches !== 'undefined' && typeof fetch === 'function') {
         const imgCache = await caches.open(FULLPACK_CACHE);
         for (let i = 0; i < imgUrls.length; i += 8) {
-          if (_downloadAbort) { _dlStatus.state = 'paused'; notifyOfflineListeners(); return { ok: false, aborted: true }; }
+          if (_downloadAbort) { savePartialMeta({ routesSaved, imgsSaved, totalImgs: imgUrls.length }); _dlStatus.state = 'paused'; _dlStatus.text = '일시 중단됨 · 이어받기 가능'; notifyOfflineListeners(); return { ok: false, aborted: true }; }
           const batch = imgUrls.slice(i, i + 8);
           await Promise.allSettled(batch.map(async (u) => {
             if (await imgCache.match(u)) { imgsSaved++; return; }
@@ -1300,6 +1319,7 @@
             }
           }));
           report(25 + Math.round((Math.min(i + 8, imgUrls.length) / imgUrls.length) * 20), `3/4 여행 사진 고화질 저장 (${imgsSaved}/${imgUrls.length}장)...`, 3, { routesSaved, imgsSaved, totalImgs: imgUrls.length });
+          if (i % 96 === 0) savePartialMeta({ routesSaved, imgsSaved, totalImgs: imgUrls.length });
         }
       }
 
@@ -1307,7 +1327,7 @@
       const tiles = opts.tilesOverride || buildOahuFullpackTileList();
       let tilesSaved = 0, tilesSkipped = 0, tilesFailed = 0;
       for (let i = 0; i < tiles.length; i += 10) {
-        if (_downloadAbort) { _dlStatus.state = 'paused'; notifyOfflineListeners(); return { ok: false, aborted: true, tilesSaved, tilesSkipped }; }
+        if (_downloadAbort) { savePartialMeta({ routesSaved, imgsSaved, tilesSaved, tilesSkipped, tilesFailed, totalTiles: tiles.length }); _dlStatus.state = 'paused'; _dlStatus.text = `일시 중단됨 (타일 ${tilesSaved}/${tiles.length}장 · 이어받기 가능)`; notifyOfflineListeners(); return { ok: false, aborted: true, tilesSaved, tilesSkipped }; }
         const batch = tiles.slice(i, i + 10);
         await Promise.allSettled(batch.map(async (t) => {
           const existing = await getTileBlob(t.key);
@@ -1331,6 +1351,7 @@
           tilesFailed++;
         }));
         report(45 + Math.round((Math.min(i + 10, tiles.length) / tiles.length) * 53), `4/4 오아후 초고화질 지도 (${tilesSaved}/${tiles.length}장)...`, 4, { routesSaved, imgsSaved, tilesSaved, tilesFailed, totalTiles: tiles.length });
+        if (i % 100 === 0) savePartialMeta({ routesSaved, imgsSaved, tilesSaved, tilesSkipped, tilesFailed, totalTiles: tiles.length });
       }
 
       let estMB = '';
