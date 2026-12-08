@@ -4195,6 +4195,14 @@
       tags: '숙소 체크인 화면보여주기 메모 분리결제 어메니티피 숙박인원 회사정산'
     }
   ];
+  extra.push({
+    id: 'ph-524',
+    cat: '숙소·BBQ',
+    ko: '오늘 2510호 두 번째 예약이 시작돼요. 객실 키 다시 활성화해 주시고 12/14–19 최종 인보이스 출력해 주세요.',
+    en: 'Our second booking starts today in Room 2510. Could you reactivate our keys and print the final invoice for Dec 14 to 19?',
+    tip: '12/19 1구간 종료 시점에 키가 풀릴 수 있으므로 로비에서 키 재인식 + 회사 정산용 최종 인보이스를 함께 받으세요.',
+    tags: '숙소 연박 키카드 재인식 12/19 최종인보이스 회사정산'
+  });
   for (var i = 0; i < extra.length; i++) g.PHRASES_DB.push(extra[i]);
 })(typeof window !== 'undefined' ? window : globalThis);
 /* ALOHA_V102_CHECKIN_PHRASES_END */
