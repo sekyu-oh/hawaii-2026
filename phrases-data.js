@@ -4124,3 +4124,77 @@
   }
 ];
 })();
+
+/* ALOHA_V102_CHECKIN_PHRASES_START */
+(function (g) {
+  if (!Array.isArray(g.PHRASES_DB)) return;
+  if (g.PHRASES_DB.some(function (x) { return x && x.id === 'ph-516'; })) return;
+  var extra = [
+    {
+      id: 'ph-516',
+      cat: '숙소·BBQ',
+      ko: '이 카드 하나로 2번 나눠 결제할 수 있나요? 하나는 어메니티 피, 하나는 업그레이드요.',
+      en: 'I will use this same card, but can you charge it twice separately? One for the amenity fee, and one for the room upgrade.',
+      tip: '개인 신용카드 1장으로 회사 정산용($207.75)과 개인 부담($741.95)을 분리 결제할 때 가장 쉬운 표현.',
+      tags: '숙소 체크인 카드 분리결제 어메니티피 업그레이드 영수증 회사정산'
+    },
+    {
+      id: 'ph-517',
+      cat: '숙소·BBQ',
+      ko: '회사 제출용이라 영수증이 2장 따로 필요해요. 같은 카드로 $207.75 먼저, $741.95 나중에 결제해 주세요.',
+      en: 'I need two separate receipts for my company. Please charge $207.75 for the amenity fee first, and $741.95 for the upgrade second, on this same card.',
+      tip: '금액까지 정확히 짚어주어 프런트 직원이 헷갈리지 않게 하는 표현.',
+      tags: '숙소 체크인 영수증 분리결제 207.75 741.95 회사정산'
+    },
+    {
+      id: 'ph-518',
+      cat: '숙소·BBQ',
+      ko: '인보이스도 2장으로 따로 만들어 주실 수 있나요? 어메니티 피($207.75)만 나온 인보이스가 필요해요.',
+      en: 'Can you make two separate invoices? I need one invoice with only the amenity fee ($207.75).',
+      tip: '업그레이드 금액이 섞이지 않은 단독 어메니티 피 인보이스(Separate Folio) 요청.',
+      tags: '숙소 인보이스 분리 어메니티피 회사정산 체크아웃'
+    },
+    {
+      id: 'ph-519',
+      cat: '숙소·BBQ',
+      ko: '회사 때문에 어메니티 피 인보이스에 숙박인원이 나와야 해요. 인원수를 넣어주실 수 있나요?',
+      en: 'For my company, the amenity fee invoice needs to show the number of guests. Can you put the number of guests on it?',
+      tip: '기본 인보이스(OH_1.pdf)에 숙박인원 칸이 없으므로 체크인/체크아웃 시 꼭 요청하세요.',
+      tags: '숙소 인보이스 숙박인원 회사정산 출장'
+    },
+    {
+      id: 'ph-520',
+      cat: '숙소·BBQ',
+      ko: '시스템에 숙박인원이 안 찍히면, 인보이스 종이에 직접 적어주시고 사인이나 도장 찍어주실 수 있나요?',
+      en: "If the system can't print the number of guests, could you write it on the invoice and sign or stamp it?",
+      tip: '프런트 시스템 양식상 인원 출력이 안 된다고 할 때 쓰는 확실한 대안.',
+      tags: '숙소 인보이스 숙박인원 서명 스탬프 회사정산'
+    },
+    {
+      id: 'ph-521',
+      cat: '숙소·BBQ',
+      ko: '12월 14일부터 27일까지 2510호로 연결된 예약이 2개 있어요. 같은 방에 계속 머무는 거 맞죠?',
+      en: 'I have two bookings linked to Room 2510, December 14 to 27. We stay in the same room, right?',
+      tip: '1구간(#5710817)과 2구간(#5749912) 연박 연결 최종 확인.',
+      tags: '숙소 체크인 2510호 연박 확인'
+    },
+    {
+      id: 'ph-522',
+      cat: '숙소·BBQ',
+      ko: '정문 앞에 잠깐 차를 세워뒀어요. 주차 게이트 카드 받을 수 있나요? 보증금 100달러 있는 거 알아요.',
+      en: 'I parked in front of the entrance. Can I get the parking gate card? I know there is a $100 deposit.',
+      tip: '종이 티켓 뽑고 들어가면 유료! 반드시 로비에서 게이트 카드를 먼저 받으세요.',
+      tags: '숙소 체크인 주차 게이트카드 보증금 100달러'
+    },
+    {
+      id: 'ph-523',
+      cat: '숙소·BBQ',
+      ko: '[화면 보여주기] 개인 카드 1장으로 어메니티피($207.75)·업그레이드($741.95) 분리 결제·인보이스 + 숙박인원 표기 요청',
+      en: 'Hi! I will pay with this one credit card, but for my company expense report, could you please help with two things? (1) Two separate payments & invoices: $207.75 for the 5-night Amenity Fee, and $741.95 for the Room Upgrade. (2) Please show the number of guests on the Amenity Fee invoice (or write & sign on it). Thank you!',
+      tip: '말하기 부담스러울 때 큰 글씨로 띄워 프런트 직원에게 그대로 보여주면 됩니다.',
+      tags: '숙소 체크인 화면보여주기 메모 분리결제 어메니티피 숙박인원 회사정산'
+    }
+  ];
+  for (var i = 0; i < extra.length; i++) g.PHRASES_DB.push(extra[i]);
+})(typeof window !== 'undefined' ? window : globalThis);
+/* ALOHA_V102_CHECKIN_PHRASES_END */
