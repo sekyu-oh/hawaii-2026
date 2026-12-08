@@ -1,12 +1,12 @@
 # 🌺 Aloha 2026 — 코드·기능 상세 설명서 및 AI/유지보수 인수인계 자료
 
 > **처음 이 저장소를 여는 Gemini 또는 개발자라면 반드시 이 파일(`GEMINI_HANDOVER.md`)을 가장 먼저 읽으세요.**
-> 본 문서는 **Aloha 2026 (`v108`, 2026-12-08 기준)** 저장소의 전체 코드 구조, 메뉴별 기능, 지도·오프라인 풀팩 아키텍처, 절대 변경 금지 가족·예약 데이터, 로컬 검증 및 배포 절차, 그리고 `v90–v108` 동안 실제로 발생했던 모든 장애 이력과 근본 해결책을 망라한 공식 인수인계 매뉴얼입니다.
+> 본 문서는 **Aloha 2026 (`v109`, 2026-12-08 기준)** 저장소의 전체 코드 구조, 메뉴별 기능, 지도·오프라인 풀팩 아키텍처, 절대 변경 금지 가족·예약 데이터, 로컬 검증 및 배포 절차, 그리고 `v90–v109` 동안 실제로 발생했던 모든 장애 이력과 근본 해결책을 망라한 공식 인수인계 매뉴얼입니다.
 
 - **GitHub 저장소:** `https://github.com/sekyu-oh/hawaii-2026` (Public, `main` 브랜치)
 - **실서비스 URL (GitHub Pages):** `https://sekyu-oh.github.io/hawaii-2026/`
 - **기술 스택:** Zero-Build Vanilla HTML5 / CSS3 / ES6+ JavaScript · Leaflet 1.9.4 · Offline-First PWA (Service Worker + Cache API + IndexedDB)
-- **현재 최신 안정 버전:** `v108` (총 16개 파일, `GEMINI_HANDOVER.md` 포함)
+- **현재 최신 안정 버전:** `v109` (총 16개 파일, `GEMINI_HANDOVER.md` 포함)
 
 ---
 
@@ -50,14 +50,14 @@
 
 ---
 
-## 2. 아키텍처 및 16개 파일 전체 명세 (`v108` 기준)
+## 2. 아키텍처 및 16개 파일 전체 명세 (`v109` 기준)
 
 ### 2.1 파일 인벤토리
 
 | 파일명 | 크기 | 라인 수 | 역할 및 핵심 내용 |
 | :--- | ---: | ---: | :--- |
-| `index.html` | 329.4 KB | 7,976 | 앱 셸, 전체 CSS(맛집 `전체 48` 카운트 대비 보정 포함), 7개 탭 렌더러, SSOT 영어 팩 리졸버(`resolveEntityPhrases` + 3문장 기본·접기/펼치기), 오프라인 풀팩 슬롯(`aloha-offline-slot-v108`) |
-| `sw.js` | 10.5 KB | 268 | Service Worker (`CACHE_VERSION = 'v108'`). 코어/지도/이미지/풀팩 캐시 분리, Wikimedia 풀팩 해상도 폴백(`ignoreSearch`), 구버전 풀팩 JS 자동 정리 |
+| `index.html` | 334.9 KB | 8,118 | 앱 셸, 전체 CSS, 7개 탭 렌더러, SSOT 영어 팩 리졸버(`resolveEntityPhrases`), 사진 앨범(`120장` 단위·`전체 한 번에 보기`·인플레이스 상세 팝업·`↑ 맨 위로`·라이트박스 닫기 히스토리 가드), 오프라인 풀팩 슬롯(`aloha-offline-slot-v109`) |
+| `sw.js` | 10.5 KB | 267 | Service Worker (`CACHE_VERSION = 'v109'`). 코어/지도/이미지/풀팩 캐시 분리, Wikimedia 풀팩 해상도 폴백(`ignoreSearch`), 구버전 풀팩 JS 자동 정리 |
 | `manifest.json` | 0.8 KB | 38 | PWA 매니페스트 (앱 이름, 아이콘, standalone 표시 설정) |
 | `schedule-data.js` | 48.6 KB | 1,308 | **초기 즉시 로드 유일 데이터.** 14일(`days: 14`) 및 41개 일정(`events: 41`, 28개 핵심 일정을 `phrases-data.js` SSOT `phrasePacks`에 연결) → `window.SCHEDULE_DATA` |
 | `explore-data.js` | 308.5 KB | 2,622 | 엄마+아이(`16`), 가족 코스(`52`), 해변(`14`), 행사(`20`) → `window.TIPS_DATA` (동물원·HoMA·키즈카페·주요 투어·해변 SSOT 영어 팩 연결) |
@@ -69,11 +69,11 @@
 | `map-core.js` | 126.4 KB | 2,508 | Leaflet 1.9.4 기반 지도 UI·상태·바텀시트 물리엔진·마커·내 위치 파란 점·드로어·경로 빌더 → `window.HawaiiMapModule` (`CONTRACT_VERSION: 1`) |
 | `map-routing\.js` | 64.2 KB | 1,450 | OSRM 실도로 경로·오프라인 경로 추정·화장실 A SOS·오프라인 풀팩 다운로더(`240/360/640/800px` + 즉시 중단/이어받기 상태 전환 + IndexedDB 타일 2,654장) → `window.HawaiiRoadEngine`, `window.HawaiiOfflinePack` |
 | `icon-192.png` / `icon-512.png` | 60.1 / 338.3 KB | - | PWA 홈 화면 아이콘 (영구 정적 캐시 `aloha-static-v1`) |
-| `GEMINI_HANDOVER.md` | 41.6 KB | 320 | **공식 코드·아키텍처·장애 이력(Post-Mortem) 인수인계 매뉴얼.** 매 업데이트마다 버전·진행현황·인벤토리를 필수 동기화 |
+| `GEMINI_HANDOVER.md` | 43.1 KB | 321 | **공식 코드·아키텍처·장애 이력(Post-Mortem) 인수인계 매뉴얼.** 매 업데이트마다 버전·진행현황·인벤토리를 필수 동기화 |
 | `README.md` | 0.0 KB | 1 | 기본 리드미 |
 
 ### 2.2 데이터 지연 로딩(Lazy Loading) 구조
-초기 첫 화면 로딩 속도를 극대화하기 위해 `index.html`은 `schedule-data.js?v=v108`과 `map-routing.js?v=v108`만 즉시 로드하고, 나머지 데이터 파일은 탭 진입 시 `ensureData(TAB_DATA_DEPS[tab])`를 통해 동적으로 `<script src="${file}?v=${DATA_VER}">`로 주입합니다.
+초기 첫 화면 로딩 속도를 극대화하기 위해 `index.html`은 `schedule-data.js?v=v109`과 `map-routing.js?v=v109`만 즉시 로드하고, 나머지 데이터 파일은 탭 진입 시 `ensureData(TAB_DATA_DEPS[tab])`를 통해 동적으로 `<script src="${file}?v=${DATA_VER}">`로 주입합니다.
 
 ```text
 schedule  → (추가 로드 없음, schedule-data.js 즉시 사용)
@@ -298,6 +298,8 @@ EOF
 | `v106` | 오프라인 풀팩 중단 후 `이어받기` 시 사진 숫자가 `413` → `136` 등으로 되돌아갔다가 다시 올라가고, 총 사진 수가 `3,355장`으로 과다 불어남 | ① 루프가 매번 `imgsSaved = 0`, `i = 0`부터 시작해 캐시 히트를 배치마다 `report()`하며 숫자가 역행 ② Wikimedia 사진을 `240/360/640/800px` 4종 중복 저장 ③ 빠른 중단→재개 시 이전 루프 `finally` 충돌 가능 | **`v106` 근본 최적화:** ① 시작 전 `imgCache.keys()`·IndexedDB `getAllKeys()` 1회 사전 스캔으로 미완료 항목만 필터링해 중단 숫자에서 역행 없이 즉시 이어받기 ② `sw.js` `ignoreSearch` 폴백과 연동해 Wikimedia 사진을 `800px` 단일 고화질 1종만 저장(총 사진 수 약 3배 축소·속도 3배 향상) ③ `_dlRunSeq` 단조 실행 ID 락으로 중단→즉시 재개 레이스 컨디션 원천 차단 |
 | `v107` | 일정 상세 및 운전(렌터카·주유·주차) 카드에 현장 영어 문장이 없어 매번 `도우미`로 이동해 검색해야 하는 불편 | `renderEventModal`·`renderInfoModal`에 공통 초보 영어 카드 UI가 숙소 체크인 카드에만 국한됨 | **`v107` 기능 확장:** ① `index.html`에 공통 `renderQuickPhrasesBox`/`bindQuickPhrasesBox` 도입(`.ck-phrase-box` `16.5px` 영문 + 한국어 + `🔊 듣기`/`📱 크게 보기`/`📋 복사` 일관 디자인) ② `schedule-data.js` 하단 IIFE로 28개 핵심 일정(입국·Hertz·체크인·학회·엄마+아이·돌/와이메아/할레이바·스노클링·다이아몬드헤드·PCC·씨라이프·하나우마·쿠알로아·비숍·체크아웃/귀국)에 맞춤 영어 카드 내장 ③ `dining-tips-data.js` 하단 IIFE로 운전 카드 4종(Hertz 픽업·반납, 주유/코스트코, 주차/발리데이션, 긴급신고) 전체에 초보 영어 카드 내장 |
 | `v108` | ① 일정·상세 페이지에 영어 문장을 중복 저장 시 불일치 우려 ② 현장 후기 기반 실전 문장(숙소·렌터카·주유·고빈도 7곳) 부족 ③ 맛집 필터 `전체 48` 숫자 흐림 | ① `schedule-data.js`·`dining-tips-data.js`가 영어 문자열을 직접 보유 ② 4문장 이상일 때 접기/펼치기 부재 ③ `.qfilter-btn.active .qf-cnt` 흰 글씨 스타일이 밝은 배경과 겹침 | **`v108` SSOT 아키텍처 전환 & 대폭 보강:** ① `phrases-data.js`에 26개 상황별 **단일 원본 영어 팩(`window.PHRASE_PACKS`)** 중앙 등록 및 `PHRASES_DB`(632문장) 자동 동기화 ② 일정·운전·숙소·탐험·쇼핑은 `phrasePacks` ID만 참조(불일치 원천 차단) + 기본 3문장 표시·`더 보기` 접기/펼치기 추가 ③ 숙소(소파베드 침구·중간청소·체크아웃) 및 차량(외관360도·6ft교체·배우자무료·LATCH·주유가승인) 실전 팁 보강 ④ `.dining-qf-row .qfilter-btn.active .qf-cnt` 진한 틸 대비 보정 |
+
+| `v109` | ① 사진 앨범에서 사진 클릭 후 `✕ 사진 닫기` 탭 시 사진만 닫히지 않고 앨범 자체가 닫혀 도우미로 튕김 ② `📍 이 장소 자세히 보기 →` 클릭 시 다른 탭으로 강제 이동해 원래 사진으로 돌아오기 번거로움 ③ `+36장` 페이징이 좁고 해변 14곳 누락·`전체` 탭 중복 사진 존재 | ① `closeLightbox(false)`가 `history.back()` 직전 `ignoreNextPopstate = true`를 설정하지 않아 비동기 `popstate`가 `sheetBackHandler`(`openPassWallet`)를 실행 ② `renderLightbox`가 항상 `jumpToCard`로 탭 전환 수행 ③ `openPhotoAlbum`의 `pageLimit = 36` 고정 및 `T.beaches` 미포함·`cat::src` 기준 중복 제거만 적용 | **`v109` 사진 앨범 전면 개선:** ① `closeLightbox(false)`에 `ignoreNextPopstate` 350ms 가드 적용(사진만 깔끔히 닫힘) + `← 도우미` 히스토리 스택 정리 ② 사진 앨범 라이트박스에서 `📍 이 장소 자세히 보기 →` 클릭 시 앨범 위 인플레이스 상세 모달(`fromAlbum`)로 열리고 `← 사진으로`/`닫기`/뒤로가기 시 원래 사진·카테고리·검색어·스크롤 위치까지 완벽 복원 ③ 초기 **120장** + **`+120장 더 보기`** + **`전체 한 번에 보기`** 버튼 도입 ④ `T.beaches`(해변 14곳) 추가, `전체` 탭 URL 중복 제거(고유 1,101장), 스크롤 시 플로팅 `↑ 맨 위로` 버튼 추가 |
 
 ---
 
