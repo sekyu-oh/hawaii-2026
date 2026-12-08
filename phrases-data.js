@@ -4206,3 +4206,286 @@
   for (var i = 0; i < extra.length; i++) g.PHRASES_DB.push(extra[i]);
 })(typeof window !== 'undefined' ? window : globalThis);
 /* ALOHA_V102_CHECKIN_PHRASES_END */
+
+/* ALOHA_V108_SSOT_PHRASE_PACKS_START */
+(function (g) {
+  var PACKS = {
+    airport_arrive: {
+      cat: '공항·입국',
+      items: [
+        { label: '입국심사 · 방문 목적·기간', en: "I'm here for an academic conference and a family vacation for 13 nights.", ko: '학회 참석과 가족 여행으로 13박 머물 예정입니다.' },
+        { label: '숙소 이름 말하기', en: 'We are staying at Aston Waikiki Sunset in Waikiki.', ko: '와이키키의 애스톤 와이키키 선셋에 묵습니다.' },
+        { label: '세관 · 아이 간식·라면 신고', en: 'We have some baby snacks and instant noodles. No meat and no fresh fruit.', ko: '아이 간식과 라면이 조금 있어요. 고기나 생과일은 없습니다.' },
+        { label: '유모차 찾는 곳 문의', en: 'Excuse me, where can I pick up our stroller? Is it at oversized baggage?', ko: '실례합니다, 유모차는 어디서 찾나요? 대형 수하물 쪽인가요?' },
+        { label: '수하물 지연·분실 문의', en: 'Our suitcase has not come out yet. Where is the Korean Air baggage office?', ko: '저희 캐리어가 아직 안 나왔어요. 대한항공 수하물 데스크가 어디인가요?' }
+      ]
+    },
+    airport_depart: {
+      cat: '공항·입국',
+      items: [
+        { label: 'KE052 체크인 · 유모차 게이트 체크', en: 'Hi, we are flying to Incheon on KE052. Can we gate-check our stroller?', ko: '인천행 KE052 탑승합니다. 유모차는 탑승구 앞에서 부칠 수 있나요?' },
+        { label: '보안검색 · 아이 물·약 통과', en: 'This is water and medicine for my 2-year-old daughter.', ko: '이건 만 2세 딸아이가 먹을 물과 약입니다.' },
+        { label: '유아 동반 우선 탑승 문의', en: 'We have a 2-year-old child. Can we board early with families?', ko: '만 2세 아이가 있어요. 가족 우선 탑승으로 먼저 들어갈 수 있나요?' },
+        { label: '수하물 무게 초과 확인', en: 'Is this bag under the weight limit? I can move some items if needed.', ko: '이 가방 무게 제한 안쪽인가요? 필요하면 짐 좀 옮길게요.' }
+      ]
+    },
+    hertz_pickup: {
+      cat: '렌터카',
+      items: [
+        { label: 'Hertz 픽업 (예약번호 제시)', en: 'Hi, I have a Hertz reservation under Sekyu Oh. The number is L753EEB8316.', ko: '안녕하세요, 오세규 이름으로 허츠 예약했어요. 예약번호는 L753EEB8316입니다.' },
+        { label: '추가 보험 · 선결제 주유 거절 (필수!)', en: 'No extra insurance and no prepaid fuel, please. I will return the car with a full tank.', ko: '추가 보험과 선결제 주유는 안 할게요. 기름 가득 채워서 반납할게요.' },
+        { label: '전고 6ft 이하 SUV 확인·교체 요청', en: 'Our hotel garage height limit is 6 feet. Is this SUV under 6 feet? If not, can we get a lower car?', ko: '숙소 주차장 높이 제한이 6피트예요. 이 차 6피트 이하 맞나요? 아니면 더 낮은 차로 바꿀 수 있나요?' },
+        { label: '배우자 무료 추가 운전자 등록 (Gold)', en: "I'm a Hertz Gold member. Can I add my wife as an additional driver for free? Here is her license.", ko: '허츠 골드 회원입니다. 아내를 무료 추가 운전자로 등록할 수 있나요? 여기 면허증이에요.' },
+        { label: '카시트 2개 수령 · LATCH 위치 확인', en: 'We need one booster seat for a 5-year-old and one toddler seat for a 2-year-old. Where are the LATCH anchors?', ko: '5세 부스터 1개, 2세 카시트 1개 필요해요. ISOFIX(LATCH) 고리가 어디 있나요?' },
+        { label: '출발 전 외관 긁힘 기록 요청 (분쟁 예방)', en: 'Excuse me, there is already a scratch here. Could you note it on my rental agreement before we leave?', ko: '실례합니다, 여기 원래 긁힌 자국이 있어요. 출발 전에 계약서에 기록해 주실 수 있나요?' },
+        { label: '반납 완료 & 종이 영수증 요청', en: "I'm returning this car with a full tank. Could you check it and give me a printed receipt?", ko: '기름 가득 채워 반납합니다. 확인해 주시고 종이 영수증 받을 수 있나요?' }
+      ]
+    },
+    gas_station: {
+      cat: '주유·주차',
+      items: [
+        { label: '주유소 선불 결제 (가장 쉬운 표현)', en: 'Hi, can I put $50 on pump number 4? Regular gas, please.', ko: '안녕하세요, 4번 주유기에 레귤러 50달러 넣어주세요.' },
+        { label: '한국 카드 ZIP 에러 시 매장 결제', en: "My Korean card didn't work at the pump. Can I pay inside for pump number 4?", ko: '주유기에서 한국 카드가 안 되네요. 안에서 4번 주유기 결제할 수 있나요?' },
+        { label: '거스름돈 + 반납용 영수증 요청', en: 'Can I get my change and a receipt for pump number 4, please?', ko: '4번 주유기 거스름돈이랑 반납용 영수증 받을 수 있나요?' },
+        { label: '코스트코 주유소 · 한국 회원카드 스캔 도움', en: 'Excuse me, I have a Korean Costco card. Can you help me scan it at the pump?', ko: '실례합니다, 한국 코스트코 카드인데 주유기에서 스캔 좀 도와주실 수 있나요?' },
+        { label: '주유기 작동 안 될 때 도움 요청', en: "Excuse me, the pump won't start. Could you show me how to lift the lever?", ko: '실례합니다, 주유기가 안 켜지네요. 레버 올리는 법 좀 도와주실 수 있나요?' },
+        { label: '주유기 영수증 종이 떨어졌을 때', en: "The pump didn't print a receipt. Can I get a receipt for pump number 4 inside?", ko: '주유기에서 영수증이 안 나왔어요. 안에서 4번 주유기 영수증 뽑아주실 수 있나요?' }
+      ]
+    },
+    parking_rules: {
+      cat: '주유·주차',
+      items: [
+        { label: '주차 가능 여부 · 요금 확인', en: 'Excuse me, is it okay to park here? How much is parking?', ko: '실례합니다, 여기 주차해도 되나요? 주차 요금이 얼마인가요?' },
+        { label: '주차 할인(발리데이션) 요청', en: 'Do you validate parking here? Here is my parking ticket.', ko: '여기서 주차 할인(발리데이션) 해주시나요? 여기 주차권입니다.' },
+        { label: '주차 정산기 위치 문의', en: 'Where is the pay station for parking? Can I pay at the exit gate?', ko: '주차 요금 정산기가 어디 있나요? 출구 게이트에서 바로 결제되나요?' },
+        { label: '주차장 출구 카드 인식 오류', en: 'Excuse me, my parking ticket is not working at the gate. Can you help?', ko: '실례합니다, 출구에서 주차권이 인식이 안 돼요. 도와주실 수 있나요?' }
+      ]
+    },
+    car_emergency: {
+      cat: '렌터카',
+      items: [
+        { label: '차량 유리 파손·도난 신고 도움', en: 'Excuse me, someone broke into our rental car. Could you help us call the police?', ko: '실례합니다, 누가 저희 렌터카 유리를 깼어요. 경찰 신고 좀 도와주실 수 있나요?' },
+        { label: '타이어 공기압 경고등·펑크 시 Hertz 연락', en: 'Hi, this is Sekyu Oh, rental L753EEB8316. The tire pressure light is on. What should I do?', ko: '안녕하세요, 예약번호 L753EEB8316 오세규입니다. 타이어 공기압 경고등이 떴는데 어떻게 해야 하나요?' },
+        { label: '접촉사고 시 안전 확인·경찰 요청', en: 'Are you okay? This is a rental car, so I need to call the police for a report.', ko: '괜찮으신가요? 렌터카라서 보험 처리용 경찰 리포트가 필요합니다.' }
+      ]
+    },
+    checkin_2510: {
+      cat: '숙소·BBQ',
+      items: [
+        { label: '연박 2건 확인 (#5710817 + #5749912)', en: 'Hi, I want to check in. Two linked bookings for Room 2510: #5710817 and #5749912. Same room all 13 nights, right?', ko: '체크인할게요. 2510호로 연결된 예약 2건(#5710817, #5749912)입니다. 13박 내내 같은 방 맞죠?' },
+        { label: '개인카드 1장 2건 분리 결제', en: 'I will use this same card, but can you charge $207.75 for the amenity fee and $741.95 for the upgrade separately with two receipts?', ko: '이 카드 하나로 어메니티 피 $207.75와 업그레이드 $741.95를 따로 결제하고 영수증 2장 주실 수 있나요?' },
+        { label: '인보이스 숙박인원 표기 요청 (회사 정산)', en: 'For my company, the amenity fee invoice needs to show the number of guests. Can you put it on the invoice?', ko: '회사 때문에 어메니티 피 인보이스에 숙박인원이 나와야 해요. 인원수를 넣어주실 수 있나요?' },
+        { label: '정문 정차 · 무료 주차 게이트 카드 요청', en: 'I parked in front of the entrance. Can I get the parking gate card? I know about the $100 deposit.', ko: '정문 앞에 세워뒀어요. 주차 게이트 카드 받을 수 있나요? 보증금 $100 알고 있어요.' }
+      ]
+    },
+    hotel_stay_2510: {
+      cat: '숙소·BBQ',
+      items: [
+        { label: '거실 퀸 소파베드 침구 요청 (4인 가족 필수!)', en: 'Hi, we are in Room 2510. Could we get extra sheets, blankets, and pillows for the sofa bed?', ko: '안녕하세요, 2510호입니다. 거실 소파베드용 시트, 이불, 베개 좀 가져다주실 수 있나요?' },
+        { label: '7박 이상 무료 중간 청소 예약', en: 'We are staying for 13 nights. Can we schedule our free mid-stay housekeeping for this Friday morning?', ko: '13박 투숙 중입니다. 무료 중간 청소를 이번 주 금요일 오전으로 예약할 수 있나요?' },
+        { label: '수건·휴지·주방세제·쓰레기봉투 보충', en: 'Could we get fresh towels, toilet paper, dish soap, and trash bags for Room 2510?', ko: '2510호에 새 수건, 휴지, 주방세제, 쓰레기봉투 좀 주실 수 있나요?' },
+        { label: '가전·에어컨·라나이 문 점검 요청', en: 'Excuse me, the AC / rice cooker in Room 2510 is not working well. Could someone check it?', ko: '실례합니다, 2510호 에어컨(또는 밥솥)이 잘 안 돼요. 직원분이 한 번 봐주실 수 있나요?' },
+        { label: '체크아웃 후 짐 보관 & 주차 출차 마감 확인', en: 'We are checking out at 11 AM. Can we leave our bags here and keep our car parked until 1 PM?', ko: '11시에 체크아웃합니다. 오후 1시까지 짐 맡기고 차도 주차장에 계속 세워둬도 될까요?' },
+        { label: '주차 게이트 카드 반납 & $100 환불 확인', en: 'Here is our parking gate card for Room 2510. Will the $100 deposit go back to my card?', ko: '2510호 주차 게이트 카드 반납합니다. $100 보증금은 제 카드로 환불되나요?' }
+      ]
+    },
+    cdc_conference: {
+      cat: '스몰톡·패턴',
+      items: [
+        { label: '학회 등록 · 명찰 수령', en: "Hi, I'm here to pick up my badge for IEEE CDC 2026. My name is Sekyu Oh.", ko: '안녕하세요, IEEE CDC 2026 명찰 받으러 왔습니다. 이름은 오세규입니다.' },
+        { label: '학회 와이파이·발표장 위치 문의', en: 'Excuse me, what is the conference Wi-Fi password, and where is the room for this session?', ko: '실례합니다, 학회 와이파이 비밀번호가 뭐고 이 세션 발표장은 어디인가요?' },
+        { label: '발표 슬라이드 사전 테스트 요청', en: 'Hi, I am a presenter in this session. Can I test my slides on the laptop before we start?', ko: '안녕하세요, 이 세션 발표자입니다. 시작 전에 노트북에서 슬라이드 테스트해 봐도 될까요?' },
+        { label: '참가비 영수증·출석 확인서 요청', en: 'Could I get an official receipt or attendance certificate for my company?', ko: '회사 제출용 참가비 영수증이나 참석 확인서를 받을 수 있나요?' }
+      ]
+    },
+    mom_kids_waikiki: {
+      cat: '식당·카페',
+      items: [
+        { label: '식당 입장 · 아기 의자 요청', en: 'Table for one adult and two kids, please. Could we get a high chair?', ko: '어른 1명, 아이 2명 자리 부탁해요. 아기 의자 하나 주실 수 있나요?' },
+        { label: '긴급 화장실 찾기 (30개월 딸)', en: 'Excuse me, where is the nearest restroom? My little girl needs to go.', ko: '실례합니다, 제일 가까운 화장실이 어디인가요? 아이가 급해요.' },
+        { label: '아이용 물(얼음 빼고)·빨대·안 맵게', en: 'Can I get water with no ice, a straw, and not spicy for my kids, please?', ko: '아이들 먹을 거라 얼음 뺀 물, 빨대 주시고 안 맵게 해주세요.' },
+        { label: '남은 음식 포장 & 계산서 요청', en: 'Could we get a to-go box and the check, please?', ko: '남은 음식 포장 용기랑 계산서 부탁드려요.' },
+        { label: '팁 자동 포함 여부 확인 (이중 팁 방지)', en: 'Excuse me, is gratuity already included in this bill?', ko: '실례합니다, 이 계산서에 팁이 이미 포함되어 있나요?' }
+      ]
+    },
+    dole: {
+      cat: '투어·사진',
+      items: [
+        { label: '기차 표 구매 (만 2세 무료 확인)', en: 'Two adults and one 5-year-old for the train, please. My 2-year-old daughter is free, right?', ko: '기차표 어른 2명, 5세 1명 주세요. 만 2세 딸은 무료 맞죠?' },
+        { label: '유모차 보관 위치 문의', en: 'Where should we park our stroller before getting on the train?', ko: '기차 타기 전에 유모차는 어디에 세워두면 되나요?' },
+        { label: '돌휩 아이스크림 주문 + 숟가락 추가', en: 'One Dole Whip cup, please. Can I get two extra spoons for the kids?', ko: '돌휩 컵 하나 주세요. 아이들용 숟가락 2개 더 주실 수 있나요?' },
+        { label: '가족 사진 부탁하기', en: 'Excuse me, could you take a quick photo of our family?', ko: '실례합니다, 저희 가족 사진 한 장만 찍어주실 수 있나요?' }
+      ]
+    },
+    waimea: {
+      cat: '투어·사진',
+      items: [
+        { label: '입장권 구매 & 셔틀 운행 확인', en: 'Two adults and one child, please. Is the shuttle running to the waterfall today?', ko: '어른 2명, 아이 1명 입장할게요. 오늘 폭포까지 가는 셔틀 운행하나요?' },
+        { label: '폭포 수영 가능 여부 확인', en: 'Is swimming open at the waterfall today? Do you provide life jackets?', ko: '오늘 폭포에서 수영할 수 있나요? 구명조끼도 빌려주나요?' },
+        { label: '유모차 셔틀 탑승 문의', en: 'Can we bring a folded stroller on the shuttle?', ko: '유모차를 접어서 셔틀에 같이 탈 수 있나요?' }
+      ]
+    },
+    haleiwa: {
+      cat: '식당·카페',
+      items: [
+        { label: '새우트럭 주문 (아이용 안 맵게)', en: 'One garlic shrimp plate and one butter shrimp plate, please. Not spicy for the kids.', ko: '갈릭 쉬림프 하나, 버터 쉬림프 하나 주세요. 아이들이 먹어서 안 맵게요.' },
+        { label: '마츠모토 쉐이브아이스 주문', en: 'One large shave ice with strawberry, pineapple, and condensed milk, please.', ko: '쉐이브아이스 라지 하나에 딸기, 파인애플 맛이랑 연유 추가해 주세요.' },
+        { label: '손 씻는 곳 · 화장실 문의', en: 'Excuse me, where can we wash our hands? Is there a restroom nearby?', ko: '실례합니다, 손 씻는 곳이 어디인가요? 근처에 화장실도 있나요?' }
+      ]
+    },
+    turtle_snorkel: {
+      cat: '투어·사진',
+      items: [
+        { label: '픽업 차량 확인 (숙소 앞)', en: 'Hi, are you the turtle snorkeling tour? My name is Sekyu Oh, family of four.', ko: '안녕하세요, 거북이 스노클링 투어 맞나요? 오세규, 가족 4명입니다.' },
+        { label: '만 5세·2세 구명조끼·부기보드 요청', en: 'Do you have small life jackets for a 5-year-old and a 2-year-old? Any viewing boards?', ko: '5세랑 2세용 작은 구명조끼 있나요? 물속 보는 보드도 있나요?' },
+        { label: '아이가 무서워할 때 (배 위 대기)', en: 'My little one is scared of the water. Is it okay if one parent stays on the boat with her?', ko: '아이가 물을 좀 무서워하네요. 부모 중 한 명이 배 위에서 아이랑 같이 있어도 될까요?' },
+        { label: '배멀미 봉투·물 요청', en: 'Excuse me, do you have a seasickness bag and some water?', ko: '실례합니다, 멀미 봉투랑 물 좀 주실 수 있나요?' },
+        { label: '투어 사진 구매·다운로드 방법', en: 'How can we buy or download the photos you took today?', ko: '오늘 찍어주신 사진은 어떻게 구매하거나 다운받나요?' }
+      ]
+    },
+    diamond_head: {
+      cat: '투어·사진',
+      items: [
+        { label: '예약 QR 입장·주차 확인', en: 'Hi, we have an 8 AM reservation for parking and entry. Here is our QR code.', ko: '안녕하세요, 오전 8시 주차·입장 예약했어요. 여기 QR코드입니다.' },
+        { label: '유모차 보관·정상 소요시간 문의', en: 'Is there a place to leave our stroller? How long does it take with young kids?', ko: '유모차 맡겨둘 곳이 있나요? 어린 아이랑 올라가면 얼마나 걸리나요?' },
+        { label: '물 보충·화장실 위치 (등반 전 필수!)', en: 'Where is the restroom and water refill station before the trail starts?', ko: '등산로 시작하기 전에 화장실이랑 물 채우는 곳이 어디인가요?' }
+      ]
+    },
+    pcc: {
+      cat: '투어·사진',
+      items: [
+        { label: '예약 확인 · 한국어 지도 요청', en: 'Hi, we have a reservation under Sekyu Oh. Do you have a Korean map?', ko: '안녕하세요, 오세규 이름으로 예약했어요. 한국어 지도 있나요?' },
+        { label: '유모차 대여 · 비 올 때 우비 문의', en: 'Can we rent a stroller here? Also, where can we buy ponchos if it rains?', ko: '여기서 유모차 빌릴 수 있나요? 그리고 비 오면 우비는 어디서 사나요?' },
+        { label: '뷔페 아기 의자 · HĀ 쇼 좌석 안내', en: 'Could we get a high chair? And which way is our seating section for the HA show?', ko: '아기 의자 하나 주실 수 있나요? 그리고 HĀ 쇼 저희 좌석 구역이 어느 쪽인가요?' },
+        { label: '공연 중 아이 화장실 재입장', en: 'My child needs the restroom. Can we come back to our seats?', ko: '아이가 화장실에 가야 해요. 다시 자리로 돌아와도 되나요?' }
+      ]
+    },
+    sea_life_park: {
+      cat: '투어·사진',
+      items: [
+        { label: '돌핀 알로하 체크인 (1시간 전)', en: 'Hi, we are here for the 10:30 Dolphin Aloha program under Sekyu Oh.', ko: '안녕하세요, 10시 30분 돌핀 알로하 프로그램 예약자 오세규입니다.' },
+        { label: '락커 · 탈의실 · 카드 결제 확인', en: 'Where are the lockers and changing rooms? Do you take credit cards everywhere?', ko: '락커랑 탈의실이 어디인가요? 파크 안에서는 다 카드 결제만 되나요?' },
+        { label: '만 2세 동반·대기 위치 문의', en: 'Where can my wife wait and watch with our 2-year-old during the dolphin encounter?', ko: '돌고래 체험할 때 아내랑 만 2세 아이는 어디서 기다리며 볼 수 있나요?' },
+        { label: '돌고래 체험 사진 구매 문의', en: 'Where can we see and buy the dolphin photos after the program?', ko: '체험 끝나고 돌고래 사진은 어디서 보고 살 수 있나요?' }
+      ]
+    },
+    hanauma_bay: {
+      cat: '해변·물놀이',
+      items: [
+        { label: '온라인 예약 확인 & 입장', en: 'Hi, we have an online reservation under Sekyu Oh. Here are our IDs.', ko: '안녕하세요, 오세규 이름으로 온라인 예약했어요. 여기 신분증입니다.' },
+        { label: '교육 영상 시간 · 트램(셔틀) 탑승', en: 'When does the next safety video start? Can we take the tram down with a stroller?', ko: '다음 안전 교육 영상이 몇 시에 시작하나요? 유모차 가지고 트램 탈 수 있나요?' },
+        { label: '스노클 장비·구명조끼 대여', en: 'Where can we rent snorkel gear and a kids life jacket down at the beach?', ko: '해변 아래쪽에서 스노클 장비랑 아이 구명조끼는 어디서 빌리나요?' },
+        { label: '샤워장 · 발 씻는 곳 위치', en: 'Where are the showers and restrooms near the beach?', ko: '해변 근처에 샤워장이랑 화장실이 어디인가요?' }
+      ]
+    },
+    bbq_deck6: {
+      cat: '숙소·BBQ',
+      items: [
+        { label: '6층 BBQ 그릴 점화·가스 문의', en: "Excuse me, the BBQ grill on the 6th floor won't turn on. Could someone check the gas?", ko: '실례합니다, 6층 BBQ 그릴이 안 켜져요. 가스 좀 확인해 주실 수 있나요?' },
+        { label: '그릴 집게·청소 솔 문의', en: 'Do you have grilling tongs or a brush we can borrow for the 6th floor BBQ?', ko: '6층 BBQ에서 쓸 집게나 청소 솔 빌릴 수 있나요?' },
+        { label: '다른 투숙객과 그릴 쉐어 인사', en: 'Hi! Are you using this side of the grill? Mind if we share?', ko: '안녕하세요! 이쪽 그릴 쓰고 계신가요? 같이 써도 괜찮을까요?' }
+      ]
+    },
+    kualoa: {
+      cat: '투어·사진',
+      items: [
+        { label: '무비 사이트 투어 체크인', en: 'Hi, we are here for the Movie Sites tour under Sekyu Oh. Where do we board the bus?', ko: '안녕하세요, 무비 사이트 투어 예약자 오세규입니다. 버스는 어디서 타나요?' },
+        { label: '유모차 보관 · 아이 착석 규정', en: 'Where can we leave our stroller during the tour? Can my 2-year-old sit on my lap?', ko: '투어 동안 유모차는 어디에 둘까요? 만 2세 아이는 무릎에 앉혀도 되나요?' },
+        { label: '투어 전 화장실 위치', en: 'Where is the restroom before the bus leaves?', ko: '버스 출발하기 전에 화장실이 어디인가요?' }
+      ]
+    },
+    bishop_museum: {
+      cat: '투어·사진',
+      items: [
+        { label: '애스톤 객실 키 무료 입장 (어메니티 혜택!)', en: 'Hi, we are staying at Aston Waikiki Sunset. Can we use our room key for free admission?', ko: '안녕하세요, 애스톤 와이키키 선셋 투숙객이에요. 객실 키로 무료 입장할 수 있나요?' },
+        { label: '사이언스 센터·화산 쇼 시간 문의', en: 'What time is the next volcano show in the Science Adventure Center?', ko: '사이언스 센터 화산 시연 쇼 다음 시간이 언제인가요?' },
+        { label: '유모차 엘리베이터·화장실 위치', en: 'Where is the elevator for strollers and the family restroom?', ko: '유모차용 엘리베이터랑 가족 화장실이 어디인가요?' }
+      ]
+    },
+    zoo_aquarium: {
+      cat: '투어·사진',
+      items: [
+        { label: '입장권 구매 (만 2세 무료 확인)', en: 'Two adults and one 5-year-old, please. Is our 2-year-old free?', ko: '어른 2명, 만 5세 1명 주세요. 만 2세 아이는 무료인가요?' },
+        { label: '당일 재입장 도장 요청', en: 'If we go out for lunch, can we get a hand stamp to come back in?', ko: '점심 먹고 다시 들어오려면 재입장 도장 받을 수 있나요?' },
+        { label: '아이 화장실·그늘 쉼터 문의', en: 'Where is the nearest restroom and a shaded area for kids?', ko: '제일 가까운 화장실이랑 아이들 쉴 그늘이 어디인가요?' }
+      ]
+    },
+    homa_free: {
+      cat: '투어·사진',
+      items: [
+        { label: '애스톤 객실 키 무료 입장 확인', en: 'Hi, we are guests at Aston Waikiki Sunset. Can we enter for free with our room key?', ko: '안녕하세요, 애스톤 와이키키 선셋 투숙객입니다. 객실 키로 무료 입장 가능한가요?' },
+        { label: '유모차 반입·짐 보관 문의', en: 'Can we bring our stroller inside the galleries, or do we need to check our bag?', ko: '전시실 안에 유모차 끌고 들어가도 되나요, 아니면 가방 맡겨야 하나요?' }
+      ]
+    },
+    mart_poke: {
+      cat: '마트·쇼핑',
+      items: [
+        { label: '푸드랜드 포케 카운터 주문 (핵심!)', en: 'Hi, can I get half a pound of Shoyu Ahi Poke and half a pound of Spicy Ahi, with two scoops of white rice on the side?', ko: '쇼유 아히 포케 반 파운드, 스파이시 아히 반 파운드 주시고 흰밥 2스쿱 따로 주세요.' },
+        { label: '아이용 안 매운 포케 추천 부탁', en: 'Which poke is not spicy and good for kids? Can I try a small sample?', ko: '아이들이 먹기 좋게 안 매운 포케가 뭐예요? 조금 맛봐도 될까요?' },
+        { label: '한국 코스트코 카드 스캔 요청', en: 'Excuse me, I have a Korean Costco card. Can you scan it for me?', ko: '실례합니다, 한국 코스트코 카드인데 스캔 좀 도와주실 수 있나요?' },
+        { label: '셀프 계산대 오류 도움', en: 'Excuse me, the self-checkout screen stopped. Could you help us?', ko: '실례합니다, 셀프 계산대 화면이 멈췄어요. 도와주실 수 있나요?' },
+        { label: '봉투 요청 & 성탄절 영업 문의', en: 'Can I get two bags, please? Also, are you open on Christmas Day?', ko: '봉투 2장 주세요. 그리고 크리스마스 당일에도 영업하나요?' }
+      ]
+    },
+    outlet_shopping: {
+      cat: '마트·쇼핑',
+      items: [
+        { label: '다른 사이즈 · 새 상품 요청', en: 'Excuse me, do you have this in a different size? Can I get a new one from the back?', ko: '실례합니다, 이거 다른 사이즈 있나요? 창고에 있는 새 상품으로 주실 수 있나요?' },
+        { label: '추가 할인·쿠폰 적용 문의', en: 'Is there any extra discount today? Can I use this coupon?', ko: '오늘 추가 할인되나요? 이 쿠폰 쓸 수 있나요?' },
+        { label: '선물 영수증 · 교환 규정 확인', en: 'Can I get a gift receipt, please? Is this item final sale?', ko: '선물용 영수증 받을 수 있나요? 이거 교환·환불 불가 상품인가요?' }
+      ]
+    },
+    kids_cafe: {
+      cat: '투어·사진',
+      items: [
+        { label: '키즈카페 입장 & 미끄럼방지 양말 구매', en: 'Hi, two kids (age 5 and 2) and one adult, please. Do we need to buy grip socks?', ko: '안녕하세요, 아이 2명(5세, 2세)이랑 어른 1명 입장할게요. 미끄럼방지 양말 사야 하나요?' },
+        { label: '화장실 · 외부 음식 반입 문의', en: 'Where is the restroom? Can we give our kids snacks here?', ko: '화장실이 어디인가요? 여기서 아이들 간식 먹여도 되나요?' }
+      ]
+    },
+    beach_rental: {
+      cat: '해변·물놀이',
+      items: [
+        { label: '파라솔·비치체어 대여 & 반납 시간', en: 'How much for one umbrella and two chairs? What time do we need to return them?', ko: '파라솔 1개랑 의자 2개 얼마인가요? 몇 시까지 반납하면 되나요?' },
+        { label: '파도·해파리 안전 문의', en: 'Is the water calm and safe for a 2-year-old today? Any jellyfish?', ko: '오늘 파도가 잔잔해서 만 2세 아이 놀기 안전한가요? 해파리는 없나요?' },
+        { label: '발 씻는 곳 · 샤워장 위치', en: 'Where is the foot-washing station and shower?', ko: '발 씻는 수돗가랑 샤워장이 어디인가요?' }
+      ]
+    },
+    pharmacy_kids: {
+      cat: '아이·병원',
+      items: [
+        { label: '어린이 해열제·감기약 추천 (체중 기준!)', en: "Excuse me, my 2-year-old has a fever. Which children's Tylenol or Motrin do you recommend for her weight?", ko: '실례합니다, 만 2세 아이가 열이 나요. 아이 체중에 맞는 어린이 타이레놀이나 모트린 추천해 주실 수 있나요?' },
+        { label: '아이 배탈·모기·햇볕 화상 약 문의', en: 'Do you have gentle medicine for a child with a stomachache / sunburn / bug bites?', ko: '아이 배탈(또는 햇볕 화상 / 벌레 물림)에 바르거나 먹는 순한 약 있나요?' },
+        { label: '여행자보험 제출용 영문 영수증·진단서', en: 'For travel insurance in Korea, could I get an itemized receipt and a short doctor note in English?', ko: '한국 여행자보험 청구용으로 세부 내역 영수증과 간단한 영문 진료 확인서를 받을 수 있나요?' }
+      ]
+    }
+  };
+
+  g.PHRASE_PACKS = PACKS;
+
+  // Also sync any new sentences into PHRASES_DB so Helper search finds 100% of them
+  if (Array.isArray(g.PHRASES_DB)) {
+    var existingEn = {};
+    for (var i = 0; i < g.PHRASES_DB.length; i++) {
+      var e0 = g.PHRASES_DB[i] && g.PHRASES_DB[i].en;
+      if (e0) existingEn[String(e0).trim().toLowerCase()] = true;
+    }
+    var seq = g.PHRASES_DB.length + 1;
+    Object.keys(PACKS).forEach(function (k) {
+      var pack = PACKS[k];
+      (pack.items || []).forEach(function (it) {
+        var key = String(it.en || '').trim().toLowerCase();
+        if (!key || existingEn[key]) return;
+        existingEn[key] = true;
+        g.PHRASES_DB.push({
+          id: 'ph-' + String(seq++),
+          cat: pack.cat || '스몰톡·패턴',
+          ko: it.ko,
+          en: it.en,
+          tip: it.label,
+          tags: (pack.cat || '') + ' ' + k + ' ' + (it.label || '')
+        });
+      });
+    });
+  }
+})(typeof window !== 'undefined' ? window : globalThis);
+/* ALOHA_V108_SSOT_PHRASE_PACKS_END */
