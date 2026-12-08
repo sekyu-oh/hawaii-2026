@@ -3185,7 +3185,7 @@ body.dark-mode .sheet-body table tbody tr:nth-child(even) td {
   border-bottom: 1px solid var(--border) !important;
 }
 .rtbl-wrap[data-view="card"] td[data-role="kv"] {
-  display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 8px; align-items: baseline;
+  display: grid; grid-template-columns: 114px minmax(0, 1fr); gap: 10px; align-items: baseline;
   padding: 8px 13px; font-size: 13px; line-height: 1.5; color: var(--ink);
   border-top: 1px solid rgba(15,23,42,0.06) !important;
 }
@@ -3261,7 +3261,7 @@ body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]
 /* === V57_PC_MODE_CSS_END === */
 
   </style>
-<style id="aloha-v104-ui-fixes">
+<style id="aloha-v105-ui-fixes">
 .rtbl-wrap[data-view="card"] .rtbl-val { display: block; min-width: 0; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
 .rtbl-wrap[data-view="card"] .rtbl-val .hl-price { display: inline !important; width: auto !important; padding: 1px 5px !important; margin: 0 1px !important; white-space: nowrap; }
 .ck-steps-wrap { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
@@ -3379,12 +3379,12 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v104"></script>
+<script src="schedule-data.js?v=v105"></script>
 <script>
 (function () {
-  const DATA_VER = 'v104'; window.DATA_VER = DATA_VER;
-  const APP_VER = 'v104';
-  const APP_UPDATED = '2026.12.08 18:00';
+  const DATA_VER = 'v105'; window.DATA_VER = DATA_VER;
+  const APP_VER = 'v105';
+  const APP_UPDATED = '2026.12.08 18:15';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
   const S = window.SCHEDULE_DATA;
@@ -4965,7 +4965,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
       loadWaikikiWeather(false);
       const wrap = document.getElementById('modal-ph-wrap');
       bindPhraseExplorer(wrap, 'modal');
-      if (typeof window.__mountAlohaOfflineSlotV104 === 'function') window.__mountAlohaOfflineSlotV104();
+      if (typeof window.__mountAlohaOfflineSlotV105 === 'function') window.__mountAlohaOfflineSlotV105();
 
       // Live 15s clock refresh while helper sheet is open
       helperClockTimer = setInterval(() => {
@@ -5773,7 +5773,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     if (ci === 0) return { role: 'title', tone: '' };
     const h = String(headers[ci] || '');
     const isTip = /팁|안전|주의|아이|보관|주의사항/.test(h);
-    const isWide = isTip || /순서|조리|활용|비고|설명|특징|조합/.test(h) || (ci === headers.length - 1 && headers.length >= 3);
+    const isWide = isTip || /순서|조리|활용|비고|설명|특징|조합/.test(h) || (ci === headers.length - 1 && headers.length >= 4);
     return { role: isWide ? 'wide' : 'kv', tone: isTip ? 'tip' : '' };
   }
 
@@ -7723,15 +7723,15 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
 })();
 
 </script>
-  <script src="./map-routing.js?v=v104"></script>
-<script id="aloha-offline-slot-v104">
+  <script src="./map-routing.js?v=v105"></script>
+<script id="aloha-offline-slot-v105">
 (function(){
   if (window.__alohaOfflineMounterV90) return;
   window.__alohaOfflineMounterV90 = true;
 
   var LAZY_SCRIPTS = ['explore-data.js','dining-tips-data.js','shopping-data.js','guidebook-data.js','phrases-data.js','map-data.js'];
   function preloadAllLazyScripts(){
-    var ver = window.DATA_VER || 'v104';
+    var ver = window.DATA_VER || 'v105';
     return Promise.allSettled(LAZY_SCRIPTS.map(function(src){
       var exists = document.querySelector('script[src*="' + src + '"]');
       if (exists) return Promise.resolve();
@@ -7789,8 +7789,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
       + '  <div style="height:9px;border-radius:999px;background:rgba(148,163,184,0.28);overflow:hidden;margin-bottom:10px;"><div style="height:100%;width:' + (st.pct || 0) + '%;background:linear-gradient(90deg,#0f6e6e,#14b8a6);transition:width .2s;"></div></div>'
       + '  <div style="display:flex;gap:7px;flex-wrap:wrap;">'
       + '    <button type="button" data-off-go style="flex:1;min-width:170px;min-height:44px;border:none;border-radius:12px;background:#0f6e6e;color:#fff;font-size:13.5px;font-weight:800;cursor:pointer;">'
-      +        (dl ? '⏹️ 다운로드 잠시 중단' : (ready ? '🔄 풀팩 최신화 · 누락 보완' : (paused ? '📥 이어받기 (기존 완료분 스킵)' : '📥 초고화질 풀팩 일괄 다운로드'))) + '</button>'
-      + ((ready || paused || tilesSaved > 0) ? '<button type="button" data-off-test style="min-height:44px;padding:0 11px;border:1.5px solid ' + (forceOff ? '#dc2626' : '#0f6e6e') + ';border-radius:12px;background:' + (forceOff ? '#dc2626;color:#fff' : 'transparent;color:#0f6e6e') + ';font-size:12px;font-weight:800;cursor:pointer;">' + (forceOff ? '✈️ 오프라인 ON' : '✈️ 지도 테스트') + '</button>' : '')
+      +        (dl ? '⏹️ 다운로드 잠시 중단' : (ready ? '🔄 풀팩 최신화 · 누락 보완' : (paused ? '📥 이어받기' : '📥 초고화질 풀팩 일괄 다운로드'))) + '</button>'
       + ((ready || paused || tilesSaved > 0) ? '<button type="button" data-off-clr style="min-height:44px;padding:0 11px;border:1px solid #fecaca;border-radius:12px;background:#fff;color:#b91c1c;font-size:12px;font-weight:800;cursor:pointer;">🗑️</button>' : '')
       + '  </div>'
       + '</div>';
@@ -7802,12 +7801,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
         pack.downloadFullPack({ extraImageUrls: collectDomImgs() });
       });
     };
-    var tst = host.querySelector('[data-off-test]');
-    if (tst) tst.onclick = function(){
-      var next = pack.setForceOffline(!pack.isForceOffline());
-      window.dispatchEvent(new CustomEvent('aloha-force-offline-changed', { detail: { enabled: next } }));
-      renderAllSlots();
-    };
+    if (forceOff && pack.setForceOffline) { pack.setForceOffline(false); }
     var clr = host.querySelector('[data-off-clr]');
     if (clr) clr.onclick = function(){
       if (clr.dataset.c !== '1') {
@@ -7857,17 +7851,18 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     }
   }
 
-  window.__mountAlohaOfflineSlotV104 = function(){
+  window.__mountAlohaOfflineSlotV105 = function(){
     bindPackSub();
     renderAllSlots();
   };
-  window.__mountAlohaOfflineSlotV103 = window.__mountAlohaOfflineSlotV104;
-  window.__mountAlohaOfflineSlotV102 = window.__mountAlohaOfflineSlotV104;
-  window.__mountAlohaOfflineSlotV101 = window.__mountAlohaOfflineSlotV104;
-  window.__mountAlohaOfflineSlotV100 = window.__mountAlohaOfflineSlotV104;
-  window.__mountAlohaOfflineSlotV96 = window.__mountAlohaOfflineSlotV104;
-  window.__mountAlohaOfflineSlotV95 = window.__mountAlohaOfflineSlotV104;
-  window.__mountAlohaOfflineSlotV90 = window.__mountAlohaOfflineSlotV104;
+  window.__mountAlohaOfflineSlotV104 = window.__mountAlohaOfflineSlotV105;
+  window.__mountAlohaOfflineSlotV103 = window.__mountAlohaOfflineSlotV105;
+  window.__mountAlohaOfflineSlotV102 = window.__mountAlohaOfflineSlotV105;
+  window.__mountAlohaOfflineSlotV101 = window.__mountAlohaOfflineSlotV105;
+  window.__mountAlohaOfflineSlotV100 = window.__mountAlohaOfflineSlotV105;
+  window.__mountAlohaOfflineSlotV96 = window.__mountAlohaOfflineSlotV105;
+  window.__mountAlohaOfflineSlotV95 = window.__mountAlohaOfflineSlotV105;
+  window.__mountAlohaOfflineSlotV90 = window.__mountAlohaOfflineSlotV105;
 
   var _slotClickTimer = null;
   document.addEventListener('click', function(){
@@ -7875,7 +7870,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     _slotClickTimer = setTimeout(mountIfMissing, 90);
   }, true);
   window.addEventListener('hashchange', function(){ setTimeout(mountIfMissing, 80); });
-  window.addEventListener('load', function(){ setTimeout(window.__mountAlohaOfflineSlotV104, 150); });
+  window.addEventListener('load', function(){ setTimeout(window.__mountAlohaOfflineSlotV105, 150); });
 })();
 </script>
 </body>
