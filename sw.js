@@ -1,5 +1,5 @@
 /* =========================================================================
- * FILE: sw.js | VER: v112 (Aloha 2026 Offline-First Service Worker)
+ * FILE: sw.js | VER: v113 (Aloha 2026 Offline-First Service Worker)
  * [목차]
  * 1. 캐시 버전 및 자산 목록 (코어 9종 + 선택 지도 3종 + 아이콘 2종)
  * 2. install / message / activate (FULLPACK_CACHE 영구 보존)
@@ -11,7 +11,7 @@
  *    - 동일 출처 JS/JSON 정적 자산              : Stale-While-Revalidate + FULLPACK_CACHE
  * ========================================================================= */
 
-const CACHE_VERSION = 'v112';
+const CACHE_VERSION = 'v113';
 const CACHE_NAME = `aloha-2026-${CACHE_VERSION}`;
 const MAP_ASSETS_CACHE = `aloha-map-assets-${CACHE_VERSION}`;
 const FULLPACK_CACHE = 'aloha-offline-fullpack-v1';
@@ -174,7 +174,7 @@ self.addEventListener('fetch', (event) => {
 
     // 3) External gallery images: FULLPACK_CACHE -> CORS/Opaque 캐시 -> Network
     if (event.request.destination === 'image') {
-      const isWiki = url.hostname === 'commons.wikimedia.org' || url.hostname === 'upload.wikimedia.org';
+      const isWiki = url.hostname === 'commons.wikimedia.org' || url.hostname === 'upload.wikimedia.org' || url.hostname === 'thumb.wikimedia.org';
       event.respondWith((async () => {
         // 비행기 모드 풀팩에 저장된 고화질 사진 최우선 반환
         const fpCache = await caches.open(FULLPACK_CACHE);
@@ -186,8 +186,11 @@ self.addEventListener('fetch', (event) => {
         const primaryCache = await caches.open(primaryName);
         cached = await primaryCache.match(event.request);
         if (!cached && isWiki) {
+          cached = await primaryCache.match(event.request, { ignoreSearch: true });
+        }
+        if (!cached && isWiki) {
           const fallbackCache = await caches.open(IMG_OPAQUE_CACHE);
-          cached = await fallbackCache.match(event.request);
+          cached = await fallbackCache.match(event.request) || await fallbackCache.match(event.request, { ignoreSearch: true });
         }
         if (cached) return cached;
         try {
@@ -264,4 +267,4 @@ self.addEventListener('fetch', (event) => {
     return offlineFallback || new Response('Offline', { status: 503, statusText: 'Offline' });
   })());
 });
-/* EOF: sw.js | VER: v108 */
+/* EOF: sw.js | VER: v113 */
