@@ -3412,11 +3412,11 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v112"></script>
+<script src="schedule-data.js?v=v113"></script>
 <script>
 (function () {
-  const DATA_VER = 'v112'; window.DATA_VER = DATA_VER;
-  const APP_VER = 'v112';
+  const DATA_VER = 'v113'; window.DATA_VER = DATA_VER;
+  const APP_VER = 'v113';
   const APP_UPDATED = '2026.12.09 09:45';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
@@ -3518,10 +3518,29 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     }
   }
 
-  // Document-level capture fallback for broken images (eliminates inline onerror handlers)
+  // Document-level capture fallback with 1-time jittered auto-retry (handles transient Wikimedia 429/503)
   document.addEventListener('error', (e) => {
     const img = e.target;
     if (!img || img.tagName !== 'IMG' || !img.dataset.fb) return;
+    const curSrc = img.getAttribute('src') || '';
+    if (navigator.onLine !== false && !img.dataset.retried && /^https?:\/\//i.test(curSrc)) {
+      img.dataset.retried = '1';
+      let retryUrl = curSrc;
+      if (retryUrl.includes('commons.wikimedia.org/wiki/Special:FilePath/')) {
+        retryUrl = retryUrl.includes('width=')
+          ? retryUrl.replace(/width=\d+/, 'width=800')
+          : retryUrl + (retryUrl.includes('?') ? '&' : '?') + 'width=800';
+      }
+      const delay = 1200 + Math.floor(Math.random() * 800);
+      setTimeout(() => {
+        if (!img.isConnected) return;
+        const sep = retryUrl.includes('?') ? '&' : '?';
+        img.src = retryUrl.includes('commons.wikimedia.org/wiki/Special:FilePath/')
+          ? retryUrl
+          : (retryUrl + sep + '_r=1');
+      }, delay);
+      return;
+    }
     const fb = document.createElement('div');
     if (img.dataset.fb === 'thumb') {
       fb.className = 'e-thumb img-fallback';
@@ -8160,7 +8179,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
 })();
 
 </script>
-  <script src="./map-routing.js?v=v112"></script>
+  <script src="./map-routing.js?v=v113"></script>
 <script id="aloha-offline-slot-v112">
 (function(){
   if (window.__alohaOfflineMounterV90) return;
@@ -8168,7 +8187,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
 
   var LAZY_SCRIPTS = ['explore-data.js','dining-tips-data.js','shopping-data.js','guidebook-data.js','phrases-data.js','map-data.js'];
   function preloadAllLazyScripts(){
-    var ver = window.DATA_VER || 'v112';
+    var ver = window.DATA_VER || 'v113';
     return Promise.allSettled(LAZY_SCRIPTS.map(function(src){
       var exists = document.querySelector('script[src*="' + src + '"]');
       if (exists) return Promise.resolve();
