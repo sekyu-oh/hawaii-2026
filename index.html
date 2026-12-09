@@ -3289,7 +3289,7 @@ body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]
 /* === V57_PC_MODE_CSS_END === */
 
   </style>
-<style id="aloha-v111-ui-fixes">
+<style id="aloha-v112-ui-fixes">
 .dining-qf-row .qfilter-btn.active .qf-cnt { background: rgba(15, 110, 110, 0.14) !important; color: #075963 !important; }
 body.dark-mode .dining-qf-row .qfilter-btn.active .qf-cnt { background: rgba(45, 212, 191, 0.22) !important; color: #5eead4 !important; }
 .qp-extra-wrap[hidden] { display: none !important; }
@@ -3412,11 +3412,11 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v111"></script>
+<script src="schedule-data.js?v=v112"></script>
 <script>
 (function () {
-  const DATA_VER = 'v111'; window.DATA_VER = DATA_VER;
-  const APP_VER = 'v111';
+  const DATA_VER = 'v112'; window.DATA_VER = DATA_VER;
+  const APP_VER = 'v112';
   const APP_UPDATED = '2026.12.09 09:45';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
@@ -3799,8 +3799,137 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     return _html;
   }
 
+  /* === V112_ALOHA_HISTORY_ENGINE_START === */
+  const AlohaHistory = (() => {
+    let nextSeq = 0;
+    let entries = [];
+    let inPopstate = false;
+    let pendingGoTargetSeq = null;
+    let pendingGoTimer = null;
+
+    try {
+      history.replaceState({ aloha: true, seq: 0, depth: 0, layer: 'base', tag: 'base' }, '');
+    } catch (e) {}
+
+    function push(layer, tag) {
+      if (inPopstate) return false;
+      const seq = ++nextSeq;
+      const entry = { seq, layer, tag: tag || layer };
+      entries.push(entry);
+      try {
+        history.pushState({ aloha: true, seq, depth: entries.length, layer, tag: entry.tag }, '');
+      } catch (e) {}
+      return true;
+    }
+
+    function replaceTop(layer, tag) {
+      if (!entries.length) return false;
+      const top = entries[entries.length - 1];
+      top.layer = layer;
+      top.tag = tag || layer;
+      try {
+        history.replaceState({ aloha: true, seq: top.seq, depth: entries.length, layer: top.layer, tag: top.tag }, '');
+      } catch (e) {}
+      return true;
+    }
+
+    function popBy(delta) {
+      if (inPopstate) return 0;
+      const safeDelta = Math.min(Math.max(0, delta | 0), entries.length);
+      if (safeDelta <= 0) return 0;
+      entries.length -= safeDelta;
+      const targetSeq = entries.length ? entries[entries.length - 1].seq : 0;
+      pendingGoTargetSeq = targetSeq;
+      if (pendingGoTimer) clearTimeout(pendingGoTimer);
+      pendingGoTimer = setTimeout(() => {
+        pendingGoTargetSeq = null;
+        pendingGoTimer = null;
+      }, 600);
+      try {
+        if (safeDelta > 1) history.go(-safeDelta);
+        else history.back();
+      } catch (e) {
+        pendingGoTargetSeq = null;
+        if (pendingGoTimer) { clearTimeout(pendingGoTimer); pendingGoTimer = null; }
+      }
+      return safeDelta;
+    }
+
+    function popLayer(layer) {
+      if (inPopstate) {
+        while (entries.length && entries[entries.length - 1].layer === layer) entries.pop();
+        return 0;
+      }
+      const idx = entries.findIndex((e) => e.layer === layer);
+      if (idx === -1) return 0;
+      return popBy(entries.length - idx);
+    }
+
+    function popToDepth(targetDepth) {
+      const t = Math.max(0, Math.min(targetDepth | 0, entries.length));
+      const delta = entries.length - t;
+      if (delta <= 0) return 0;
+      return popBy(delta);
+    }
+
+    function syncMapStack(nextStack, reason) {
+      const stack = Array.isArray(nextStack) ? nextStack : [];
+      if (entries.some((e) => e.layer !== 'map')) return;
+      const curLen = entries.length;
+      const nextLen = stack.length;
+
+      if (reason === 'pop' || inPopstate) {
+        while (entries.length > nextLen) entries.pop();
+        for (let i = 0; i < entries.length; i++) entries[i].tag = stack[i] || 'map';
+        return;
+      }
+
+      if (nextLen > curLen) {
+        for (let i = curLen; i < nextLen; i++) push('map', stack[i] || 'map');
+      } else if (nextLen === curLen && curLen > 0) {
+        for (let i = 0; i < curLen; i++) entries[i].tag = stack[i] || 'map';
+        replaceTop('map', stack[curLen - 1] || 'map');
+      } else if (nextLen < curLen) {
+        for (let i = 0; i < nextLen; i++) entries[i].tag = stack[i] || 'map';
+        popBy(curLen - nextLen);
+      }
+    }
+
+    function handlePopstate(ev, dispatchFn) {
+      const st = ev && ev.state;
+      if (pendingGoTargetSeq !== null) {
+        if (!st || !st.aloha || (typeof st.seq === 'number' && st.seq <= pendingGoTargetSeq)) {
+          pendingGoTargetSeq = null;
+          if (pendingGoTimer) { clearTimeout(pendingGoTimer); pendingGoTimer = null; }
+          return;
+        }
+      }
+      inPopstate = true;
+      try {
+        const popped = entries.pop() || null;
+        dispatchFn(popped, st);
+      } finally {
+        inPopstate = false;
+      }
+    }
+
+    return {
+      push,
+      replaceTop,
+      popBy,
+      popLayer,
+      popToDepth,
+      syncMapStack,
+      handlePopstate,
+      getDepth: () => entries.length,
+      getEntries: () => entries.map((e) => ({ ...e })),
+      isInPopstate: () => inPopstate
+    };
+  })();
+  window.__AlohaHistory = AlohaHistory;
+  /* === V112_ALOHA_HISTORY_ENGINE_END === */
+
   let sheetHistPushed = false;
-  let sheetHistDepth = 0;
   let lbHistPushed = false;
   let lbItems = [];
   let lbIdx = 0;
@@ -3870,7 +3999,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
           cur.onOpenDetail(lbIdx);
         } else {
           const j = cur.jump;
-          closeLightbox(false);
+          closeLightbox(false, { skipHistoryPop: true });
           jumpToCard(j.tab, j.subKey, j.subVal, j.title);
         }
       });
@@ -3948,9 +4077,10 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     requestAnimationFrame(measureLbStage);
     if (opts && opts.skipHistory) {
       lbHistPushed = true;
-      if (sheetHistDepth > 0) sheetHistDepth--;
+      AlohaHistory.replaceTop('lightbox', 'lightbox');
     } else if (!lbHistPushed) {
-      try { history.pushState({ alohaModal: 'lightbox' }, ''); lbHistPushed = true; } catch (e) {}
+      AlohaHistory.push('lightbox', 'lightbox');
+      lbHistPushed = true;
     }
   }
 
@@ -3974,11 +4104,9 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     if (!fromPop && lbHistPushed) {
       lbHistPushed = false;
       if (opts && opts.skipHistory) {
-        if (sheetIsOpen) sheetHistDepth++;
-      } else {
-        ignoreNextPopstate = true;
-        setTimeout(() => { ignoreNextPopstate = false; }, 350);
-        try { history.back(); } catch (e) {}
+        if (sheetIsOpen) AlohaHistory.replaceTop('sheet', 'sheet-sub');
+      } else if (!(opts && opts.skipHistoryPop)) {
+        AlohaHistory.popLayer('lightbox');
       }
     } else {
       lbHistPushed = false;
@@ -4247,10 +4375,11 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
         });
       });
       if (!sheetHistPushed) {
-        try { history.pushState({ alohaModal: 'sheet' }, ''); sheetHistPushed = true; sheetHistDepth = 1; } catch (e) {}
+        AlohaHistory.push('sheet', 'sheet');
+        sheetHistPushed = true;
       }
     } else if (opts && opts.pushSub) {
-      try { history.pushState({ alohaModal: 'sheet-sub' }, ''); sheetHistDepth++; } catch (e) {}
+      AlohaHistory.push('sheet', 'sheet-sub');
     }
   }
 
@@ -4286,19 +4415,13 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     if (closeTimer) clearTimeout(closeTimer);
     closeTimer = setTimeout(finish, ms + 20);
 
-    if (!fromPop && (sheetHistPushed || sheetHistDepth > 0)) {
-      const delta = Math.max(1, sheetHistDepth);
+    if (!fromPop && sheetHistPushed) {
       sheetHistPushed = false;
-      sheetHistDepth = 0;
-      ignoreNextPopstate = true;
-      setTimeout(() => { ignoreNextPopstate = false; }, 350);
-      try {
-        if (delta > 1) history.go(-delta);
-        else history.back();
-      } catch (e) {}
+      if (!(opts && opts.skipHistoryPop)) {
+        AlohaHistory.popLayer('sheet');
+      }
     } else {
       sheetHistPushed = false;
-      sheetHistDepth = 0;
     }
   }
 
@@ -4318,22 +4441,43 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
 
   sheetBackdrop.addEventListener('click', () => closeSheet(false));
 
-  // Multi-stage Back button handler: Lightbox -> Sub-Sheet -> Sheet -> Main page
-  let ignoreNextPopstate = false;
-  window.addEventListener('popstate', () => {
-    if (ignoreNextPopstate) { ignoreNextPopstate = false; return; }
-    if (lbOverlay.classList.contains('open')) {
-      closeLightbox(true);
-    } else if (sheetIsOpen && typeof sheetBackHandler === 'function') {
-      if (sheetHistDepth > 0) sheetHistDepth--;
-      const fn = sheetBackHandler;
-      sheetBackHandler = null;
-      fn();
-    } else if (sheetIsOpen) {
-      closeSheet(true);
-    } else if (state.tab === 'map' && safeMapCall('hasOpenPopup')) {
-      safeMapCall('closePopup', true);
-    }
+  // Multi-stage Back button handler (v112 AlohaHistory): Lightbox -> Sub-Sheet -> Sheet -> Map layers
+  window.addEventListener('popstate', (ev) => {
+    AlohaHistory.handlePopstate(ev, (popped) => {
+      if (popped) {
+        if (popped.layer === 'lightbox' && lbOverlay.classList.contains('open')) {
+          closeLightbox(true);
+          return;
+        }
+        if (popped.layer === 'sheet') {
+          if (sheetIsOpen && typeof sheetBackHandler === 'function') {
+            const fn = sheetBackHandler;
+            sheetBackHandler = null;
+            fn();
+            return;
+          }
+          if (sheetIsOpen) {
+            closeSheet(true);
+            return;
+          }
+        }
+        if (popped.layer === 'map' && state.tab === 'map' && safeMapCall('hasOpenPopup')) {
+          safeMapCall('closePopup', { fromPop: true });
+          return;
+        }
+      }
+      if (lbOverlay.classList.contains('open')) {
+        closeLightbox(true);
+      } else if (sheetIsOpen && typeof sheetBackHandler === 'function') {
+        const fn = sheetBackHandler;
+        sheetBackHandler = null;
+        fn();
+      } else if (sheetIsOpen) {
+        closeSheet(true);
+      } else if (state.tab === 'map' && safeMapCall('hasOpenPopup')) {
+        safeMapCall('closePopup', { fromPop: true });
+      }
+    });
   });
 
   // Keyboard Escape accessibility
@@ -4345,7 +4489,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
       return;
     }
     if (e.key === 'Escape' && sheetIsOpen) { closeSheet(false); return; }
-    if (e.key === 'Escape' && state.tab === 'map' && safeMapCall('hasOpenPopup')) { safeMapCall('closePopup', false); return; }
+    if (e.key === 'Escape' && state.tab === 'map' && safeMapCall('hasOpenPopup')) { safeMapCall('closePopup', { fromPop: false }); return; }
     const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
     const typing = tag === 'input' || tag === 'textarea' || (document.activeElement && document.activeElement.isContentEditable);
     if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') || (!typing && !sheetIsOpen && !lbOverlay.classList.contains('open') && e.key === '/')) {
@@ -5135,7 +5279,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
       loadWaikikiWeather(false);
       const wrap = document.getElementById('modal-ph-wrap');
       bindPhraseExplorer(wrap, 'modal');
-      if (typeof window.__mountAlohaOfflineSlotV111 === 'function') window.__mountAlohaOfflineSlotV111();
+      if (typeof window.__mountAlohaOfflineSlotV112 === 'function') window.__mountAlohaOfflineSlotV112();
 
       // Live 15s clock refresh while helper sheet is open
       helperClockTimer = setInterval(() => {
@@ -5615,7 +5759,10 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
   }
 
   function jumpToCard(tab, subKey, subVal, targetTitle) {
-    closeSheet(false, 200, { skipScrollRestore: true });
+    if (lbOverlay.classList.contains('open')) closeLightbox(false, { skipHistoryPop: true });
+    if (sheetIsOpen) closeSheet(false, 200, { skipScrollRestore: true, skipHistoryPop: true });
+    if (state.tab === 'map') safeMapCall('closePopup', { closeAll: true });
+    AlohaHistory.popToDepth(0);
     state.tab = tab;
     if (subKey && subVal) state[subKey] = subVal;
       if (tab === 'hotel') state.hotelCat = 'all';
@@ -6174,7 +6321,6 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
       mMapBtn.addEventListener('click', () => {
         const prevTab = state.tab;
         const tabNames = { schedule: '일정', explore: '탐험', dining: '맛집', driving: '운전', hotel: '숙소', shopping: '쇼핑' };
-        closeSheet(false);
         openMapWithFocus(item.title || item.name || '', prevTab, tabNames[prevTab] || '이전 탭');
       });
     }
@@ -7062,7 +7208,6 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
         if (hero) hero.addEventListener('click', () => openLightbox([{ src: b.img, cap: b.name + ' · ' + b.en }], 0));
         const appBtn = document.getElementById('bsh-app-map');
         if (appBtn) appBtn.addEventListener('click', () => {
-          closeSheet();
           openMapWithFocus(b.name, 'explore', '해변 비교');
         });
       };
@@ -7789,9 +7934,18 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     },
     showToast: (msg) => showToast(msg),
     returnToPrevTab: () => {
+      safeMapCall('closePopup', { closeAll: true });
+      AlohaHistory.popToDepth(0);
       state.tab = mapPrevTab || 'schedule';
       render();
     },
+    syncMapStack: (stack, reason) => AlohaHistory.syncMapStack(stack, reason),
+    openLoadingSheet: (title) => {
+      openSheet(`<div class="sheet-sticky-head"><h3 style="margin:0;font-size:17px;">${esc(title || '상세 정보')}</h3><button class="btn" id="sheet-close">닫기</button></div><div class="skel-wx" style="margin-top:10px;"><div class="skel-block" style="height:40px;"></div><div class="skel-block" style="height:14px;width:70%;"></div></div>`);
+      const c0 = document.getElementById('sheet-close');
+      if (c0) c0.addEventListener('click', () => closeSheet(false));
+    },
+    isSheetOpen: () => sheetIsOpen,
     getData: () => ({ schedule: S, tips: T }),
     ensureAllData: () => Promise.allSettled(['explore-data.js', 'dining-tips-data.js', 'shopping-data.js'].map(loadDataFile)),
     reportError: () => {}
@@ -7821,16 +7975,18 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
         mapInitPromise = Promise.resolve(safeMapCall('init', mapShellEl, mapHostApi, dataObj)).then(() => {
           safeMapCall('mount', pendingMapFocus ? { returnTabLabel: pendingMapFocus.returnLabel } : {});
           if (pendingMapFocus) {
-            safeMapCall('focusItem', pendingMapFocus.title, { returnTabLabel: pendingMapFocus.returnLabel });
+            const ok = safeMapCall('focusItem', pendingMapFocus.title, { returnTabLabel: pendingMapFocus.returnLabel });
             pendingMapFocus = null;
+            if (!ok) AlohaHistory.syncMapStack([], 'user');
           }
         });
       } else {
         Promise.resolve(mapInitPromise).then(() => {
           safeMapCall('mount', pendingMapFocus ? { returnTabLabel: pendingMapFocus.returnLabel } : {});
           if (pendingMapFocus) {
-            safeMapCall('focusItem', pendingMapFocus.title, { returnTabLabel: pendingMapFocus.returnLabel });
+            const ok = safeMapCall('focusItem', pendingMapFocus.title, { returnTabLabel: pendingMapFocus.returnLabel });
             pendingMapFocus = null;
+            if (!ok) AlohaHistory.syncMapStack([], 'user');
           }
         });
       }
@@ -7853,6 +8009,11 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
   }
 
   function openMapWithFocus(title, prevTab, returnLabel) {
+    if (lbOverlay.classList.contains('open')) closeLightbox(false, { skipHistoryPop: true });
+    if (sheetIsOpen) closeSheet(false, 200, { skipScrollRestore: true, skipHistoryPop: true });
+    if (AlohaHistory.getDepth() > 1) AlohaHistory.popToDepth(1);
+    if (AlohaHistory.getDepth() === 1) AlohaHistory.replaceTop('map', 'place');
+    else AlohaHistory.push('map', 'place');
     mapPrevTab = prevTab || 'schedule';
     pendingMapFocus = { title, returnLabel };
     state.tab = 'map';
@@ -7885,6 +8046,10 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
       if (nextTab === state.tab) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
+      }
+      if (state.tab === 'map' && nextTab !== 'map') {
+        safeMapCall('closePopup', { closeAll: true });
+        AlohaHistory.popToDepth(0);
       }
       state.tabScrolls[state.tab] = window.scrollY;
       state.tab = nextTab;
@@ -7995,15 +8160,15 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
 })();
 
 </script>
-  <script src="./map-routing.js?v=v111"></script>
-<script id="aloha-offline-slot-v111">
+  <script src="./map-routing.js?v=v112"></script>
+<script id="aloha-offline-slot-v112">
 (function(){
   if (window.__alohaOfflineMounterV90) return;
   window.__alohaOfflineMounterV90 = true;
 
   var LAZY_SCRIPTS = ['explore-data.js','dining-tips-data.js','shopping-data.js','guidebook-data.js','phrases-data.js','map-data.js'];
   function preloadAllLazyScripts(){
-    var ver = window.DATA_VER || 'v111';
+    var ver = window.DATA_VER || 'v112';
     return Promise.allSettled(LAZY_SCRIPTS.map(function(src){
       var exists = document.querySelector('script[src*="' + src + '"]');
       if (exists) return Promise.resolve();
@@ -8123,24 +8288,25 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     }
   }
 
-  window.__mountAlohaOfflineSlotV111 = function(){
+  window.__mountAlohaOfflineSlotV112 = function(){
     bindPackSub();
     renderAllSlots();
   };
-  window.__mountAlohaOfflineSlotV110 = window.__mountAlohaOfflineSlotV111;
-  window.__mountAlohaOfflineSlotV109 = window.__mountAlohaOfflineSlotV111;
-  window.__mountAlohaOfflineSlotV108 = window.__mountAlohaOfflineSlotV111;
-  window.__mountAlohaOfflineSlotV107 = window.__mountAlohaOfflineSlotV111;
-  window.__mountAlohaOfflineSlotV106 = window.__mountAlohaOfflineSlotV111;
-  window.__mountAlohaOfflineSlotV105 = window.__mountAlohaOfflineSlotV111;
-  window.__mountAlohaOfflineSlotV104 = window.__mountAlohaOfflineSlotV111;
-  window.__mountAlohaOfflineSlotV103 = window.__mountAlohaOfflineSlotV111;
-  window.__mountAlohaOfflineSlotV102 = window.__mountAlohaOfflineSlotV111;
-  window.__mountAlohaOfflineSlotV101 = window.__mountAlohaOfflineSlotV111;
-  window.__mountAlohaOfflineSlotV100 = window.__mountAlohaOfflineSlotV111;
-  window.__mountAlohaOfflineSlotV96 = window.__mountAlohaOfflineSlotV111;
-  window.__mountAlohaOfflineSlotV95 = window.__mountAlohaOfflineSlotV111;
-  window.__mountAlohaOfflineSlotV90 = window.__mountAlohaOfflineSlotV111;
+  window.__mountAlohaOfflineSlotV111 = window.__mountAlohaOfflineSlotV112;
+  window.__mountAlohaOfflineSlotV110 = window.__mountAlohaOfflineSlotV112;
+  window.__mountAlohaOfflineSlotV109 = window.__mountAlohaOfflineSlotV112;
+  window.__mountAlohaOfflineSlotV108 = window.__mountAlohaOfflineSlotV112;
+  window.__mountAlohaOfflineSlotV107 = window.__mountAlohaOfflineSlotV112;
+  window.__mountAlohaOfflineSlotV106 = window.__mountAlohaOfflineSlotV112;
+  window.__mountAlohaOfflineSlotV105 = window.__mountAlohaOfflineSlotV112;
+  window.__mountAlohaOfflineSlotV104 = window.__mountAlohaOfflineSlotV112;
+  window.__mountAlohaOfflineSlotV103 = window.__mountAlohaOfflineSlotV112;
+  window.__mountAlohaOfflineSlotV102 = window.__mountAlohaOfflineSlotV112;
+  window.__mountAlohaOfflineSlotV101 = window.__mountAlohaOfflineSlotV112;
+  window.__mountAlohaOfflineSlotV100 = window.__mountAlohaOfflineSlotV112;
+  window.__mountAlohaOfflineSlotV96 = window.__mountAlohaOfflineSlotV112;
+  window.__mountAlohaOfflineSlotV95 = window.__mountAlohaOfflineSlotV112;
+  window.__mountAlohaOfflineSlotV90 = window.__mountAlohaOfflineSlotV112;
 
   var _slotClickTimer = null;
   document.addEventListener('click', function(){
@@ -8148,7 +8314,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     _slotClickTimer = setTimeout(mountIfMissing, 90);
   }, true);
   window.addEventListener('hashchange', function(){ setTimeout(mountIfMissing, 80); });
-  window.addEventListener('load', function(){ setTimeout(window.__mountAlohaOfflineSlotV111, 150); });
+  window.addEventListener('load', function(){ setTimeout(window.__mountAlohaOfflineSlotV112, 150); });
 })();
 </script>
 </body>
