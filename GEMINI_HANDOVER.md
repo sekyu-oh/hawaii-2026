@@ -1,12 +1,12 @@
 # 🌺 Aloha 2026 — 코드·기능 상세 설명서 및 AI/유지보수 인수인계 자료
 
 > **처음 이 저장소를 여는 Gemini 또는 개발자라면 반드시 이 파일(`GEMINI_HANDOVER.md`)을 가장 먼저 읽으세요.**
-> 본 문서는 **Aloha 2026 (`v111`, 2026-12-09 기준)** 저장소의 전체 코드 구조, 메뉴별 기능, 지도·오프라인 풀팩 아키텍처, 절대 변경 금지 가족·예약 데이터, 로컬 검증 및 배포 절차, 그리고 `v90–v111` 동안 실제로 발생했던 모든 장애 이력과 근본 해결책을 망라한 공식 인수인계 매뉴얼입니다.
+> 본 문서는 **Aloha 2026 (`v112`, 2026-12-09 기준)** 저장소의 전체 코드 구조, 메뉴별 기능, 지도·오프라인 풀팩 아키텍처, 절대 변경 금지 가족·예약 데이터, 로컬 검증 및 배포 절차, 그리고 `v90–v112` 동안 실제로 발생했던 모든 장애 이력과 근본 해결책을 망라한 공식 인수인계 매뉴얼입니다.
 
 - **GitHub 저장소:** `https://github.com/sekyu-oh/hawaii-2026` (Public, `main` 브랜치)
 - **실서비스 URL (GitHub Pages):** `https://sekyu-oh.github.io/hawaii-2026/`
 - **기술 스택:** Zero-Build Vanilla HTML5 / CSS3 / ES6+ JavaScript · Leaflet 1.9.4 · Offline-First PWA (Service Worker + Cache API + IndexedDB)
-- **현재 최신 안정 버전:** `v111` (총 16개 파일, `GEMINI_HANDOVER.md` 포함)
+- **현재 최신 안정 버전:** `v112` (총 16개 파일, `GEMINI_HANDOVER.md` 포함)
 
 ---
 
@@ -50,14 +50,14 @@
 
 ---
 
-## 2. 아키텍처 및 16개 파일 전체 명세 (`v111` 기준)
+## 2. 아키텍처 및 16개 파일 전체 명세 (`v112` 기준)
 
 ### 2.1 파일 인벤토리
 
 | 파일명 | 크기 | 라인 수 | 역할 및 핵심 내용 |
 | :--- | ---: | ---: | :--- |
-| `index.html` | 336.3 KB | 8,155 | 앱 셸, 전체 CSS, 7개 탭 렌더러, SSOT 영어 팩 리졸버(`resolveEntityPhrases`), 사진 앨범(`120장` 단위·`전체 한 번에 보기`·인플레이스 상세 팝업·무`pushState` 뒤로가기 스택), 오프라인 풀팩 슬롯(`aloha-offline-slot-v111`) |
-| `sw.js` | 10.5 KB | 267 | Service Worker (`CACHE_VERSION = 'v111'`). 코어/지도/이미지/풀팩 캐시 분리, Wikimedia 풀팩 해상도 폴백(`ignoreSearch`), 구버전 풀팩 JS 자동 정리 |
+| `index.html` | 342.3 KB | 8,322 | 앱 셸, 전체 CSS, 7개 탭 렌더러, 통합 히스토리 엔진(`AlohaHistory` · `seq` 기반 무타이머 `popstate`·`inPopstate` 가드·지도/시트/라이트박스 계층 분리), SSOT 영어 팩 리졸버(`resolveEntityPhrases`), 사진 앨범(`120장` 단위·무깜빡임 복원), 오프라인 풀팩 슬롯(`aloha-offline-slot-v112`) |
+| `sw.js` | 10.5 KB | 268 | Service Worker (`CACHE_VERSION = 'v112'`). 코어/지도/이미지/풀팩 캐시 분리, Wikimedia 풀팩 해상도 폴백(`ignoreSearch`), 구버전 풀팩 JS 자동 정리 |
 | `manifest.json` | 0.8 KB | 38 | PWA 매니페스트 (앱 이름, 아이콘, standalone 표시 설정) |
 | `schedule-data.js` | 48.6 KB | 1,308 | **초기 즉시 로드 유일 데이터.** 14일(`days: 14`) 및 41개 일정(`events: 41`, 28개 핵심 일정을 `phrases-data.js` SSOT `phrasePacks`에 연결) → `window.SCHEDULE_DATA` |
 | `explore-data.js` | 308.6 KB | 2,621 | 엄마+아이(`16`), 가족 코스(`52`), 해변(`14`), 행사(`20`) → `window.TIPS_DATA` (동물원·HoMA·키즈카페·주요 투어·해변 SSOT 영어 팩 연결) |
@@ -66,14 +66,14 @@
 | `guidebook-data.js` | 92.8 KB | 937 | 탐험 내 가이드북 데이터(`meta`, `domesticPkg`, `globalBooks`, `domesticBooks`, `globalTours`, `crossCompare`, `incheonAirport`) → `window.GUIDEBOOK_DATA` |
 | `phrases-data.js` | 184.3 KB | 4,492 | 현장 실전 여행 영어 **632문장** DB + **26개 상황별 SSOT 영어 팩(`window.PHRASE_PACKS`)** 중앙 원본 (일정·운전·숙소·탐험·쇼핑·도우미 100% 자동 동기화) → `window.PHRASES_DB` |
 | `map-data.js` | 91.1 KB | 3,106 | 오아후 장소 **147곳**(`places`, `kuhio_beach_wall` 포함), 앵커 2곳(`home`, `conference`), 드라이브 루트 4종(`driveRoutes`), 별칭(`aliases`), 외곽선(`oahuOutline`) → `window.HAWAII_MAP_DATA` |
-| `map-core.js` | 126.4 KB | 2,508 | Leaflet 1.9.4 기반 지도 UI·상태·바텀시트 물리엔진·마커·내 위치 파란 점·드로어·경로 빌더 → `window.HawaiiMapModule` (`CONTRACT_VERSION: 1`) |
+| `map-core.js` | 133.5 KB | 2,705 | Leaflet 1.9.4 기반 지도 UI·상태·바텀시트 물리엔진·오버레이 스택 선언적 동기화(`computeOverlayStack`/`syncHostHistory`)·`FilterList`/`RouteBuilder` 1단계 복귀·SOS GPS 레이스 가드 → `window.HawaiiMapModule` (`CONTRACT_VERSION: 1`) |
 | `map-routing\.js` | 64.2 KB | 1,450 | OSRM 실도로 경로·오프라인 경로 추정·화장실 A SOS·오프라인 풀팩 다운로더(`240/360/640/800px` + 즉시 중단/이어받기 상태 전환 + IndexedDB 타일 2,654장) → `window.HawaiiRoadEngine`, `window.HawaiiOfflinePack` |
 | `icon-192.png` / `icon-512.png` | 60.1 / 338.3 KB | - | PWA 홈 화면 아이콘 (영구 정적 캐시 `aloha-static-v1`) |
-| `GEMINI_HANDOVER.md` | 46.6 KB | 329 | **공식 코드·아키텍처·장애 이력(Post-Mortem) 인수인계 매뉴얼.** 매 업데이트마다 버전·진행현황·인벤토리를 필수 동기화 |
+| `GEMINI_HANDOVER.md` | 48.5 KB | 332 | **공식 코드·아키텍처·장애 이력(Post-Mortem) 인수인계 매뉴얼.** 매 업데이트마다 버전·진행현황·인벤토리를 필수 동기화 |
 | `README.md` | 0.0 KB | 1 | 기본 리드미 |
 
 ### 2.2 데이터 지연 로딩(Lazy Loading) 구조
-초기 첫 화면 로딩 속도를 극대화하기 위해 `index.html`은 `schedule-data.js?v=v111`과 `map-routing.js?v=v111`만 즉시 로드하고, 나머지 데이터 파일은 탭 진입 시 `ensureData(TAB_DATA_DEPS[tab])`를 통해 동적으로 `<script src="${file}?v=${DATA_VER}">`로 주입합니다.
+초기 첫 화면 로딩 속도를 극대화하기 위해 `index.html`은 `schedule-data.js?v=v112`과 `map-routing.js?v=v112`만 즉시 로드하고, 나머지 데이터 파일은 탭 진입 시 `ensureData(TAB_DATA_DEPS[tab])`를 통해 동적으로 `<script src="${file}?v=${DATA_VER}">`로 주입합니다.
 
 ```text
 schedule  → (추가 로드 없음, schedule-data.js 즉시 사용)
@@ -308,6 +308,8 @@ EOF
 | `v111` | 다중 모달 심층 시뮬레이션에서 잔존 히스토리 누수 4건 발견: ① 앨범·상세 모달에서 `닫기`/배경 클릭 시 `history.back()` 1회만 호출해 1–3개 유령 히스토리 잔존 ② 상세 모달 → `📱 크게 보기` → 뒤로가기 복귀 시 `renderInfoModal`이 `popstate` 안에서 `pushSub: true`를 재호출 ③ `openPhraseBig` `← 목록` 및 `renderInfoModal` `← 일정` 버튼이 `history.back()` 없이 콜백만 호출해 스택 누적 | `sheetHistPushed`가 불리언 1비트만 추적해 중첩 `sheet-sub` 깊이를 몰랐고, `renderInfoModal` 복귀 콜백에 `skipPush` 가드가 없었음 | **`v111` 다중 모달 히스토리 엔진 완결:** ① `sheetHistDepth` 정수 카운터로 `sheet`/`sheet-sub`/`skipHistory` 라이트박스 깊이를 정확히 추적해 `closeSheet(false)` 시 `history.go(-delta)` 1회로 항상 `depth=0` 복원 ② `renderInfoModal` `skipPush: true` 가드로 `📱 크게 보기` 복귀 시 `popstate` 내 `pushState` 0건 보장 ③ `← 목록`·`← 일정` 버튼도 `history.back()`으로 통일(6대 복합 스트레스 시나리오 전수 `depth=0`·`badPushes=0` 통과) |
 
 | `v111` | 새 채팅방 전환 전 전체 버전·인수인계 문서 기준선 동기화 | 장기 대화 컨텍스트 정리 및 새 세션 기준점 확보 필요 | **`v111` 기준선 동기화:** `index.html`, `sw.js`, `GEMINI_HANDOVER.md` 전 버전·파일 인벤토리 일괄 동기화 (고유 이미지 1,093장·Wikimedia 724건 0오류·632문장 SSOT·4단계 뒤로가기 무결성 검증 상태 확정) |
+
+| `v112` | 지도에서 장소 상세(`PlaceDetail`), 좌측 `☰` 메뉴(`QuickDrawer`), `🗺️` 레이어 팝오버, 필터 목록, 경로 빌더, 검색 드롭다운 등 오픈 후 뒤로가기 시 팝업이 닫히지 않고 PWA 앱이 즉시 종료됨. `FilterList`→`PlaceDetail` 1단계 복귀 불가 및 `RouteBuilder` 복귀 시 `scrollTop`·활성 핀 잔류, SOS GPS 2.5초 지연 레이스 존재 | `map-core.js`가 오버레이 진입 시 호스트 히스토리에 엔트리를 등록하지 않아 `popstate` 자체가 미발화(`index.html` L4334 데드 코드), `closePopup()`이 `fromPop` 인자를 무시하고 검색/추가필터/일정스트립/카드미리보기 감지 누락, 기존 `ignoreNextPopstate` 350ms 타이머 레이스 및 탭 전환 시 지도 히스토리 미정리 | **`v112` `AlohaHistory` 전역 통합 & 지도 뒤로가기 완결:** ① `index.html`에 `history.state.seq` 기반 무타이머 단일 스택 엔진(`AlohaHistory`)과 `inPopstate` 전역 가드(`badPushes=0`) 도입 ② `mapHostApi.syncMapStack` 선언적 차분 동기화(증가=`pushState`, 치환=`replaceState`, 감소=`popBy`)로 `map-core.js`의 `history.*` 직접 호출 0건 원칙 유지 ③ `map-core.js` `computeOverlayStack`·`closePopup({fromPop, closeAll})` 전면 개편(`PlaceDetail`/`QuickDrawer`/`LayerPop`/`FilterList`/`RouteBuilder`/`previewSpotId`/`SearchDrop`/`ExtraFilters`/`DayStrip` 100% 1단계 복귀 + `scrollTop` 복원 + `_sosReqSeq` 가드) ④ 지도↔호스트 상세 모달↔`📱 크게 보기`/5단계 사진 앨범·탭 전환·`openMapWithFocus` 18개 실브라우저(Chromium) E2E 시나리오 18/18 통과(`depth=0`, `badPushes=0`) |
 
 ---
 
