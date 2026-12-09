@@ -633,6 +633,8 @@
   let _placeToDays = new Map();
   let _visitedIds = new Set();
   let _routeReqSeq = 0;
+  let _sosReqSeq = 0;
+  let _searchBlurTimer = null;
   let _routeAbort = null;
   let _tileErrTimes = [];
   let _toastTimer = null;
@@ -1248,6 +1250,62 @@
   /* -----------------------------------------------------------------------
    * 7. Single State Machine Transitions & Slot Renderers (ZERO InnerHTML Nuke!)
    * ----------------------------------------------------------------------- */
+  function isSearchDropOpen() {
+    const drop = _container && _container.querySelector('.amap-search-drop');
+    return Boolean(drop && drop.classList.contains('open'));
+  }
+
+  function isDayStripOpen() {
+    const ds = _container && _container.querySelector('.amap-day-strip');
+    return Boolean(ds && ds.classList.contains('open'));
+  }
+
+  function closeSearchDropdown() {
+    if (_searchBlurTimer) { clearTimeout(_searchBlurTimer); _searchBlurTimer = null; }
+    const drop = _container && _container.querySelector('.amap-search-drop');
+    if (drop) drop.classList.remove('open');
+    const inp = _container && _container.querySelector('.amap-search-inp');
+    if (inp && typeof inp.blur === 'function') { try { inp.blur(); } catch (_) {} }
+    if (_physics) {
+      _physics.setKeyboardFrozen(false);
+      _physics.recalcBounds();
+    }
+  }
+
+  function computeOverlayStack() {
+    const st = [];
+    if (Store.mode === 'QuickDrawer') {
+      st.push('drawer');
+    } else if (Store.mode === 'RouteBuilder') {
+      st.push('route');
+      if (Store.previewSpotId) st.push('preview');
+    } else if (Store.mode === 'PlaceDetail') {
+      if (Store.returnContext && Store.returnContext.mode === 'RouteBuilder') {
+        st.push('route', 'place');
+      } else if (Store.returnContext && Store.returnContext.mode === 'FilterList') {
+        st.push('list', 'place');
+      } else {
+        st.push('place');
+      }
+    } else {
+      if (Store.listModeOpen) {
+        st.push('list');
+      } else {
+        if (isDayStripOpen()) st.push('daystrip');
+        if (Store.extraFiltersOpen) st.push('extra');
+        if (isSearchDropOpen()) st.push('search');
+      }
+    }
+    if (Store.layerPopOpen) st.push('layer');
+    return st;
+  }
+
+  function syncHostHistory(reason) {
+    if (_host && typeof _host.syncMapStack === 'function') {
+      _host.syncMapStack(computeOverlayStack(), reason || 'user');
+    }
+  }
+
   function setMode(nextMode, opts) {
     Store.mode = nextMode;
     DIAG.mode = nextMode;
@@ -1261,9 +1319,15 @@
     const backdrop = _container.querySelector('.amap-backdrop');
     const layerPop = _container.querySelector('.amap-layer-pop');
 
-    if (layerPop) layerPop.classList.toggle('open', Store.layerPopOpen);
-
     const isExplore = nextMode === 'Explore';
+    if (!isExplore) {
+      Store.layerPopOpen = false;
+      Store.extraFiltersOpen = false;
+      closeSearchDropdown();
+      _container.querySelector('.amap-day-strip')?.classList.remove('open');
+      _container.querySelector('.amap-rebounds-pill')?.classList.remove('show');
+    }
+    if (layerPop) layerPop.classList.toggle('open', Store.layerPopOpen);
     if (searchBar) searchBar.style.display = isExplore ? 'flex' : 'none';
     if (chipsRow) chipsRow.style.display = isExplore ? 'flex' : 'none';
     if (extraBox) extraBox.classList.toggle('open', isExplore && Store.extraFiltersOpen);
@@ -1274,9 +1338,9 @@
     if (backdrop) backdrop.classList.toggle('open', isDrawer);
 
     if (isExplore) {
+      if (Store.listModeOpen) renderFilterListSheet();
       if (_physics) _physics.snapTo(Store.listModeOpen ? 'half' : 'closed', options.immediate);
       renderMiniPill();
-      if (Store.listModeOpen) renderFilterListSheet();
     } else if (nextMode === 'PlaceDetail') {
       renderPlaceDetailSheet();
       if (_physics) _physics.snapTo(options.snap || 'half', options.immediate);
@@ -1288,6 +1352,16 @@
       if (_physics) _physics.snapTo('closed', true);
     }
     renderMarkers();
+    if (options.restoreScrollTop != null) {
+      const targetTop = options.restoreScrollTop;
+      requestAnimationFrame(() => {
+        const sc = _container && _container.querySelector('.amap-scroll');
+        if (sc) sc.scrollTop = targetTop;
+      });
+    }
+    if (!options.skipHistorySync) {
+      syncHostHistory(options.fromPop ? 'pop' : 'user');
+    }
   }
 
   function renderMiniPill() {
@@ -1350,7 +1424,7 @@
     const slimRight = _container.querySelector('[data-slot="slim-right"]');
     if (slimTitle) slimTitle.textContent = rec.name;
     if (slimBack) {
-      slimBack.textContent = Store.returnContext ? '← 경로로' : (Store.returnTabLabel ? `← ${Store.returnTabLabel}` : '← 지도');
+      slimBack.textContent = Store.returnContext ? (Store.returnContext.mode === 'FilterList' ? '← 목록으로' : '← 경로로') : (Store.returnTabLabel ? `← ${Store.returnTabLabel}` : '← 지도');
       slimBack.classList.remove('amap-btn-danger');
       slimBack.setAttribute('data-action', 'slim-back');
     }
@@ -1435,7 +1509,7 @@
       const gUrl = E ? E.buildGoogleMapsUrl([rec], { roundTrip: false, travelMode: Store.travelMode, contextMode: Store.contextMode }) : '#';
       footer.innerHTML = `
         <a class="amap-cta-primary" href="${gUrl}" target="_blank" rel="noopener noreferrer" data-action="launch-nav" data-home="${isHome ? '1' : '0'}">구글 길안내 ↗</a>
-        <button type="button" class="amap-cta-sec" data-action="${Store.returnContext ? 'toggle-stop' : 'start-route'}" data-id="${esc(rec.id)}">${inRoute ? '✓ 담김' : '+ 경유'}</button>
+        <button type="button" class="amap-cta-sec" data-action="${Store.returnContext && Store.returnContext.mode === 'RouteBuilder' ? 'toggle-stop' : 'start-route'}" data-id="${esc(rec.id)}">${inRoute ? '✓ 담김' : '+ 경유'}</button>
       `;
     }
   }
@@ -1485,6 +1559,7 @@
     if (opts.dayKey !== undefined) Store.activeDayKey = opts.dayKey;
     Store.returnContext = null;
     Store.listModeOpen = false;
+    Store.previewSpotId = null;
     persistActiveSession();
     setMode('RouteBuilder', { snap: 'half' });
     await recalculateRouteInBackground({ refit: true });
@@ -1851,6 +1926,7 @@
           b.classList.toggle('active', b.getAttribute('data-val') === Store.tileProvider);
         });
       }
+      syncHostHistory('user');
       return;
     }
     if (act === 'set-style') {
@@ -1865,10 +1941,16 @@
       if (rg && _map && _map.flyTo) _map.flyTo([rg.lat, rg.lng], rg.zoom, { duration: 0.35 });
       Store.layerPopOpen = false;
       _container.querySelector('.amap-layer-pop')?.classList.remove('open');
+      syncHostHistory('user');
       return;
     }
     if (act === 'toggle-sun') { if (_host && _host.toggleSunMode) _host.toggleSunMode(); return; }
-    if (act === 'toggle-extra-filters') { Store.extraFiltersOpen = !Store.extraFiltersOpen; _container.querySelector('.amap-extra-filters')?.classList.toggle('open', Store.extraFiltersOpen); return; }
+    if (act === 'toggle-extra-filters') {
+      Store.extraFiltersOpen = !Store.extraFiltersOpen;
+      _container.querySelector('.amap-extra-filters')?.classList.toggle('open', Store.extraFiltersOpen);
+      syncHostHistory('user');
+      return;
+    }
     if (act === 'set-filter') {
       if (val === 'drive') { Store.drawerTab = 'drive'; setMode('QuickDrawer'); return; }
       if (val === 'schedule') {
@@ -1879,6 +1961,7 @@
         _container.querySelector('.amap-day-strip')?.classList.add('open');
         renderMarkers();
         renderMiniPill();
+        syncHostHistory('user');
         showToast('📅 날짜를 눌러 그날의 일정 경로를 바로 확인하세요');
         return;
       }
@@ -1888,6 +1971,7 @@
       Store.extraFiltersOpen = false; _container.querySelector('.amap-extra-filters')?.classList.remove('open');
       renderMarkers();
       renderMiniPill();
+      syncHostHistory('user');
       return;
     }
     if (act === 'rebounds-search') {
@@ -1899,7 +1983,19 @@
     }
     if (act === 'open-filter-list') { Store.listModeOpen = true; setMode('Explore'); return; }
     if (act === 'resume-route') { setMode('RouteBuilder', { snap: 'half' }); return; }
-    if (act === 'open-place') { Store.listModeOpen = false; const si = _container.querySelector('.amap-search-inp'); if (si) si.value = ''; const sd = _container.querySelector('.amap-search-drop'); if (sd) sd.classList.remove('open'); openPlaceDetail(id); return; }
+    if (act === 'open-place') {
+      const fromList = Boolean(Store.listModeOpen && Store.mode === 'Explore');
+      if (fromList) {
+        const sc = _container.querySelector('.amap-scroll');
+        Store.returnContext = { mode: 'FilterList', scrollTop: sc ? sc.scrollTop : 0, snap: 'half' };
+      }
+      Store.listModeOpen = false;
+      const si = _container.querySelector('.amap-search-inp');
+      if (si) si.value = '';
+      closeSearchDropdown();
+      openPlaceDetail(id);
+      return;
+    }
     if (act === 'toggle-fav') {
       const rec = _recordById.get(id);
       if (rec && _host && _host.toggleFav) { _host.toggleFav(rec.name); renderPlaceDetailSheet(); }
@@ -1908,7 +2004,8 @@
     if (act === 'open-host-detail') {
       const rec = _recordById.get(id);
       if (rec && _host) {
-        const openRich = () => {
+        const openRich = (wasAsync) => {
+          if (wasAsync && typeof _host.isSheetOpen === 'function' && !_host.isSheetOpen()) return;
           enrichRecordsFromHostData();
           const payload = rec.richItem
             ? { ...rec.richItem, title: rec.richItem.title || rec.name, mapUrl: rec.richItem.mapUrl || `https://www.google.com/maps/search/?api=1&query=${rec.lat},${rec.lng}` }
@@ -1917,9 +2014,10 @@
           else if (_host.openInfoModal) _host.openInfoModal(payload, { fromMap: true });
         };
         if (!rec.richItem && typeof _host.ensureAllData === 'function') {
-          _host.ensureAllData().then(openRich).catch(openRich);
+          if (typeof _host.openLoadingSheet === 'function') _host.openLoadingSheet(rec.name);
+          _host.ensureAllData().then(() => openRich(true)).catch(() => openRich(true));
         } else {
-          openRich();
+          openRich(false);
         }
       }
       return;
@@ -1937,15 +2035,14 @@
     }
     if (act === 'slim-back') {
       if (Store.mode === 'PlaceDetail' && Store.returnContext) {
-        const ctx = Store.returnContext; Store.returnContext = null;
-        setMode('RouteBuilder', { snap: ctx.snap || 'half' });
+        closePopup({ fromPop: false });
         return;
       }
       if (Store.returnTabLabel && _host && _host.returnToPrevTab) { Store.returnTabLabel = ''; _host.returnToPrevTab(); return; }
-      closePopup(false);
+      closePopup({ fromPop: false });
       return;
     }
-    if (act === 'close-sheet') { closePopup(false); return; }
+    if (act === 'close-sheet') { closePopup({ fromPop: false }); return; }
     if (act === 'clear-route') {
       const prevStops = Store.stops.slice();
       const prevDay = Store.activeDayKey;
@@ -1957,6 +2054,7 @@
       Store.corridorSpots = [];
       Store.nearbySpots = [];
       Store.previewSpotId = null;
+      Store.returnContext = null;
       if (_routeGroup) _routeGroup.clearLayers();
       persistActiveSession();
       setMode('Explore');
@@ -2012,7 +2110,9 @@
       return;
     }
     if (act === 'sos-restroom' && E) {
+      const mySosSeq = ++_sosReqSeq;
       const runSos = (origin, label) => {
+        if (mySosSeq !== _sosReqSeq) return;
         const top3 = E.findNearestRestroomA(origin, { places: (_data && _data.places) || {} });
         if (top3.length) {
           showToast(`🚻 가장 가까운 화장실 A (${label}): ${top3[0].name} (도보 ${top3[0].walkMin}분)`);
@@ -2020,6 +2120,7 @@
         }
       };
       const fallbackSos = () => {
+        if (mySosSeq !== _sosReqSeq) return;
         const c = (_map && _map.getCenter) ? _map.getCenter() : null;
         if (c && E.isInsideOahu(c.lat, c.lng) && E.haversineM(c.lat, c.lng, E.HOME_ANCHOR.lat, E.HOME_ANCHOR.lng) > 250) {
           runSos({ lat: c.lat, lng: c.lng }, '현재 지도 기준');
@@ -2031,6 +2132,7 @@
         runSos(Store.userPos, '현위치');
       } else if (typeof navigator !== 'undefined' && navigator.geolocation) {
         navigator.geolocation.getCurrentPosition((pos) => {
+          if (mySosSeq !== _sosReqSeq) return;
           const { latitude, longitude } = pos.coords;
           if (E.isInsideOahu(latitude, longitude)) {
             Store.userPos = { lat: latitude, lng: longitude };
@@ -2171,6 +2273,8 @@
     if (act === 'preview-card') {
       Store.previewSpotId = Store.previewSpotId === id ? null : id;
       renderRouteBuilderSlots({ keepCardsScroll: true });
+      renderMarkers();
+      syncHostHistory('user');
       return;
     }
   }
@@ -2311,13 +2415,27 @@
       if (inp && drop) {
         inp.addEventListener('input', () => {
           const q = inp.value.trim().toLowerCase();
-          if (!q) { drop.classList.remove('open'); drop.innerHTML = ''; return; }
+          if (!q) { drop.classList.remove('open'); drop.innerHTML = ''; syncHostHistory('user'); return; }
           const hits = _records.filter((r) => (r.name || '').toLowerCase().includes(q) || (r.en || '').toLowerCase().includes(q)).slice(0, 8);
           drop.innerHTML = hits.map((r) => `<button type="button" class="amap-search-row-item" data-action="open-place" data-id="${esc(r.id)}"><span>${esc(r.name)}</span><span style="font-size:11px;color:var(--am-muted);">${esc(r.cat || '')}</span></button>`).join('');
           drop.classList.toggle('open', hits.length > 0);
+          syncHostHistory('user');
         });
-        inp.addEventListener('focus', () => { if (_physics) _physics.setKeyboardFrozen(true); });
-        inp.addEventListener('blur', () => { if (_physics) _physics.setKeyboardFrozen(false); setTimeout(() => drop.classList.remove('open'), 180); });
+        inp.addEventListener('focus', () => {
+          if (_searchBlurTimer) { clearTimeout(_searchBlurTimer); _searchBlurTimer = null; }
+          if (_physics) _physics.setKeyboardFrozen(true);
+        });
+        inp.addEventListener('blur', () => {
+          if (_physics) _physics.setKeyboardFrozen(false);
+          if (_searchBlurTimer) clearTimeout(_searchBlurTimer);
+          _searchBlurTimer = setTimeout(() => {
+            _searchBlurTimer = null;
+            if (drop.classList.contains('open')) {
+              drop.classList.remove('open');
+              syncHostHistory('user');
+            }
+          }, 180);
+        });
       }
 
       _physics = createSheetPhysics(rootEl, sheetEl, footerEl, fabsEl);
@@ -2423,10 +2541,20 @@
 
   function unmount() {
     try {
+      _sosReqSeq++;
       if (_routeAbort) { try { _routeAbort.abort(); } catch (_) {} _routeAbort = null; }
       Store.layerPopOpen = false;
+      Store.extraFiltersOpen = false;
+      Store.listModeOpen = false;
+      Store.returnContext = null;
+      Store.previewSpotId = null;
+      Store.activePlaceId = null;
+      Store.forcedId = null;
+      closeSearchDropdown();
       _container?.querySelector('.amap-layer-pop')?.classList.remove('open');
-      if (Store.mode === 'QuickDrawer') setMode('Explore', { immediate: true });
+      _container?.querySelector('.amap-extra-filters')?.classList.remove('open');
+      _container?.querySelector('.amap-day-strip')?.classList.remove('open');
+      if (Store.mode !== 'Explore') setMode('Explore', { immediate: true, skipHistorySync: true });
     } catch (_) {}
   }
 
@@ -2436,41 +2564,109 @@
       if (!rec) return false;
       if (opts && opts.returnTabLabel) Store.returnTabLabel = opts.returnTabLabel;
       Store.forcedId = rec.id;
+      Store.returnContext = null;
+      Store.listModeOpen = false;
       openPlaceDetail(rec.id, { snap: 'half' });
       return true;
     } catch (_) { return false; }
   }
 
   function hasOpenPopup() {
-    return Boolean(Store.layerPopOpen || Store.mode !== 'Explore' || Store.listModeOpen);
+    return computeOverlayStack().length > 0;
   }
 
-  function closePopup() {
+  function closePopup(optsOrFromPop) {
     try {
+      _sosReqSeq++;
+      const isObj = optsOrFromPop && typeof optsOrFromPop === 'object';
+      const fromPop = isObj ? Boolean(optsOrFromPop.fromPop) : Boolean(optsOrFromPop);
+      const closeAll = isObj ? Boolean(optsOrFromPop.closeAll) : false;
+
+      if (closeAll) {
+        Store.layerPopOpen = false;
+        Store.extraFiltersOpen = false;
+        Store.listModeOpen = false;
+        Store.returnContext = null;
+        Store.previewSpotId = null;
+        Store.activePlaceId = null;
+        Store.forcedId = null;
+        Store.returnTabLabel = '';
+        closeSearchDropdown();
+        _container?.querySelector('.amap-layer-pop')?.classList.remove('open');
+        _container?.querySelector('.amap-extra-filters')?.classList.remove('open');
+        _container?.querySelector('.amap-day-strip')?.classList.remove('open');
+        setMode('Explore', { immediate: true, fromPop, skipHistorySync: true });
+        return;
+      }
+
       if (Store.layerPopOpen) {
         Store.layerPopOpen = false;
         _container?.querySelector('.amap-layer-pop')?.classList.remove('open');
+        syncHostHistory(fromPop ? 'pop' : 'user');
         return;
       }
-      if (Store.mode === 'QuickDrawer') { setMode('Explore'); return; }
+      if (Store.mode === 'QuickDrawer') {
+        setMode('Explore', { fromPop });
+        return;
+      }
       if (Store.mode === 'PlaceDetail') {
         if (Store.returnContext && Store.returnContext.mode === 'RouteBuilder') {
-          const ctx = Store.returnContext; Store.returnContext = null;
-          setMode('RouteBuilder', { snap: ctx.snap || 'half' });
+          const ctx = Store.returnContext;
+          Store.returnContext = null;
+          Store.activePlaceId = null;
+          Store.previewSpotId = null;
+          setMode('RouteBuilder', { snap: ctx.snap || 'half', fromPop, restoreScrollTop: ctx.scrollTop || 0 });
+          return;
+        }
+        if (Store.returnContext && Store.returnContext.mode === 'FilterList') {
+          const ctx = Store.returnContext;
+          Store.returnContext = null;
+          Store.activePlaceId = null;
+          Store.forcedId = null;
+          Store.listModeOpen = true;
+          setMode('Explore', { fromPop, restoreScrollTop: ctx.scrollTop || 0 });
           return;
         }
         Store.activePlaceId = null;
         Store.forcedId = null;
-        setMode('Explore');
+        Store.returnTabLabel = '';
+        setMode('Explore', { fromPop });
         return;
       }
       if (Store.mode === 'RouteBuilder') {
-        setMode('Explore');
+        if (Store.previewSpotId) {
+          Store.previewSpotId = null;
+          renderRouteBuilderSlots({ keepCardsScroll: true });
+          renderMarkers();
+          syncHostHistory(fromPop ? 'pop' : 'user');
+          return;
+        }
+        setMode('Explore', { fromPop });
         return;
       }
       if (Store.listModeOpen) {
         Store.listModeOpen = false;
-        setMode('Explore');
+        setMode('Explore', { fromPop });
+        return;
+      }
+      if (isSearchDropOpen()) {
+        closeSearchDropdown();
+        syncHostHistory(fromPop ? 'pop' : 'user');
+        return;
+      }
+      if (Store.extraFiltersOpen) {
+        Store.extraFiltersOpen = false;
+        _container?.querySelector('.amap-extra-filters')?.classList.remove('open');
+        syncHostHistory(fromPop ? 'pop' : 'user');
+        return;
+      }
+      if (isDayStripOpen()) {
+        _container?.querySelector('.amap-day-strip')?.classList.remove('open');
+        Store.filter = 'all';
+        _container?.querySelectorAll('[data-action="set-filter"]').forEach((c) => c.classList.toggle('active', c.getAttribute('data-val') === 'all'));
+        renderMarkers();
+        renderMiniPill();
+        syncHostHistory(fromPop ? 'pop' : 'user');
       }
     } catch (_) {}
   }
@@ -2500,6 +2696,7 @@
     focusItem,
     hasOpenPopup,
     closePopup,
+    getOverlayStack: () => computeOverlayStack(),
     destroy,
     // 테스트 및 진단용 읽기 전용 상태 접근자
     getState: () => ({ ...Store, sheetSnap: _physics ? _physics.getSnap() : 'closed' })
