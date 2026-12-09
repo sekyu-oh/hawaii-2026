@@ -601,7 +601,7 @@ window.SCHEDULE_DATA = {
       "whoLabel": "온 가족 4인",
       "place": "59-864 Kamehameha Hwy (돌에서 20분)",
       "booking": "경유 추천 · 현장 발권",
-      "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Waimea_Falls,_Oahu.jpg?width=640",
+      "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Waimea_Falls%2C_O%CA%BBahu_(2024)-104A4148.jpg?width=800",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Waimea+Valley+Haleiwa+HI",
       "jumpTab": {
         "tab": "explore",
@@ -958,7 +958,7 @@ window.SCHEDULE_DATA = {
       "whoLabel": "온 가족 4인 (와이프 위시)",
       "place": "100 Hanauma Bay Rd (차 25분)",
       "booking": "추천 필수 · 12/22 07:00 예약",
-      "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Hanauma_Bay_Oahu_Hawaii.jpg?width=640",
+      "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Hanauma_Bay.jpg?width=800",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Hanauma+Bay+Nature+Preserve+HI",
       "jumpTab": {
         "tab": "explore",
@@ -1183,7 +1183,7 @@ window.SCHEDULE_DATA = {
       "whoLabel": "온 가족 4인",
       "place": "1525 Bernice St (H-3 경유 20분)",
       "booking": "추천 필수 · 숙소 룸키 무료",
-      "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Bishop_Museum_Hawaiian_Hall.jpg?width=640",
+      "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Bishop_Museum_exterior.jpg?width=800",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bishop+Museum+Honolulu+HI",
       "jumpTab": {
         "tab": "explore",
