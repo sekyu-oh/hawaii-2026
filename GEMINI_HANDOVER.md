@@ -56,7 +56,7 @@
 
 | 파일명 | 크기 | 라인 수 | 역할 및 핵심 내용 |
 | :--- | ---: | ---: | :--- |
-| `index.html` | 336.3 KB | 8,155 | 앱 셸, 전체 CSS, 7개 탭 렌더러, SSOT 영어 팩 리졸버(`resolveEntityPhrases`), 사진 앨범(`120장`·인플레이스 상세·`sheetHistDepth` 다중 모달 히스토리 100% 동기화), 오프라인 풀팩 슬롯(`aloha-offline-slot-v111`) |
+| `index.html` | 336.3 KB | 8,155 | 앱 셸, 전체 CSS, 7개 탭 렌더러, SSOT 영어 팩 리졸버(`resolveEntityPhrases`), 사진 앨범(`120장` 단위·`전체 한 번에 보기`·인플레이스 상세 팝업·무`pushState` 뒤로가기 스택), 오프라인 풀팩 슬롯(`aloha-offline-slot-v111`) |
 | `sw.js` | 10.5 KB | 267 | Service Worker (`CACHE_VERSION = 'v111'`). 코어/지도/이미지/풀팩 캐시 분리, Wikimedia 풀팩 해상도 폴백(`ignoreSearch`), 구버전 풀팩 JS 자동 정리 |
 | `manifest.json` | 0.8 KB | 38 | PWA 매니페스트 (앱 이름, 아이콘, standalone 표시 설정) |
 | `schedule-data.js` | 48.6 KB | 1,308 | **초기 즉시 로드 유일 데이터.** 14일(`days: 14`) 및 41개 일정(`events: 41`, 28개 핵심 일정을 `phrases-data.js` SSOT `phrasePacks`에 연결) → `window.SCHEDULE_DATA` |
@@ -69,7 +69,7 @@
 | `map-core.js` | 126.4 KB | 2,508 | Leaflet 1.9.4 기반 지도 UI·상태·바텀시트 물리엔진·마커·내 위치 파란 점·드로어·경로 빌더 → `window.HawaiiMapModule` (`CONTRACT_VERSION: 1`) |
 | `map-routing\.js` | 64.2 KB | 1,450 | OSRM 실도로 경로·오프라인 경로 추정·화장실 A SOS·오프라인 풀팩 다운로더(`240/360/640/800px` + 즉시 중단/이어받기 상태 전환 + IndexedDB 타일 2,654장) → `window.HawaiiRoadEngine`, `window.HawaiiOfflinePack` |
 | `icon-192.png` / `icon-512.png` | 60.1 / 338.3 KB | - | PWA 홈 화면 아이콘 (영구 정적 캐시 `aloha-static-v1`) |
-| `GEMINI_HANDOVER.md` | 46.2 KB | 327 | **공식 코드·아키텍처·장애 이력(Post-Mortem) 인수인계 매뉴얼.** 매 업데이트마다 버전·진행현황·인벤토리를 필수 동기화 |
+| `GEMINI_HANDOVER.md` | 46.6 KB | 329 | **공식 코드·아키텍처·장애 이력(Post-Mortem) 인수인계 매뉴얼.** 매 업데이트마다 버전·진행현황·인벤토리를 필수 동기화 |
 | `README.md` | 0.0 KB | 1 | 기본 리드미 |
 
 ### 2.2 데이터 지연 로딩(Lazy Loading) 구조
@@ -306,6 +306,8 @@ EOF
 | `v111` | 사진 앨범 상세 팝업에서 `닫기`·뒤로가기로 원래 사진에 복귀할 때 약 0.1초 동안 뒤쪽 사진 앨범 화면이 먼저 비쳐 보인 뒤 사진이 덮임 | `openPhotoAlbum(restoreState)`가 먼저 `openSheet()`로 상세 팝업을 앨범 그리드로 교체한 뒤 `openLightbox()`를 호출했고, `#lb-overlay`의 200ms `opacity` 페이드인 트랜지션 초반(22–38ms) 동안 뒤쪽 앨범이 노출됨 | **`v111` 무깜빡임 즉시 복원:** `openLightbox`에 `instant: true` 옵션(`transition: none` + 동기 리플로우 후 2프레임 뒤 트랜지션 원복) 추가 및 `restoreState` 경로에서 `openSheet()` 호출 **직전**에 `openLightbox(..., { skipHistory: true, instant: true })`를 선행 실행 → 첫 프레임부터 `opacity: 1.0`으로 단 1프레임도 앨범 비침 없음 |
 
 | `v111` | 다중 모달 심층 시뮬레이션에서 잔존 히스토리 누수 4건 발견: ① 앨범·상세 모달에서 `닫기`/배경 클릭 시 `history.back()` 1회만 호출해 1–3개 유령 히스토리 잔존 ② 상세 모달 → `📱 크게 보기` → 뒤로가기 복귀 시 `renderInfoModal`이 `popstate` 안에서 `pushSub: true`를 재호출 ③ `openPhraseBig` `← 목록` 및 `renderInfoModal` `← 일정` 버튼이 `history.back()` 없이 콜백만 호출해 스택 누적 | `sheetHistPushed`가 불리언 1비트만 추적해 중첩 `sheet-sub` 깊이를 몰랐고, `renderInfoModal` 복귀 콜백에 `skipPush` 가드가 없었음 | **`v111` 다중 모달 히스토리 엔진 완결:** ① `sheetHistDepth` 정수 카운터로 `sheet`/`sheet-sub`/`skipHistory` 라이트박스 깊이를 정확히 추적해 `closeSheet(false)` 시 `history.go(-delta)` 1회로 항상 `depth=0` 복원 ② `renderInfoModal` `skipPush: true` 가드로 `📱 크게 보기` 복귀 시 `popstate` 내 `pushState` 0건 보장 ③ `← 목록`·`← 일정` 버튼도 `history.back()`으로 통일(6대 복합 스트레스 시나리오 전수 `depth=0`·`badPushes=0` 통과) |
+
+| `v111` | 새 채팅방 전환 전 전체 버전·인수인계 문서 기준선 동기화 | 장기 대화 컨텍스트 정리 및 새 세션 기준점 확보 필요 | **`v111` 기준선 동기화:** `index.html`, `sw.js`, `GEMINI_HANDOVER.md` 전 버전·파일 인벤토리 일괄 동기화 (고유 이미지 1,093장·Wikimedia 724건 0오류·632문장 SSOT·4단계 뒤로가기 무결성 검증 상태 확정) |
 
 ---
 
