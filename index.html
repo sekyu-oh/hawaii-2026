@@ -3417,7 +3417,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
 (function () {
   const DATA_VER = 'v111'; window.DATA_VER = DATA_VER;
   const APP_VER = 'v111';
-  const APP_UPDATED = '2026.12.09 08:25';
+  const APP_UPDATED = '2026.12.09 09:12';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
   const S = window.SCHEDULE_DATA;
@@ -3800,6 +3800,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
   }
 
   let sheetHistPushed = false;
+  let sheetHistDepth = 0;
   let lbHistPushed = false;
   let lbItems = [];
   let lbIdx = 0;
@@ -3947,6 +3948,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     requestAnimationFrame(measureLbStage);
     if (opts && opts.skipHistory) {
       lbHistPushed = true;
+      if (sheetHistDepth > 0) sheetHistDepth--;
     } else if (!lbHistPushed) {
       try { history.pushState({ alohaModal: 'lightbox' }, ''); lbHistPushed = true; } catch (e) {}
     }
@@ -3971,7 +3973,9 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     }, 240);
     if (!fromPop && lbHistPushed) {
       lbHistPushed = false;
-      if (!(opts && opts.skipHistory)) {
+      if (opts && opts.skipHistory) {
+        if (sheetIsOpen) sheetHistDepth++;
+      } else {
         ignoreNextPopstate = true;
         setTimeout(() => { ignoreNextPopstate = false; }, 350);
         try { history.back(); } catch (e) {}
@@ -4243,10 +4247,10 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
         });
       });
       if (!sheetHistPushed) {
-        try { history.pushState({ alohaModal: 'sheet' }, ''); sheetHistPushed = true; } catch (e) {}
+        try { history.pushState({ alohaModal: 'sheet' }, ''); sheetHistPushed = true; sheetHistDepth = 1; } catch (e) {}
       }
     } else if (opts && opts.pushSub) {
-      try { history.pushState({ alohaModal: 'sheet-sub' }, ''); } catch (e) {}
+      try { history.pushState({ alohaModal: 'sheet-sub' }, ''); sheetHistDepth++; } catch (e) {}
     }
   }
 
@@ -4282,13 +4286,19 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     if (closeTimer) clearTimeout(closeTimer);
     closeTimer = setTimeout(finish, ms + 20);
 
-    if (!fromPop && sheetHistPushed) {
+    if (!fromPop && (sheetHistPushed || sheetHistDepth > 0)) {
+      const delta = Math.max(1, sheetHistDepth);
       sheetHistPushed = false;
+      sheetHistDepth = 0;
       ignoreNextPopstate = true;
       setTimeout(() => { ignoreNextPopstate = false; }, 350);
-      try { history.back(); } catch (e) {}
+      try {
+        if (delta > 1) history.go(-delta);
+        else history.back();
+      } catch (e) {}
     } else {
       sheetHistPushed = false;
+      sheetHistDepth = 0;
     }
   }
 
@@ -4315,6 +4325,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     if (lbOverlay.classList.contains('open')) {
       closeLightbox(true);
     } else if (sheetIsOpen && typeof sheetBackHandler === 'function') {
+      if (sheetHistDepth > 0) sheetHistDepth--;
       const fn = sheetBackHandler;
       sheetBackHandler = null;
       fn();
@@ -5816,7 +5827,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     document.getElementById('sheet-copy').addEventListener('click', () => copyText(p.en, '영어 문장을 복사했습니다'));
     document.getElementById('sheet-speak').addEventListener('click', (e) => speakEnglish(p.en, e.currentTarget));
     const bp = document.getElementById('sheet-back-ph');
-    if (bp && backFn) bp.addEventListener('click', () => backFn());
+    if (bp && backFn) bp.addEventListener('click', () => { if (sheetBackHandler) { try { history.back(); return; } catch (e) {} } backFn(); });
   }
 
   const EV_STATUS = {
@@ -6129,7 +6140,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
         ${item.imgQuery ? `<a class="btn soft" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(item.imgQuery)}" target="_blank" rel="noopener noreferrer">구글 이미지 더보기 ↗</a>` : ''}
         ${fromSub ? `<button class="btn soft" id="sheet-go-explore">탐험 탭에서 보기 →</button>` : ''}
       </div>
-    `, { pushSub: !!(fromEvent || fromAlbum), onBack: fromAlbum ? (opts && opts.onBack) : (fromEvent ? () => renderEventModal(fromEvent) : null) });
+    `, { pushSub: !!(fromEvent || fromAlbum) && !(opts && opts.skipPush), onBack: fromAlbum ? (opts && opts.onBack) : (fromEvent ? () => renderEventModal(fromEvent) : null) });
     const goBackToAlbum = () => {
       if (sheetBackHandler) {
         try { history.back(); return; } catch (e) {}
@@ -6167,7 +6178,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
         openMapWithFocus(item.title || item.name || '', prevTab, tabNames[prevTab] || '이전 탭');
       });
     }
-    if (itemPhrases.length) bindQuickPhrasesBox(sheetBody, itemPhrases, () => renderInfoModal(item, opts));
+    if (itemPhrases.length) bindQuickPhrasesBox(sheetBody, itemPhrases, () => renderInfoModal(item, Object.assign({}, opts, { skipPush: true })));
         if (item.checkinSteps && item.checkinSteps.length) {
       const getStepPh = (key) => {
         const parts = String(key || '').split(':');
@@ -6180,7 +6191,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
       }));
       sheetBody.querySelectorAll('[data-ck-big]').forEach((b) => b.addEventListener('click', () => {
         const ph = getStepPh(b.getAttribute('data-ck-big'));
-        if (ph) openPhraseBig({ ko: ph.ko, en: ph.en, tip: ph.label }, () => renderInfoModal(item, opts));
+        if (ph) openPhraseBig({ ko: ph.ko, en: ph.en, tip: ph.label }, () => renderInfoModal(item, Object.assign({}, opts, { skipPush: true })));
       }));
       sheetBody.querySelectorAll('[data-ck-copy]').forEach((b) => b.addEventListener('click', () => {
         const ph = getStepPh(b.getAttribute('data-ck-copy'));
@@ -6190,7 +6201,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     if (item.frontDeskNote) {
       const mb = document.getElementById('ck-memo-big');
       const mc = document.getElementById('ck-memo-copy');
-      if (mb) mb.addEventListener('click', () => openPhraseBig({ ko: '프런트 직원에게 그대로 보여주세요 (2510호 분리 결제 · 숙박인원 표기)', en: item.frontDeskNote.text, tip: '개인 신용카드 1장 + 여권 + OH_1.pdf / OH_2.pdf 함께 제시' }, () => renderInfoModal(item, opts)));
+      if (mb) mb.addEventListener('click', () => openPhraseBig({ ko: '프런트 직원에게 그대로 보여주세요 (2510호 분리 결제 · 숙박인원 표기)', en: item.frontDeskNote.text, tip: '개인 신용카드 1장 + 여권 + OH_1.pdf / OH_2.pdf 함께 제시' }, () => renderInfoModal(item, Object.assign({}, opts, { skipPush: true }))));
       if (mc) mc.addEventListener('click', () => copyText(item.frontDeskNote.text, '프런트 제시용 영문 메모를 복사했습니다'));
     }
     const mCopyBtn = document.getElementById('sheet-copy-info');
@@ -6226,7 +6237,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     }
     const backBtn = document.getElementById('sheet-back-ev');
     if (backBtn && fromEvent) {
-      backBtn.addEventListener('click', () => renderEventModal(fromEvent));
+      backBtn.addEventListener('click', () => { if (sheetBackHandler) { try { history.back(); return; } catch (e) {} } renderEventModal(fromEvent); });
     }
     const goExpBtn = document.getElementById('sheet-go-explore');
     if (goExpBtn && fromSub) {
