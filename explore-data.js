@@ -2793,50 +2793,107 @@
     ]
   },
   {
-    "title": "12월 겨울 혹등고래 관찰 크루즈 (Star of Honolulu 등)",
-      "expTags": ["동물·바다", "체험·탈것"],
+      "title": "12월 겨울 혹등고래 관찰 크루즈 후보 4선 (실제 운항 확인)",
+      "expTags": [
+          "동물·바다",
+          "체험·탈것"
+      ],
       "area": "와이키키·시내",
-    "stroller": true,
-    "indoor": false,
-    "badge": "12월 중순 개막 · 미관측 시 무료 재승선 · 유모차 OK",
-    "hours": "12/15 전후 시즌 개시 · 오전 08:45(Star of Honolulu 2시간) / 오후 타임 별도",
-    "fee": "Star of Honolulu 약 $85 · Pink Sails $53–$63 · E Sea Diver $29부터 (만 2세 이하 무료 선사 다수)",
-    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/HIHWNMS_--_Breaching_Humpback_Whale_(36619848411).jpg?width=800",
-    "imgQuery": "Star of Honolulu Oahu humpback whale watching cruise December",
-    "officialUrl": "https://starofhonolulu.com/whale-watching-cruises-oahu-hawaii-early-bird",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Star+of+Honolulu+Pier+8+Aloha+Tower+Honolulu",
-    "review": "한국 플랫폼(마이리얼트립 등)은 1월부터만 열리는 경우가 많지만, 현지 선사는 12월 15일 전후부터 정식 운항합니다. 특히 Star of Honolulu는 3종 흔들림 방지 장치와 실내 객실·유모차 접근을 갖춘 대형선이라 5세·2세 가족 1순위입니다.",
-    "bullets": [
-      "🚢 유아 가족 1순위 Star of Honolulu: 하와이 최대 4층 유람선(흔들림 최소화·실내 냉방·화장실·ADA 유모차 완비), 알로하 타워 Pier 8 출발(2시간, 바나나브레드·코나커피 포함) + 미관측 시 무제한 무료 재승선(Whale Check)!",
-      "⛵ 가성비 대안 (12/15 개막): 케왈로 베이신 출발 E Sea Diver(90분, $29부터) · Pink Sails Waikiki(2시간, $53–$63, 무료 재승선 보장) · 힐튼 선착장 Spirit of Aloha.",
-      "📅 12월 예약 전략: 시즌 초반이라 가급적 여행 후반부(12/21–26)에 배치해야 고래 조우 확률이 높고, 오전 타임이 오후보다 파도가 잔잔해 멀미가 적습니다.",
-      "🔭 육지 무료 관찰 보너스: 배를 안 타도 마카푸우 등대 트레일 전망대에서 12월 하순 멀리 수평선의 고래 물기둥을 볼 수 있습니다."
-    ],
-    "details": [
-      "현지 직예약처: Star of Honolulu 공식 사이트 또는 HawaiiActivities.com(오아후 고래 투어 모음)에서 12월 날짜 즉시 예약 가능.",
-      "바닷바람이 쌀쌀할 수 있어 아이들 얇은 바람막이와 선크림, 어른용 멀미약(출발 30분 전)을 챙기면 좋습니다."
-    ],
-    "gallery": [
-      {
-        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/HIHWNMS_--_Breaching_Humpback_Whale_(36619848411).jpg?width=800",
-        "cap": "하와이 겨울 바다로 돌아온 혹등고래 브리칭"
-      },
-      {
-        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Star_of_Honolulu_-_MMSI_367433780_(2853391981).jpg?width=800",
-        "cap": "하와이 최대 대형 안정선 Star of Honolulu"
-      },
-      {
-        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/HIHWNMS_-_Humpback_Whale_Breach_(33154058312).jpg?width=800",
-        "cap": "오아후 겨울 혹등고래 점프 장관"
-      },
-      {
-        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Star_of_Honolulu_docked_at_the_Harbor_(4504307685).jpg?width=800",
-        "cap": "알로하 타워 Pier 8 선착장 정박 모습"
-      }
-    ],
-    "phrasePacks": [
-      "whale_watch"
-    ]
+      "stroller": false,
+      "indoor": false,
+      "badge": "12월 실제 운항 검증 · 미목격 시 무료 재탑승 · Star of Honolulu 12월 미운항",
+      "hours": "12/15–26 일정 중 운항 (오전 08:00 / 낮 11:30 / 오후 15:00·16:30 선사별 상이)",
+      "fee": "Pink Sails $47(선셋 $57) · Holokai $50/$30 · Majestic(12/26) $79/$39.50 · Hawaii Nautical $99.95~ (만 2–3세 이하 무료)",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Humpback_whale_tail_flukes_off_the_coast_coast_of_Maui%2C_Hawaii.jpg/960px-Humpback_whale_tail_flukes_off_the_coast_coast_of_Maui%2C_Hawaii.jpg",
+      "imgQuery": "Oahu Waikiki humpback whale watching catamaran cruise December",
+      "officialUrl": "https://www.pinksailswaikiki.com/tours-cruise-packages/whale-watching",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Pink+Sails+Waikiki+1+Holomoana+St+Honolulu",
+      "review": "12월은 혹등고래 시즌 초반(워밍업 구간)이라 1–3월 성수기 대비 복불복 성격이 있습니다. 대표 대형선 Star of Honolulu는 1/2부터만 운항하므로 12월 일정에는 탈 수 없고, 실제 12월 운항이 공식 확인된 아래 4개 선사(미목격 시 무료 재탑승 보장) 중에서 일정·예산에 맞춰 고르세요.",
+      "bullets": [
+          "⛵ 후보 1 · Pink Sails Waikiki (가성비 1위 · 12/15–4/15 운항): 힐튼 바로 옆 알라와이 보트 하버(1 Holomoana St) 출발. 65ft 2층 파워 카타마란, 주간 2시간 4세 이상 $47 / 선셋(16:30–일몰) $57 / 만 3세 이하 무료. 스낵 포함 + 미목격 시 무료 재탑승 보장!",
+          "🚢 후보 2 · Majestic by Atlantis Cruises (대형선·유모차 OK · 12/26–3/31 운항): 우리 일정 중 12/26(토) 단 하루 탑승 가능! 알로하 타워 Pier 6 출발, 150ft 3층 대형선(Seakeeper 흔들림 방지·실내 냉방·유모차 가능), 11:30–14:00(2.5시간), 성인 $79 / 소아(3–12세) $39.50 / 만 2세 이하 무료, 미목격 시 무료 재탑승.",
+          "⚓ 후보 3 · Hawaii Nautical (힐튼 선착장 바로 출발 · 12월–4월 운항): Port Hilton(252 Paoa Pl) 부두 승선(젖지 않음). 65ft 카타마란 Spirit of Aloha 2, 오전 8시(2시간)·오후 3시(1.5시간), 성인 $99.95~ / 어린이 $69.95~ / 만 3세 이하 무료. 음료 무료(토 8시 베이글·커피 포함) + 1회 무료 재탑승.",
+          "🏖️ 후보 4 · Holokai Catamaran (12/1–3/31) & 서부 Ocean Joy Cruises (12월–5월): Holokai는 와이키키 비치(아웃리거 리프 앞) 15:00–16:30, 성인 $50 / 소아 $30(만 3세 이하 무료·오픈바·재탑승 보장, 단 맨발 비치 승선이라 젖을 수 있음). 아울라니 날 연계 시 코올리나 마리나 출발 Ocean Joy(잔잔한 서부 해안·식사 포함)도 가능."
+      ],
+      "details": [
+          "⚠️ 미운항 주의: Star of Honolulu 고래 관찰 크루즈는 2027년 1월 2일–3월 20일만 운항합니다(12월 특가는 사전 예매 기간). 12월 일정에 착오 없으시길 바랍니다.",
+          "🎯 12월 현실 조언: 12월 중순은 선발대만 도착하는 시기라 허탕 가능성도 있습니다. 가급적 여행 후반부(12/22–26)에 배치하고, '고래는 보너스·바다 유람 자체가 즐겁다'는 마음으로 미목격 재탑승 보장 선사를 고르는 게 만족도가 높습니다.",
+          "공식 예약 링크: Pink Sails(pinksailswaikiki.com) · Majestic(majestichawaii.com/whalewatch) · Hawaii Nautical(hawaiinautical.com) · Holokai(sailholokai.com) · Ocean Joy(oceanjoycruises.com)."
+      ],
+      "gallery": [
+          {
+              "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Humpback_whale_tail_flukes_off_the_coast_coast_of_Maui%2C_Hawaii.jpg/960px-Humpback_whale_tail_flukes_off_the_coast_coast_of_Maui%2C_Hawaii.jpg",
+              "cap": "겨울 하와이 바다를 찾는 북태평양 혹등고래 꼬리지느러미"
+          },
+          {
+              "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/HIHWNMS_-_Humpback_Whale_%2828354953931%29.jpg/960px-HIHWNMS_-_Humpback_Whale_%2828354953931%29.jpg",
+              "cap": "수면 위로 힘차게 도약하는 혹등고래 (브리칭)"
+          },
+          {
+              "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Diamond_Head.jpg/960px-Diamond_Head.jpg",
+              "cap": "와이키키 앞바다 카타마란에서 바라보는 다이아몬드 헤드 전경"
+          },
+          {
+              "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Whale_tail_%282347257666%29.jpg/960px-Whale_tail_%282347257666%29.jpg",
+              "cap": "12월 하순(12/22–26) 배치 시 조우 확률 상승 · 미목격 재탑승 보장 활용"
+          }
+      ],
+      "phrasePacks": [
+          "whale_watch"
+      ]
+  },
+  {
+      "title": "무료 육지 혹등고래 관찰 명소 6선 (실제 후기·성공 팁)",
+      "expTags": [
+          "동물·바다",
+          "자연·전망",
+          "무료"
+      ],
+      "area": "동부·카일루아",
+      "stroller": true,
+      "indoor": false,
+      "quickStop": true,
+      "badge": "전 구간 무료 · 뱃멀미·비용 ZERO · 실제 목격 후기 검증",
+      "hours": "연중 개방 (마카푸우 트레일 07:00–18:45 · 도로변 전망대 24시간 · 오전 관찰 추천)",
+      "fee": "입장·주차 전 구간 무료 (쌍안경·편광 선글라스 지참 시 체감 3배 상승)",
+      "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/View_from_makapu%E2%80%99u_lighthouse_point.jpg/960px-View_from_makapu%E2%80%99u_lighthouse_point.jpg",
+      "imgQuery": "Makapuu Point Lighthouse Trail Lanai Lookout Oahu shore whale watching",
+      "officialUrl": "https://dlnr.hawaii.gov/dsp/hiking/oahu/makapuu-point-lighthouse-trail/",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Makapuu+Point+Lighthouse+Trail+Honolulu",
+      "review": "12월 시즌 초반에 비싼 배를 타기 부담스럽다면, 실제 현지인·Reddit 후기에서 가장 목격 사례가 많은 무료 육지 전망대 6곳을 72번 해안 드라이브·일정 중에 들러보세요. 뱃멀미·비용 걱정 없이 카이위 해협을 지나는 혹등고래의 물기둥(spout)과 꼬리를 관찰할 수 있습니다.",
+      "bullets": [
+          "🥇 1위 · 마카푸우 등대 트레일 2번째 전망대 (오아후 육지 부동의 1위): 가장 높은 해안 절벽 바로 아래 깊은 카이위 해협이 지나가 실제 목격 후기 최다! 고래 안내판이 있는 2번째 전망대가 핵심 포인트(아스팔트 포장·유모차 가능, 왕복 3.2km, 그늘·화장실 없음).",
+          "🚗 2위 · 라나이 룩아웃 & 할로나 블로우홀 전망대 (하이킹 0분 · 유모차 가족 최강): 72번 도로(하나우마 베이 지나 바로) 무료 주차장에 차 대고 내리자마자 깊은 바다 조망! 실제 후기에서 '걷기 힘든 아이와 15분만 지켜봐도 물기둥 목격' 사례 다수.",
+          "🅿️ 3위 · 마카푸우 포인트 도로변 전망대 (Makapuʻu Scenic Overlook): 트레일을 걷지 않고 도로변 무료 주차장에서 바로 토끼섬 앞 수평선 관찰 가능. 12/23 씨라이프 파크 오가는 길 10분 정차 최적!",
+          "🌅 4위 · 다이아몬드 헤드 로드 전망대 (숙소 차 5분): 숙소에서 가장 가까운 무료 스팟(아멜리아 에어하트 기념비 일대). 선셋 보며 수평선 물기둥 목격 후기 꾸준함.",
+          "🌊 5위 · 노스쇼어(선셋·파이프라인·와이메아·라이에 포인트) & 6위 · 스피팅 케이브: 항공 조사상 노스쇼어 심해가 겨울 주요 이동 통로라 빅웨이브 구경 중 수평선에서 자주 포착됨. 스피팅 케이브(포트락)도 수심이 깊어 잘 보이나 절벽 난간이 없으므로 아이는 반드시 멀리서 안고 관람!"
+      ],
+      "details": [
+          "🔍 실제 후기 기반 육지 관찰 성공 4대 비결: ① 바람 약한 이른 오전(일출 직후–오전 10시) 방문 — 오후에 바람 불어 흰 파도 거품(whitecaps)이 많으면 고래 물기둥과 구분이 어렵습니다. ② 정오에는 편광 선글라스 착용 시 수면 눈부심이 줄어 물속 고래 윤곽까지 보입니다.",
+          "⏱️ ③ 한 자리에서 최소 15분 이상 천천히 수평선 스캔 — 혹등고래는 10–15분 잠수했다가 숨 쉬러 올라와 수직으로 하얀 물기둥(spout)을 뿜습니다. ④ 어린이용·휴대용 쌍안경(8x–10x)을 챙기면 5세 아이가 훨씬 신나게 찾습니다.",
+          "📅 추천 일정 연계: 12/23(수) 씨라이프 파크 이동 동선(72번 도로)에서 라나이 룩아웃 → 할로나 블로우홀 → 마카푸우 도로변 전망대를 순서대로 10–15분씩 들르면 별도 시간 투자 없이 무료 고래 투어가 완성됩니다."
+      ],
+      "gallery": [
+          {
+              "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/View_from_makapu%E2%80%99u_lighthouse_point.jpg/960px-View_from_makapu%E2%80%99u_lighthouse_point.jpg",
+              "cap": "오아후 육지 고래 관찰 1위 · 마카푸우 등대 트레일 전망"
+          },
+          {
+              "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/HI_Oahu_Lanai_Lookout2.jpg/960px-HI_Oahu_Lanai_Lookout2.jpg",
+              "cap": "하이킹 없이 차 바로 앞 · 라나이 룩아웃(카이위 해협 조망)"
+          },
+          {
+              "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/HI_Oahu_Halona_Blowhole_Lookout1.jpg/960px-HI_Oahu_Halona_Blowhole_Lookout1.jpg",
+              "cap": "72번 해안도로 무료 주차 · 할로나 블로우홀 전망대"
+          },
+          {
+              "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Humpback_whale_tail_flukes_off_the_coast_coast_of_Maui%2C_Hawaii.jpg/960px-Humpback_whale_tail_flukes_off_the_coast_coast_of_Maui%2C_Hawaii.jpg",
+              "cap": "바람 약한 오전 15분 스캔 + 쌍안경으로 물기둥·꼬리 포착"
+          }
+      ],
+      "phrasePacks": [
+          "whale_watch"
+      ]
   },
   {
     "title": "아울라니 디즈니 캐릭터 조식(마카히키) & 미키 쉐이브 아이스",
