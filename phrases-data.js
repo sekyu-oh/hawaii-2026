@@ -4498,7 +4498,7 @@
     cat: "트롤리·교통",
     items: [
       { label: "JCB 가족 4명 무료 탑승 (필수 멘트!)", en: "Hi! JCB card, family please. Two adults and two kids.", ko: "안녕하세요! JCB 카드 가족 무료요. 성인 2명, 아이 2명입니다." },
-      { label: "핑크라인 1일권 현장 결제 (3세 미만 무료)", en: "Three Pink Line day passes, please. Our daughter is two years old.", ko: "핑크라인 1일권 3장 주세요. 둘째 딸은 만 2세입니다." },
+      { label: "현금 $18 현장 결제 (3세 미만 무료)", en: "Three Pink Line day passes in cash, please. Here is exact $18. Our daughter is two.", ko: "핑크라인 1일권 3장 현금으로 할게요. 여기 딱 18달러요. 둘째는 만 2세입니다." },
       { label: "접이식 유모차 탑승 가능 여부 문의", en: "Can we bring this folded stroller on board? We can hold it on our lap.", ko: "접은 유모차를 가지고 타도 될까요? 무릎 위에 올릴 수 있어요." },
       { label: "2층 오픈톱 좌석 이동 확인", en: "Is the upper open-air deck open right now?", ko: "지금 2층 오픈톱 좌석에 올라가도 되나요?" },
       { label: "숙소 인근 정류장 하차 확인", en: "Does this stop at Twin Fin Hotel or Hilton Waikiki Beach?", ko: "이 트롤리가 트윈 핀 호텔이나 힐튼 와이키키 비치에 서나요?" }
