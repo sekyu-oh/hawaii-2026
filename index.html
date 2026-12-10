@@ -3412,11 +3412,11 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v114"></script>
+<script src="schedule-data.js?v=v115"></script>
 <script>
 (function () {
-  const DATA_VER = 'v114'; window.DATA_VER = DATA_VER;
-  const APP_VER = 'v114';
+  const DATA_VER = 'v115'; window.DATA_VER = DATA_VER;
+  const APP_VER = 'v115';
   const APP_UPDATED = '2026.12.09 09:45';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
@@ -6332,7 +6332,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
           cardBtn.textContent = nowOn ? '★' : '☆';
           cardBtn.setAttribute('aria-pressed', nowOn ? 'true' : 'false');
         }
-        if (state.expFilter === '찜한 곳' || state.dinFilter === '찜한 곳') render();
+        if (state.expFilter === '찜' || state.dinFilter === '찜') render();
       });
     }
     const mMapBtn = document.getElementById('sheet-open-map');
@@ -6762,7 +6762,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
       btn.textContent = nowOn ? '★' : '☆';
       btn.setAttribute('aria-pressed', nowOn ? 'true' : 'false');
       btn.setAttribute('aria-label', nowOn ? '찜 해제' : '찜하기');
-      if (state.expFilter === '찜한 곳' || state.dinFilter === '찜한 곳') render();
+      if (state.expFilter === '찜' || state.dinFilter === '찜') render();
       else {
         const favCntEl = shell.querySelector('[data-fav-chip-cnt]');
         if (favCntEl) {
@@ -7036,18 +7036,22 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     `;
   }
 
+  function matchExploreFilter(it, f) {
+    if (f === '전체') return true;
+    if (f === '찜') return isFav(it.title || it.name || '');
+    if (f === '일정') return scheduledTitles.has(it.title || '') || /확정/.test(it.badge || '');
+    if (f === '잠깐') return !!it.quickStop;
+    if (f === '실내') return !!it.indoor;
+    return Array.isArray(it.expTags) && it.expTags.includes(f);
+  }
+
   function filterExploreList(list, useArea) {
     const f = state.expFilter || '전체';
     const a = useArea ? (state.expArea || '전체') : '전체';
     if (f === '전체' && a === '전체') return list;
     return list.filter((it) => {
       if (a !== '전체' && (it.area || '') !== a) return false;
-      if (f === '찜한 곳') return isFav(it.title || it.name || '');
-      if (f === '일정 포함') return scheduledTitles.has(it.title || '') || /확정/.test(it.badge || '');
-      if (f === '잠깐 들르기') return !!it.quickStop;
-      if (f === '유모차OK') return !!it.stroller;
-      if (f === '우천 실내') return !!it.indoor;
-      return true;
+      return matchExploreFilter(it, f);
     });
   }
 
@@ -7062,25 +7066,22 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
 
   function renderExplore() {
     const expFilters = state.exploreSub === 'momKids'
-      ? ['전체', '찜한 곳', '유모차OK', '우천 실내']
-      : ['전체', '찜한 곳', '일정 포함', '잠깐 들르기', '유모차OK', '우천 실내'];
+      ? ['전체', '찜', '실내', '비치·공원', '무료공연', '마트·몰']
+      : ['전체', '찜', '일정', '잠깐', '실내', '동물·바다', '체험·탈것', '자연·전망', '문화·역사', '무료'];
+    const expLabels = {
+      '전체': '전체', '찜': '⭐ 찜', '일정': '📅 일정', '잠깐': '🚗 잠깐', '실내': '☔ 실내',
+      '동물·바다': '🐢 동물·바다', '체험·탈것': '🚂 체험·탈것', '자연·전망': '🌿 자연·전망', '문화·역사': '🏛️ 문화·역사', '무료': '🆓 무료',
+      '비치·공원': '🏖️ 비치·공원', '무료공연': '💃 무료공연', '마트·몰': '🛍️ 마트·몰'
+    };
     if (!expFilters.includes(state.expFilter)) state.expFilter = '전체';
     const expScope = state.exploreSub === 'momKids'
       ? T.momKids
       : T.familyCourses.filter((it) => state.expArea === '전체' || (it.area || '') === state.expArea);
-    const countExpFilter = (f) => {
-      if (f === '전체') return expScope.length;
-      if (f === '찜한 곳') return expScope.filter((it) => isFav(it.title || '')).length;
-      if (f === '일정 포함') return expScope.filter((it) => scheduledTitles.has(it.title || '') || /확정/.test(it.badge || '')).length;
-      if (f === '잠깐 들르기') return expScope.filter((it) => !!it.quickStop).length;
-      if (f === '유모차OK') return expScope.filter((it) => !!it.stroller).length;
-      if (f === '우천 실내') return expScope.filter((it) => !!it.indoor).length;
-      return expScope.length;
-    };
+    const countExpFilter = (f) => f === '전체' ? expScope.length : expScope.filter((it) => matchExploreFilter(it, f)).length;
     const qfBar = `<div class="qfilter-strip" id="explore-qfilter">${expFilters.map((f) => {
-      const lbl = f === '찜한 곳' ? '⭐ 찜한 곳' : f === '일정 포함' ? '📅 일정 포함' : f === '잠깐 들르기' ? '🚗 잠깐 들르기' : f === '유모차OK' ? '🍼 유모차OK' : f === '우천 실내' ? '☔ 우천 실내' : '전체';
+      const lbl = expLabels[f] || f;
       const cnt = countExpFilter(f);
-      return `<button type="button" class="qfilter-btn ${state.expFilter === f ? 'active' : ''}" data-ef="${f}" aria-pressed="${state.expFilter === f ? 'true' : 'false'}">${lbl}<span class="qf-cnt" ${f === '찜한 곳' ? 'data-fav-chip-cnt="1"' : ''}>${cnt}</span></button>`;
+      return `<button type="button" class="qfilter-btn ${state.expFilter === f ? 'active' : ''}" data-ef="${f}" aria-pressed="${state.expFilter === f ? 'true' : 'false'}">${lbl}<span class="qf-cnt" ${f === '찜' ? 'data-fav-chip-cnt="1"' : ''}>${cnt}</span></button>`;
     }).join('')}</div>`;
     let body = '';
     let activeMom = T.momKids;
@@ -7320,30 +7321,29 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
       { id: '브런치·카페', label: '🥞 브런치·카페' },
       { id: '베이커리·디저트', label: '🍩 베이커리·디저트' }
     ];
-    const dinFilters = ['전체', '찜한 곳', '아이·아기의자', '포장·노팁', '무료주차'];
+    const dinFilters = ['전체', '찜', '학회·숙소근처', '아기의자', '포장', '주차'];
+    const dinLabels = {
+      '전체': '전체', '찜': '⭐ 찜', '학회·숙소근처': '🎓 학회·숙소근처',
+      '아기의자': '👶 아기의자', '포장': '🥡 포장', '주차': '🅿️ 주차'
+    };
+    if (!dinFilters.includes(state.dinFilter)) state.dinFilter = '전체';
     const dinScope = T.restaurants.filter((r) => {
       if (state.diningArea !== '전체' && r.area !== state.diningArea) return false;
       if (state.dinGenre !== '전체' && getDiningGenre(r) !== state.dinGenre) return false;
       return true;
     });
-    const countDinFilter = (f) => {
-      if (f === '전체') return dinScope.length;
-      if (f === '찜한 곳') return dinScope.filter((r) => isFav(r.name || r.title || '')).length;
-      if (f === '아이·아기의자') return dinScope.filter((r) => !!r.highchair).length;
-      if (f === '포장·노팁') return dinScope.filter((r) => !!r.takeout).length;
-      if (f === '무료주차') return dinScope.filter((r) => !!r.parking).length;
-      return dinScope.length;
-    };
-
-    const list = dinScope.filter((r) => {
-      if (state.dinFilter !== '전체') {
-        if (state.dinFilter === '찜한 곳' && !isFav(r.name || r.title || '')) return false;
-        if (state.dinFilter === '아이·아기의자' && !r.highchair) return false;
-        if (state.dinFilter === '포장·노팁' && !r.takeout) return false;
-        if (state.dinFilter === '무료주차' && !r.parking) return false;
-      }
+    const matchDinFilter = (r, f) => {
+      if (f === '전체') return true;
+      if (f === '찜') return isFav(r.name || r.title || '');
+      if (f === '학회·숙소근처') return !!r.nearBase;
+      if (f === '아기의자') return !!r.highchair;
+      if (f === '포장') return !!r.takeout;
+      if (f === '주차') return !!r.parking;
       return true;
-    });
+    };
+    const countDinFilter = (f) => f === '전체' ? dinScope.length : dinScope.filter((r) => matchDinFilter(r, f)).length;
+
+    const list = dinScope.filter((r) => matchDinFilter(r, state.dinFilter));
 
     const hasActiveFilter = (state.diningArea !== '전체' || state.dinGenre !== '전체' || state.dinFilter !== '전체');
 
@@ -7357,8 +7357,8 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
         </div>
         <div class="qfilter-strip dining-qf-row" id="dining-qfilter" style="margin-bottom:0;">
           ${dinFilters.map((f) => {
-            const lbl = f === '찜한 곳' ? '⭐ 찜한 곳' : f === '아이·아기의자' ? '👶 아기의자·실내' : f === '포장·노팁' ? '🥡 포장·노팁' : f === '무료주차' ? '🅿️ 무료주차' : '전체';
-            return `<button type="button" class="qfilter-btn ${state.dinFilter === f ? 'active' : ''}" data-df="${f}" aria-pressed="${state.dinFilter === f ? 'true' : 'false'}">${lbl}<span class="qf-cnt" ${f === '찜한 곳' ? 'data-fav-chip-cnt="1"' : ''}>${countDinFilter(f)}</span></button>`;
+            const lbl = dinLabels[f] || f;
+            return `<button type="button" class="qfilter-btn ${state.dinFilter === f ? 'active' : ''}" data-df="${f}" aria-pressed="${state.dinFilter === f ? 'true' : 'false'}">${lbl}<span class="qf-cnt" ${f === '찜' ? 'data-fav-chip-cnt="1"' : ''}>${countDinFilter(f)}</span></button>`;
           }).join('')}
         </div>
       </div>
@@ -8179,7 +8179,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
 })();
 
 </script>
-  <script src="./map-routing.js?v=v114"></script>
+  <script src="./map-routing.js?v=v115"></script>
 <script id="aloha-offline-slot-v112">
 (function(){
   if (window.__alohaOfflineMounterV90) return;
@@ -8187,7 +8187,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
 
   var LAZY_SCRIPTS = ['explore-data.js','dining-tips-data.js','shopping-data.js','guidebook-data.js','phrases-data.js','map-data.js'];
   function preloadAllLazyScripts(){
-    var ver = window.DATA_VER || 'v114';
+    var ver = window.DATA_VER || 'v115';
     return Promise.allSettled(LAZY_SCRIPTS.map(function(src){
       var exists = document.querySelector('script[src*="' + src + '"]');
       if (exists) return Promise.resolve();
