@@ -1,5 +1,5 @@
 /* =========================================================================
- * FILE: sw.js | VER: v114 (Aloha 2026 Offline-First Service Worker)
+ * FILE: sw.js | VER: v115 (Aloha 2026 Offline-First Service Worker)
  * [목차]
  * 1. 캐시 버전 및 자산 목록 (코어 9종 + 선택 지도 3종 + 아이콘 2종)
  * 2. install / message / activate (FULLPACK_CACHE 영구 보존)
@@ -11,7 +11,7 @@
  *    - 동일 출처 JS/JSON 정적 자산              : Stale-While-Revalidate + FULLPACK_CACHE
  * ========================================================================= */
 
-const CACHE_VERSION = 'v114';
+const CACHE_VERSION = 'v115';
 const CACHE_NAME = `aloha-2026-${CACHE_VERSION}`;
 const MAP_ASSETS_CACHE = `aloha-map-assets-${CACHE_VERSION}`;
 const FULLPACK_CACHE = 'aloha-offline-fullpack-v1';
@@ -267,4 +267,4 @@ self.addEventListener('fetch', (event) => {
     return offlineFallback || new Response('Offline', { status: 503, statusText: 'Offline' });
   })());
 });
-/* EOF: sw.js | VER: v114 */
+/* EOF: sw.js | VER: v115 */
