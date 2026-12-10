@@ -1303,3 +1303,385 @@
   }
 })(typeof window !== 'undefined' ? window : globalThis);
 /* ALOHA_V108_DRIVING_HOTEL_ENHANCE_END */
+/* ALOHA_V114_DINING_DRIVING_ADDITIONS_START */
+(function (g) {
+  var T = g.TIPS_DATA;
+  if (!T) return;
+  function addUnique(arr, items) {
+    if (!Array.isArray(arr)) return;
+    var existing = new Set(arr.map(function (x) { return x && x.title; }));
+    items.forEach(function (it) {
+      if (!existing.has(it.title)) arr.push(it);
+    });
+  }
+  addUnique(T.restaurants, [
+  {
+    "area": "와이키키·카파훌루",
+    "title": "구피 카페 앤 다인 (Goofy Cafe & Dine · 힐튼 본점 & 트윈 핀 신점)",
+    "genre": "브런치·카페",
+    "highchair": true,
+    "takeout": true,
+    "parking": false,
+    "badge": "힐튼 학회장 도보 3분 + 숙소 도보 3분 2호점(2026 신규)",
+    "hours": "힐튼 본점(Village) 07:00–13:30 · 17:00–21:00 / 트윈 핀 신점 07:00–22:00",
+    "fee": "에그 베네딕트·로코모코·프렌치토스트 $17–$24",
+    "familyCost": "4인 한끼 예상: $70–$95 (메인 3개 + 음료 · 팁 포함)",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Eggs_benedict_w_fried_rice.jpg?width=800",
+    "imgQuery": "Goofy Cafe and Dine Waikiki Beach Twin Fin eggs benedict french toast",
+    "officialUrl": "https://www.goofy-honolulu.com/goofy-waikikibeach",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Goofy+Cafe+%26+Dine+1831+Ala+Moana+Blvd+Honolulu",
+    "review": "힐튼 학회장 바로 맞은편(본점)과 숙소 도보 3분 트윈 핀 호텔 1층(2026년 5월 신규 오픈) 두 곳에 모두 있어 화–금 학회 점심 합류와 숙소 아침 브런치 양쪽에서 맹활약하는 로컬 서퍼 감성 카페입니다.",
+    "bullets": [
+      "📍 최강 접근성 2곳: ① Village 본점(1831 Ala Moana Blvd 2층, 힐튼 도보 3분) ② Waikiki Beach 신점(트윈 핀 호텔 1층 2570 Kalakaua Ave, 숙소 도보 3분, 해피아워 14–17시).",
+      "🍳 시그니처 메뉴: 빅아일랜드 허니 프렌치토스트 · 에그 베네딕트 · 빅아일랜드 비프 로코모코 · 스위트콘 볶음밥.",
+      "👶 만 5·2세 추천: 달콤하고 부드러운 프렌치토스트와 스위트콘 볶음밥(덜 짜게 요청)을 아이들이 아주 잘 먹습니다."
+    ],
+    "details": [
+      "본점(Village)은 2층 계단 입구라 유모차를 접어 올려야 하며, 유모차 동반 시 1층 오픈에어 테라스가 있는 트윈 핀 호텔 신점이 훨씬 편합니다."
+    ],
+    "gallery": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Eggs_benedict_w_fried_rice.jpg?width=800",
+        "cap": "에그 베네딕트 & 하와이안 볶음밥 브런치"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Homestyle_Hawaiian_loco_moco_-_1.jpg?width=800",
+        "cap": "빅아일랜드 비프 로코모코"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Loco_Moco.jpg?width=800",
+        "cap": "하와이 로컬 브런치 플레이트"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Homestyle_Hawaiian_loco_moco_-_2.jpg?width=800",
+        "cap": "아이와 나눠 먹기 좋은 브런치 구성"
+      }
+    ],
+    "phrasePacks": [
+      "restaurant_family"
+    ]
+  },
+  {
+    "area": "와이키키·카파훌루",
+    "title": "카츠 미도리 스시 도쿄 (Katsumidori Sushi · 프린스 와이키키 1층)",
+    "genre": "일식·스시",
+    "highchair": true,
+    "takeout": true,
+    "parking": true,
+    "badge": "힐튼 학회장 도보 5분 · 가성비 일식 스시 · 포장 무료 발렛",
+    "hours": "매일 런치 11:30–14:00(L.O. 13:45) / 디너 17:00–21:30(L.O. 21:15)",
+    "fee": "런치 세트·니기리 $20–$38 (90분 이용 제한)",
+    "familyCost": "4인 한끼 예상: $85–$120 (런치 세트·롤·계란/연어초밥 · 팁 포함)",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Prince_Waikiki_(30456095701).jpg?width=800",
+    "imgQuery": "Katsumidori Sushi Tokyo Prince Waikiki Honolulu sushi lunch",
+    "officialUrl": "http://katsumidori-hawaii.com/",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Katsumidori+Sushi+Tokyo+Prince+Waikiki+Honolulu",
+    "review": "도쿄 유명 미도리 스시의 하와이 매장으로 힐튼 학회장에서 걸어서 5분(프린스 와이키키 1층)입니다. 태블릿으로 편하게 주문할 수 있고 아이들용 계란·연어·새우초밥과 우동이 있어 학회 점심 합류로 최고입니다.",
+    "bullets": [
+      "🎓 학회 점심 1티어: 힐튼 하와이안 빌리지에서 알라와이 보트하버를 따라 도보 5분, 11:30 오픈런 시 대기 없이 쾌적하게 식사.",
+      "👶 만 5·2세 친화: 태블릿 개별 주문으로 계란초밥(타마고)·익힌 새우·연어·미니 우동을 와사비 빼고(No Wasabi) 간편 주문!",
+      "🅿️ 주차 꿀팁: 식사 시 프린스 와이키키 셀프주차 밸리데이션 2.5시간 $5 / 테이크아웃 픽업 고객은 발렛 주차장 무료 잠시 정차 가능!"
+    ],
+    "details": [
+      "디너는 현지인·일본 관광객 인기가 많아 오픈 15분 전 대기하거나 공식 웹사이트·전화로 미리 예약하는 편이 안전합니다."
+    ],
+    "gallery": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Prince_Waikiki_(30456095701).jpg?width=800",
+        "cap": "카츠 미도리 스시가 입점한 프린스 와이키키 1층"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Hawaii_Prince_Hotel_(4915417038).jpg?width=800",
+        "cap": "힐튼 학회장에서 도보 5분 거리의 프린스 와이키키·마리나"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Sushi_-_Shira_Nui_AUD18_special_lunch_set_(4734585503).jpg?width=800",
+        "cap": "신선한 일식 런치 스시 세트 이미지"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ala_Wai_Boat_Harbor_Sunset_(16102118968).jpg?width=800",
+        "cap": "식당 바로 앞 알라와이 보트하버 전망"
+      }
+    ],
+    "phrasePacks": [
+      "restaurant_family"
+    ]
+  },
+  {
+    "area": "와이키키·카파훌루",
+    "title": "울루라니 하와이안 쉐이브 아이스 (Ululani's · 카파훌루)",
+    "genre": "디저트·간식",
+    "highchair": false,
+    "takeout": true,
+    "parking": true,
+    "badge": "레오나즈 베이커리 바로 맞은편 · 마우이발 1티어 빙수",
+    "hours": "월–수·금–일 11:00–21:30 / 목 11:00–21:00",
+    "fee": "스몰 $7–$8 · 레귤러 $8–$9 (아이스크림·모찌·연유 토핑 추가 $1–$3)",
+    "familyCost": "4인 간식 예상: $18–$25 (레귤러 2개 + 모찌·아이스크림 토핑 · 팁 선택)",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Bon_Dance_Shave_Ice.jpg?width=800",
+    "imgQuery": "Ululani Hawaiian Shave Ice Kapahulu Honolulu Hawaii",
+    "officialUrl": "https://www.ululanishawaiianshaveice.com/",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ululani's+Hawaiian+Shave+Ice+909+Kapahulu+Ave+Honolulu",
+    "review": "마우이 전설의 쉐이브 아이스가 오아후 카파훌루(레오나즈 베이커리 바로 건너편, 숙소 차로 3분)에 상륙했습니다. 정수한 얼음을 눈꽃처럼 곱게 갈아 천연 과일 퓨레 시럽을 듬뿍 올려 마츠모토보다 부드럽다는 평이 많습니다.",
+    "bullets": [
+      "🍩 레오나즈 말라사다 세트 동선: 909 Kapahulu Ave 위치 — 레오나즈 본점(933 Kapahulu)에서 갓 튀긴 말라사다를 사고 길 건너 울루라니 빙수로 마무리!",
+      "🍨 추천 조합: 바닥에 로젤라니 마카다미아넛/바닐라 아이스크림 + 리리코이·망고·딸기 시럽 + 쫀득한 수제 모찌볼 + 스노우캡(연유).",
+      "🌙 밤 9시 30분까지 영업: 저녁 식사 후 숙소 들어가기 전 야식 디저트로 들르기 좋습니다."
+    ],
+    "details": [
+      "건물 전용 무료 주차장이 있으나 저녁 피크 시간에는 협소하므로, 한 명이 먼저 내려 주문하고 차량은 잠시 대기하거나 주변 스트리트 파킹을 이용하세요."
+    ],
+    "gallery": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Bon_Dance_Shave_Ice.jpg?width=800",
+        "cap": "곱게 간 하와이안 쉐이브 아이스"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Fumi's_Shave_Ice_(3848642715).jpg?width=800",
+        "cap": "과일 시럽이 듬뿍 올라간 열대 쉐이브 아이스"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Hilo_Ice_Shave.JPG?width=800",
+        "cap": "아이들이 좋아하는 무지개 쉐이브 아이스"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Shave_ice_machine.jpg?width=800",
+        "cap": "눈꽃처럼 곱게 가는 쉐이브 아이스 제빙기"
+      }
+    ],
+    "phrasePacks": [
+      "restaurant_family"
+    ]
+  },
+  {
+    "area": "와이키키·카파훌루",
+    "title": "코나 커피 퍼베이어스 (Kona Coffee Purveyors · 퀸아망 1티어)",
+    "genre": "브런치·카페",
+    "highchair": false,
+    "takeout": true,
+    "parking": false,
+    "badge": "숙소 도보 10분 · 퀸아망·흑임자 페이스트리 · 100% 코나 커피",
+    "hours": "매일 07:00–16:00 (인기 페이스트리 오전 중 조기 품절 주의)",
+    "fee": "퀸아망·페이스트리 $6–$8 · 코나 라떼 $6–$8",
+    "familyCost": "4인 아침 간식 예상: $30–$42 (빵 3–4개 + 커피 2잔 · 팁 선택)",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Kouign_amann_pastry_from_B._Patisserie_in_San_Francisco.JPG?width=800",
+    "imgQuery": "Kona Coffee Purveyors Waikiki International Market Place Kouign Amann",
+    "officialUrl": "https://konacoffeepurveyors.com/",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kona+Coffee+Purveyors+International+Market+Place+Honolulu",
+    "review": "샌프란시스코 전설의 베이커리 B. Patisserie와 협업한 퀸아망과 흑임자(블랙 세서미) 퀸아망으로 와이키키 아침 줄 서는 1티어 카페입니다. 아침 산책길에 포장해 2510호 발코니에서 커피와 즐기면 천국입니다.",
+    "bullets": [
+      "🥐 필수 주문 3종: 클래식 퀸아망(바삭·촉촉) · 흑임자(Black Sesame) 퀸아망 · 구아바/바나나 초콜릿 크루아상.",
+      "⏰ 줄 안 서는 팁: 07:00–07:30 오픈런 또는 오후 13:30 이후 방문이 대기 최소화 (08:30–10:30은 20–30분 대기).",
+      "☕ 원두 선물 겸용: 100% 단일 농장 코나 원두를 소포장으로도 판매해 커피 마니아 선물로도 훌륭합니다."
+    ],
+    "details": [
+      "인터내셔널 마켓 플레이스 1층 쿠히오 애비뉴(Kuhio Ave) 쪽 입구 바로 앞에 있어 숙소에서 쿠히오 거리를 따라 도보 10분이면 도착합니다."
+    ],
+    "gallery": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Kouign_amann_pastry_from_B._Patisserie_in_San_Francisco.JPG?width=800",
+        "cap": "B. Patisserie 협업 시그니처 퀸아망"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Kouign_amann_closeup.jpg?width=800",
+        "cap": "겉바속촉 캐러멜라이즈드 퀸아망 클로즈업"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Le_Kouign_Amann_-_Julien_Plumart_2025-03-02.jpg?width=800",
+        "cap": "아침 커피와 완벽한 갓 구운 페이스트리"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Bretagne_July_2020_-_151.jpg?width=800",
+        "cap": "정통 프랑스식 버터 페이스트리"
+      }
+    ],
+    "phrasePacks": [
+      "restaurant_family"
+    ]
+  },
+  {
+    "area": "와이키키·카파훌루",
+    "title": "치즈케이크 팩토리 와이키키 (The Cheesecake Factory)",
+    "genre": "양식·가족외식",
+    "highchair": true,
+    "takeout": true,
+    "parking": false,
+    "badge": "키즈 메뉴·하이체어 완비 · 실패 없는 가족 외식 안전빵",
+    "hours": "월–목 11:00–22:00 / 금 11:00–23:00 / 토 10:00–23:00 / 일 10:00–22:00",
+    "fee": "파스타·스테이크 $22–$38 · 키즈 메뉴 $10–$13 · 치즈케이크 $10–$12",
+    "familyCost": "4인 한끼 예상: $95–$130 (메인 2–3개 + 키즈 1개 + 치즈케이크 1조각 · 팁 포함)",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/2020-03-14_22_00_23_A_slice_of_cheesecake_with_strawberry_topping_at_the_Olive_Garden_in_Fair_Lakes,_Fairfax_County,_Virginia.jpg?width=800",
+    "imgQuery": "The Cheesecake Factory Waikiki Royal Hawaiian Center Hawaii",
+    "officialUrl": "https://www.thecheesecakefactory.com/locations/honolulu-hi/",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=The+Cheesecake+Factory+2301+Kalakaua+Ave+Honolulu",
+    "review": "로열 하와이안 센터 1층에 있어 숙소에서 도보 12분 거리입니다. 250여 종의 방대한 메뉴, 무료 흑빵(브라운 브레드), 넉넉한 양, 키즈 메뉴와 하이체어까지 완비돼 아이들 입맛이 까다로운 날 가장 안전한 선택지입니다.",
+    "bullets": [
+      "🍞 식전 무료 흑빵(브라운 브레드): 따뜻하고 달콤해 만 5세·2세 아이들이 음식이 나오기 전 대기 시간을 즐겁게 보냅니다.",
+      "🍝 한국 가족 인기 메뉴: 루이지애나 치킨 파스타 · 스테이크 다이앤 · 아보카도 에그롤 · 오리지널/프레시 스트로베리 치즈케이크.",
+      "🍰 포장 꿀팁: 저녁 대기가 40분 이상 길 때는 레스토랑 앞 전용 케이크 카운터에서 치즈케이크만 5분 만에 포장해 숙소에서 드세요!"
+    ],
+    "details": [
+      "피크 시간(18:00–20:00)은 대기가 길므로 오후 16:30–17:15 이른 저녁이나 평일 런치(11:30) 방문을 권장합니다."
+    ],
+    "gallery": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/2020-03-14_22_00_23_A_slice_of_cheesecake_with_strawberry_topping_at_the_Olive_Garden_in_Fair_Lakes,_Fairfax_County,_Virginia.jpg?width=800",
+        "cap": "시그니처 스트로베리 치즈케이크"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Cheesecake_alla_fragola.jpg?width=800",
+        "cap": "진한 크림치즈와 딸기 토핑 디저트"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Waikiki_Night_(23824789455).jpg?width=800",
+        "cap": "치즈케이크 팩토리가 위치한 와이키키 칼라카우아 야경"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/2020-03-15_19_47_39_A_slice_of_cheesecake_with_strawberry_topping_from_the_Amphora_Diner_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg?width=800",
+        "cap": "포장해 숙소에서 즐기기 좋은 치즈케이크 조각"
+      }
+    ],
+    "phrasePacks": [
+      "restaurant_family"
+    ]
+  },
+  {
+    "area": "와이키키·카파훌루",
+    "title": "마구로 브라더스 하와이 (Maguro Brothers · 와이키키 포케·사시미)",
+    "genre": "포케·해산물",
+    "highchair": false,
+    "takeout": true,
+    "parking": false,
+    "badge": "숙소 도보 12분 · 2510호 저녁 포장용 신선 포케·사시미 1티어",
+    "hours": "와이키키점 월–토 17:00–20:30 (일요일 휴무 · 재료 소진 시 조기 마감)",
+    "fee": "포케 볼·사시미 콤보 $15–$22",
+    "familyCost": "4인 포장 예상: $45–$65 (포케 볼 2개 + 사시미·연어 추가 · 노팁)",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/202407171815_IMG_7123.jpg?width=800",
+    "imgQuery": "Maguro Brothers Hawaii Waikiki fresh ahi poke sashimi bowl",
+    "officialUrl": "https://www.magurobrothershawaii.com/",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Maguro+Brothers+Hawaii+415+Nahua+St+Honolulu",
+    "review": "호놀룰루 어시장 경매에서 당일 공수한 생참치(아히)와 연어 사시미·포케로 정평이 난 곳입니다. 와이키키점은 저녁 5시에만 열어 2510호에서 맥주와 함께 먹는 최고의 저녁 포장 메뉴입니다.",
+    "bullets": [
+      "🐟 시그니처 메뉴: 미들 토로(중뱃살) 사시미 · 유자 폰즈 아히 포케 · 하와이안 스타일 참기름 포케 · 연어 아보카도 볼.",
+      "👶 아이용 팁: 양념 안 된 생연어·참치 사시미와 흰쌀밥(스시 라이스)을 따로 주문하면 아이들도 부담 없이 먹습니다.",
+      "⏰ 오픈런 추천: 17:00 오픈 전부터 줄이 생기며 19:30 이후에는 인기 부위가 품절되니 17:00–17:30 픽업을 추천합니다."
+    ],
+    "details": [
+      "위치: 415 Nahua St (Pearl Hotel Waikiki 1층). 숙소에서 쿠히오 애비뉴를 따라 걸어서 약 12분 거리이며, 현금·카드 모두 가능합니다."
+    ],
+    "gallery": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/202407171815_IMG_7123.jpg?width=800",
+        "cap": "당일 경매 생참치·연어 사시미 & 포케"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Sushi_-_Shira_Nui_AUD18_special_lunch_set_(4734585503).jpg?width=800",
+        "cap": "신선한 해산물 모둠 구성"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Marbling_-_Wagyu_Yakiniku_Rolls_-_Shira_Nui_AUD24_for_6_(4734585163).jpg?width=800",
+        "cap": "일식 스타일 롤·포장 메뉴"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Wagyu_Yakiniku_Rolls_-_Shira_Nui_AUD24_for_6_(4735223740).jpg?width=800",
+        "cap": "2510호 저녁 포장용으로 안성맞춤"
+      }
+    ],
+    "phrasePacks": [
+      "mart_poke",
+      "restaurant_family"
+    ]
+  },
+  {
+    "area": "와이키키·카파훌루",
+    "title": "시나몬스 앳 더 일리카이 (Cinnamon's at the Ilikai)",
+    "genre": "브런치·카페",
+    "highchair": true,
+    "takeout": true,
+    "parking": true,
+    "badge": "힐튼 학회장 도보 3분 · 보트하버 뷰 · 구아바·레드벨벳 팬케이크",
+    "hours": "매일 07:00–14:00",
+    "fee": "팬케이크(2장/4장) $14–$19 · 로코모코·오믈렛 $18–$23",
+    "familyCost": "4인 한끼 예상: $75–$100 (팬케이크 1 + 브런치 2 + 음료 · 팁 포함)",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Ilikai_Hotel_%26_Luxury_Suites.jpg?width=800",
+    "imgQuery": "Cinnamons at the Ilikai Honolulu guava chiffon red velvet pancakes",
+    "officialUrl": "https://www.cinnamons808.com/",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Cinnamons+at+the+Ilikai+1777+Ala+Moana+Blvd+Honolulu",
+    "review": "카일루아 전설의 브런치 맛집 시나몬스의 와이키키 분점으로, 힐튼 하와이안 빌리지 바로 옆 일리카이 호텔 2층에 있습니다. 알라와이 보트하버를 바라보며 구아바 시폰·레드벨벳 팬케이크를 먹기 좋아 학회 점심 합류 1순위입니다.",
+    "bullets": [
+      "🥞 시그니처 2종: 핑크빛 구아바 시폰 팬케이크 & 화이트초콜릿 소스 레드벨벳 팬케이크 (2장짜리 Short Stack으로도 양이 충분!).",
+      "🎓 학회 점심 동선 최상: 힐튼 라군에서 도보 3분! 오전 세션 마치고 가족과 만나 보트하버 야외 테라스에서 여유롭게 브런치.",
+      "🅿️ 주차: 알라와이 보트하버 공영주차장($1/시간)에 대고 도보 2분이면 바로 올라갈 수 있습니다."
+    ],
+    "details": [
+      "오전 09:30–11:30은 웨이팅이 생기므로 학회 오전 세션 종료 직후(12:00–13:00) 방문하면 비교적 수월합니다."
+    ],
+    "gallery": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ilikai_Hotel_%26_Luxury_Suites.jpg?width=800",
+        "cap": "시나몬스가 입점한 일리카이 호텔 (힐튼 도보 3분)"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ala_Wai_Boat_Harbor_Sunset_(16102118968).jpg?width=800",
+        "cap": "테라스에서 내려다보는 알라와이 보트하버"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ilikai_Hotel_%26_Luxury_Suites_(1).jpg?width=800",
+        "cap": "일리카이 호텔 외관 및 진입로"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ala_Wai_Boat_Harbour_Honolulu._(10699430085).jpg?width=800",
+        "cap": "알라와이 요트 선착장 파노라마"
+      }
+    ],
+    "phrasePacks": [
+      "restaurant_family"
+    ]
+  }
+]);
+  addUnique(T.drivingCards, [{
+  "title": "🎓 학회 기간(12/15–18 화–금) 힐튼 이동·주차·점심 합류 전략",
+  "badge": "IEEE CDC 2026 · 주차비 $72 → $0–$15 절약 공식",
+  "hours": "화–금 오전 플래너리·핵심 세션 참석 + 가족 점심 합류",
+  "fee": "힐튼 일반 셀프 $72.25/일 vs 학회 밸리데이션 $15 vs 알라와이 $1/시간 vs 알라모아나 $0",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Hilton_Hawaiian_Village.jpg?width=800",
+  "imgQuery": "Hilton Hawaiian Village Waikiki Ala Wai Boat Harbor parking",
+  "officialUrl": "https://www.hiltonhawaiianvillage.com/",
+  "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ala+Wai+Small+Boat+Harbor+Parking+Honolulu",
+  "review": "숙소(Aston Waikiki Sunset)에서 힐튼 학회장까지 도보 30–35분(2.3km) 거리입니다. 화–금 4일간 '오전 도보 + 오후 핑크라인 트롤리 복귀'와 '알라와이 보트하버 $1/시간·알라모아나 무료 주차'를 섞어 쓰면 주차비를 $200 이상 아낍니다.",
+  "bullets": [
+    "🥇 최강 가성비 주차 ① 알라와이 보트하버 공영주차장: 힐튼 라군 도보 5분, 시간당 단 $1.00! 오전 08:00–08:30 도착 시 빈자리 넉넉(키오스크 번호판 입력 선결제).",
+    "🥈 최강 가성비 주차 ② 힐튼 학회 Function 밸리데이션: IEEE CDC 등록 데스크에서 당일 행사 주차 도장(Validation)을 받으면 힐튼 셀프주차 $72.25 → $15로 대폭 할인!",
+    "🥉 무료 주차 ③ 알라모아나 센터: 무료 주차 후 힐튼까지 도보 12–15분(유모차 평지). 오후 학회 끝나고 마카이 푸드코트·레고 스토어·푸드랜드 장보기까지 원스톱!",
+    "🚶 차 없는 날 조합 (1–2일 추천): 오전에 가족 다같이 해변·칼라카우아 산책 겸 힐튼으로 도보 이동 → 점심 합류(시나몬스·구피·카츠 미도리·트로픽스) → 오후 핑크라인 2층 트롤리(JCB $0 / 일반 $18)로 숙소 복귀!",
+    "⚠️ 절대 피할 주차: 힐튼 일반 셀프주차($72.25/일) · 포트 드루시 할레코아 비군인($95/24h)."
+  ],
+  "details": [
+    "오전 08:30 학회 출근 시간에는 핑크라인 트롤리(10:00 첫차)가 아직 운행하지 않으므로, 갈 때는 도보 또는 자차·우버를 이용하고 돌아올 때 트롤리를 타는 동선이 정석입니다.",
+    "힐튼 학회장 주변 추천 가족 점심 4곳: 시나몬스 앳 더 일리카이(도보 3분) · 구피 카페 본점(도보 3분) · 카츠 미도리 스시(도보 5분) · 트로픽스 바 앤 그릴(힐튼 내)."
+  ],
+  "gallery": [
+    {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Hilton_Hawaiian_Village.jpg?width=800",
+      "cap": "IEEE CDC 2026 학회장 힐튼 하와이안 빌리지 전경"
+    },
+    {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Grand_Islander_tower_in_the_Hilton_Hawaiian_Village_Waik%C4%ABk%C4%AB_Beach_Resort_01.jpg?width=800",
+      "cap": "힐튼 하와이안 빌리지 타워 및 주차장 인접 구역"
+    },
+    {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ala_Wai_Boat_Harbor_Sunset_(16102118968).jpg?width=800",
+      "cap": "시간당 $1 공영주차장 알라와이 보트하버 (힐튼 도보 5분)"
+    },
+    {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/WAIKIKI_TROLLEY,_PINK_LINE(1)_JCB,.jpg?width=800",
+      "cap": "오후 숙소 복귀용 와이키키 트롤리 핑크라인"
+    }
+  ],
+  "phrasePacks": [
+    "hilton_commute",
+    "waikiki_trolley"
+  ]
+}]);
+})(typeof window !== 'undefined' ? window : globalThis);
+/* ALOHA_V114_DINING_DRIVING_ADDITIONS_END */
