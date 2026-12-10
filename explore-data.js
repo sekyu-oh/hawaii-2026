@@ -2802,24 +2802,91 @@
       "stroller": false,
       "indoor": false,
       "badge": "12월 실제 운항 검증 · 미목격 시 무료 재탑승 · Star of Honolulu 12월 미운항",
-      "hours": "12/15–26 일정 중 운항 (오전 08:00 / 낮 11:30 / 오후 15:00·16:30 선사별 상이)",
-      "fee": "Pink Sails $47(선셋 $57) · Holokai $50/$30 · Majestic(12/26) $79/$39.50 · Hawaii Nautical $99.95~ (만 2–3세 이하 무료)",
+      "hours": "12/15–26 일정 중 운항 (오전 08:00 / 낮 11:30 / 오후 15:00·16:30)",
+      "fee": "Pink Sails $47(선셋 $57) · Holokai $50/$30 · Majestic(12/26) $79/$39.50 · Hawaii Nautical $99.95~",
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Humpback_whale_tail_flukes_off_the_coast_coast_of_Maui%2C_Hawaii.jpg/960px-Humpback_whale_tail_flukes_off_the_coast_coast_of_Maui%2C_Hawaii.jpg",
       "imgQuery": "Oahu Waikiki humpback whale watching catamaran cruise December",
       "officialUrl": "https://www.pinksailswaikiki.com/tours-cruise-packages/whale-watching",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Pink+Sails+Waikiki+1+Holomoana+St+Honolulu",
-      "review": "12월은 혹등고래 시즌 초반(워밍업 구간)이라 1–3월 성수기 대비 복불복 성격이 있습니다. 대표 대형선 Star of Honolulu는 1/2부터만 운항하므로 12월 일정에는 탈 수 없고, 실제 12월 운항이 공식 확인된 아래 4개 선사(미목격 시 무료 재탑승 보장) 중에서 일정·예산에 맞춰 고르세요.",
+      "spotCardsTitle": "⛵ 12월 실제 운항 크루즈 후보 4선 · 선착장 & 예약",
+      "spotCards": [
+          {
+              "rank": "후보 1",
+              "name": "Pink Sails Waikiki (가성비 1위)",
+              "tags": [
+                  "12/15–4/15 운항",
+                  "만 3세 이하 무료",
+                  "무료 재탑승 보장"
+              ],
+              "desc": "65ft 2층 파워 카타마란(스낵 포함). 12월 시즌 초반 부담 없이 타기 가장 좋은 가성비 1위 선사입니다.",
+              "price": "주간(2시간) 4세 이상 $47 / 선셋(16:30–일몰) $57 / 만 3세 이하 무료",
+              "parking": "알라와이 보트 하버 (1 Holomoana St · 힐튼 바로 옆 유료 주차장 $1/시간 · 숙소에서 트롤리/도보 가능)",
+              "mapUrl": "https://www.google.com/maps/search/?api=1&query=Pink+Sails+Waikiki+1+Holomoana+St+Honolulu+HI",
+              "mapLabel": "📍 선착장 Google 지도 ↗",
+              "officialUrl": "https://www.pinksailswaikiki.com/tours-cruise-packages/whale-watching"
+          },
+          {
+              "rank": "후보 2",
+              "name": "Majestic by Atlantis Cruises (대형선 · 유모차 OK)",
+              "tags": [
+                  "12/26(토) 단 하루 가능",
+                  "150ft 대형선",
+                  "유모차 OK",
+                  "무료 재탑승"
+              ],
+              "desc": "Seakeeper 흔들림 방지 장치와 실내 냉방 라운지를 갖춘 3층 대형 크루즈선. 우리 일정 중 12/26(토) 개막일에 딱 하루 탑승 가능합니다.",
+              "price": "성인 $79 / 소아(3–12세) $39.50 / 만 2세 이하 무료 (11:30–14:00, 2.5시간)",
+              "parking": "Aloha Tower Marketplace Pier 6 (301 Aloha Tower Dr · Piers 5–6 유료 주차 또는 Harbor Square 주말 $5 종일)",
+              "mapUrl": "https://www.google.com/maps/search/?api=1&query=Aloha+Tower+Marketplace+Pier+6+301+Aloha+Tower+Dr+Honolulu+HI",
+              "mapLabel": "📍 Pier 6 Google 지도 ↗",
+              "officialUrl": "https://www.majestichawaii.com/whalewatch"
+          },
+          {
+              "rank": "후보 3",
+              "name": "Hawaii Nautical (힐튼 선착장 바로 출발)",
+              "tags": [
+                  "12월–4월 운항",
+                  "부두 승선(안 젖음)",
+                  "음료 무료",
+                  "1회 무료 재탑승"
+              ],
+              "desc": "65ft 럭셔리 카타마란 Spirit of Aloha 2. 힐튼 선착장에서 부두로 편하게 승선하며 토요일 오전 8시는 베이글·아이스커피가 포함됩니다.",
+              "price": "성인 $99.95~ / 어린이 $69.95~ / 만 3세 이하 무료 (08:00 2시간 · 15:00 1.5시간)",
+              "parking": "Port Hilton (252 Paoa Pl · 힐튼 하와이안 빌리지 바로 앞 선착장)",
+              "mapUrl": "https://www.google.com/maps/search/?api=1&query=Port+Hilton+252+Paoa+Pl+Honolulu+HI",
+              "mapLabel": "📍 힐튼 선착장 지도 ↗",
+              "officialUrl": "https://hawaiinautical.com/oahu/waikiki/waikiki-deluxe-whale-watch-sail/"
+          },
+          {
+              "rank": "후보 4",
+              "name": "Holokai Catamaran & 서부 Ocean Joy",
+              "tags": [
+                  "12/1–3/31 운항",
+                  "만 3세 이하 무료",
+                  "비치 승선 젖음 주의"
+              ],
+              "desc": "Holokai는 와이키키 비치(아웃리거 리프 앞)에서 매일 15:00 출발(오픈바·재탑승 보장, 단 맨발 승선으로 젖음). 아울라니 날 연계 시 서부 코올리나 출발 Ocean Joy(식사 포함)도 가능합니다.",
+              "price": "Holokai 성인 $50 / 소아 $30 / 만 3세 이하 무료 (15:00–16:30)",
+              "parking": "Outrigger Reef Waikiki (2169 Kalia Rd · 힐튼 도보 5분) / Ko Olina Marina (92-100 Waipahe Pl)",
+              "mapUrl": "https://www.google.com/maps/search/?api=1&query=Holokai+Catamaran+2169+Kalia+Rd+Honolulu+HI",
+              "mapLabel": "📍 Holokai 체크인 ↗",
+              "extraMaps": [
+                  {
+                      "label": "📍 코올리나 마리나 ↗",
+                      "url": "https://www.google.com/maps/search/?api=1&query=Ko+Olina+Marina+92-100+Waipahe+Pl+Kapolei+HI"
+                  }
+              ],
+              "officialUrl": "https://www.sailholokai.com/adventures-cruises/whale-watching-sail/"
+          }
+      ],
       "bullets": [
-          "⛵ 후보 1 · Pink Sails Waikiki (가성비 1위 · 12/15–4/15 운항): 힐튼 바로 옆 알라와이 보트 하버(1 Holomoana St) 출발. 65ft 2층 파워 카타마란, 주간 2시간 4세 이상 $47 / 선셋(16:30–일몰) $57 / 만 3세 이하 무료. 스낵 포함 + 미목격 시 무료 재탑승 보장!",
-          "🚢 후보 2 · Majestic by Atlantis Cruises (대형선·유모차 OK · 12/26–3/31 운항): 우리 일정 중 12/26(토) 단 하루 탑승 가능! 알로하 타워 Pier 6 출발, 150ft 3층 대형선(Seakeeper 흔들림 방지·실내 냉방·유모차 가능), 11:30–14:00(2.5시간), 성인 $79 / 소아(3–12세) $39.50 / 만 2세 이하 무료, 미목격 시 무료 재탑승.",
-          "⚓ 후보 3 · Hawaii Nautical (힐튼 선착장 바로 출발 · 12월–4월 운항): Port Hilton(252 Paoa Pl) 부두 승선(젖지 않음). 65ft 카타마란 Spirit of Aloha 2, 오전 8시(2시간)·오후 3시(1.5시간), 성인 $99.95~ / 어린이 $69.95~ / 만 3세 이하 무료. 음료 무료(토 8시 베이글·커피 포함) + 1회 무료 재탑승.",
-          "🏖️ 후보 4 · Holokai Catamaran (12/1–3/31) & 서부 Ocean Joy Cruises (12월–5월): Holokai는 와이키키 비치(아웃리거 리프 앞) 15:00–16:30, 성인 $50 / 소아 $30(만 3세 이하 무료·오픈바·재탑승 보장, 단 맨발 비치 승선이라 젖을 수 있음). 아울라니 날 연계 시 코올리나 마리나 출발 Ocean Joy(잔잔한 서부 해안·식사 포함)도 가능."
+          "🚫 미운항 주의: Star of Honolulu 고래 크루즈는 2027년 1월 2일–3월 20일만 운항하므로 12월 일정에는 탈 수 없습니다.",
+          "🎯 12월 현실 조언: 시즌 초반이라 복불복 성격이 있습니다. 12/20 거북이 투어 배를 이미 타므로, 여유가 남을 때 후반부(12/24–26)에 Pink Sails($47) 정도만 가볍게 결정하는 편을 추천합니다."
       ],
       "details": [
-          "⚠️ 미운항 주의: Star of Honolulu 고래 관찰 크루즈는 2027년 1월 2일–3월 20일만 운항합니다(12월 특가는 사전 예매 기간). 12월 일정에 착오 없으시길 바랍니다.",
-          "🎯 12월 현실 조언: 12월 중순은 선발대만 도착하는 시기라 허탕 가능성도 있습니다. 가급적 여행 후반부(12/22–26)에 배치하고, '고래는 보너스·바다 유람 자체가 즐겁다'는 마음으로 미목격 재탑승 보장 선사를 고르는 게 만족도가 높습니다.",
-          "공식 예약 링크: Pink Sails(pinksailswaikiki.com) · Majestic(majestichawaii.com/whalewatch) · Hawaii Nautical(hawaiinautical.com) · Holokai(sailholokai.com) · Ocean Joy(oceanjoycruises.com)."
+          "준비물: 바닷바람이 쌀쌀할 수 있어 아이들 얇은 바람막이, 선크림, 어른용 멀미약(출발 30분 전 복용)을 챙기세요."
       ],
+      "review": "실제 공식 사이트에서 2026년 12월 운항이 확인된 4개 선사만 추렸습니다. 재탑승이 어려운 일정이라면 무리하게 예약하기보다 무료 육지 스팟 6선 도전을 먼저 추천합니다.",
       "gallery": [
           {
               "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Humpback_whale_tail_flukes_off_the_coast_coast_of_Maui%2C_Hawaii.jpg/960px-Humpback_whale_tail_flukes_off_the_coast_coast_of_Maui%2C_Hawaii.jpg",
@@ -2853,26 +2920,121 @@
       "stroller": true,
       "indoor": false,
       "quickStop": true,
-      "badge": "전 구간 무료 · 뱃멀미·비용 ZERO · 실제 목격 후기 검증",
-      "hours": "연중 개방 (마카푸우 트레일 07:00–18:45 · 도로변 전망대 24시간 · 오전 관찰 추천)",
-      "fee": "입장·주차 전 구간 무료 (쌍안경·편광 선글라스 지참 시 체감 3배 상승)",
+      "badge": "전 구간 무료 · 뱃멀미·비용 ZERO · 주차장 지도 완비",
+      "hours": "마카푸우 트레일 07:00–18:45 · 도로변 전망대 24시간 (오전 07–10시 추천)",
+      "fee": "입장·주차 전 구간 무료 (쌍안경·편광 선글라스 지참 추천)",
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/View_from_makapu%E2%80%99u_lighthouse_point.jpg/960px-View_from_makapu%E2%80%99u_lighthouse_point.jpg",
       "imgQuery": "Makapuu Point Lighthouse Trail Lanai Lookout Oahu shore whale watching",
       "officialUrl": "https://dlnr.hawaii.gov/dsp/hiking/oahu/makapuu-point-lighthouse-trail/",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Makapuu+Point+Lighthouse+Trail+Honolulu",
-      "review": "12월 시즌 초반에 비싼 배를 타기 부담스럽다면, 실제 현지인·Reddit 후기에서 가장 목격 사례가 많은 무료 육지 전망대 6곳을 72번 해안 드라이브·일정 중에 들러보세요. 뱃멀미·비용 걱정 없이 카이위 해협을 지나는 혹등고래의 물기둥(spout)과 꼬리를 관찰할 수 있습니다.",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Makapuu+Point+Lighthouse+Trail+Parking+Lot+Honolulu",
+      "spotCardsTitle": "🐋 무료 관찰 스팟 6선 · 주차장 위치 & 구글지도",
+      "spotCards": [
+          {
+              "rank": "1위",
+              "name": "마카푸우 등대 트레일 (2번째 전망대)",
+              "tags": [
+                  "오아후 육지 1위",
+                  "유모차 OK",
+                  "무료 전용 주차"
+              ],
+              "desc": "오아후 최고 높이 해안 절벽 아래 깊은 카이위 해협이 지나 실제 목격 후기 최다! 고래 안내판이 설치된 2번째 전망대가 핵심 포인트입니다(왕복 3.2km 아스팔트 포장 · 그늘·화장실 없음).",
+              "parking": "Makapuʻu Point Lighthouse Trail Parking Lot (무료 전용 주차장 · 오전 9시 전 도착 권장, 이후 만차 잦음)",
+              "bestTime": "일출 직후–오전 10시(잔잔한 바다) 또는 정오(편광 선글라스 착용 시 수중 윤곽 포착)",
+              "mapUrl": "https://www.google.com/maps/search/?api=1&query=Makapuu+Point+Lighthouse+Trail+Parking+Lot+Honolulu+HI",
+              "mapLabel": "📍 트레일 주차장 Google 지도 ↗"
+          },
+          {
+              "rank": "2위",
+              "name": "라나이 룩아웃 (Lānaʻi Lookout)",
+              "tags": [
+                  "하이킹 0분",
+                  "차 바로 앞",
+                  "유모차 가족 최강"
+              ],
+              "desc": "하나우마 베이 지나 72번 도로변 무료 전망대. 걷지 않고 차에서 내려 15분만 수평선을 봐도 물기둥 목격 후기가 많은 유아 동반 최강 스팟입니다.",
+              "parking": "Lānaʻi Lookout Parking Lot (8102 Kalanianaʻole Hwy · 도로변 무료 전용 주차장, 10–15분 단기 정차)",
+              "bestTime": "오전 8–11시 (12/23 씨라이프 파크 이동 길에 바로 경유 추천)",
+              "mapUrl": "https://www.google.com/maps/search/?api=1&query=Lanai+Lookout+8102+Kalanianaole+Hwy+Honolulu+HI",
+              "mapLabel": "📍 라나이 룩아웃 주차장 ↗"
+          },
+          {
+              "rank": "3위",
+              "name": "할로나 블로우홀 전망대 (Hālona Blowhole)",
+              "tags": [
+                  "하이킹 0분",
+                  "42면 무료 주차",
+                  "블로우홀+고래 동시"
+              ],
+              "desc": "라나이 룩아웃에서 차로 2분 거리. 용암 분수(블로우홀)와 카이위 해협을 지나는 고래 물기둥을 한자리에서 함께 볼 수 있습니다.",
+              "parking": "Hālona Blowhole Lookout Parking (Kalanianaʻole Hwy · 42면 무료 전용 주차장 · 차 안에 귀중품 절대 금지)",
+              "bestTime": "오전 8–11시 (파도 칠 때 블로우홀 + 고래 동시 관람)",
+              "mapUrl": "https://www.google.com/maps/search/?api=1&query=Halona+Blowhole+Lookout+Parking+Honolulu+HI",
+              "mapLabel": "📍 할로나 주차장 Google 지도 ↗"
+          },
+          {
+              "rank": "4위",
+              "name": "마카푸우 포인트 도로변 전망대 (Scenic Overlook)",
+              "tags": [
+                  "하이킹 0분",
+                  "씨라이프 파크 바로 앞",
+                  "무료"
+              ],
+              "desc": "트레일을 걷지 않고 도로변 전망대 주차장에서 바로 토끼섬(Manana Island) 앞바다 수평선을 관찰합니다. 12/23 씨라이프 파크 직전·직후 10분 정차 최적!",
+              "parking": "Makapuʻu Point Lookout (Kalanianaʻole Hwy · 도로변 소규모 무료 전망 주차장)",
+              "bestTime": "오전 9–11시 (12/23 씨라이프 파크 동선 연계)",
+              "mapUrl": "https://www.google.com/maps/search/?api=1&query=Makapuu+Lookout+Kalanianaole+Hwy+Waimanalo+HI",
+              "mapLabel": "📍 도로변 전망대 주차장 ↗"
+          },
+          {
+              "rank": "5위",
+              "name": "다이아몬드 헤드 로드 전망대 (Amelia Earhart)",
+              "tags": [
+                  "숙소 차 5분",
+                  "선셋 명소",
+                  "무료 노상 주차"
+              ],
+              "desc": "숙소(애스턴 선셋)에서 가장 가까운 무료 고래 스팟. 서퍼들과 석양을 보며 수평선 물기둥 목격 후기가 꾸준히 올라옵니다.",
+              "parking": "Diamond Head Beach Lookout / Amelia Earhart Monument (Diamond Head Rd 도로변 무료 노상 주차)",
+              "bestTime": "오전 7–9시 또는 일몰 17:00–18:00",
+              "mapUrl": "https://www.google.com/maps/search/?api=1&query=Diamond+Head+Beach+Lookout+Diamond+Head+Rd+Honolulu+HI",
+              "mapLabel": "📍 다이아몬드헤드 전망대 ↗"
+          },
+          {
+              "rank": "6위",
+              "name": "노스쇼어(선셋·라이에) & 스피팅 케이브",
+              "tags": [
+                  "겨울 이동 통로",
+                  "무료",
+                  "스피팅케이브 난간 없음 주의"
+              ],
+              "desc": "노스쇼어 심해가 겨울 고래 이동 통로라 빅웨이브 구경 중 수평선에서 자주 포착됩니다. 포트락 스피팅 케이브도 수심이 깊어 잘 보이나 절벽 난간이 없어 아이는 반드시 멀리서 안고 관람하세요!",
+              "parking": "선셋 비치 공원 무료 주차장 / 라이에 포인트 소형 무료 주차장 / 스피팅 케이브(Lumahai St 주택가 노상 주차 · 차고 앞 금지)",
+              "bestTime": "12/22 PCC·노스쇼어 드라이브 중 오전–낮 시간대",
+              "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sunset+Beach+Park+Parking+Haleiwa+HI",
+              "mapLabel": "📍 선셋 비치 주차장 ↗",
+              "extraMaps": [
+                  {
+                      "label": "📍 라이에 포인트 ↗",
+                      "url": "https://www.google.com/maps/search/?api=1&query=Laie+Point+State+Wayside+Laie+HI"
+                  },
+                  {
+                      "label": "📍 스피팅 케이브 ↗",
+                      "url": "https://www.google.com/maps/search/?api=1&query=Spitting+Cave+Honolulu+HI"
+                  }
+              ]
+          }
+      ],
       "bullets": [
-          "🥇 1위 · 마카푸우 등대 트레일 2번째 전망대 (오아후 육지 부동의 1위): 가장 높은 해안 절벽 바로 아래 깊은 카이위 해협이 지나가 실제 목격 후기 최다! 고래 안내판이 있는 2번째 전망대가 핵심 포인트(아스팔트 포장·유모차 가능, 왕복 3.2km, 그늘·화장실 없음).",
-          "🚗 2위 · 라나이 룩아웃 & 할로나 블로우홀 전망대 (하이킹 0분 · 유모차 가족 최강): 72번 도로(하나우마 베이 지나 바로) 무료 주차장에 차 대고 내리자마자 깊은 바다 조망! 실제 후기에서 '걷기 힘든 아이와 15분만 지켜봐도 물기둥 목격' 사례 다수.",
-          "🅿️ 3위 · 마카푸우 포인트 도로변 전망대 (Makapuʻu Scenic Overlook): 트레일을 걷지 않고 도로변 무료 주차장에서 바로 토끼섬 앞 수평선 관찰 가능. 12/23 씨라이프 파크 오가는 길 10분 정차 최적!",
-          "🌅 4위 · 다이아몬드 헤드 로드 전망대 (숙소 차 5분): 숙소에서 가장 가까운 무료 스팟(아멜리아 에어하트 기념비 일대). 선셋 보며 수평선 물기둥 목격 후기 꾸준함.",
-          "🌊 5위 · 노스쇼어(선셋·파이프라인·와이메아·라이에 포인트) & 6위 · 스피팅 케이브: 항공 조사상 노스쇼어 심해가 겨울 주요 이동 통로라 빅웨이브 구경 중 수평선에서 자주 포착됨. 스피팅 케이브(포트락)도 수심이 깊어 잘 보이나 절벽 난간이 없으므로 아이는 반드시 멀리서 안고 관람!"
+          "🌅 최적 시간대: 바람 약한 이른 오전(07–10시)이 최고! 오후에 흰 파도 거품(whitecaps)이 많으면 물기둥과 구분이 어렵습니다.",
+          "⏱️ 15분 관찰 법칙: 혹등고래는 10–15분 잠수했다가 숨 쉬러 올라와 수직으로 하얀 물기둥(spout)을 뿜습니다. 한 자리에서 최소 15분 수평선을 스캔하세요.",
+          "🔭 추천 준비물: 휴대용·어린이 쌍안경(8x–10x)과 편광 선글라스(수면 눈부심 제거)를 챙기면 아이가 훨씬 신나게 찾습니다.",
+          "🚗 12/23 추천 연계: 씨라이프 파크 이동 길(72번 도로)에 라나이 룩아웃 → 할로나 블로우홀 → 마카푸우 전망대 순으로 10–15분씩 들르면 무료 고래 투어가 완성됩니다."
       ],
       "details": [
-          "🔍 실제 후기 기반 육지 관찰 성공 4대 비결: ① 바람 약한 이른 오전(일출 직후–오전 10시) 방문 — 오후에 바람 불어 흰 파도 거품(whitecaps)이 많으면 고래 물기둥과 구분이 어렵습니다. ② 정오에는 편광 선글라스 착용 시 수면 눈부심이 줄어 물속 고래 윤곽까지 보입니다.",
-          "⏱️ ③ 한 자리에서 최소 15분 이상 천천히 수평선 스캔 — 혹등고래는 10–15분 잠수했다가 숨 쉬러 올라와 수직으로 하얀 물기둥(spout)을 뿜습니다. ④ 어린이용·휴대용 쌍안경(8x–10x)을 챙기면 5세 아이가 훨씬 신나게 찾습니다.",
-          "📅 추천 일정 연계: 12/23(수) 씨라이프 파크 이동 동선(72번 도로)에서 라나이 룩아웃 → 할로나 블로우홀 → 마카푸우 도로변 전망대를 순서대로 10–15분씩 들르면 별도 시간 투자 없이 무료 고래 투어가 완성됩니다."
+          "안전 수칙: 12월 동부·북부 해안은 겨울 너울 파도가 크므로 절벽 끝·방파제 아래(마카푸우 타이드풀 폐쇄 구역 등)로 절대 내려가지 마세요.",
+          "차량 보안: 할로나 블로우홀·라나이 룩아웃·선셋 비치 주차장에서는 트렁크 포함 차 안에 가방·귀중품을 절대 남기지 마세요."
       ],
+      "review": "12월은 고래 시즌 초반이라 비싼 배를 타기 부담스러울 때, 뱃멀미·비용 ZERO로 도전하기 가장 좋은 실제 목격 검증 무료 스팟 6곳입니다. 특히 12/23 씨라이프 파크 동선(72번 도로)과 완벽하게 겹칩니다.",
       "gallery": [
           {
               "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/View_from_makapu%E2%80%99u_lighthouse_point.jpg/960px-View_from_makapu%E2%80%99u_lighthouse_point.jpg",
@@ -2884,15 +3046,12 @@
           },
           {
               "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/HI_Oahu_Halona_Blowhole_Lookout1.jpg/960px-HI_Oahu_Halona_Blowhole_Lookout1.jpg",
-              "cap": "72번 해안도로 무료 주차 · 할로나 블로우홀 전망대"
+              "cap": "72번 해안도로 42면 무료 주차 · 할로나 블로우홀 전망대"
           },
           {
               "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Humpback_whale_tail_flukes_off_the_coast_coast_of_Maui%2C_Hawaii.jpg/960px-Humpback_whale_tail_flukes_off_the_coast_coast_of_Maui%2C_Hawaii.jpg",
               "cap": "바람 약한 오전 15분 스캔 + 쌍안경으로 물기둥·꼬리 포착"
           }
-      ],
-      "phrasePacks": [
-          "whale_watch"
       ]
   },
   {
