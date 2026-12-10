@@ -4489,3 +4489,62 @@
   }
 })(typeof window !== 'undefined' ? window : globalThis);
 /* ALOHA_V108_SSOT_PHRASE_PACKS_END */
+/* ALOHA_V114_PHRASE_PACKS_START */
+(function (g) {
+  if (!g.PHRASE_PACKS) g.PHRASE_PACKS = {};
+  var P = g.PHRASE_PACKS;
+
+  P.waikiki_trolley = {
+    cat: "트롤리·교통",
+    items: [
+      { label: "JCB 가족 4명 무료 탑승 (필수 멘트!)", en: "Hi! JCB card, family please. Two adults and two kids.", ko: "안녕하세요! JCB 카드 가족 무료요. 성인 2명, 아이 2명입니다." },
+      { label: "핑크라인 1일권 현장 결제 (3세 미만 무료)", en: "Three Pink Line day passes, please. Our daughter is two years old.", ko: "핑크라인 1일권 3장 주세요. 둘째 딸은 만 2세입니다." },
+      { label: "접이식 유모차 탑승 가능 여부 문의", en: "Can we bring this folded stroller on board? We can hold it on our lap.", ko: "접은 유모차를 가지고 타도 될까요? 무릎 위에 올릴 수 있어요." },
+      { label: "2층 오픈톱 좌석 이동 확인", en: "Is the upper open-air deck open right now?", ko: "지금 2층 오픈톱 좌석에 올라가도 되나요?" },
+      { label: "숙소 인근 정류장 하차 확인", en: "Does this stop at Twin Fin Hotel or Hilton Waikiki Beach?", ko: "이 트롤리가 트윈 핀 호텔이나 힐튼 와이키키 비치에 서나요?" }
+    ]
+  };
+
+  P.whale_watch = {
+    cat: "고래 크루즈",
+    items: [
+      { label: "고래 크루즈 체크인", en: "Hello, we have a reservation for the morning whale watch cruise under Oh.", ko: "안녕하세요, 오(Oh) 이름으로 오전 고래 관찰 크루즈 예약했습니다." },
+      { label: "유모차 탑승·보관 문의", en: "Where can we park our stroller on the deck?", ko: "유모차는 데크 어디에 세워두면 될까요?" },
+      { label: "고래 미관측 시 무료 재승선(Whale Check)", en: "Since we didn't see any whales today, could we get the Whale Check voucher?", ko: "오늘 고래를 못 봤는데, 무료 재승선(Whale Check) 바우처를 받을 수 있나요?" },
+      { label: "아이 멀미·실내 좌석 문의", en: "Could we move to the indoor air-conditioned cabin for our kids?", ko: "아이들과 실내 냉방 객실로 자리를 옮겨도 될까요?" },
+      { label: "구명조끼·화장실 위치 확인", en: "Where is the restroom and the best shaded spot for young kids?", ko: "화장실과 어린아이들이 그늘에서 보기 좋은 자리가 어디인가요?" }
+    ]
+  };
+
+  P.aulani_disney = {
+    cat: "아울라니·코올리나",
+    items: [
+      { label: "마카히키 캐릭터 조식 체크인", en: "Hi, we have a breakfast reservation at Makahiki for four, including two young kids.", ko: "안녕하세요, 마카히키 조식 4명 예약했습니다. 어린아이 2명 포함입니다." },
+      { label: "하이체어·아이용 식기 요청", en: "Could we have a high chair and a kids' cup with a lid, please?", ko: "유아용 하이체어와 뚜껑 있는 아이 컵 하나 주실 수 있나요?" },
+      { label: "미키 쉐이브 아이스 주문 (파파루아)", en: "One Mickey-shaped shave ice with mango and strawberry syrup, please.", ko: "미키 모양 쉐이브 아이스 하나, 망고랑 딸기 시럽으로 주세요." },
+      { label: "비투숙객 식사 주차 밸리데이션", en: "Could you validate our parking ticket? We are dining here today.", ko: "오늘 여기서 식사했는데 주차권 할인(밸리데이션) 해주시겠어요?" }
+    ]
+  };
+
+  P.restaurant_family = {
+    cat: "가족 맛집",
+    items: [
+      { label: "4인 테이블 + 하이체어 요청", en: "Table for four, please. Two adults and two kids. Could we get one high chair?", ko: "성인 2명, 아이 2명 총 4명 자리 부탁해요. 하이체어 1개 주시겠어요?" },
+      { label: "아이용 덜 짜게 / 소스 따로", en: "Could you make this less salty, or put the sauce on the side for our kids?", ko: "아이들이 먹을 거라 덜 짜게 해주시거나 소스를 따로 담아주실 수 있나요?" },
+      { label: "키즈 메뉴 & 나눠먹을 접시 요청", en: "Do you have a kids' menu? And could we get two extra small plates?", ko: "키즈 메뉴가 있나요? 그리고 아이들 나눠먹을 앞접시 2개 부탁합니다." },
+      { label: "포장(To-Go) & 발렛/주차 밸리데이션", en: "We'd like to order this to go. Do you offer parking validation?", ko: "이 메뉴 포장 주문할게요. 주차 할인(밸리데이션) 되나요?" },
+      { label: "남은 음식 포장 박스 요청", en: "Could we get a to-go box for the leftovers, please?", ko: "남은 음식 싸갈 포장 용기 좀 주실 수 있나요?" }
+    ]
+  };
+
+  P.hilton_commute = {
+    cat: "학회·주차",
+    items: [
+      { label: "학회 Function 주차 밸리데이션($15) 요청", en: "I'm attending the IEEE CDC conference. Where can I get the $15 self-parking validation?", ko: "IEEE CDC 학회 참석자인데, $15 셀프주차 밸리데이션은 어디서 받나요?" },
+      { label: "알라와이 보트하버 주차장 확인", en: "Is this the public metered parking for Ala Wai Boat Harbor?", ko: "여기가 알라와이 보트하버 공영 유료 주차장이 맞나요?" },
+      { label: "힐튼 라군·점심 합류 길 묻기", en: "Which way is Duke Kahanamoku Lagoon from the Tapa Conference Center?", ko: "타파 컨퍼런스 센터에서 듀크 카하나모쿠 라군 쪽으로 어떻게 가나요?" },
+      { label: "체크아웃/주차 정산기 위치 문의", en: "Where is the pay-on-foot machine for self-parking?", ko: "셀프주차 사전 정산기가 어디에 있나요?" }
+    ]
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+/* ALOHA_V114_PHRASE_PACKS_END */
