@@ -840,6 +840,7 @@
         "11–5월 혹등고래 회유 시즌 — 트레일 중간 고래 관찰 포인트·망원경 활용",
         "입장료·주차료 무료, 크리스마스(12/25) 포함 365일 연중무휴 개방",
         "화장실·매점·그늘 없음 — 출발 전 화장실 다녀오고 식수·모자 필수",
+        "🐋 12월 혹등고래 명소 1위: 트레일 중간 2번째 전망대(고래 안내판)에서 바람 약한 오전(07–10시) 카이위 해협 수평선을 15분 스캔하면 무료 혹등고래 물기둥 목격 확률이 가장 높습니다."
       ],
       details: [
         "운영시간·휴무: 동절기(노동절 다음 날–3/31) 매일 07:00–18:45 개방하며 크리스마스 포함 365일 무료 이용 가능합니다.",
@@ -1156,7 +1157,9 @@
   });
   var v48NewFc = [{"title":"코올리나 라군 4곳 & 아울라니 산책 (Ko Olina)",
       "expTags": ["동물·바다", "무료"],"area":"중부·서부","stroller":true,"indoor":false,"badge":"Oahu Revealed 가족 1순위 · 무료 주차","hours":"매일 일출–일몰 (라군 4 무료 공용주차장 09시 이전 도착 권장)","fee":"입장 무료 · 공용 주차 무료 (아울라니 로비·기념품점 무료 구경)","familyCost":"4인 총 입장료: $0 무료 (무료 주차 · 간식·식사 별도)","img":"https://cdn.hawaiiguide.io/cdn-cgi/image/width=1200,height=630,fit=cover,quality=85,format=auto/images/jcogs_img/cache/IMG_6242_-_abcdef_-_64c322605c0065df3698be1d8a52826f41c336b5_-_abcdef_-_e8f7a86e5a8f0b921021575a7e81de79d28c17b0.jpeg","imgQuery":"Ko Olina Lagoons Aulani Disney Resort Oahu Hawaii","officialUrl":"https://koolina.com/","mapUrl":"https://www.google.com/maps/search/?api=1&query=Ko+Olina+Lagoon+4+Public+Parking+Kapolei+HI","bullets":["🌊 파도 없는 4개 인공 석호: 방파제로 바깥 파도를 완벽히 막아 만 5·2세 물놀이·초보 스노클링에 오아후 최상급 환경","🅿️ 주차 필승 팁: 라군 1–3은 주차면 20대 미만으로 오전에 만차 — 약 100면 규모의 라군 4(Ulua Lagoon) 공용 주차장을 09시 전에 노리세요","🏰 디즈니 아울라니 산책: 라군 1 앞 아울라니 리조트 로비·정원·기념품점(칼레파스 스토어)은 비투숙객도 무료로 구경 가능","🌅 서부 정면 일몰: 숙소에서 H-1 서쪽 편도 45–60분 소요 · 해변 매점이 없으므로 간식·물·그늘막 지참 필수"],"details":["4개 라군 모두 안전요원(Lifeguard)이 상주하지 않으므로 바깥쪽 수로 입구보다 안쪽 얕은 모래사장에서 놀아야 안전합니다.","라군 해변 산책로가 평탄하게 1–4번까지 이어져 유모차 산책과 선셋 감상에 최적화되어 있습니다."],"review":"Oahu Revealed가 가족 거점 1순위로 꼽는 서부 보석 코스. 라군 4에 무료 주차하고 유모차로 아울라니까지 산책하면 하루가 완벽합니다.","gallery":[{"src":"https://cdn.hawaiiguide.io/cdn-cgi/image/width=1200,height=630,fit=cover,quality=85,format=auto/images/jcogs_img/cache/IMG_6242_-_abcdef_-_64c322605c0065df3698be1d8a52826f41c336b5_-_abcdef_-_e8f7a86e5a8f0b921021575a7e81de79d28c17b0.jpeg","cap":"코올리나 라군 해변 전경"},{"src":"https://mickeyvisit.com/wp-content/uploads/2018/12/Disney-Image-42.jpeg","cap":"아울라니 디즈니 리조트 전경"},{"src":"https://thehawaiivacationguide.com/wp-content/uploads/2022/12/Aulani-Disney-Resort-Review.jpeg","cap":"아울라니 디즈니 리조트 & 스파 수영장 및 라군"}]},{"title":"72번 동부 해안 전망대 (할로나 블로우홀 · 샌디 비치)",
-      "expTags": ["자연·전망", "무료"],"area":"동부·카일루아","stroller":true,"indoor":false,"badge":"패키지 10종 필수 · 무료 주차","hours":"매일 24시간 개방 (오전 순광·만조 시간대 물기둥 가장 높음)","fee":"무료 (42면 무료 전용 주차장 · 15–20분 단기 정차)","familyCost":"4인 총 입장료: $0 무료 (무료 주차 · 동부 드라이브 경유)","img":"https://commons.wikimedia.org/wiki/Special:FilePath/HI_Oahu_Halona_Blowhole_Lookout1.jpg?width=800","imgQuery":"Halona Blowhole Lookout Sandy Beach Oahu Hawaii","officialUrl":"https://www.honolulu.gov/dpr/","mapUrl":"https://www.google.com/maps/search/?api=1&query=Halona+Blowhole+Lookout+Honolulu+HI","bullets":["💦 9m 용암 물기둥: 파도가 용암 동굴을 통과해 최고 30ft(약 9m) 높이로 솟구치는 장관 · 12월 겨울엔 앞바다 혹등고래 분수도 포착","🍼 유모차 완벽 전망대: 주차장에서 상단 난간까지 평탄한 포장 보도로 연결되어 만 2세 유모차 그대로 안전 관람 가능","🚗 동선 최강 연계: 12/23 씨라이프 파크 · 12/24 하나우마 베이 · 12/25 마카푸우 오갈 때 바로 옆 72번 국도라 15분만 세워도 충분","⚠️ 안전 & 화장실: 아래쪽 할로나 코브 바윗길은 아이와 내려가지 말고 난간에서만 관람 · 화장실은 차 2분 거리 샌디 비치 공원 이용"],"details":["전망대 바로 서쪽 라나이 룩아웃(Lānaʻi Lookout)과 동쪽 샌디 비치(파도가 매우 강해 관람 전용)까지 한 번에 묶어 드라이브하면 좋습니다.","전망대 주차장은 차량 털이 주의 구역이므로 귀중품·가방은 절대 좌석에 두지 마세요."],"review":"국내 패키지 10종과 해외 가이드북이 빠짐없이 넣는 오아후 최고의 해안 절경 구간. 동부 일정 오가는 길에 부담 없이 들르기 좋습니다.","gallery":[{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/HI_Oahu_Halona_Blowhole_Lookout1.jpg?width=800","cap":"할로나 블로우홀 전망대 해안 절경"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Sandy_Oahu_Beach_from_Halona_Blowhole%2C_Oahu%2C_Hawaii%2C_USA1.jpg?width=800","cap":"할로나 블로우홀에서 바라본 샌디 비치"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Sandy_Beach_Oahu.jpg?width=800","cap":"오아후 남동부 72번 국도 샌디 비치"}]},{"title":"한국지도마을 전망대 (하와이 카이 룩아웃)",
+      "expTags": ["동물·바다", "자연·전망", "무료"],"area":"동부·카일루아","stroller":true,"indoor":false,"badge":"패키지 10종 필수 · 무료 주차","hours":"매일 24시간 개방 (오전 순광·만조 시간대 물기둥 가장 높음)","fee":"무료 (42면 무료 전용 주차장 · 15–20분 단기 정차)","familyCost":"4인 총 입장료: $0 무료 (무료 주차 · 동부 드라이브 경유)","img":"https://commons.wikimedia.org/wiki/Special:FilePath/HI_Oahu_Halona_Blowhole_Lookout1.jpg?width=800","imgQuery":"Halona Blowhole Lookout Sandy Beach Oahu Hawaii","officialUrl":"https://www.honolulu.gov/dpr/","mapUrl":"https://www.google.com/maps/search/?api=1&query=Halona+Blowhole+Lookout+Honolulu+HI","bullets":["💦 9m 용암 물기둥: 파도가 용암 동굴을 통과해 최고 30ft(약 9m) 높이로 솟구치는 장관 · 12월 겨울엔 앞바다 혹등고래 분수도 포착","🍼 유모차 완벽 전망대: 주차장에서 상단 난간까지 평탄한 포장 보도로 연결되어 만 2세 유모차 그대로 안전 관람 가능","🚗 동선 최강 연계: 12/23 씨라이프 파크 · 12/24 하나우마 베이 · 12/25 마카푸우 오갈 때 바로 옆 72번 국도라 15분만 세워도 충분","⚠️ 안전 & 화장실: 아래쪽 할로나 코브 바윗길은 아이와 내려가지 말고 난간에서만 관람 · 화장실은 차 2분 거리 샌디 비치 공원 이용",
+        "🐋 12월 혹등고래 무료 스팟: 할로나 블로우홀과 차로 2분 거리 라나이 룩아웃(Lānaʻi Lookout) 모두 하이킹 없이 주차장 바로 앞에서 12월 혹등고래 물기둥을 관찰할 수 있습니다."
+      ],"details":["전망대 바로 서쪽 라나이 룩아웃(Lānaʻi Lookout)과 동쪽 샌디 비치(파도가 매우 강해 관람 전용)까지 한 번에 묶어 드라이브하면 좋습니다.","전망대 주차장은 차량 털이 주의 구역이므로 귀중품·가방은 절대 좌석에 두지 마세요."],"review":"국내 패키지 10종과 해외 가이드북이 빠짐없이 넣는 오아후 최고의 해안 절경 구간. 동부 일정 오가는 길에 부담 없이 들르기 좋습니다.","gallery":[{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/HI_Oahu_Halona_Blowhole_Lookout1.jpg?width=800","cap":"할로나 블로우홀 전망대 해안 절경"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Sandy_Oahu_Beach_from_Halona_Blowhole%2C_Oahu%2C_Hawaii%2C_USA1.jpg?width=800","cap":"할로나 블로우홀에서 바라본 샌디 비치"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Sandy_Beach_Oahu.jpg?width=800","cap":"오아후 남동부 72번 국도 샌디 비치"}]},{"title":"한국지도마을 전망대 (하와이 카이 룩아웃)",
       "expTags": ["자연·전망", "무료"],"area":"동부·카일루아","stroller":true,"indoor":false,"badge":"국내 패키지 단골 · 무료 포토스팟","hours":"매일 24시간 개방 (7514 Kalanianaʻole Hwy · 일몰 뷰 명소)","fee":"무료 (도로변 소규모 무료 전망 주차 공간 · 5–10분 정차)","familyCost":"4인 총 입장료: $0 무료 (동부 해안 드라이브 5분 정차)","img":"https://commons.wikimedia.org/wiki/Special:FilePath/Hawaii_Kai_and_Maunalua_Bay.jpg?width=800","imgQuery":"Hawaii Kai Lookout Maunalua Bay Oahu Hawaii","officialUrl":"https://www.gohawaii.com/islands/oahu","mapUrl":"https://www.google.com/maps/search/?api=1&query=Hawaii+Kai+Lookout+7514+Kalanianaole+Hwy+Honolulu","bullets":["🇰🇷 한반도 지형 마리나: 하와이 카이 고급 주거지와 마우날루아 베이 해안선이 한반도 지도 모양처럼 펼쳐져 한국 여행객 필수 인증샷 명소","⛰️ 코코 헤드·다이아몬드 헤드 조망: 맞은편 코코 크레이터 철길 등산로와 멀리 다이아몬드 헤드까지 한 프레임에 담기는 파노라마","🚗 72번 국도 직결: 숙소에서 차 20분, 하나우마 베이 입구 바로 직전 언덕이라 동부 해안 드라이브 중 잠깐 정차하기 가장 편함","🅿️ 주차 팁: 도로변 정차 공간이 협소하므로 자리 여유가 있을 때만 안전하게 진입해 5–10분 촬영 후 이동하세요"],"details":["노랑풍선·플래닛투어 등 국내 패키지에서 차창 또는 단기 정차로 꼭 소개하는 포인트입니다.","코코 마리나 센터(차 3분)와 하나우마 베이(차 2분) 사이에 있어 동선 낭비가 전혀 없습니다."],"review":"하나우마 베이나 씨라이프 파크 가는 길에 5분만 세워도 하와이 카이 마리나와 코코 헤드가 한눈에 들어오는 시원한 포토 스팟입니다.","gallery":[{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Hawaii_Kai_and_Maunalua_Bay.jpg?width=800","cap":"하와이 카이(한국지도마을)와 마우날루아 베이 전경"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/View_Maunalua_Bay_to_Hawaii_Kai.jpg?width=800","cap":"마우날루아 베이 너머로 보이는 하와이 카이 해안선"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/HawaiiKai.jpg?width=800","cap":"하와이 카이 마리나 및 주거단지 항공 뷰"}]},{"title":"다이아몬드 헤드 비치 전망대 & 카할라 호텔 돌고래 라군",
       "expTags": ["동물·바다", "자연·전망", "무료"],"area":"와이키키·시내","stroller":true,"indoor":false,"badge":"등반 없이 절경 · 돌고래 무료 관람","hours":"전망대 24시간 / 카할라 돌핀 퀘스트 라군 매일 08:30–17:00","fee":"전망대 무료 · 돌고래 관람 무료 (카할라 호텔 주차 별도 유료)","familyCost":"4인 총 입장료: $0 무료 (카할라 호텔 주차 시 유료 · 식사 시 할인)","img":"https://dolphinquest.com/wp-content/uploads/sites/6013/2023/11/Kahala-Hotel-Resort-2-scaled.jpg?resize=1200%2C900&zoom=2","imgQuery":"Amelia Earhart Lookout Kahala Hotel Dolphin Quest Oahu","officialUrl":"https://dolphinquest.com/oahu-hawaii/","mapUrl":"https://www.google.com/maps/search/?api=1&query=The+Kahala+Hotel+Resort+5000+Kahala+Ave+Honolulu","bullets":["✈️ 아멜리아 에어하트 전망대: 다이아몬드 헤드 등반 없이 차로 8분 만에 서퍼들과 12월 혹등고래를 내려다보는 해안 절벽 전망대","🐬 카할라 호텔 돌고래 무료 관람: 고급 주택가 드라이브 끝 더 카할라 호텔 야외 라군에서 비투숙객도 돌고래를 가까이서 무료 관람 가능","🍼 유모차 완벽 동선: 호텔 로비를 지나 폭포와 수영장 사이 라군까지 계단 없는 유모차 경로가 마련되어 만 5·2세 대만족","🚗 숙소 초근접: Aston Waikiki Sunset에서 차 8–15분 거리라 오후 자투리 시간 1시간 나들이 코스로 딱 좋습니다"],"details":["돌핀 퀘스트 유료 체험을 이용하면 4시간 무료 주차 발리데이션이 제공되며, 단순 관람만 할 때는 호텔 셀프/발렛 주차 요금이 부과됩니다.","전망대(3584 Diamond Head Rd)에서 카할라 애비뉴를 따라 달리는 해안 고급 주택가 드라이브 자체가 패키지 단골 코스입니다."],"review":"패키지 단골 카할라 드라이브에 아이들이 열광하는 카할라 호텔 야외 돌고래 무료 관람까지 묶은 실속 1시간 코스입니다.","gallery":[{"src":"https://d2exd72xrrp1s7.cloudfront.net/www/000/1k7/qx/qxz3p8a7g0041huo2dozj6ejm4qrvc837-uhi66308209/0?width=2880&crop=false&q=80","cap":"다이아몬드 헤드 비치 전망대(아멜리아 에어하트 기념비)"},{"src":"https://dolphinquest.com/wp-content/uploads/sites/6013/2023/11/Kahala-Hotel-Resort-2-scaled.jpg?resize=1200%2C900&zoom=2","cap":"카할라 호텔 돌핀 퀘스트 돌고래 라군"},{"src":"https://static-new.lhw.com/HotelImages/Final/LW2713/lw2713_157969915_720x450.jpg","cap":"더 카할라 호텔 & 리조트 해변 및 라군 전경"}]},{"title":"호놀룰루 다운타운 역사 지구 (이올라니 궁전 · 카메하메하)",
       "expTags": ["문화·역사", "무료"],"area":"와이키키·시내","stroller":true,"indoor":true,"badge":"미국 유일 왕궁 · 12/24 시청 야경 바로 옆","hours":"이올라니 궁전 화–토 09:00–16:00 (일·월·12/25 휴무 · 외관·동상 상시)","fee":"외관·동상 무료 · 궁전 내부 오디오투어 성인 약 $27 / 만 5–12세 약 $12 / 만 4세 이하 무료","familyCost":"외관·동상 산책 $0 / 내부 투어 시 4인 약 $66 (온라인 사전예약 필수)","img":"https://commons.wikimedia.org/wiki/Special:FilePath/Iolani_Palace_%2815536110307%29.jpg?width=800","imgQuery":"Iolani Palace King Kamehameha Statue Honolulu Hawaii","officialUrl":"https://www.iolanipalace.org/visit/tours-admission/","mapUrl":"https://www.google.com/maps/search/?api=1&query=Iolani+Palace+364+S+King+St+Honolulu+HI","bullets":["👑 미국 유일의 왕궁: 1882년 완공된 하와이 왕국 이올라니 궁전과 길 건너 황금 카메하메하 대왕 동상, 주정부 청사가 도보 5분 내 밀집","📅 온라인 사전 예약 필수: 2026년 기준 현장 워크인 발권 불가 — 내부 투어(60–90분)는 반드시 공식 사이트 사전 예약 필요","🍼 유모차 규정: 개인 유모차는 궁전 내부 반입 불가하지만 궁전 전용 유모차를 무료 대여해 주며, 입장 시 덧신 착용·수영복 불가","🎄 12/24 저녁 최적 연계: 12/24 Honolulu City Lights(호놀룰루 시청) 바로 옆 블록이라 야경 산책 때 외관·동상을 자연스럽게 함께 관람"],"details":["궁전 정원과 카메하메하 동상 외관 사진 촬영만 한다면 무료이며, 주차는 인근 Aliʻi Place 또는 Aloha Tower 주차장을 이용하면 편리합니다.","국내 패키지 1일차와 해외 가이드북 3종(Fodor's·Frommer's·Moon), 글로벌 투어 3사가 모두 포함하는 오아후 역사 핵심지입니다."],"review":"낮에 굳이 단독 일정을 잡지 않아도 12/24 시청 크리스마스 야경 보러 갈 때 바로 옆에서 카메하메하 동상과 궁전 외관을 한 번에 즐길 수 있습니다.","gallery":[{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Iolani_Palace_%2815536110307%29.jpg?width=800","cap":"호놀룰루 다운타운 이올라니 궁전"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Iolani_Palace_%2815536110307%29.jpg?width=800","cap":"이올라니 궁전 정면 외관"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Kamehameha_I_full_5111.jpg?width=800","cap":"알리이올라니 할레 앞 카메하메하 대왕 동상"}]},{"title":"알로하 타워 10층 전망대 & 차이나타운",
@@ -1166,7 +1169,9 @@
       "expTags": ["체험·탈것", "무료"],"area":"노스쇼어·북부","stroller":true,"indoor":true,"badge":"무료 시식·체험 · 쿠알로아 차 2분","hours":"매일 09:00–17:30 (12/25 크리스마스 휴무)","fee":"입장·주차·시식 완전 무료 (생코코넛·기념품 구매 선택)","familyCost":"4인 총 입장료: $0 무료 (시식·커피 무료 · 생코코넛·간식 약 $10–$25)","img":"https://www.to-hawaii.com/wp-content/uploads/2026/05/Tropical-Farms.jpg","imgQuery":"Tropical Farms Macadamia Nuts Kaneohe Oahu Hawaii","officialUrl":"https://macnutfarm.com/","mapUrl":"https://www.google.com/maps/search/?api=1&query=Tropical+Farms+Macadamia+Nuts+49-227+Kamehameha+Hwy+Kaneohe","bullets":["🥜 무료 시식 & 커피: 코나 커피 무료 시음과 시나몬·마늘양파·코코넛·허니 등 희귀한 맛의 마카다미아 넛을 마음껏 시식","🪨 아이 최애 체험: 야외에서 돌로 직접 생 마카다미아 껍질을 깨보고(무료), 방금 깎아주는 시원한 생코코넛 주스 마시기 체험","🐓 열대 정원 분위기: 야외 정원에 닭들이 돌아다니고 화장실·무료 주차가 완비되어 노스쇼어/PCC 이동 중 화장실·간식 휴게소로 최고","🎁 선물 포인트: 코스트코에 없는 독특한 맛(커피 글레이즈, 마늘양파 등) 소포장 마카다미아 구매 가능"],"details":["쿠알로아 리저널 파크에서 차 2분, 12/22 폴리네시안 문화센터(PCC) 올라가는 길목에 바로 있습니다.","줌줌투어·플래닛투어·북부 셔틀 투어가 모두 정차하는 인기 휴게 명소입니다."],"review":"만 5·2세 아이들이 돌로 마카다미아를 직접 깨며 깔깔 웃는 무료 체험 명소. 동북부 드라이브 중간 화장실·커피 휴식처로 강력 추천합니다.","gallery":[{"src":"https://www.to-hawaii.com/wp-content/uploads/2026/05/Tropical-Farms.jpg","cap":"카네오헤 트로피컬 팜스 마카다미아 넛 농장"},{"src":"https://res.klook.com/image/upload/w_500,h_313,c_fill,q_85/activities/vgzxs5b4zdxttr4bwtwb.jpg","cap":"트로피컬 팜스 마카다미아 넛 시식 및 스토어"}]},{"title":"라니카이 비치 (Lanikai Beach)",
       "expTags": ["동물·바다", "무료"],"area":"동부·카일루아","stroller":false,"indoor":false,"badge":"2026.07 주차 전면금지 주의 · 세계 최고 백사장","hours":"해변 상시 개방 (카일루아 비치 공원 무료 주차 05:00–22:00 이용)","fee":"해변 입장 무료 (단, 주택가 불법주차 시 벌금 $60–$200 주의!)","familyCost":"4인 총 입장료: $0 무료 (카일루아 비치 공원 무료 주차 후 도보 이동)","img":"https://commons.wikimedia.org/wiki/Special:FilePath/Lanikai_Beach%2C_Hawaii.JPG?width=800","imgQuery":"Lanikai Beach Mokulua Islands Kailua Oahu Hawaii","officialUrl":"https://www.kailuabeachadventures.com/kailua-currents//new-lanikai-parking-restrictions-what-visitors-need-to-know-before-visiting-in-2026","mapUrl":"https://www.google.com/maps/search/?api=1&query=Kailua+Beach+Park+Boat+Ramp+Parking+Kailua+HI","bullets":["🚨 2026년 7월 1일 신규 주차 규제: Mokulua Dr·Aʻalapapa Dr 전 구간 상시 주차 금지, 골목길도 10–16시 금지(벌금 $60+) — 반드시 카일루아 비치 공원 보트램프 주차장에 무료 주차 후 도보 10–20분 이동","🏝️ 에메랄드 바다 & 쌍둥이 섬: 밀가루처럼 고운 백사장과 잔잔한 바다 너머 모쿨루아 쌍둥이 섬이 떠 있는 오아후 최고 절경 해변","⚠️ 편의시설 없음: 화장실·샤워실·안전요원이 전혀 없으므로 물놀이와 샤워는 카일루아 비치 공원 쪽을 이용하고 라니카이는 사진·산책 위주 추천","👶 아이 동반 팁: 주택 사이 좁은 모래 골목(Beach Access)으로 진입하므로 유모차보다 가벼운 비치백·아기띠가 편합니다"],"details":["Fodor's·카모아·트립스토어가 빠지지 않고 꼽는 동부 하이라이트지만, 2026년 7월부터 단속이 극도로 강화되어 주차 규정을 모르면 바로 딱지를 뗍니다.","12/25 성탄절 카일루아 비치 방문 시 체력이 남으면 보트램프 쪽에서 천천히 걸어가 라니카이 초입만 보고 돌아오면 완벽합니다."],"review":"바다 색감은 오아후 1등이지만 2026년 주차 전면 금지와 화장실 부재 때문에 카일루아 비치에 주차하고 가볍게 산책 겸 다녀오는 전략이 정답입니다.","gallery":[{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Lanikai_Beach%2C_Hawaii.JPG?width=800","cap":"카일루아 라니카이 비치 에메랄드빛 바다"},{"src":"https://lanikai-beach.org/assets/img/lanikai-beach-mokulua-coast-1200.webp","cap":"라니카이 비치와 모쿨루아 쌍둥이 섬 전경"},{"src":"https://images.squarespace-cdn.com/content/v1/5b231afb297114b57e11002d/05658731-32fd-4bff-b4da-62d3754f905a/G0211616.jpg","cap":"라니카이 비치 백사장과 스노클링 해변"}]},{"title":"와이마날로 비치 파크 (Waimanalo Beach Park)",
       "expTags": ["동물·바다", "무료"],"area":"동부·카일루아","stroller":true,"indoor":false,"badge":"Fodor's 추천 · 무료 주차 100면 · 소나무 그늘","hours":"매일 07:00–18:00 (무료 주차장 약 100면 · 안전요원 상주)","fee":"입장·주차 완전 무료","familyCost":"4인 총 입장료: $0 무료 (무료 주차 · 화장실·샤워실 완비)","img":"https://cdn.hawaiiguide.io/cdn-cgi/image/width=1200,height=630,fit=cover,quality=85,format=auto/images/jcogs_img/cache/waimanola-beach-oahu-main_-_abcdef_-_4d95f80f1ef633b508e57a2ebc60a6167bfddf39_-_abcdef_-_5122b222e03a94224dcf0843a0057c4471118d46.jpg","imgQuery":"Waimanalo Beach Park Oahu Hawaii turquoise water","officialUrl":"https://www.honolulu.gov/dpr/","mapUrl":"https://www.google.com/maps/search/?api=1&query=Waimanalo+Beach+Park+41-741+Kalanianaole+Hwy+Waimanalo","bullets":["🌲 5km 백사장 & 소나무 그늘: 오아후에서 가장 긴 3마일(약 5km) 백사장 뒤로 아이언우드 숲 그늘이 넉넉해 돗자리 피크닉 천국","🅿️ 넉넉한 무료 주차: 라니카이·카일루아보다 한적하며 포장된 무료 주차장 약 100면과 화장실·샤워실·피크닉 테이블 완비","🚗 동부 최적 경유지: 12/23 씨라이프 파크에서 카일루아 방향 차 10분 거리라 라니카이 주차가 부담스러울 때 최고의 대안 해변","⚠️ 겨울 파도 주의: 카일루아보다 해안 파도(Shorebreak)가 강하므로 아이들은 깊은 입수 대신 백사장 모래놀이·발 담그기 위주 권장"],"details":["평일 오전에는 주차가 매우 여유롭고, 주말에는 오전 09:30 이전에 도착하면 편하게 주차할 수 있습니다.","귀중품은 차에 두지 말고 해변으로 함께 챙겨 나가세요."],"review":"관광객이 적고 아이언우드 나무 그늘과 무료 주차 100면이 넉넉해, 카일루아·라니카이의 혼잡함을 피하고 싶을 때 최고의 로컬 해변입니다.","gallery":[{"src":"https://cdn.hawaiiguide.io/cdn-cgi/image/width=1200,height=630,fit=cover,quality=85,format=auto/images/jcogs_img/cache/waimanola-beach-oahu-main_-_abcdef_-_4d95f80f1ef633b508e57a2ebc60a6167bfddf39_-_abcdef_-_5122b222e03a94224dcf0843a0057c4471118d46.jpg","cap":"와이마날로 비치 파크의 긴 백사장과 터키옥빛 바다"},{"src":"https://www.hawaiiactivities.com/travelguide/wp-content/uploads/waimanalo02.jpg","cap":"아이언우드 나무 그늘과 와이마날로 해변"},{"src":"https://images.squarespace-cdn.com/content/v1/5b231afb297114b57e11002d/1590026127479-MZMAOD5E4A2SAQKJYBHL/SUP+and+kayak.jpg","cap":"와이마날로 해변 해양 액티비티 풍경"}]},{"title":"라니아케아 거북이 비치 & 노스쇼어 겨울 빅웨이브",
-      "expTags": ["동물·바다", "무료"],"area":"노스쇼어·북부","stroller":false,"indoor":false,"badge":"12월 겨울 한정 장관 · 거북이 10ft 규정","hours":"해변 상시 개방 (라니아케아 안전요원 08:00–18:30)","fee":"무료 (라니아케아 산쪽 임시 무료 자갈 주차장 · 선셋/파이프라인 무료 주차)","familyCost":"4인 총 입장료: $0 무료 (노스쇼어 드라이브 중 무료 관람)","img":"https://i0.wp.com/wanderlustyle.com/wp-content/uploads/2026/11/laniakea-beach-honu-sea-turtles-north-shore-oahu.jpg","imgQuery":"Laniakea Beach Turtle Beach Banzai Pipeline winter waves Oahu","officialUrl":"https://www.gohawaii.com/islands/oahu/regions/north-shore","mapUrl":"https://www.google.com/maps/search/?api=1&query=Laniakea+Beach+Haleiwa+HI","bullets":["🐢 모래사장 바다거북(호누): 할레이바 타운 북쪽 3km, 거의 매일 야생 푸른바다거북이 일광욕하러 올라오는 명소 (법정 거리 최소 3m/10ft 엄수!)","🌊 12월 한정 10m 겨울 빅웨이브: 12월은 세계 서핑 대회 시즌! 에후카이(반자이 파이프라인)·선셋 비치에서 압도적인 초대형 파도와 프로 서퍼 관람(입수 절대 금지)","🅿️ 2026 주차 현황: 카메하메하 하이웨이 도로 정비 중이라 산쪽(Mauka) 임시 무료 자갈 주차장에 세우고 횡단보도로 안전하게 건너야 합니다","⚠️ 편의시설 없음: 라니아케아에는 화장실·그늘이 없으므로 할레이바 알리이 비치 공원이나 와이메아 베이 화장실을 미리 이용하세요"],"details":["12월 노스쇼어 바다는 파도가 매우 거칠어 수영은 위험하지만, 백사장 위에서 세계 최고 서퍼들이 10m 파도를 타는 모습은 겨울 하와이만의 특권입니다.","라니아케아 주변은 오후 교통 정체가 심하므로 오전–이른 오후 방문을 추천합니다."],"review":"12월 하와이에서만 볼 수 있는 노스쇼어 초대형 파도와 모래사장 위 야생 거북이. 할레이바·와이메아 밸리 드라이브에 꼭 넣어야 할 하이라이트입니다.","gallery":[{"src":"https://i0.wp.com/wanderlustyle.com/wp-content/uploads/2026/11/laniakea-beach-honu-sea-turtles-north-shore-oahu.jpg","cap":"라니아케아 비치(거북이 해변)의 하와이 푸른바다거북"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Surfer_at_Banzai_Pipeline%2C_North_Shore_%28Oahu%29.jpg?width=800","cap":"노스쇼어 반자이 파이프라인의 서퍼와 거대한 파도"},{"src":"https://hiprivatetours.com/images/sunset-beach-winter-waves-guests-shaka-oahu-hawaii-private-circle-island-tour-2026.jpg","cap":"노스쇼어 선셋 비치의 겨울철 높은 파도"}]},{"title":"탄탈루스 전망대 & 누우아누 팔리 전망대",
+      "expTags": ["동물·바다", "무료"],"area":"노스쇼어·북부","stroller":false,"indoor":false,"badge":"12월 겨울 한정 장관 · 거북이 10ft 규정","hours":"해변 상시 개방 (라니아케아 안전요원 08:00–18:30)","fee":"무료 (라니아케아 산쪽 임시 무료 자갈 주차장 · 선셋/파이프라인 무료 주차)","familyCost":"4인 총 입장료: $0 무료 (노스쇼어 드라이브 중 무료 관람)","img":"https://i0.wp.com/wanderlustyle.com/wp-content/uploads/2026/11/laniakea-beach-honu-sea-turtles-north-shore-oahu.jpg","imgQuery":"Laniakea Beach Turtle Beach Banzai Pipeline winter waves Oahu","officialUrl":"https://www.gohawaii.com/islands/oahu/regions/north-shore","mapUrl":"https://www.google.com/maps/search/?api=1&query=Laniakea+Beach+Haleiwa+HI","bullets":["🐢 모래사장 바다거북(호누): 할레이바 타운 북쪽 3km, 거의 매일 야생 푸른바다거북이 일광욕하러 올라오는 명소 (법정 거리 최소 3m/10ft 엄수!)","🌊 12월 한정 10m 겨울 빅웨이브: 12월은 세계 서핑 대회 시즌! 에후카이(반자이 파이프라인)·선셋 비치에서 압도적인 초대형 파도와 프로 서퍼 관람(입수 절대 금지)","🅿️ 2026 주차 현황: 카메하메하 하이웨이 도로 정비 중이라 산쪽(Mauka) 임시 무료 자갈 주차장에 세우고 횡단보도로 안전하게 건너야 합니다","⚠️ 편의시설 없음: 라니아케아에는 화장실·그늘이 없으므로 할레이바 알리이 비치 공원이나 와이메아 베이 화장실을 미리 이용하세요",
+        "🐋 12월 혹등고래 무료 스팟: 선셋 비치·파이프라인·와이메아 베이 앞 심해가 겨울 혹등고래 이동 통로라 빅웨이브 구경 중 수평선에서 물기둥·브리칭이 종종 포착됩니다."
+      ],"details":["12월 노스쇼어 바다는 파도가 매우 거칠어 수영은 위험하지만, 백사장 위에서 세계 최고 서퍼들이 10m 파도를 타는 모습은 겨울 하와이만의 특권입니다.","라니아케아 주변은 오후 교통 정체가 심하므로 오전–이른 오후 방문을 추천합니다."],"review":"12월 하와이에서만 볼 수 있는 노스쇼어 초대형 파도와 모래사장 위 야생 거북이. 할레이바·와이메아 밸리 드라이브에 꼭 넣어야 할 하이라이트입니다.","gallery":[{"src":"https://i0.wp.com/wanderlustyle.com/wp-content/uploads/2026/11/laniakea-beach-honu-sea-turtles-north-shore-oahu.jpg","cap":"라니아케아 비치(거북이 해변)의 하와이 푸른바다거북"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Surfer_at_Banzai_Pipeline%2C_North_Shore_%28Oahu%29.jpg?width=800","cap":"노스쇼어 반자이 파이프라인의 서퍼와 거대한 파도"},{"src":"https://hiprivatetours.com/images/sunset-beach-winter-waves-guests-shaka-oahu-hawaii-private-circle-island-tour-2026.jpg","cap":"노스쇼어 선셋 비치의 겨울철 높은 파도"}]},{"title":"탄탈루스 전망대 & 누우아누 팔리 전망대",
       "expTags": ["자연·전망"],"area":"와이키키·시내","stroller":true,"indoor":false,"badge":"와이키키 일몰 파노라마 · 주차 차량당 $7","hours":"탄탈루스 동절기 07:00–18:45 / 팔리 매일 06:00–18:00","fee":"비거주자 주차 차량당 $7 (카드 결제 · 입장료 별도 없음)","familyCost":"4인 총 비용: 차량당 주차 $7 (약 1만원 · 전망대 1곳 기준)","img":"https://nextstophawaii.com/wp-content/uploads/2024/05/Tantalus-Lookout-Oahu-Hawaii-1024x683.jpg","imgQuery":"Tantalus Lookout Puu Ualakaa Nuuanu Pali Lookout Oahu","officialUrl":"https://dlnr.hawaii.gov/dsp/parks/oahu/puu-ualakaa-state-wayside/","mapUrl":"https://www.google.com/maps/search/?api=1&query=Puu+Ualakaa+State+Park+Tantalus+Lookout+Honolulu","bullets":["🌇 탄탈루스 전망대(Puʻu ʻUalakaʻa): 와이키키에서 차 20분, 다이아몬드 헤드·와이키키·진주만까지 한눈에 내려다보이는 최고의 일몰 전망대(12월 18:45 게이트 마감)","💨 누우아누 팔리 전망대: 61번 팔리 하이웨이 정상, 코올라우 절벽과 카네오헤·카일루아 평원을 조망(무역풍이 매우 강해 모자·겉옷 필수)","🍼 유모차 접근성: 두 전망대 모두 주차장에서 관람 난간까지 포장 보도로 짧게 연결되어 유모차 그대로 감상 가능","⚠️ 방문 팁: 탄탈루스는 꼬불꼬불한 산길이라 멀미 주의 · 게이트 마감 전(18:30 이전) 출차해야 합니다"],"details":["탄탈루스는 해 질 무렵(17:15–18:15) 방문하면 노을과 호놀룰루 초기 야경을 동시에 볼 수 있어 만족도가 높습니다.","팔리 전망대는 카일루아·뵤도인·호오말루히아 방면 이동 시 61번 도로를 타면 15분 만에 경유할 수 있습니다."],"review":"호놀룰루 전체를 내려다보는 탄탈루스 노을과 코올라우 절벽 바람을 맞는 팔리 전망대. 차량당 $7로 압도적인 파노라마를 만날 수 있습니다.","gallery":[{"src":"https://nextstophawaii.com/wp-content/uploads/2024/05/Tantalus-Lookout-Oahu-Hawaii-1024x683.jpg","cap":"탄탈루스 전망대(푸우 우알라카아)에서 본 호놀룰루·다이아몬드 헤드 전경"},{"src":"https://aloalotravel.com/en/wp-content/uploads/2025/11/tantalus-1-600x338.jpg","cap":"탄탈루스 전망대 파노라마 뷰"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Nuuanu_Pali.jpg?width=800","cap":"누우아누 팔리 전망대에서 바라본 코올라우 산맥 절벽"}]},{"title":"마노아 폭포 트레일 & 리온 수목원 (Manoa Falls)",
       "expTags": ["자연·전망", "무료"],"area":"와이키키·시내","stroller":false,"indoor":false,"badge":"쥬라기공원 열대우림 · 12월 수량 최고","hours":"트레일 일출–일몰 (Paradise Park 주차장 매일 08:00–18:00)","fee":"트레일 입장 무료 · Paradise Park 주차 $7/차량 (리온 수목원 평일 09–15시 예약)","familyCost":"4인 총 비용: 차량당 주차 $7 (트레일 입장 무료)","img":"https://commons.wikimedia.org/wiki/Special:FilePath/Manoa_Falls%2C_Hawaii%2C_March_2012.jpg?width=800","imgQuery":"Manoa Falls Trail rainforest Oahu Hawaii","officialUrl":"https://dlnr.hawaii.gov/dsp/hiking/oahu/manoa-falls-trail/","mapUrl":"https://www.google.com/maps/search/?api=1&query=Manoa+Falls+Trail+3860+Manoa+Rd+Honolulu","bullets":["🌿 45m 열대우림 폭포: 숙소에서 차 20분 만에 닿는 울창한 대나무 숲·거대 고사리 정글(왕복 2.6km, 약 1–1.5시간) · 12월 겨울 우기라 폭포 수량 최상","🎒 유모차 불가 · 아기띠 필수: 흙·돌·진흙 구간이 많아 유모차는 불가능하며 만 2세는 아기띠, 만 5세는 미끄럼 방지 운동화 필수","🦟 준비물 체크: 모기 기피제·여벌 양말·신발·물티슈를 차 트렁크에 준비하고 입구 세족 호스로 진흙을 씻고 탑승하세요","🌺 리온 수목원 연계: 바로 옆 하와이 대학교 리온 수목원(평일 09:00–15:00, 사전 예약 권장)은 더 완만한 정원 산책 가능"],"details":["폭우가 쏟아질 때는 계곡 급류(Flash Flood) 위험이 있으므로 날씨가 맑은 날 오전 08:00–10:00 방문을 추천합니다.","폭포 연못은 렙토스피라증 예방을 위해 입수가 금지되어 있으므로 관람만 하세요."],"review":"와이키키에서 차 20분 만에 진짜 쥬라기공원 열대우림을 만나는 코스. 진흙길 대비(아기띠·운동화·모기기피제)만 챙기면 12월 수량이 최고입니다.","gallery":[{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Manoa_Falls%2C_Hawaii%2C_March_2012.jpg?width=800","cap":"열대우림 속 마노아 폭포 전경"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Manoa_Falls_trail.jpg?width=800","cap":"울창한 열대 숲이 이어지는 마노아 폭포 트레일"},{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Manoa_Falls_Trail_%288330330105%29.jpg?width=800","cap":"마노아 폭포 하이킹 코스 자연 풍경"}]},{"title":"코코 마리나 센터 (Koko Marina Center)",
       "expTags": ["체험·탈것", "무료"],"area":"동부·카일루아","stroller":true,"indoor":false,"badge":"하나우마·씨라이프 길목 · 무료 주차","hours":"매일 10:00–21:00 (식당별 상이 · 코나 브루잉 11:00–20:00)","fee":"입장·주차 완전 무료","familyCost":"4인 총 입장료: $0 무료 (무료 주차 · 식사·간식 별도)","img":"https://commons.wikimedia.org/wiki/Special:FilePath/Koko_Marina_Boat_Harbor.jpg?width=800","imgQuery":"Koko Marina Center Hawaii Kai Oahu waterfront","officialUrl":"https://www.kokomarinacenter.com/","mapUrl":"https://www.google.com/maps/search/?api=1&query=Koko+Marina+Center+7192+Kalanianaole+Hwy+Honolulu","bullets":["⛵ 동부 최고의 휴식·식사 거점: 12/23 씨라이프 파크·12/24 하나우마 베이 오가는 길목에 있는 워터프론트 복합몰(넓은 무료 주차장)","🍕 코나 브루잉 & 가족 맛집: 마리나 부두 바로 앞 코나 브루잉 컴퍼니 펍, 레오나즈 말라사다 모바일 트럭, 헤븐리 하와이카이점, Zippy's 인근","🍼 유모차 산책 & 화장실: 잔잔한 마리나 요트를 구경하며 유모차 산책하기 좋고, 깔끔한 화장실과 약국(월그린)이 있어 편리","🎬 우천 대안: 실내 영화관(Consolidated Theatres)과 아케이드·카페가 있어 동부 나들이 중 비가 올 때 쉬어가기 좋습니다"],"details":["참좋은여행 등 국내 패키지와 동부 자유여행자들이 하나우마 베이 스노클링 후 점심·화장실 정차지로 가장 많이 찾는 곳입니다.","바로 앞 마리나에서 제트스키·패들보드 구경하는 것만으로도 아이들이 즐거워합니다."],"review":"하나우마 베이·씨라이프 파크 다녀오는 길에 주차 스트레스 없이 식사·화장실·마리나 산책을 한 번에 해결하는 동부 필수 거점입니다.","gallery":[{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Koko_Marina_Boat_Harbor.jpg?width=800","cap":"하와이 카이 코코 마리나 보트 하버 전경"},{"src":"https://i.ytimg.com/vi/ZNNm8PPeFU4/maxresdefault.jpg","cap":"코코 마리나 센터 워터프론트 쇼핑몰"},{"src":"https://i.ytimg.com/vi/7ql0zb-CJbg/hq720.jpg?sqp=-oaymwE7CK4FEIIDSFryq4qpAy0IARUAAAAAGAElAADIQj0AgKJD8AEB-AHUBoAC4AOKAgwIABABGGUgYShWMA8=&rs=AOn4CLADcBdAlmNBLDsou23E1YppkPnj6A","cap":"코코 마리나 센터 야외 산책로와 마리나 뷰"}]},{"title":"와이켈레 프리미엄 아울렛 (Waikele Premium Outlets)",
@@ -1232,7 +1237,7 @@
     var additions = [
   {
     "title": "차이나 월스 & 스피팅 케이브 (포트락 절벽 다이빙)",
-      "expTags": ["자연·전망", "무료"],
+      "expTags": ["동물·바다", "자연·전망", "무료"],
     "area": "동부·카일루아",
     "stroller": false,
     "indoor": false,
@@ -1249,8 +1254,9 @@
       "🌊 로컬 클리프 다이빙 1번지: 차이나 월스(3–6m 용암 절벽)에서 일몰 무렵 현지 서퍼·다이버들이 뛰어내리는 박진감 넘치는 장면을 무료 관람",
       "💨 스피팅 케이브(차 2분): 15–21m 해식 동굴에서 거대한 바닷물 물기둥이 뿜어져 나오며 12월엔 먼바다 혹등고래 관찰 가능",
       "⚠️ 안전 필수 주의: 난간·안전요원 전혀 없음 — 만 5·2세는 용암 절벽 끝 접근 금지, 뒤쪽 평평한 공간에서 손잡고 멀리서만 관람",
-      "📍 한국지도마을·코코 마리나에서 차 5분 거리라 동부 드라이브 길목 10–15분 경유에 딱 맞음"
-    ],
+      "📍 한국지도마을·코코 마리나에서 차 5분 거리라 동부 드라이브 길목 10–15분 경유에 딱 맞음",
+        "🐋 12월 혹등고래 무료 스팟: 스피팅 케이브 절벽 아래 수심이 깊어 12월 혹등고래와 바다거북이 가까이 지나갑니다(단, 난간이 없으므로 아이는 반드시 절벽 끝에서 멀리 안고 관람!)."
+      ],
     "details": [
       "위치·주차: 호놀룰루 동부 포트락(Portlock) 고급 주택가 안쪽(차이나 월스: 7 Lumahai St 인근 / 스피팅 케이브: 7076 Lumahai St·Hanapepe Pl 인근)에 위치합니다. 전용 주차장이 없으므로 주민 차도(Driveway)를 막지 않도록 노상에 잠시 주차하세요.",
       "차이나 월스(China Walls): 길게 뻗은 평평한 용암 절벽(높이 약 3–6m)으로, 오후 4–6시 일몰 시간대에는 현지인들과 여행객들이 절벽 다이빙과 바디보드를 즐기는 오아후 대표 핫스팟입니다. 12월엔 파도가 강해 물놀이는 금지하고 구경·일몰 감상만 추천합니다.",
@@ -1271,7 +1277,7 @@
   },
   {
     "title": "라이에 포인트 주립 전망대 (Lāʻie Point)",
-      "expTags": ["자연·전망", "무료"],
+      "expTags": ["동물·바다", "자연·전망", "무료"],
     "area": "노스쇼어·북부",
     "stroller": true,
     "indoor": false,
@@ -1288,8 +1294,9 @@
       "🪨 구멍 뚫린 바위섬(Puka): 1946년 쓰나미로 생긴 해식 아치 바위섬과 짙푸른 태평양을 차에서 내리자마자 10초 만에 조망",
       "🤿 오아후 유명 다이빙 절벽: 여름철엔 9–12m 절벽 다이빙 성지(영화 <포겟팅 사라 마샬> 촬영지) — 12월 겨울엔 거친 파도 구경·인증샷 전용",
       "📍 폴리네시안 문화센터(12/22 확정)에서 차 4분! 체크인 전후 10분 들르기 최적",
-      "🚗 주차장 바로 앞 평지라 유모차·만 2세도 5분 만에 가족 사진 촬영 가능 (절벽 끝 접근만 주의)"
-    ],
+      "🚗 주차장 바로 앞 평지라 유모차·만 2세도 5분 만에 가족 사진 촬영 가능 (절벽 끝 접근만 주의)",
+        "🐋 12월 혹등고래 무료 스팟: 12/22 PCC·노스쇼어 드라이브 중 주차장 바로 앞 탁 트인 수평선을 10–15분 살피면 겨울 혹등고래 물기둥을 만날 수 있습니다."
+      ],
     "details": [
       "위치·주차: 라이에 주택가 나우파카 스트리트(Naupaka St) 막다른 끝에 작은 무료 주차장이 있으며, 12/22 확정 일정인 폴리네시안 문화센터(PCC)에서 차로 4분 거리입니다.",
       "볼거리: 바다 한가운데 구멍이 뻥 뚫린 독특한 바위섬(Kukuihoʻolua)과 코올라우 산맥의 북동부 해안선이 한눈에 펼쳐집니다. 5–10분이면 충분히 둘러보는 가성비 최고 드라이브 경유지입니다.",
@@ -1309,7 +1316,7 @@
   },
   {
     "title": "마카푸우 포인트 도로변 전망대 (Makapuʻu Lookout)",
-      "expTags": ["자연·전망", "무료"],
+      "expTags": ["동물·바다", "자연·전망", "무료"],
     "area": "동부·카일루아",
     "stroller": true,
     "indoor": false,
@@ -1326,8 +1333,9 @@
       "🚗 등산 없이 5분 컷 절경: 마카푸우 등대 트레일(왕복 1.5시간)을 걷지 않아도 72번 해안도로 전망대에 차 대고 바로 토끼섬(Mānana)·에메랄드 바다 파노라마 감상",
       "🐋 12월 고래 관찰 스팟: 시야가 탁 트여 있어 12월 하순 멀리 혹등고래 물보라를 포착하기 좋은 포인트",
       "📍 12/23 씨라이프 파크 바로 옆(차 1분)! 입장 전후 5–10분 들르기 완벽",
-      "🌬️ 난간 있는 포장 전망대라 유모차·아이 안전 (단, 바람이 매우 세니 모자 날림 주의)"
-    ],
+      "🌬️ 난간 있는 포장 전망대라 유모차·아이 안전 (단, 바람이 매우 세니 모자 날림 주의)",
+        "🐋 12월 혹등고래 무료 스팟: 트레일을 걷지 않고 도로변 무료 주차장 바로 앞에서 토끼섬 앞바다를 지나는 12월 혹등고래 물기둥을 10–15분간 관찰할 수 있습니다."
+      ],
     "details": [
       "위치·주차: 72번 동부 해안도로(Kalanianaʻole Hwy) 마카푸우 고개 정상에 무료 전망대 주차장이 있습니다. 씨라이프 파크 바로 직전·직후에 지나치는 코스입니다.",
       "전망 특징: 발아래로 새하얀 파도가 부서지는 마카푸우 비치, 토끼 모양의 무인도 래빗 아일랜드(Mānana Island), 와이마날로 해안까지 180도 절경이 펼쳐집니다.",
@@ -2808,7 +2816,7 @@
       "imgQuery": "Oahu Waikiki humpback whale watching catamaran cruise December",
       "officialUrl": "https://www.pinksailswaikiki.com/tours-cruise-packages/whale-watching",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Pink+Sails+Waikiki+1+Holomoana+St+Honolulu",
-      "spotCardsTitle": "⛵ 12월 실제 운항 크루즈 후보 4선 · 선착장 & 예약",
+      "spotCardsTitle": "⛵ 12월 실제 운항 크루즈 후보 4선 · 선착장·주차장 & 예약",
       "spotCards": [
           {
               "rank": "후보 1",
@@ -2820,9 +2828,9 @@
               ],
               "desc": "65ft 2층 파워 카타마란(스낵 포함). 12월 시즌 초반 부담 없이 타기 가장 좋은 가성비 1위 선사입니다.",
               "price": "주간(2시간) 4세 이상 $47 / 선셋(16:30–일몰) $57 / 만 3세 이하 무료",
-              "parking": "알라와이 보트 하버 (1 Holomoana St · 힐튼 바로 옆 유료 주차장 $1/시간 · 숙소에서 트롤리/도보 가능)",
+              "parking": "알라와이 보트 하버 (1 Holomoana St · 선착장 바로 옆 공영 주차 $1/시간 · 숙소에서 트롤리/도보 가능)",
               "mapUrl": "https://www.google.com/maps/search/?api=1&query=Pink+Sails+Waikiki+1+Holomoana+St+Honolulu+HI",
-              "mapLabel": "📍 선착장 Google 지도 ↗",
+              "mapLabel": "📍 선착장·주차장 (동일) ↗",
               "officialUrl": "https://www.pinksailswaikiki.com/tours-cruise-packages/whale-watching"
           },
           {
@@ -2836,9 +2844,15 @@
               ],
               "desc": "Seakeeper 흔들림 방지 장치와 실내 냉방 라운지를 갖춘 3층 대형 크루즈선. 우리 일정 중 12/26(토) 개막일에 딱 하루 탑승 가능합니다.",
               "price": "성인 $79 / 소아(3–12세) $39.50 / 만 2세 이하 무료 (11:30–14:00, 2.5시간)",
-              "parking": "Aloha Tower Marketplace Pier 6 (301 Aloha Tower Dr · Piers 5–6 유료 주차 또는 Harbor Square 주말 $5 종일)",
+              "parking": "Pier 6 승선 · 주차는 Harbor Square Garage(700 Richards St · 주말 종일 $5, 도보 5분) 또는 Piers 5–6 유료 주차",
               "mapUrl": "https://www.google.com/maps/search/?api=1&query=Aloha+Tower+Marketplace+Pier+6+301+Aloha+Tower+Dr+Honolulu+HI",
-              "mapLabel": "📍 Pier 6 Google 지도 ↗",
+              "mapLabel": "📍 Pier 6 선착장 ↗",
+              "extraMaps": [
+                  {
+                      "label": "🅿️ Harbor Square 주차장($5) ↗",
+                      "url": "https://www.google.com/maps/search/?api=1&query=Harbor+Square+Parking+700+Richards+St+Honolulu+HI"
+                  }
+              ],
               "officialUrl": "https://www.majestichawaii.com/whalewatch"
           },
           {
@@ -2852,9 +2866,15 @@
               ],
               "desc": "65ft 럭셔리 카타마란 Spirit of Aloha 2. 힐튼 선착장에서 부두로 편하게 승선하며 토요일 오전 8시는 베이글·아이스커피가 포함됩니다.",
               "price": "성인 $99.95~ / 어린이 $69.95~ / 만 3세 이하 무료 (08:00 2시간 · 15:00 1.5시간)",
-              "parking": "Port Hilton (252 Paoa Pl · 힐튼 하와이안 빌리지 바로 앞 선착장)",
+              "parking": "Port Hilton (252 Paoa Pl) 승선 · 차량 이용 시 Hale Koa Parking Garage(도보 5분) 또는 알라와이 하버 주차",
               "mapUrl": "https://www.google.com/maps/search/?api=1&query=Port+Hilton+252+Paoa+Pl+Honolulu+HI",
-              "mapLabel": "📍 힐튼 선착장 지도 ↗",
+              "mapLabel": "📍 Port Hilton 선착장 ↗",
+              "extraMaps": [
+                  {
+                      "label": "🅿️ 할레코아 주차장 ↗",
+                      "url": "https://www.google.com/maps/search/?api=1&query=Hale+Koa+Parking+Garage+Honolulu+HI"
+                  }
+              ],
               "officialUrl": "https://hawaiinautical.com/oahu/waikiki/waikiki-deluxe-whale-watch-sail/"
           },
           {
@@ -2867,12 +2887,12 @@
               ],
               "desc": "Holokai는 와이키키 비치(아웃리거 리프 앞)에서 매일 15:00 출발(오픈바·재탑승 보장, 단 맨발 승선으로 젖음). 아울라니 날 연계 시 서부 코올리나 출발 Ocean Joy(식사 포함)도 가능합니다.",
               "price": "Holokai 성인 $50 / 소아 $30 / 만 3세 이하 무료 (15:00–16:30)",
-              "parking": "Outrigger Reef Waikiki (2169 Kalia Rd · 힐튼 도보 5분) / Ko Olina Marina (92-100 Waipahe Pl)",
+              "parking": "Holokai: Outrigger Reef(도보/트롤리 추천) / Ocean Joy: Ko Olina Marina(마리나 유료 주차장 바로 앞)",
               "mapUrl": "https://www.google.com/maps/search/?api=1&query=Holokai+Catamaran+2169+Kalia+Rd+Honolulu+HI",
               "mapLabel": "📍 Holokai 체크인 ↗",
               "extraMaps": [
                   {
-                      "label": "📍 코올리나 마리나 ↗",
+                      "label": "📍 코올리나 마리나 (주차 동일) ↗",
                       "url": "https://www.google.com/maps/search/?api=1&query=Ko+Olina+Marina+92-100+Waipahe+Pl+Kapolei+HI"
                   }
               ],
@@ -2920,14 +2940,14 @@
       "stroller": true,
       "indoor": false,
       "quickStop": true,
-      "badge": "전 구간 무료 · 뱃멀미·비용 ZERO · 주차장 지도 완비",
+      "badge": "전 구간 무료 · 뱃멀미·비용 ZERO · 주차장/위치 지도 · 상세 연계",
       "hours": "마카푸우 트레일 07:00–18:45 · 도로변 전망대 24시간 (오전 07–10시 추천)",
       "fee": "입장·주차 전 구간 무료 (쌍안경·편광 선글라스 지참 추천)",
       "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/View_from_makapu%E2%80%99u_lighthouse_point.jpg/960px-View_from_makapu%E2%80%99u_lighthouse_point.jpg",
       "imgQuery": "Makapuu Point Lighthouse Trail Lanai Lookout Oahu shore whale watching",
       "officialUrl": "https://dlnr.hawaii.gov/dsp/hiking/oahu/makapuu-point-lighthouse-trail/",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Makapuu+Point+Lighthouse+Trail+Parking+Lot+Honolulu",
-      "spotCardsTitle": "🐋 무료 관찰 스팟 6선 · 주차장 위치 & 구글지도",
+      "spotCardsTitle": "🐋 무료 관찰 스팟 6선 · 주차장/위치 지도 & 상세페이지",
       "spotCards": [
           {
               "rank": "1위",
@@ -2935,69 +2955,85 @@
               "tags": [
                   "오아후 육지 1위",
                   "유모차 OK",
-                  "무료 전용 주차"
+                  "주차장→전망대 도보 1.6km"
               ],
-              "desc": "오아후 최고 높이 해안 절벽 아래 깊은 카이위 해협이 지나 실제 목격 후기 최다! 고래 안내판이 설치된 2번째 전망대가 핵심 포인트입니다(왕복 3.2km 아스팔트 포장 · 그늘·화장실 없음).",
+              "desc": "오아후 최고 높이 해안 절벽 아래 깊은 카이위 해협이 지나 실제 혹등고래 목격 후기 최다! 고래 안내판이 설치된 2번째 전망대가 핵심 포인트입니다(왕복 3.2km 아스팔트 포장 · 그늘·화장실 없음).",
               "parking": "Makapuʻu Point Lighthouse Trail Parking Lot (무료 전용 주차장 · 오전 9시 전 도착 권장, 이후 만차 잦음)",
               "bestTime": "일출 직후–오전 10시(잔잔한 바다) 또는 정오(편광 선글라스 착용 시 수중 윤곽 포착)",
               "mapUrl": "https://www.google.com/maps/search/?api=1&query=Makapuu+Point+Lighthouse+Trail+Parking+Lot+Honolulu+HI",
-              "mapLabel": "📍 트레일 주차장 Google 지도 ↗"
+              "mapLabel": "🅿️ 트레일 주차장 지도 ↗",
+              "extraMaps": [
+                  {
+                      "label": "📍 2번째 고래 전망대 위치 ↗",
+                      "url": "https://www.google.com/maps/search/?api=1&query=Makapuu+Point+Lighthouse+Overlook+Honolulu+HI"
+                  }
+              ],
+              "detailTitle": "마카푸우 등대 트레일",
+              "detailLabel": "📖 마카푸우 트레일 상세 →"
           },
           {
               "rank": "2위",
               "name": "라나이 룩아웃 (Lānaʻi Lookout)",
               "tags": [
                   "하이킹 0분",
-                  "차 바로 앞",
+                  "주차장=전망대 동일",
                   "유모차 가족 최강"
               ],
-              "desc": "하나우마 베이 지나 72번 도로변 무료 전망대. 걷지 않고 차에서 내려 15분만 수평선을 봐도 물기둥 목격 후기가 많은 유아 동반 최강 스팟입니다.",
-              "parking": "Lānaʻi Lookout Parking Lot (8102 Kalanianaʻole Hwy · 도로변 무료 전용 주차장, 10–15분 단기 정차)",
+              "desc": "하나우마 베이 지나 72번 도로변 무료 전망대. 걷지 않고 차에서 내려 15분만 수평선을 봐도 혹등고래 물기둥 목격 후기가 많은 유아 동반 최강 스팟입니다.",
+              "parking": "Lānaʻi Lookout Parking Lot (8102 Kalanianaʻole Hwy · 주차장 바로 앞이 전망대 · 무료 단기 정차)",
               "bestTime": "오전 8–11시 (12/23 씨라이프 파크 이동 길에 바로 경유 추천)",
               "mapUrl": "https://www.google.com/maps/search/?api=1&query=Lanai+Lookout+8102+Kalanianaole+Hwy+Honolulu+HI",
-              "mapLabel": "📍 라나이 룩아웃 주차장 ↗"
+              "mapLabel": "📍 라나이 룩아웃 (주차장 동일) ↗",
+              "detailTitle": "72번 동부 해안 전망대 (할로나 블로우홀 · 샌디 비치)",
+              "detailLabel": "📖 72번 동부 전망대 상세 →"
           },
           {
               "rank": "3위",
               "name": "할로나 블로우홀 전망대 (Hālona Blowhole)",
               "tags": [
                   "하이킹 0분",
-                  "42면 무료 주차",
-                  "블로우홀+고래 동시"
+                  "주차장=전망대 동일",
+                  "42면 무료 주차"
               ],
-              "desc": "라나이 룩아웃에서 차로 2분 거리. 용암 분수(블로우홀)와 카이위 해협을 지나는 고래 물기둥을 한자리에서 함께 볼 수 있습니다.",
-              "parking": "Hālona Blowhole Lookout Parking (Kalanianaʻole Hwy · 42면 무료 전용 주차장 · 차 안에 귀중품 절대 금지)",
+              "desc": "라나이 룩아웃에서 차로 2분 거리. 용암 분수(블로우홀)와 카이위 해협을 지나는 혹등고래 물기둥을 한자리에서 함께 볼 수 있습니다.",
+              "parking": "Hālona Blowhole Lookout Parking (Kalanianaʻole Hwy · 42면 무료 주차장 바로 앞 전망대 · 차 안 귀중품 금지)",
               "bestTime": "오전 8–11시 (파도 칠 때 블로우홀 + 고래 동시 관람)",
               "mapUrl": "https://www.google.com/maps/search/?api=1&query=Halona+Blowhole+Lookout+Parking+Honolulu+HI",
-              "mapLabel": "📍 할로나 주차장 Google 지도 ↗"
+              "mapLabel": "📍 할로나 블로우홀 (주차장 동일) ↗",
+              "detailTitle": "72번 동부 해안 전망대 (할로나 블로우홀 · 샌디 비치)",
+              "detailLabel": "📖 할로나 블로우홀 상세 →"
           },
           {
               "rank": "4위",
               "name": "마카푸우 포인트 도로변 전망대 (Scenic Overlook)",
               "tags": [
                   "하이킹 0분",
-                  "씨라이프 파크 바로 앞",
-                  "무료"
+                  "주차장=전망대 동일",
+                  "씨라이프 파크 바로 앞"
               ],
               "desc": "트레일을 걷지 않고 도로변 전망대 주차장에서 바로 토끼섬(Manana Island) 앞바다 수평선을 관찰합니다. 12/23 씨라이프 파크 직전·직후 10분 정차 최적!",
-              "parking": "Makapuʻu Point Lookout (Kalanianaʻole Hwy · 도로변 소규모 무료 전망 주차장)",
+              "parking": "Makapuʻu Point Lookout (Kalanianaʻole Hwy · 도로변 소규모 무료 전망 주차장 바로 앞)",
               "bestTime": "오전 9–11시 (12/23 씨라이프 파크 동선 연계)",
               "mapUrl": "https://www.google.com/maps/search/?api=1&query=Makapuu+Lookout+Kalanianaole+Hwy+Waimanalo+HI",
-              "mapLabel": "📍 도로변 전망대 주차장 ↗"
+              "mapLabel": "📍 도로변 전망대 (주차장 동일) ↗",
+              "detailTitle": "마카푸우 포인트 도로변 전망대 (Makapuʻu Lookout)",
+              "detailLabel": "📖 도로변 전망대 상세 →"
           },
           {
               "rank": "5위",
               "name": "다이아몬드 헤드 로드 전망대 (Amelia Earhart)",
               "tags": [
                   "숙소 차 5분",
-                  "선셋 명소",
-                  "무료 노상 주차"
+                  "주차장=전망대 동일",
+                  "선셋 명소"
               ],
-              "desc": "숙소(애스턴 선셋)에서 가장 가까운 무료 고래 스팟. 서퍼들과 석양을 보며 수평선 물기둥 목격 후기가 꾸준히 올라옵니다.",
-              "parking": "Diamond Head Beach Lookout / Amelia Earhart Monument (Diamond Head Rd 도로변 무료 노상 주차)",
+              "desc": "숙소(애스턴 선셋)에서 가장 가까운 무료 혹등고래 스팟. 서퍼들과 석양을 보며 수평선 물기둥 목격 후기가 꾸준히 올라옵니다.",
+              "parking": "Diamond Head Beach Lookout / Amelia Earhart Monument (Diamond Head Rd 도로변 무료 노상 주차 바로 앞)",
               "bestTime": "오전 7–9시 또는 일몰 17:00–18:00",
               "mapUrl": "https://www.google.com/maps/search/?api=1&query=Diamond+Head+Beach+Lookout+Diamond+Head+Rd+Honolulu+HI",
-              "mapLabel": "📍 다이아몬드헤드 전망대 ↗"
+              "mapLabel": "📍 다이아몬드헤드 전망대 (주차 동일) ↗",
+              "detailTitle": "다이아몬드 헤드 비치 전망대 & 카할라 호텔 돌고래 라군",
+              "detailLabel": "📖 다이아몬드헤드 전망대 상세 →"
           },
           {
               "rank": "6위",
@@ -3007,19 +3043,37 @@
                   "무료",
                   "스피팅케이브 난간 없음 주의"
               ],
-              "desc": "노스쇼어 심해가 겨울 고래 이동 통로라 빅웨이브 구경 중 수평선에서 자주 포착됩니다. 포트락 스피팅 케이브도 수심이 깊어 잘 보이나 절벽 난간이 없어 아이는 반드시 멀리서 안고 관람하세요!",
-              "parking": "선셋 비치 공원 무료 주차장 / 라이에 포인트 소형 무료 주차장 / 스피팅 케이브(Lumahai St 주택가 노상 주차 · 차고 앞 금지)",
+              "desc": "노스쇼어 심해가 겨울 혹등고래 이동 통로라 빅웨이브 구경 중 수평선에서 자주 포착됩니다. 스피팅 케이브(포트락)도 수심이 깊어 잘 보이나 주차 후 도보 3–5분 진입·절벽 난간 없음(아이 반드시 멀리서 안고 관람!).",
+              "parking": "선셋 비치 무료 주차장(동일) / 라이에 포인트 소형 무료 주차장(동일) / 스피팅 케이브(Lumahai St 노상 주차 후 도보 3–5분)",
               "bestTime": "12/22 PCC·노스쇼어 드라이브 중 오전–낮 시간대",
               "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sunset+Beach+Park+Parking+Haleiwa+HI",
-              "mapLabel": "📍 선셋 비치 주차장 ↗",
+              "mapLabel": "📍 선셋 비치 (주차 동일) ↗",
               "extraMaps": [
                   {
-                      "label": "📍 라이에 포인트 ↗",
+                      "label": "📍 라이에 포인트 (주차 동일) ↗",
                       "url": "https://www.google.com/maps/search/?api=1&query=Laie+Point+State+Wayside+Laie+HI"
                   },
                   {
-                      "label": "📍 스피팅 케이브 ↗",
+                      "label": "🅿️ 스피팅케이브 주차(Lumahai St) ↗",
+                      "url": "https://www.google.com/maps/search/?api=1&query=Lumahai+St+Portlock+Honolulu+HI"
+                  },
+                  {
+                      "label": "📍 스피팅케이브 절벽 위치 ↗",
                       "url": "https://www.google.com/maps/search/?api=1&query=Spitting+Cave+Honolulu+HI"
+                  }
+              ],
+              "extraDetails": [
+                  {
+                      "label": "📖 노스쇼어 빅웨이브 상세 →",
+                      "title": "라니아케아 거북이 비치 & 노스쇼어 겨울 빅웨이브"
+                  },
+                  {
+                      "label": "📖 라이에 포인트 상세 →",
+                      "title": "라이에 포인트 주립 전망대 (Lāʻie Point)"
+                  },
+                  {
+                      "label": "📖 스피팅 케이브 상세 →",
+                      "title": "차이나 월스 & 스피팅 케이브 (포트락 절벽 다이빙)"
                   }
               ]
           }
