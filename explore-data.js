@@ -2619,3 +2619,241 @@
   apply(T.events);
 })(typeof window !== 'undefined' ? window : globalThis);
 /* ALOHA_V108_EXPLORE_PACK_LINKS_END */
+/* ALOHA_V114_EXPLORE_ADDITIONS_START */
+(function (g) {
+  var T = g.TIPS_DATA;
+  if (!T) return;
+  function addUnique(arr, items) {
+    if (!Array.isArray(arr)) return;
+    var existing = new Set(arr.map(function (x) { return x && x.title; }));
+    items.forEach(function (it) {
+      if (!existing.has(it.title)) arr.push(it);
+    });
+  }
+  addUnique(T.momKids, [
+  {
+    "title": "와이키키 트롤리 핑크라인 (2층 오픈톱 버스 체험)",
+    "stroller": true,
+    "indoor": false,
+    "badge": "JCB 카드 가족 4명 무료 · 숙소 도보 2분 정류장",
+    "hours": "매일 10:00–19:15 (약 15분 간격 · 1바퀴 약 60분)",
+    "fee": "만 3세 이상 $6(1일 무제한) · 만 3세 미만 무료 · JCB 제시 시 가족 4명 전원 $0!",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/WAIKIKI_TROLLEY,_PINK_LINE(1)_JCB,.jpg?width=800",
+    "imgQuery": "Waikiki Trolley Pink Line double decker open top bus Honolulu",
+    "officialUrl": "https://waikikitrolley.com/ko/routes/",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Waikiki+Trolley+Pink+Line+Twin+Fin+Hotel+Honolulu",
+    "review": "렌터카가 있더라도 아이들에게 하와이 2층 오픈톱 버스 체험을 시켜주기에 최고의 가성비 코스입니다. 학회 날 오전 도보 출근 후 오후 힐튼·알라모아나에서 타고 숙소 앞으로 복귀하는 조합이 완벽합니다.",
+    "bullets": [
+      "💳 JCB 실물 카드 최강 혜택: 탑승 시 기사에게 JCB 로고 카드 제시 + 'Family' 한마디면 본인+성인 1명+만 11세 이하 어린이 2명 = 우리 가족 4명 전원 무료($0)!",
+      "💵 일반 현장 결제도 부담 없음: 핑크라인은 기사에게 현금·카드 현장 결제 가능 (30개월 둘째 무료 → 3명분 하루 $18).",
+      "📍 숙소 초근접 정류장: 차는 숙소 무료 주차장에 두고 도보 2–3분 거리 트윈 핀 호텔(3번) 또는 힐튼 와이키키 비치(4번)에서 탑승. 2층 맨 앞자리를 노리면 와이키키 쇼핑 플라자(1번, 도보 10분) 출발 추천.",
+      "🚌 다른 노선 할인 노하우: 올라인 패스(1+1일 $64/$35)는 공홈 코드 'EXPLORE10' 10% 할인, 단일 노선(블루·레드·그린·옐로우)은 JCB 코드 'JCB10' 10% 할인.",
+      "👶 유모차 주의: 무릎에 올릴 크기(60×45×30cm) 이하 접이식만 반입 가능하며 대형 유모차는 거절될 수 있음. 2층 오픈톱은 바람·햇볕 대비 끈 달린 모자·선크림 필수(음식물 반입 금지)."
+    ],
+    "details": [
+      "운행 시작이 오전 10시이므로 오전 8시 30분 학회 출근용으로는 탈 수 없고, 오후 복귀나 낮 시간대 와이키키↔알라모아나 왕복 체험용으로 적합합니다.",
+      "차를 가져가야 하는 날이라면 알라모아나 센터 무료 주차장(오전 10시 전후 진입 권장)에 대고 10번 정류장에서 1바퀴(약 60분) 순환 체험 후 쇼핑·장보기를 묶는 방법도 좋습니다."
+    ],
+    "gallery": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/WAIKIKI_TROLLEY,_PINK_LINE(1)_JCB,.jpg?width=800",
+        "cap": "와이키키 트롤리 핑크라인 2층 오픈톱 버스 (JCB 무료 탑승)"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/WAIKIKI_TROLLEY,_PINK_LINE(2),.jpg?width=800",
+        "cap": "칼라카우아 거리를 달리는 핑크라인 트롤리"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Trolley_(3).jpg?width=800",
+        "cap": "와이키키 클래식 개방형 트롤리 외관"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Hilton_Hawaiian_Village.jpg?width=800",
+        "cap": "핑크라인 주요 경유지 힐튼 하와이안 빌리지·알라모아나 구간"
+      }
+    ],
+    "phrasePacks": [
+      "waikiki_trolley"
+    ]
+  },
+  {
+    "title": "캐피톨 모던 (하와이 주립 미술관 · 완전 무료)",
+    "stroller": true,
+    "indoor": true,
+    "badge": "무료 입장 · 다운타운 우천·더위 대피소 · 조각 정원",
+    "hours": "월–토 10:00–16:00 (금요일 야간 개장 17:00–21:00 · 일요일 휴관)",
+    "fee": "전원 무료 (기부 자율)",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/'Old_Hawaii'_by_John_Kelly,_drypoint_etching,_Hawaii_State_Art_Museum.JPG?width=800",
+    "imgQuery": "Capitol Modern Hawaii State Art Museum Honolulu No 1 Capitol District",
+    "officialUrl": "https://www.capitolmodern.org/",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Capitol+Modern+250+S+Hotel+St+Honolulu",
+    "review": "이올라니 궁전·호놀룰루 시청(시티 라이트) 바로 길 건너편에 있는 완전 무료 주립 미술관입니다. 에어컨이 시원하고 엘리베이터·화장실·조각 정원이 쾌적해 다운타운 산책 중 아이들과 쉬어가기 딱 좋습니다.",
+    "bullets": [
+      "🎟️ 4인 가족 완전 무료: 하와이 로컬 현대미술·조각·공예 전시를 예약 없이 무료로 관람.",
+      "👶 유모차·더위 대피 최적: 1층 야외 조각 정원과 2층 실내 갤러리가 엘리베이터로 연결되어 유모차 이동이 매우 편함.",
+      "🎄 시티 라이트 연계 동선: 오후 3시경 다운타운 역사 지구 + 캐피톨 모던 관람 후 해 질 녘 호놀룰루 시청 크리스마스 조명으로 도보 5분 이동!"
+    ],
+    "details": [
+      "주소: 250 S Hotel St, Honolulu (No. 1 Capitol District Building 2층). 주차는 인근 Aliʻi Place 또는 시청 지하 공영주차장 이용.",
+      "매월 첫째·셋째 금요일 저녁에는 무료 라이브 음악·가족 체험 이벤트가 열립니다."
+    ],
+    "gallery": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/'Old_Hawaii'_by_John_Kelly,_drypoint_etching,_Hawaii_State_Art_Museum.JPG?width=800",
+        "cap": "하와이 주립 미술관(캐피톨 모던) 대표 소장 판화"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/'Banyan_-_Study',_etching_by_--Huc-Mazelet_Luquiens--,_1922,_--Hawaii_State_Art_Museum--.JPG?width=800",
+        "cap": "하와이 반얀트리 에칭 소장품"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Hala_brushes_(pandanus_keys),_Hawaii_State_Art_Museum.JPG?width=800",
+        "cap": "하와이 전통 공예 전시품"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Kahelelani_(Niihau)_shell_lei,_Hawaii_State_Art_Museum_I.JPG?width=800",
+        "cap": "니하우 셸 레이 전시"
+      }
+    ],
+    "phrasePacks": [
+      "homa_free"
+    ]
+  }
+]);
+  addUnique(T.familyCourses, [
+  {
+    "title": "12월 겨울 혹등고래 관찰 크루즈 (Star of Honolulu 등)",
+    "stroller": true,
+    "indoor": false,
+    "badge": "12월 중순 개막 · 미관측 시 무료 재승선 · 유모차 OK",
+    "hours": "12/15 전후 시즌 개시 · 오전 08:45(Star of Honolulu 2시간) / 오후 타임 별도",
+    "fee": "Star of Honolulu 약 $85 · Pink Sails $53–$63 · E Sea Diver $29부터 (만 2세 이하 무료 선사 다수)",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/HIHWNMS_--_Breaching_Humpback_Whale_(36619848411).jpg?width=800",
+    "imgQuery": "Star of Honolulu Oahu humpback whale watching cruise December",
+    "officialUrl": "https://starofhonolulu.com/whale-watching-cruises-oahu-hawaii-early-bird",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Star+of+Honolulu+Pier+8+Aloha+Tower+Honolulu",
+    "review": "한국 플랫폼(마이리얼트립 등)은 1월부터만 열리는 경우가 많지만, 현지 선사는 12월 15일 전후부터 정식 운항합니다. 특히 Star of Honolulu는 3종 흔들림 방지 장치와 실내 객실·유모차 접근을 갖춘 대형선이라 5세·2세 가족 1순위입니다.",
+    "bullets": [
+      "🚢 유아 가족 1순위 Star of Honolulu: 하와이 최대 4층 유람선(흔들림 최소화·실내 냉방·화장실·ADA 유모차 완비), 알로하 타워 Pier 8 출발(2시간, 바나나브레드·코나커피 포함) + 미관측 시 무제한 무료 재승선(Whale Check)!",
+      "⛵ 가성비 대안 (12/15 개막): 케왈로 베이신 출발 E Sea Diver(90분, $29부터) · Pink Sails Waikiki(2시간, $53–$63, 무료 재승선 보장) · 힐튼 선착장 Spirit of Aloha.",
+      "📅 12월 예약 전략: 시즌 초반이라 가급적 여행 후반부(12/21–26)에 배치해야 고래 조우 확률이 높고, 오전 타임이 오후보다 파도가 잔잔해 멀미가 적습니다.",
+      "🔭 육지 무료 관찰 보너스: 배를 안 타도 마카푸우 등대 트레일 전망대에서 12월 하순 멀리 수평선의 고래 물기둥을 볼 수 있습니다."
+    ],
+    "details": [
+      "현지 직예약처: Star of Honolulu 공식 사이트 또는 HawaiiActivities.com(오아후 고래 투어 모음)에서 12월 날짜 즉시 예약 가능.",
+      "바닷바람이 쌀쌀할 수 있어 아이들 얇은 바람막이와 선크림, 어른용 멀미약(출발 30분 전)을 챙기면 좋습니다."
+    ],
+    "gallery": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/HIHWNMS_--_Breaching_Humpback_Whale_(36619848411).jpg?width=800",
+        "cap": "하와이 겨울 바다로 돌아온 혹등고래 브리칭"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Star_of_Honolulu_-_MMSI_367433780_(2853391981).jpg?width=800",
+        "cap": "하와이 최대 대형 안정선 Star of Honolulu"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/HIHWNMS_-_Humpback_Whale_Breach_(33154058312).jpg?width=800",
+        "cap": "오아후 겨울 혹등고래 점프 장관"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Star_of_Honolulu_docked_at_the_Harbor_(4504307685).jpg?width=800",
+        "cap": "알로하 타워 Pier 8 선착장 정박 모습"
+      }
+    ],
+    "phrasePacks": [
+      "whale_watch"
+    ]
+  },
+  {
+    "title": "아울라니 디즈니 캐릭터 조식(마카히키) & 미키 쉐이브 아이스",
+    "stroller": true,
+    "indoor": true,
+    "badge": "미키·미니·스티치 포토 · 비투숙객 예약 가능 · 5·2세 최애",
+    "hours": "마카히키 캐릭터 조식 매일 07:00–11:00 / 파파루아 쉐이브 아이스 11:00–17:00",
+    "fee": "캐릭터 조식 성인 약 $55 / 어린이(3–9세) 약 $32 / 만 2세 무료 · 쉐이브 아이스 약 $6–$8",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/2016_Aulani_01.JPG?width=800",
+    "imgQuery": "Aulani Disney Resort Makahiki character breakfast Mickey shave ice Ko Olina",
+    "officialUrl": "https://www.disneyaulani.com/dining/table-service/makahiki-restaurant/",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Aulani+Disney+Resort+92-1185+Aliinui+Dr+Kapolei",
+    "review": "코올리나 아울라니에 숙박하지 않아도 공식 앱·웹으로 마카히키 캐릭터 조식을 예약해 미키·미니·구피·스티치와 사진 찍고, 식사 후 미키 귀 모양 쉐이브 아이스와 코올리나 잔잔한 라군 물놀이를 즐길 수 있습니다.",
+    "bullets": [
+      "🐭 캐릭터 포토타임: 입구에서 미키와 웰컴 포토를 찍고 식사 중 미니·플루토·스티치 등이 테이블로 찾아와 만 5세·2세 아이들이 열광합니다.",
+      "🍧 파파루아(Pāpālua) 미키 쉐이브 아이스: 수영장 구역 밖 산책로에서도 비투숙객 구매 가능! 미키 귀 토핑 추가 필수.",
+      "🅿️ 비투숙객 주차 팁: 마카히키 식사 금액($50 이상) 충족 시 최대 4시간 무료 주차 밸리데이션 제공(예약 확인 필수). 무료 주차 시 코올리나 라군 4번 공영주차장도 활용 가능.",
+      "🛍️ 칼레파스 스토어(Kālepa's Store): 하와이 아울라니 한정 올루멜(ʻOlu Mel) 거북이 인형과 더피 굿즈 쇼핑 성지!"
+    ],
+    "details": [
+      "캐릭터 조식은 방문 30일 전 오픈과 동시에 빠르게 마감되므로, 아울라니 공식 사이트에서 수시로 취소표를 확인하면 12월에도 잡을 수 있습니다.",
+      "코올리나 라군 1–4번 해변은 비투숙객도 무료 이용 가능하며 방파제 덕에 파도가 거의 없어 영유아 물놀이에 최상입니다."
+    ],
+    "gallery": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/2016_Aulani_01.JPG?width=800",
+        "cap": "디즈니 아울라니 리조트 메인 건물 및 열대 정원"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Aerial_view_of_Disneys_Aulani_resort_and_Ko_Olina_Lagoon.jpg?width=800",
+        "cap": "아울라니 리조트와 잔잔한 코올리나 라군 항공 전경"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Aulani,_a_Disney_Resort_%26_Spa_by_Anthony_Quintano.jpg?width=800",
+        "cap": "아울라니 리조트 석양 전경"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/2016_Aulani_02.JPG?width=800",
+        "cap": "아울라니 리조트 로비·산책로 분위기"
+      }
+    ],
+    "phrasePacks": [
+      "aulani_disney"
+    ]
+  }
+]);
+  addUnique(T.events, [
+  {
+    "title": "카카아코 파머스 마켓 (토요일 08:00–12:00 · 12/19 · 12/26)",
+    "stroller": true,
+    "indoor": false,
+    "badge": "토요일 오전 한정 · 워드 빌리지 무료 주차 · 유모차 쾌적",
+    "hours": "매주 토요일 08:00–12:00 (여행 중 12/19 · 12/26 단 2회!)",
+    "fee": "입장·주차 무료 (먹거리 $5–$15)",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/SALT_at_Our_Kakaako_Venue,_Honolulu,_Oahu,_Hawaii.jpg?width=800",
+    "imgQuery": "Kakaako Farmers Market Ward Village Honolulu Saturday morning",
+    "officialUrl": "https://www.farmloversmarkets.com/kakaako-farmers-market",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kakaako+Farmers+Market+919+Ala+Moana+Blvd+Honolulu",
+    "review": "요즘 현지인과 가족 여행객 모두 KCC보다 주차·분위기·유모차 이동성이 좋다고 꼽는 오아후 최고 인기 토요 마켓입니다. 12/26(토) 오전 마켓 구경 후 12:45 비숍 박물관으로 이어가는 동선이 완벽합니다.",
+    "bullets": [
+      "🅿️ KCC보다 압도적으로 편한 주차: 바로 옆 워드 빌리지(Ward Village) 대형 주차장 무료 이용 가능!",
+      "🥐 필수 먹거리: 오모스비(수제 주먹밥)·딘앤델루카 팝업·신선한 애플바나나/파파야·로컬 코나 아이스커피·마카다미아 허니.",
+      "👶 유모차·화장실 쾌적: 아스팔트 평지에 통로가 넓고 바로 옆 홀푸즈 마켓·빅토리아 워드 파크 잔디 놀이터와 연결돼 아이 컨디션 관리에 최고입니다."
+    ],
+    "details": [
+      "위치: 919 Ala Moana Blvd (워드 빌리지 마우카/마카이 양쪽 구역에 100여 개 로컬 부스 운영).",
+      "인기 베이커리·오모스비는 오전 10시 전에 품절되므로 08:30–09:30 도착을 추천합니다."
+    ],
+    "gallery": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/SALT_at_Our_Kakaako_Venue,_Honolulu,_Oahu,_Hawaii.jpg?width=800",
+        "cap": "카카아코·워드 빌리지 감각적인 로컬 거리"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Kakaako_Waterfront,_Honolulu,_Hawaii.jpg?width=800",
+        "cap": "카카아코 해안 및 도심 전경"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ae'o,_another_tower_nearing_completion,_Kakaako,_Honolulu,_Hawaii.jpg?width=800",
+        "cap": "홀푸즈 마켓이 있는 워드 빌리지 중심가"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/801_South_Towers_and_Keola_Lai_from_Kawaiaha%CA%BBo_Church,_Kakaako,_Honolulu,_HI.jpg?width=800",
+        "cap": "카카아코 스카이라인"
+      }
+    ],
+    "phrasePacks": [
+      "mart_poke"
+    ]
+  }
+]);
+})(typeof window !== 'undefined' ? window : globalThis);
+/* ALOHA_V114_EXPLORE_ADDITIONS_END */
