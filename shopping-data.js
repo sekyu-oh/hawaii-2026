@@ -3869,3 +3869,287 @@
   });
 })(typeof window !== 'undefined' ? window : globalThis);
 /* ALOHA_V108_SHOPPING_PACK_LINKS_END */
+/* ALOHA_V114_SHOPPING_ADDITIONS_START */
+(function (g) {
+  var T = g.TIPS_DATA;
+  if (!T || !T.shopping) return;
+  function addUnique(arr, items) {
+    if (!Array.isArray(arr)) return;
+    var existing = new Set(arr.map(function (x) { return x && x.title; }));
+    items.forEach(function (it) {
+      if (!existing.has(it.title)) arr.push(it);
+    });
+  }
+  addUnique(T.shopping.mustBuys, [
+  {
+    "group": "초저가 보물찾기",
+    "title": "로스(Ross) & 노드스트롬 랙(Nordstrom Rack) 초저가 보물찾기",
+    "badge": "와이켈레 안 가도 됨 · 유아복·운동화·추가 캐리어 급구 성지",
+    "hours": "로스 와이키키 매일 07:00–23:30 / 노드스트롬 랙 와이키키·워드 10:00–21:00",
+    "fee": "유아복 $8–$18 · 브랜드 운동화 $35–$65 · 샘소나이트 기내/위탁 캐리어 $55–$110",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Ross_Dress_For_Less_store.jpg?width=800",
+    "imgQuery": "Ross Dress for Less Waikiki Nordstrom Rack Honolulu shopping",
+    "officialUrl": "https://www.rossstores.com/",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ross+Dress+for+Less+333+Seaside+Ave+Honolulu",
+    "review": "차로 35분 걸리는 와이켈레 아울렛에 가지 않아도 와이키키 한복판과 워드 빌리지에서 랄프로렌·카터스 유아복, 나이키 운동화, 장난감, 귀국용 추가 캐리어를 50–70% 할인가로 건질 수 있는 실전 쇼핑 코스입니다.",
+    "bullets": [
+      "🧳 귀국 전 캐리어 급구 1순위: 쇼핑 짐이 늘었을 때 로스(Ross) 2층 캐리어 코너에서 샘소나이트·캘빈클라인 하드캐리어를 $60–$100에 바로 구매!",
+      "👶 만 5·2세 유아복·장난감: 카터스·랄프로렌·오시코시 원피스/티셔츠가 $8–$15, 물놀이 아쿠아슈즈·모래놀이 장난감도 초저가.",
+      "👟 노드스트롬 랙(와이키키·워드): 로스보다 정돈이 잘 되어 있고 호카(Hoka)·온러닝·나이키·코치·케이트스페이드 재고가 풍부합니다."
+    ],
+    "table": {
+      "headers": [
+        "매장",
+        "위치",
+        "추천 품목",
+        "운영 시간"
+      ],
+      "rows": [
+        [
+          "Ross 와이키키",
+          "333 Seaside Ave (도보 13분)",
+          "캐리어·유아복·장난감·간식",
+          "07:00–23:30"
+        ],
+        [
+          "Ross 케아우모쿠",
+          "알라모아나 건너편 (주차 편함)",
+          "물량 최다 · 줄 짧음",
+          "08:00–22:30"
+        ],
+        [
+          "Nordstrom Rack",
+          "와이키키(쿠히오) · 워드 빌리지",
+          "러닝화·가방·선글라스·키즈화",
+          "10:00–21:00"
+        ]
+      ]
+    },
+    "details": [
+      "로스 와이키키점은 밤 11시 30분까지 열어 아이들 재운 뒤 아빠/엄마가 교대로 다녀오기도 좋습니다. 단, 와이키키점 계산대 줄이 길면 케아우모쿠점(알라모아나 인근)이 훨씬 쾌적합니다."
+    ],
+    "gallery": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ross_Dress_For_Less_store.jpg?width=800",
+        "cap": "초저가 보물찾기 성지 로스(Ross Dress for Less)"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Nordstrom_Rack,_Belmar,_Lakewood,_CO_2023-06-25.jpg?width=800",
+        "cap": "브랜드 운동화·가방 할인 매장 노드스트롬 랙"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ross_Dress_For_Less_(Morton_Grove,_Illinois)_1.jpg?width=800",
+        "cap": "유아복·캐리어·장난감 초저가 쇼핑"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Empire_Outlets_SI_td_(2022-06-19)_003_-_Nordstrom_Rack.jpg?width=800",
+        "cap": "깔끔하게 정돈된 노드스트롬 랙 매장"
+      }
+    ],
+    "phrasePacks": [
+      "outlet_shopping"
+    ]
+  },
+  {
+    "group": "아이 체험·쇼핑",
+    "title": "알라모아나 레고 스토어 (2층 Space 2032 · 미니피규어 체험)",
+    "badge": "만 5세 최애 · 나만의 미니피규어 만들기 · 무료 체험 테이블",
+    "hours": "12월 연말 평일·토 10:00–21:00 / 일 10:00–20:00 (12/24 09–18 · 12/25 휴무)",
+    "fee": "입장·체험 테이블 무료 · 미니피규어 3개 만들기 약 $9.99",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Lego_Sets_In_Store_Leicester_Square_London_United_Kingdom.jpg?width=800",
+    "imgQuery": "LEGO Store Ala Moana Center Honolulu Build a Minifigure",
+    "officialUrl": "https://www.lego.com/ko-kr/stores/store/ala-moana-center",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=LEGO+Store+Ala+Moana+Center+Honolulu",
+    "review": "학회 기간 엄마가 아이 둘을 데리고 알라모아나에서 시간을 보낼 때 최고의 구원투수입니다. 무료 블록 놀이 테이블과 나만의 미니피규어(Build a Minifigure) 조립 코너가 있어 만 5세 아들이 시간 가는 줄 모르고 놀습니다.",
+    "bullets": [
+      "🧩 Build a Minifigure ($9.99/3개): 하와이 알로하 셔츠·서핑보드·파인애플 소품 등 아이가 직접 얼굴·머리·옷을 골라 3개의 미니피규어를 조립해 가져갑니다.",
+      "🧱 Pick & Build Wall & 체험 테이블: 무료 조립 테이블에서 잠시 쉬어가기 좋고, 매장 내 대형 하와이 테마 레고 조형물 포토존도 인기!",
+      "🎄 12월 연말 영업시간 주의: 12/24(목)은 09:00–18:00 단축 영업, 12/25(금) 크리스마스 당일은 휴무, 12/26(토) 10:00–20:00 정상 영업."
+    ],
+    "table": {
+      "headers": [
+        "체험/품목",
+        "가격",
+        "추천 포인트"
+      ],
+      "rows": [
+        [
+          "Build a Minifigure (3개)",
+          "약 $9.99",
+          "하와이 한정 소품·아이 직접 조립"
+        ],
+        [
+          "Pick & Build 컵",
+          "약 $10.99–$18.99",
+          "원하는 브릭만 골라 담기"
+        ],
+        [
+          "무료 체험 테이블",
+          "무료",
+          "유모차 대기·비 오는 날 실내 휴식"
+        ]
+      ]
+    },
+    "details": [
+      "위치: 알라모아나 센터 2층 Space 2032 (에와 윙 인근). 바로 위층·인근의 타겟, 반스 앤 노블, 마카이 마켓 푸드코트와 한 번에 묶기 좋습니다."
+    ],
+    "gallery": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Lego_Sets_In_Store_Leicester_Square_London_United_Kingdom.jpg?width=800",
+        "cap": "다양한 레고 세트와 체험 공간이 가득한 레고 스토어"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Display_in_Lego_Store_Taichung-Clutchers_Baseball_Figure.jpg?width=800",
+        "cap": "아이들이 좋아하는 대형 레고 피규어 전시"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Lego_Store,_Rockefeller_Center_(7175078374).jpg?width=800",
+        "cap": "레고 스토어 Pick & Build 브릭 월"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/LEGO_Toronto_Rocket_train_(41652538524).jpg?width=800",
+        "cap": "레고 스토어 특별 조형물"
+      }
+    ],
+    "phrasePacks": [
+      "outlet_shopping"
+    ]
+  },
+  {
+    "group": "가족 추억·영어책",
+    "title": "파타고니아 'Pataloha' 패밀리룩 & 반스 앤 노블 (영어 그림책)",
+    "badge": "하와이 한정 패밀리룩 · 5·2세 영어 그림책·장난감",
+    "hours": "파타고니아 호놀룰루(워드) 10:00–18:00 / 할레이바 10:00–18:00 / 반스 앤 노블 10:00–20:00",
+    "fee": "Pataloha 키즈 티 $29–$35 · 성인 $45 · 영어 그림책 $6–$18",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Barnes_%26_Noble_Bookstore_-_panoramio.jpg?width=800",
+    "imgQuery": "Patagonia Haleiwa Honolulu Pataloha Barnes and Noble Ala Moana",
+    "officialUrl": "https://www.patagonia.com/store-locator/",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Barnes+%26+Noble+Ala+Moana+Center+Honolulu",
+    "review": "하와이에서만 파는 파타고니아 'Pataloha' 한정판 티셔츠·모자로 4인 가족 패밀리룩을 맞추고, 알라모아나 반스 앤 노블 대형 키즈존에서 하와이 거북이·화산 영어 그림책을 고르는 알짜 코스입니다.",
+    "bullets": [
+      "👕 파타고니아 'Pataloha' 2개 지점: ① 호놀룰루점(워드 빌리지·카카아코, 주차 편함·사이즈 다양) ② 할레이바 본점(노스쇼어 12/21 동선, 감성 최고·인기 사이즈 조기 품절).",
+      "📚 반스 앤 노블 (알라모아나 2층): 오아후 최대 서점! 어린이 그림책 코너에 하와이 로컬 동화책(Honu·Hula·Aloha ABC)과 멜리사앤더그 원목 장난감·보드게임이 가득합니다.",
+      "☔ 우천·더위 대피소: 반스 앤 노블 내부 카페와 키즈 책 읽기 공간은 비 오는 날 아이들과 1시간 보내기 아주 좋습니다."
+    ],
+    "table": {
+      "headers": [
+        "매장",
+        "위치",
+        "핵심 쇼핑템"
+      ],
+      "rows": [
+        [
+          "Patagonia 호놀룰루",
+          "535 Ward Ave (워드 빌리지)",
+          "Pataloha 성인·키즈 티·모자·에코백"
+        ],
+        [
+          "Patagonia 할레이바",
+          "66-250 Kamehameha Hwy",
+          "할레이바 한정 디자인 · 노스쇼어 연계"
+        ],
+        [
+          "Barnes & Noble",
+          "알라모아나 센터 2층",
+          "하와이 영어 그림책 · 보드게임 · 키즈존"
+        ]
+      ]
+    },
+    "details": [
+      "파타고니아 Pataloha 키즈 사이즈(2T–5T)는 할레이바점보다 호놀룰루(워드)점이 재고가 더 넉넉한 경우가 많으니 워드/카카아코 방문 시 먼저 체크해 보세요."
+    ],
+    "gallery": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Barnes_%26_Noble_Bookstore_-_panoramio.jpg?width=800",
+        "cap": "알라모아나 대형 서점 반스 앤 노블"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Easy_picture_books_for_children.jpg?width=800",
+        "cap": "5세·2세 아이들과 고르는 하와이 영어 그림책"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Barnes_Noble_Bookstore.jpg?width=800",
+        "cap": "쾌적한 실내 독서·키즈존 공간"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Barnes_and_Noble_(4400738605).jpg?width=800",
+        "cap": "우천·한낮 더위 피신처로도 좋은 서점"
+      }
+    ],
+    "phrasePacks": [
+      "outlet_shopping"
+    ]
+  }
+]);
+  addUnique(T.shopping.gifts, [{
+  "group": "지인·선생님 선물",
+  "title": "바스 앤 바디 웍스 (Bath & Body Works · 12/26 대세일)",
+  "badge": "어린이집·직장 가성비 선물 1티어 · 12/26 세미애뉴얼 세일",
+  "hours": "알라모아나 센터 2층 매일 10:00–20:00 (12/24 단축 · 12/25 휴무 · 12/26 대세일 개시!)",
+  "fee": "포켓백 손소독제 5개 $8 · 포밍 핸드솝 5개 $27 · 3심 캔들 세일 $10–$14",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Bath_and_Body_Works.jpg?width=800",
+  "imgQuery": "Bath and Body Works Ala Moana Center Honolulu semi annual sale",
+  "officialUrl": "https://www.bathandbodyworks.com/",
+  "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bath+%26+Body+Works+Ala+Moana+Center+Honolulu",
+  "review": "어린이집 선생님·직장 동료·지인 선물로 가볍고 실패 없는 미국 국민 바디케어 매장입니다. 특히 귀국 전날인 12월 26일(토)부터 연중 최대 규모인 세미애뉴얼 세일(최대 75% 할인)이 시작됩니다!",
+  "bullets": [
+    "🎁 어린이집·직장 초가성비 선물: 포켓백 미니 손소독제(5개 $8) + 귀여운 실리콘 홀더($1.95–$5.95) 조합은 부피가 작고 한국에서 인기가 압도적입니다.",
+    "🧴 베스트셀러: 젠틀 포밍 핸드솝(5개 $27, 세일 시 $3.50대) · 홀리데이 한정 바닐라빈/화이트 시트러스 3심 캔들 · 바디미스트.",
+    "🔥 12/26(토) 세미애뉴얼 세일: 크리스마스 다음 날 오전 10시 오픈과 동시에 겨울 한정 향과 인기 제품이 최대 50–75% 할인됩니다! (12/26 비숍 박물관 전후 알라모아나 30분 들르기 최적).",
+    "✈️ 패킹 주의: 핸드솝·로션·손소독제는 액체류이므로 반드시 **위탁 수하물**에 지퍼백으로 밀봉해 넣으세요 (손소독제는 알코올 인화성 주의, 적정 소량만)."
+  ],
+  "table": {
+    "headers": [
+      "품목",
+      "평상시 번들가",
+      "12/26 세일 예상가",
+      "추천 대상"
+    ],
+    "rows": [
+      [
+        "포켓백 손소독제",
+        "5개 $8",
+        "$1–$1.5/개",
+        "직장 동료·지인 대량 선물"
+      ],
+      [
+        "포밍 핸드솝",
+        "5개 $27",
+        "$3–$4/개",
+        "어린이집 선생님·가족"
+      ],
+      [
+        "3심 대형 캔들",
+        "$26.95",
+        "$10.95–$13.50",
+        "VIP 지인·집들이 선물"
+      ]
+    ]
+  },
+  "details": [
+    "알라모아나 센터 2층에 위치하며, 매장 입구에서 무료 쇼핑백과 선물용 투명 셀로판 포장지·리본을 요청하면 무료로 챙겨줍니다."
+  ],
+  "gallery": [
+    {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Bath_and_Body_Works.jpg?width=800",
+      "cap": "알라모아나 센터 인기 선물 매장 바스 앤 바디 웍스"
+    },
+    {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/A_Bath_%26_Body_Works_store_in_Rehoboth_Beach,_Delaware.jpg?width=800",
+      "cap": "홀리데이 시즌 핸드솝·캔들 진열"
+    },
+    {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Bath_and_Body_Works_store_in_Toronto.jpg?width=800",
+      "cap": "어린이집·직장 선물 쇼핑 코너"
+    },
+    {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ramstein_Air_Base_Bath_%26_Body_Works_Grand_Opening_(6950477).jpg?width=800",
+      "cap": "다양한 향의 포밍 핸드솝·바디케어"
+    }
+  ],
+  "phrasePacks": [
+    "outlet_shopping"
+  ]
+}]);
+})(typeof window !== 'undefined' ? window : globalThis);
+/* ALOHA_V114_SHOPPING_ADDITIONS_END */
