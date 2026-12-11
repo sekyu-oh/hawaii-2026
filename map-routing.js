@@ -47,8 +47,22 @@
     cat: 'transport'
   });
 
-  // 146곳 map-data.js 실제 ID 기반 5대 검증 코스
+  // map-data.js 실제 ID 기반 6대 검증 코스 (v122 도심 루프 상단 추가)
   const DRIVE_PRESETS = Object.freeze([
+    {
+      id: 'honolulu_city_loop',
+      title: '호놀룰루 도심 핵심 루프 (체험·야경·장보기)',
+      sub: 'Ala Moana · 다운타운 · 탄탈루스 · 순수 45분',
+      mode: 'driving',
+      stops: [
+        { id: 'mk_alamoana_magic', name: '알라모아나·매직아일랜드', lat: 21.291, lng: -157.8435, cat: 'momKids' },
+        { id: 'fc_discovery_center', name: '칠드런스 디스커버리 센터', lat: 21.2943, lng: -157.8628, cat: 'explore' },
+        { id: 'fc_kakaako_salt', name: '카카아코 벽화·SALT', lat: 21.2981, lng: -157.8606, cat: 'explore' },
+        { id: 'fc_downtown_iolani', name: '이올라니 궁전·시티라이츠', lat: 21.3069, lng: -157.8588, cat: 'explore' },
+        { id: 'fc_bishop_museum', name: '비숍 박물관 (화산·천문관)', lat: 21.3328, lng: -157.8706, cat: 'explore' },
+        { id: 'fc_tantalus_pali', name: '탄탈루스 전망대', lat: 21.3149, lng: -157.8219, cat: 'explore' }
+      ]
+    },
     {
       id: 'east_oahu',
       title: '동부 해안 6스팟',
