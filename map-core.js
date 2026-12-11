@@ -1816,7 +1816,7 @@
     let html = `
       <div class="amap-subtabs" style="grid-template-columns:repeat(3,1fr);margin-bottom:10px;">
         <button type="button" class="amap-subtab ${Store.drawerTab === 'schedule' ? 'active' : ''}" data-action="drawer-tab" data-val="schedule">📅 14일</button>
-        <button type="button" class="amap-subtab ${Store.drawerTab === 'drive' ? 'active' : ''}" data-action="drawer-tab" data-val="drive">🚗 5대코스</button>
+        <button type="button" class="amap-subtab ${Store.drawerTab === 'drive' ? 'active' : ''}" data-action="drawer-tab" data-val="drive">🚗 6대코스</button>
         <button type="button" class="amap-subtab ${Store.drawerTab === 'saved' ? 'active' : ''}" data-action="drawer-tab" data-val="saved">⭐ 내동선</button>
       </div>
     `;
