@@ -3289,7 +3289,7 @@ body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]
 /* === V57_PC_MODE_CSS_END === */
 
   
-  /* Structured Spot / Option Cards inside Detail Modal (v120) */
+  /* Structured Spot / Option Cards inside Detail Modal (v121) */
   .spot-cards-wrap { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
   .spot-card { background: #ffffff; border: 1px solid #dbe4ee; border-radius: 12px; padding: 12px 13px; box-shadow: 0 1px 3px rgba(15,23,42,.04); }
   .spot-card-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 5px; }
@@ -3431,11 +3431,11 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v120"></script>
+<script src="schedule-data.js?v=v121"></script>
 <script>
 (function () {
-  const DATA_VER = 'v120'; window.DATA_VER = DATA_VER;
-  const APP_VER = 'v120';
+  const DATA_VER = 'v121'; window.DATA_VER = DATA_VER;
+  const APP_VER = 'v121';
   const APP_UPDATED = '2026.12.09 09:45';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
@@ -8251,7 +8251,7 @@ ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-
 })();
 
 </script>
-  <script src="./map-routing.js?v=v120"></script>
+  <script src="./map-routing.js?v=v121"></script>
 <script id="aloha-offline-slot-v112">
 (function(){
   if (window.__alohaOfflineMounterV90) return;
@@ -8259,7 +8259,7 @@ ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-
 
   var LAZY_SCRIPTS = ['explore-data.js','dining-tips-data.js','shopping-data.js','guidebook-data.js','phrases-data.js','map-data.js'];
   function preloadAllLazyScripts(){
-    var ver = window.DATA_VER || 'v120';
+    var ver = window.DATA_VER || 'v121';
     return Promise.allSettled(LAZY_SCRIPTS.map(function(src){
       var exists = document.querySelector('script[src*="' + src + '"]');
       if (exists) return Promise.resolve();
