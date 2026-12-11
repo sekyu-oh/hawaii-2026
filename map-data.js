@@ -1705,7 +1705,57 @@
       ],
       "restroomGrade": "A",
       "parkingTier": "free",
-      "tip": "와이키키 최인접 저가 주유·대용량 장보기 (12/25 휴무 → 12/23 완료 필수)"
+      "tip": "와이키키 최인접(차 15–20분) · 주차 매우 혼잡(평일 오전 추천). 주유소 있음(평일 04:30–22:30, 주말 04:30–20:30). 매장 평일 10–20:30 / 토 9:30–19 / 일 10–19 (12/24 17시 마감 · 12/25 휴무 · Visa/현금)"
+    },
+    "mart_costco_hawaii_kai": {
+      "name": "코스트코 하와이카이 (Costco Hawaii Kai · 동부 장보기)",
+      "lat": 21.2821,
+      "lng": -157.7119,
+      "cat": "mart",
+      "area": "다이아몬드헤드·동부",
+      "precision": "parking",
+      "tags": [
+        "mart",
+        "indoor",
+        "restroom"
+      ],
+      "restroomGrade": "A",
+      "parkingTier": "free",
+      "tip": "하나우마베이·씨라이프·카할라 동부 동선 최적 · 이윌레이보다 훨씬 쾌적. ⚠️ 주유소 없음 · 매장 평일 10–20:30 / 토 9:30–19 / 일 10–18 (12/24 17시 마감 · 12/25 휴무 · Visa/현금)"
+    },
+    "mart_costco_kapolei": {
+      "name": "코스트코 카폴레이 (Costco Kapolei · 서부 주유/장보기)",
+      "lat": 21.3273,
+      "lng": -158.0881,
+      "cat": "mart",
+      "area": "중부·서부",
+      "precision": "parking",
+      "tags": [
+        "mart",
+        "gas",
+        "indoor",
+        "restroom"
+      ],
+      "restroomGrade": "A",
+      "parkingTier": "free",
+      "tip": "코올리나·아울라니 서부 동선 최적 · 주차 여유 + 저가 주유소 있음(평일 05–22, 토 05–20:30, 일 05–19:30). 매장 평일 10–20:30 / 토 9:30–19 / 일 10–18 (12/24 17시 마감 · 12/25 휴무 · Visa/현금)"
+    },
+    "mart_costco_waipio": {
+      "name": "코스트코 와이피오 (Costco Waipio · 중부 주유/장보기)",
+      "lat": 21.4189,
+      "lng": -158.0064,
+      "cat": "mart",
+      "area": "중부·서부",
+      "precision": "parking",
+      "tags": [
+        "mart",
+        "gas",
+        "indoor",
+        "restroom"
+      ],
+      "restroomGrade": "A",
+      "parkingTier": "free",
+      "tip": "와이켈레 아울렛·돌 플랜테이션·노스쇼어 방면(H-2 초입) 동선 최적 + 저가 주유소 있음(평일 05–22, 토 05–20, 일 05–19:30). 매장 평일 10–20:30 / 토 9:30–19 / 일 10–18 (12/24 17시 마감 · 12/25 휴무 · Visa/현금)"
     },
     "mart_target_alamoana": {
       "name": "타깃 알라모아나 (Target Ala Moana)",
@@ -3103,3 +3153,19 @@
   M.aliases['쿠히오 방파제 동쪽 (Waikiki Wall)'] = 'kuhio_beach_wall';
 })();
 /* ALOHA_V101_KUHIO_WALL_END */
+
+/* ALOHA_V121_OAHU_COSTCO_ALIASES_START */
+(function () {
+  if (typeof window === 'undefined' || !window.HAWAII_MAP_DATA) return;
+  const M = window.HAWAII_MAP_DATA;
+  M.aliases = M.aliases || {};
+  M.aliases['코스트코 이윌레이'] = 'mart_costco_iwilei';
+  M.aliases['Costco Iwilei'] = 'mart_costco_iwilei';
+  M.aliases['코스트코 하와이카이'] = 'mart_costco_hawaii_kai';
+  M.aliases['Costco Hawaii Kai'] = 'mart_costco_hawaii_kai';
+  M.aliases['코스트코 카폴레이'] = 'mart_costco_kapolei';
+  M.aliases['Costco Kapolei'] = 'mart_costco_kapolei';
+  M.aliases['코스트코 와이피오'] = 'mart_costco_waipio';
+  M.aliases['Costco Waipio'] = 'mart_costco_waipio';
+})();
+/* ALOHA_V121_OAHU_COSTCO_ALIASES_END */
