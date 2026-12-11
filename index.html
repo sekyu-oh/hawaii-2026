@@ -3289,7 +3289,7 @@ body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]
 /* === V57_PC_MODE_CSS_END === */
 
   
-  /* Structured Spot / Option Cards inside Detail Modal (v121) */
+  /* Structured Spot / Option Cards inside Detail Modal (v122) */
   .spot-cards-wrap { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
   .spot-card { background: #ffffff; border: 1px solid #dbe4ee; border-radius: 12px; padding: 12px 13px; box-shadow: 0 1px 3px rgba(15,23,42,.04); }
   .spot-card-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 5px; }
@@ -3431,11 +3431,11 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v121"></script>
+<script src="schedule-data.js?v=v122"></script>
 <script>
 (function () {
-  const DATA_VER = 'v121'; window.DATA_VER = DATA_VER;
-  const APP_VER = 'v121';
+  const DATA_VER = 'v122'; window.DATA_VER = DATA_VER;
+  const APP_VER = 'v122';
   const APP_UPDATED = '2026.12.09 09:45';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
@@ -8251,7 +8251,7 @@ ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-
 })();
 
 </script>
-  <script src="./map-routing.js?v=v121"></script>
+  <script src="./map-routing.js?v=v122"></script>
 <script id="aloha-offline-slot-v112">
 (function(){
   if (window.__alohaOfflineMounterV90) return;
@@ -8259,7 +8259,7 @@ ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-
 
   var LAZY_SCRIPTS = ['explore-data.js','dining-tips-data.js','shopping-data.js','guidebook-data.js','phrases-data.js','map-data.js'];
   function preloadAllLazyScripts(){
-    var ver = window.DATA_VER || 'v121';
+    var ver = window.DATA_VER || 'v122';
     return Promise.allSettled(LAZY_SCRIPTS.map(function(src){
       var exists = document.querySelector('script[src*="' + src + '"]');
       if (exists) return Promise.resolve();
@@ -8305,7 +8305,7 @@ ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-
       + '    </span>'
       + '  </div>'
       + '  <div style="margin-top:6px;font-size:12px;color:var(--muted,#475569);line-height:1.45;">'
-      + '    오아후 전 섬 초고화질 지도(z10–z16 ' + totalT.toLocaleString() + '장) + 14일 일정·5대코스 도로경로 + 앱 전체 고화질 사진 + 영어·가이드 100% 일괄 저장'
+      + '    오아후 전 섬 초고화질 지도(z10–z16 ' + totalT.toLocaleString() + '장) + 14일 일정·6대코스 도로경로 + 앱 전체 고화질 사진 + 영어·가이드 100% 일괄 저장'
       + '  </div>'
       + (!standalone ? '<div style="margin-top:7px;padding:7px 10px;border-radius:10px;background:rgba(217,119,6,0.1);font-size:11.5px;color:#b45309;font-weight:700;">💡 Chrome/Safari 메뉴 → <b>홈 화면에 추가(앱 설치)</b> 후 받아두시면 14일 동안 캐시가 지워지지 않습니다.</div>' : '')
       + '  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0;">'
