@@ -47,8 +47,26 @@
     cat: 'transport'
   });
 
-  // map-data.js 실제 ID 기반 6대 검증 코스 (v122 도심 루프 상단 추가)
+  // map-data.js 실제 ID 기반 7대 검증 코스 (v123 Day 1 공항→4대 번화가 도심 드라이브 최상단 추가)
   const DRIVE_PRESETS = Object.freeze([
+    {
+      id: 'day1_downtown_drive',
+      title: 'Day 1 공항 → 호놀룰루 4대 번화가 도심 드라이브',
+      sub: 'HNL → 다운타운·카카아코·알라모아나·와이키키 → 숙소 (편도)',
+      mode: 'driving',
+      origin: HNL_ANCHOR,
+      tripMode: 'oneway',
+      departMin: 810,
+      stops: [
+        { id: 'fc_aloha_tower', name: '차이나타운·알로하타워·비숍St', lat: 21.3071, lng: -157.8658, cat: 'explore' },
+        { id: 'fc_downtown_iolani', name: '다운타운(이올라니·주청사)', lat: 21.3069, lng: -157.8588, cat: 'explore' },
+        { id: 'fc_kakaako_salt', name: '카카아코 벽화·SALT', lat: 21.2981, lng: -157.8606, cat: 'explore' },
+        { id: 'mart_whole_foods_queen', name: '워드 빌리지(신흥 번화가)', lat: 21.2935, lng: -157.8517, cat: 'mart' },
+        { id: 'mart_target_alamoana', name: '알라모아나·케아우모쿠 번화가', lat: 21.2923, lng: -157.8439, cat: 'mart' },
+        { id: 'mk_royal_hawaiian', name: '와이키키 중심가(칼라카우아)', lat: 21.2781, lng: -157.8286, cat: 'momKids' },
+        { id: 'aston_waikiki_sunset', name: '애스턴 와이키키 선셋(체크인)', lat: 21.2738, lng: -157.8229, cat: 'anchor' }
+      ]
+    },
     {
       id: 'honolulu_city_loop',
       title: '호놀룰루 도심 핵심 루프 (체험·야경·장보기)',
@@ -939,8 +957,9 @@
     const isField = opts.contextMode === 'field';
 
     // 오프라인 Google Maps 호환을 위해 수치 좌표(lat,lng) 우선 전달
-    const originParam = isField ? '' : `&origin=${HOME_ANCHOR.lat},${HOME_ANCHOR.lng}`;
-    const destStop = isRound ? HOME_ANCHOR : valid[valid.length - 1];
+    const originStop = normalizeStop(opts.origin) || HOME_ANCHOR;
+    const originParam = isField ? '' : `&origin=${originStop.lat},${originStop.lng}`;
+    const destStop = isRound ? originStop : valid[valid.length - 1];
     const wayStops = (isRound ? valid : valid.slice(0, -1)).slice(0, 9);
     const waypointsParam = wayStops.length
       ? `&waypoints=${wayStops.map((s) => `${s.lat},${s.lng}`).join('|')}`
@@ -952,7 +971,8 @@
     const stops = (course && course.stops) || [];
     const isWalk = course && course.travelMode === 'walking';
     const isRound = course && course.roundTrip !== false;
-    const routeLine = ['🏠 숙소', ...stops.map((s, i) => `${i + 1}. ${s.name}`), ...(isRound ? ['🏠 숙소'] : [])].join(' → ');
+    const origLabel = (course && course.origin && course.origin.id !== HOME_ANCHOR.id) ? `✈️ ${course.origin.name}` : '🏠 숙소';
+    const routeLine = [origLabel, ...stops.map((s, i) => `${i + 1}. ${s.name}`), ...(isRound ? [origLabel] : [])].join(' → ');
     return [
       `🌴 [Aloha 2026 · ${course.dateTag || '오아후 동선'}]`,
       `📍 ${routeLine}`,
@@ -1306,7 +1326,9 @@
       for (let i = 0; i < DRIVE_PRESETS.length; i++) {
         if (_downloadAbort) { _isDownloading = false; savePartialMeta({}); _dlStatus.state = 'paused'; _dlStatus.text = '일시 중단됨 · 이어받기 가능'; notifyOfflineListeners(); return { ok: false, aborted: true }; }
         const p = DRIVE_PRESETS[i];
-        const stops = p.mode === 'driving' ? [HOME_ANCHOR, ...p.stops, HOME_ANCHOR] : [HOME_ANCHOR, ...p.stops];
+        const pOrigin = p.origin || HOME_ANCHOR;
+        const pIsRound = p.tripMode ? p.tripMode === 'round' : (p.mode === 'driving');
+        const stops = pIsRound ? [pOrigin, ...p.stops, pOrigin] : [pOrigin, ...p.stops];
         const res = await resolveRealRoadRoute(stops, p.mode, { timeoutMs: 3500 });
         if (res && res.isRealRoad) routesSaved++;
         report(14 + Math.round(((i + 1) / Math.max(1, totalRouteJobs)) * 11), `2/4 실제 도로 경로 (${routesSaved}/${DRIVE_PRESETS.length}코스)...`, 2, { routesSaved });
