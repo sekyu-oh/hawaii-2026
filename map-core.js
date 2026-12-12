@@ -652,6 +652,7 @@
     tripMode: 'round',
     contextMode: 'plan',
     departMin: 540,
+    customOrigin: null,
     stops: [],
     lastRoute: null,
     subTab: 'corridor',
@@ -799,7 +800,7 @@
   }
 
   const TRIP_FALLBACK_DAYS = [
-    { dayNum: 1, key: '12/14', dateISO: '2026-12-14', weekday: '월', title: '호놀룰루 도착 · 렌터카 · 체크인', kw: ['공항', 'Hertz', 'Aston', '와이키키'] },
+    { dayNum: 1, key: '12/14', dateISO: '2026-12-14', weekday: '월', title: '도착 · 도심 드라이브 · 체크인 · 하와이카이 코스트코', kw: ['공항', 'Hertz', '도심', 'Aston', '하와이카이'] },
     { dayNum: 2, key: '12/15', dateISO: '2026-12-15', weekday: '화', title: '학회 1일차 · 와이키키 도보', kw: ['힐튼', '와이키키 비치', '동물원'] },
     { dayNum: 3, key: '12/16', dateISO: '2026-12-16', weekday: '수', title: '학회 2일차 · 아쿠아리움/공원', kw: ['힐튼', '아쿠아리움', '카피올라니'] },
     { dayNum: 4, key: '12/17', dateISO: '2026-12-17', weekday: '목', title: '학회 3일차 · 알라모아나', kw: ['힐튼', '알라모아나'] },
@@ -1236,6 +1237,15 @@
     const opts = { pane: ROUTE_PANE };
     L.polyline(Store.lastRoute.coords, { ...opts, color: '#ffffff', weight: 7, opacity: 0.9 }).addTo(_routeGroup);
     L.polyline(Store.lastRoute.coords, { ...opts, color: '#0f6e6e', weight: 4.5, opacity: 0.95 }).addTo(_routeGroup);
+    if (Store.customOrigin && Store.customOrigin.lat && Store.customOrigin.lng) {
+      L.marker([Store.customOrigin.lat, Store.customOrigin.lng], {
+        pane: BADGE_PANE,
+        icon: L.divIcon({
+          className: '', iconSize: [28, 28],
+          html: '<div style="width:28px;height:28px;border-radius:999px;background:#d94f30;color:#fff;border:2px solid #fff;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,0.28);">✈️</div>'
+        })
+      }).addTo(_routeGroup);
+    }
     Store.stops.forEach((st, idx) => {
       L.marker([st.lat, st.lng], {
         pane: BADGE_PANE,
@@ -1547,16 +1557,23 @@
   /* -----------------------------------------------------------------------
    * 8. RouteBuilder: 0ms Optimistic + 경유 Toggle & Background OSRM Sequence Guard
    * ----------------------------------------------------------------------- */
+  function getRouteOrigin(E) {
+    return Store.customOrigin || (E ? E.HOME_ANCHOR : { id: 'aston_waikiki_sunset', name: '숙소', lat: 21.2738, lng: -157.8229 });
+  }
+
   async function startRouteWithStops(stops, options) {
     Store.catFilter = 'all';
     Store.subTab = 'corridor';
     const E = eng();
     const opts = options || {};
+    Store.customOrigin = opts.origin ? (E ? E.normalizeStop(opts.origin) : opts.origin) : null;
     Store.stops = (stops || []).map((s) => (E ? E.normalizeStop(s) : s)).filter(Boolean);
     if (!Store.stops.length) return;
     if (opts.travelMode) Store.travelMode = opts.travelMode;
     if (opts.tripMode) Store.tripMode = opts.tripMode;
+    if (opts.departMin) Store.departMin = opts.departMin;
     if (opts.dayKey !== undefined) Store.activeDayKey = opts.dayKey;
+    Store.lastRoute = null;
     Store.returnContext = null;
     Store.listModeOpen = false;
     Store.previewSpotId = null;
@@ -1570,6 +1587,7 @@
     if (!E) return;
     if (!Store.stops.length) { E.clearActiveSession(); return; }
     E.saveActiveSession({
+      customOrigin: Store.customOrigin,
       stops: Store.stops,
       travelMode: Store.travelMode,
       tripMode: Store.tripMode,
@@ -1586,7 +1604,8 @@
     _routeAbort = typeof AbortController !== 'undefined' ? new AbortController() : null;
 
     const isRound = Store.tripMode === 'round';
-    const fullStops = isRound ? [E.HOME_ANCHOR, ...Store.stops, E.HOME_ANCHOR] : [E.HOME_ANCHOR, ...Store.stops];
+    const orig = getRouteOrigin(E);
+    const fullStops = isRound ? [orig, ...Store.stops, orig] : [orig, ...Store.stops];
 
     // 1) 0ms 즉시 로컬 추정치로 먼저 렌더(백지화·무한로딩 0건!)
     if (!Store.lastRoute) {
@@ -1611,11 +1630,12 @@
     const E = eng();
     if (!E || !Store.lastRoute) return;
     const isRound = Store.tripMode === 'round';
-    const fullStops = isRound ? [E.HOME_ANCHOR, ...Store.stops, E.HOME_ANCHOR] : [E.HOME_ANCHOR, ...Store.stops];
+    const orig = getRouteOrigin(E);
+    const fullStops = isRound ? [orig, ...Store.stops, orig] : [orig, ...Store.stops];
     // 중요: 현재 이미 담은 카드를 목록에서 증발시키지 않고 [✓ 담김] 토글 유지(excludeIds에는 출발 숙소만)
     const found = E.findSmartCandidates(Store.lastRoute, fullStops, {
       places: (_data && _data.places) || {},
-      excludeIds: new Set([E.HOME_ANCHOR.id]),
+      excludeIds: new Set([orig.id]),
       catFilter: Store.catFilter,
       isRound,
       travelMode: Store.travelMode,
@@ -1666,12 +1686,13 @@
   function renderRouteBuilderSlots(opts) {
     const E = eng();
     if (!E || !Store.stops.length) return;
-    const route = Store.lastRoute || E.estimateOfflineRoute([E.HOME_ANCHOR, ...Store.stops], Store.travelMode);
+    const orig = getRouteOrigin(E);
+    const route = Store.lastRoute || E.estimateOfflineRoute([orig, ...Store.stops], Store.travelMode);
     const isRound = Store.tripMode === 'round';
     const km = (route.totalDistM / 1000).toFixed(1);
     const durMin = Math.max(1, Math.round(route.totalDurSec / 60));
     const budget = E.evaluateTimeBudget(Store.departMin, route.legs, Store.stops.length, isRound, Store.travelMode);
-    const gUrl = E.buildGoogleMapsUrl(Store.stops, { roundTrip: isRound, travelMode: Store.travelMode, contextMode: Store.contextMode });
+    const gUrl = E.buildGoogleMapsUrl(Store.stops, { roundTrip: isRound, travelMode: Store.travelMode, contextMode: Store.contextMode, origin: Store.customOrigin });
 
     const depH = String(Math.floor(Store.departMin / 60)).padStart(2, '0');
     const depM = String(Store.departMin % 60).padStart(2, '0');
@@ -1729,11 +1750,11 @@
         </div>
       ` : '';
       const stripHtml = [
-        `<span class="amap-stop-chip home">🏠 숙소</span>`,
+        `<span class="amap-stop-chip home">${Store.customOrigin ? '✈️ ' + esc(Store.customOrigin.name) : '🏠 숙소'}</span>`,
         ...Store.stops.map((s, i) => `
           <span class="amap-stop-chip">${i + 1}. ${esc(s.name)} <button type="button" class="amap-stop-x" data-action="remove-stop" data-id="${esc(s.id)}" aria-label="삭제">×</button></span>
         `),
-        ...(isRound ? ['<span class="amap-stop-chip" style="opacity:0.7;">↩ 숙소</span>'] : [])
+        ...(isRound ? [`<span class="amap-stop-chip" style="opacity:0.7;">↩ ${Store.customOrigin ? esc(Store.customOrigin.name) : '숙소'}</span>`] : [])
       ].join('');
 
       const activeList = Store.subTab === 'corridor' ? Store.corridorSpots : Store.nearbySpots;
@@ -1776,7 +1797,7 @@
           <span>${isRound ? '복귀' : '도착'} ${budget.returnText}</span>
           ${(() => {
             if (!budget.needsRestroom) return '';
-            const fullS = isRound ? [E.HOME_ANCHOR, ...Store.stops, E.HOME_ANCHOR] : [E.HOME_ANCHOR, ...Store.stops];
+            const fullS = isRound ? [orig, ...Store.stops, orig] : [orig, ...Store.stops];
             const midPicks = E.findMidStretchRestroomStops(route, fullS, { places: (_data && _data.places) || {}, dateISO: Store.dateISO });
             if (!midPicks || !midPicks.candidates || !midPicks.candidates.length) return '';
             return `<button type="button" class="amap-rest-btn" data-action="insert-mid-restroom">⏱ ${budget.maxStretchMin}분 연속 · 중간 화장실 A(${esc(midPicks.candidates[0].name)}) 담기 ›</button>`;
@@ -1816,7 +1837,7 @@
     let html = `
       <div class="amap-subtabs" style="grid-template-columns:repeat(3,1fr);margin-bottom:10px;">
         <button type="button" class="amap-subtab ${Store.drawerTab === 'schedule' ? 'active' : ''}" data-action="drawer-tab" data-val="schedule">📅 14일</button>
-        <button type="button" class="amap-subtab ${Store.drawerTab === 'drive' ? 'active' : ''}" data-action="drawer-tab" data-val="drive">🚗 6대코스</button>
+        <button type="button" class="amap-subtab ${Store.drawerTab === 'drive' ? 'active' : ''}" data-action="drawer-tab" data-val="drive">🚗 7대코스</button>
         <button type="button" class="amap-subtab ${Store.drawerTab === 'saved' ? 'active' : ''}" data-action="drawer-tab" data-val="saved">⭐ 내동선</button>
       </div>
     `;
@@ -2080,7 +2101,7 @@
       return;
     }
     if (act === 'opt-order' && E) {
-      const res = E.optimizeStopOrder(Store.stops, { roundTrip: Store.tripMode === 'round' });
+      const res = E.optimizeStopOrder(Store.stops, { roundTrip: Store.tripMode === 'round', origin: getRouteOrigin(E) });
       if (!res.changed) { showToast('✓ 이미 최적 순서입니다'); return; }
       Store.stops = res.ordered;
       persistActiveSession();
@@ -2094,7 +2115,8 @@
     if (act === 'set-cat') { Store.catFilter = val; recomputeCandidatesFromCache(); renderRouteBuilderSlots(); return; }
     if (act === 'set-rad') { Store.radiusM = Number(val) || 2200; recomputeCandidatesFromCache(); renderRouteBuilderSlots(); return; }
     if (act === 'insert-mid-restroom' && E) {
-      const fullStops = Store.tripMode === 'round' ? [E.HOME_ANCHOR, ...Store.stops, E.HOME_ANCHOR] : [E.HOME_ANCHOR, ...Store.stops];
+      const orig = getRouteOrigin(E);
+      const fullStops = Store.tripMode === 'round' ? [orig, ...Store.stops, orig] : [orig, ...Store.stops];
       const picks = E.findMidStretchRestroomStops(Store.lastRoute, fullStops, { places: (_data && _data.places) || {}, dateISO: Store.dateISO });
       if (picks.candidates.length) {
         const best = picks.candidates[0];
@@ -2186,7 +2208,7 @@
     }
     if (act === 'load-preset' && E) {
       const p = E.DRIVE_PRESETS.find((x) => x.id === val);
-      if (p) startRouteWithStops(p.stops, { dayKey: null, travelMode: p.mode, tripMode: p.mode === 'driving' ? 'round' : 'oneway' });
+      if (p) startRouteWithStops(p.stops, { dayKey: null, origin: p.origin || null, travelMode: p.mode, tripMode: p.tripMode || (p.mode === 'driving' ? 'round' : 'oneway'), departMin: p.departMin || undefined });
       return;
     }
     if (act === 'load-day') {
@@ -2214,6 +2236,7 @@
       const budget = E.evaluateTimeBudget(Store.departMin, route.legs, Store.stops.length, Store.tripMode === 'round', Store.travelMode);
       E.saveCourse({
         dateTag: Store.activeDayKey || Store.dateISO,
+        origin: Store.customOrigin,
         stops: Store.stops,
         roundTrip: Store.tripMode === 'round',
         travelMode: Store.travelMode,
@@ -2227,7 +2250,7 @@
     }
     if (act === 'load-saved' && E) {
       const c = E.loadCourses().find((x) => x.id === id);
-      if (c && c.stops) startRouteWithStops(c.stops, { travelMode: c.travelMode || 'driving', tripMode: c.roundTrip === false ? 'oneway' : 'round' });
+      if (c && c.stops) startRouteWithStops(c.stops, { origin: c.origin || null, travelMode: c.travelMode || 'driving', tripMode: c.roundTrip === false ? 'oneway' : 'round' });
       return;
     }
     if (act === 'del-saved' && E) { E.deleteCourse(id); renderQuickDrawer(); return; }
@@ -2236,6 +2259,7 @@
       const budget = E.evaluateTimeBudget(Store.departMin, route.legs, Store.stops.length, Store.tripMode === 'round', Store.travelMode);
       const txt = E.buildKakaoCourseText({
         dateTag: Store.activeDayKey || '하와이',
+        origin: Store.customOrigin,
         stops: Store.stops,
         roundTrip: Store.tripMode === 'round',
         travelMode: Store.travelMode,
@@ -2243,7 +2267,7 @@
         driveMin: Math.max(1, Math.round(route.totalDurSec / 60)),
         returnText: budget.returnText,
         statusLabel: budget.status.label,
-        gmapsUrl: E.buildGoogleMapsUrl(Store.stops, { roundTrip: Store.tripMode === 'round', travelMode: Store.travelMode, contextMode: Store.contextMode })
+        gmapsUrl: E.buildGoogleMapsUrl(Store.stops, { roundTrip: Store.tripMode === 'round', travelMode: Store.travelMode, contextMode: Store.contextMode, origin: Store.customOrigin })
       });
       if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
       showToast('💬 카톡 공유용 코스를 복사했습니다');
@@ -2528,6 +2552,7 @@
       if (E && !Store.stops.length && Store.mode === 'Explore') {
         const prev = E.loadActiveSession();
         if (prev && Array.isArray(prev.stops) && prev.stops.length) {
+          Store.customOrigin = prev.customOrigin || null;
           Store.stops = prev.stops;
           Store.travelMode = prev.travelMode || 'driving';
           Store.tripMode = prev.tripMode || 'round';
