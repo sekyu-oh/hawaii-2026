@@ -3356,3 +3356,527 @@
   });
 })();
 /* ALOHA_V129_NEW_PLACES_END */
+
+/* ALOHA_V130_NEW_PLACES_START */
+(function(){
+  const M = window.HAWAII_MAP_DATA;
+  if (!M || !M.places) return;
+  M.aliases = M.aliases || {};
+  const addPlaces = {
+  "food_cafe_kaila": {
+    "id": "food_cafe_kaila",
+    "name": "카페 카일라 (Café Kaila · 카파훌루)",
+    "en": "Café Kaila",
+    "lat": 21.288129,
+    "lng": -157.814961,
+    "area": "와이키키",
+    "cat": "dining",
+    "stroller": true,
+    "indoor": true,
+    "shade": true,
+    "restroomGrade": "A",
+    "freeParking": true,
+    "parkingTier": "free",
+    "tags": [
+      "dining",
+      "freeParking",
+      "highchair",
+      "takeout"
+    ],
+    "tip": "2026 Hale ʻAina 골드 브런치 1위·숙소 차 5분·마켓시티 무료 주차·키즈메뉴 $9."
+  },
+  "food_kamehameha_bakery": {
+    "id": "food_kamehameha_bakery",
+    "name": "카메하메하 베이커리 (Kamehameha Bakery · 칼리히)",
+    "en": "Kamehameha Bakery",
+    "lat": 21.321535,
+    "lng": -157.87574,
+    "area": "다운타운",
+    "cat": "dining",
+    "stroller": false,
+    "indoor": false,
+    "shade": false,
+    "restroomGrade": "C",
+    "freeParking": true,
+    "parkingTier": "free",
+    "tags": [
+      "dining",
+      "freeParking",
+      "takeout"
+    ],
+    "tip": "보랏빛 포이 글레이즈드 도넛 원조·무료 주차·포장 전용(오전 7–9시 조기 품절 주의)."
+  },
+  "food_henrys_place": {
+    "id": "food_henrys_place",
+    "name": "헨리스 플레이스 / 타카하시 과일점 (Henry's Place · 와이키키)",
+    "en": "Henry's Place",
+    "lat": 21.27961,
+    "lng": -157.831623,
+    "area": "와이키키",
+    "cat": "dining",
+    "stroller": true,
+    "indoor": false,
+    "shade": true,
+    "restroomGrade": "C",
+    "freeParking": false,
+    "parkingTier": "paid",
+    "tags": [
+      "dining",
+      "waikiki",
+      "takeout"
+    ],
+    "tip": "인공색소 없는 천연 과일 셔벗·아이스크림(현금 결제 전용 Cash Only)."
+  },
+  "food_goma_tei": {
+    "id": "food_goma_tei",
+    "name": "고마 테이 라멘 (Goma Tei Ramen · 알라모아나 & 카할라 몰)",
+    "en": "Goma Tei Ramen",
+    "lat": 21.292303,
+    "lng": -157.846457,
+    "area": "알라모아나",
+    "cat": "dining",
+    "stroller": true,
+    "indoor": true,
+    "shade": true,
+    "restroomGrade": "A",
+    "freeParking": true,
+    "parkingTier": "free",
+    "tags": [
+      "dining",
+      "freeParking",
+      "highchair",
+      "takeout",
+      "indoor"
+    ],
+    "tip": "2026 Hale ʻAina 실버 라멘·알라모아나/카할라 몰 무료 주차·쇼유/우동 아이 친화."
+  },
+  "food_foodland_poke": {
+    "id": "food_foodland_poke",
+    "name": "푸드랜드 팜스 알라모아나 포케 바 (Foodland Farms Poke Bar)",
+    "en": "Foodland Farms Ala Moana Poke Bar",
+    "lat": 21.2918,
+    "lng": -157.8452,
+    "area": "알라모아나",
+    "cat": "dining",
+    "stroller": true,
+    "indoor": true,
+    "shade": true,
+    "restroomGrade": "A",
+    "freeParking": true,
+    "parkingTier": "free",
+    "tags": [
+      "dining",
+      "freeParking",
+      "takeout",
+      "indoor"
+    ],
+    "tip": "하와이 국민 마트 포케 1위·매일 06:00–22:00·무료 주차·아이용 무스비/치킨 동시 구매."
+  },
+  "food_fresh_catch": {
+    "id": "food_fresh_catch",
+    "name": "프레시 캐치 카파훌루 (Fresh Catch · 오노 씨푸드 일요 휴무 대안)",
+    "en": "Fresh Catch Kapahulu",
+    "lat": 21.288346,
+    "lng": -157.81269,
+    "area": "와이키키",
+    "cat": "dining",
+    "stroller": false,
+    "indoor": false,
+    "shade": false,
+    "restroomGrade": "C",
+    "freeParking": true,
+    "parkingTier": "free",
+    "tags": [
+      "dining",
+      "freeParking",
+      "takeout"
+    ],
+    "tip": "숙소 차 4분·일요일 영업(월 휴무)·포케+후리카케 연어+갈릭치킨 포장."
+  },
+  "food_tim_ho_wan": {
+    "id": "food_tim_ho_wan",
+    "name": "팀호완 와이키키 (Tim Ho Wan · 로열 하와이안 센터 3층)",
+    "en": "Tim Ho Wan Waikiki",
+    "lat": 21.278598,
+    "lng": -157.829522,
+    "area": "와이키키",
+    "cat": "dining",
+    "stroller": true,
+    "indoor": true,
+    "shade": true,
+    "restroomGrade": "A",
+    "freeParking": false,
+    "parkingTier": "paid",
+    "tags": [
+      "dining",
+      "waikiki",
+      "highchair",
+      "takeout",
+      "indoor"
+    ],
+    "tip": "미쉐린 딤섬·평일 14–18시 해피아워 음식 20% 할인·차슈바오/하가우 아이 친화."
+  },
+  "food_alicias_market": {
+    "id": "food_alicias_market",
+    "name": "알리시아스 마켓 (Alicia's Market · 칼리히 포케 & 로스트 포크)",
+    "en": "Alicia's Market",
+    "lat": 21.327333,
+    "lng": -157.881905,
+    "area": "다운타운",
+    "cat": "dining",
+    "stroller": false,
+    "indoor": false,
+    "shade": false,
+    "restroomGrade": "C",
+    "freeParking": true,
+    "parkingTier": "free",
+    "tags": [
+      "dining",
+      "freeParking",
+      "takeout"
+    ],
+    "tip": "월–토 10:00–14:00(일 휴무)·포케+바삭한 로스트포크/차슈 콤보 포장."
+  },
+  "food_teddys_waikiki": {
+    "id": "food_teddys_waikiki",
+    "name": "테디스 비거 버거 와이키키 (Teddy's Bigger Burgers · 동물원 바로 앞)",
+    "en": "Teddy's Bigger Burgers Waikiki",
+    "lat": 21.271984,
+    "lng": -157.821673,
+    "area": "와이키키",
+    "cat": "dining",
+    "stroller": true,
+    "indoor": true,
+    "shade": true,
+    "restroomGrade": "B",
+    "freeParking": false,
+    "parkingTier": "paid",
+    "tags": [
+      "dining",
+      "waikiki",
+      "highchair",
+      "takeout"
+    ],
+    "tip": "호놀룰루 동물원 바로 앞·숙소 도보 6분·키즈메뉴 $7.50·매일 23시까지."
+  },
+  "food_merrimans": {
+    "id": "food_merrimans",
+    "name": "메리만스 호놀룰루 (Merriman's Honolulu · 워드 빌리지)",
+    "en": "Merriman's Honolulu",
+    "lat": 21.293789,
+    "lng": -157.852239,
+    "area": "알라모아나",
+    "cat": "dining",
+    "stroller": true,
+    "indoor": true,
+    "shade": true,
+    "restroomGrade": "A",
+    "freeParking": true,
+    "parkingTier": "free",
+    "tags": [
+      "dining",
+      "freeParking",
+      "highchair",
+      "takeout",
+      "indoor"
+    ],
+    "tip": "하와이 팜투테이블·키즈메뉴 $6–$12·해피아워 15:00–17:30·워드 빌리지 무료 주차."
+  },
+  "food_taniokas": {
+    "id": "food_taniokas",
+    "name": "타니오카스 씨푸드 & 케이터링 (Tanioka's Seafoods · 와이파후)",
+    "en": "Tanioka's Seafoods & Catering",
+    "lat": 21.384163,
+    "lng": -158.001152,
+    "area": "서부",
+    "cat": "dining",
+    "stroller": false,
+    "indoor": false,
+    "shade": false,
+    "restroomGrade": "C",
+    "freeParking": true,
+    "parkingTier": "free",
+    "tags": [
+      "dining",
+      "freeParking",
+      "takeout"
+    ],
+    "tip": "수–일 09:00–14:00(월·화 휴무)·서부 로컬 전설 포케·갈릭치킨·무스비 포장."
+  },
+  "food_moena_cafe": {
+    "id": "food_moena_cafe",
+    "name": "모에나 카페 (Moena Cafe · 하와이 카이 코코 마리나)",
+    "en": "Moena Cafe",
+    "lat": 21.276539,
+    "lng": -157.704528,
+    "area": "동부",
+    "cat": "dining",
+    "stroller": true,
+    "indoor": true,
+    "shade": true,
+    "restroomGrade": "A",
+    "freeParking": true,
+    "parkingTier": "free",
+    "tags": [
+      "dining",
+      "freeParking",
+      "highchair",
+      "takeout"
+    ],
+    "tip": "12/23 씨라이프·12/24 하나우마 차 5분·쇼트립 로코모코·키즈 $7·코코마리나 무료 주차."
+  },
+  "food_haleiwa_beach_house": {
+    "id": "food_haleiwa_beach_house",
+    "name": "할레이바 비치 하우스 (Haleiwa Beach House · 노스쇼어 풀서비스)",
+    "en": "Haleiwa Beach House",
+    "lat": 21.595947,
+    "lng": -158.102811,
+    "area": "북부",
+    "cat": "dining",
+    "stroller": true,
+    "indoor": true,
+    "shade": true,
+    "restroomGrade": "A",
+    "freeParking": true,
+    "parkingTier": "free",
+    "tags": [
+      "dining",
+      "freeParking",
+      "highchair",
+      "takeout"
+    ],
+    "tip": "노스쇼어 드문 아기의자+키즈메뉴+깨끗한 화장실·대형 무료 주차(화 휴무)."
+  },
+  "food_maui_mikes": {
+    "id": "food_maui_mikes",
+    "name": "마우이 마이크스 화덕 치킨 (Maui Mike's · 와히아와 & 카일루아)",
+    "en": "Maui Mike's Fire-Roasted Chicken",
+    "lat": 21.384217,
+    "lng": -157.738833,
+    "area": "동부",
+    "cat": "dining",
+    "stroller": true,
+    "indoor": true,
+    "shade": true,
+    "restroomGrade": "A",
+    "freeParking": true,
+    "parkingTier": "free",
+    "tags": [
+      "dining",
+      "freeParking",
+      "highchair",
+      "takeout"
+    ],
+    "tip": "화덕 로스트 치킨·키즈 드럼스틱 밀 $6.29·카일루아점은 화장실/대형 무료 주차 완비."
+  },
+  "food_nicos_kailua": {
+    "id": "food_nicos_kailua",
+    "name": "니코스 카일루아 (Nico's Kailua · 카일루아 저녁·씨푸드 거점)",
+    "en": "Nico's Kailua",
+    "lat": 21.420097,
+    "lng": -157.747807,
+    "area": "동부",
+    "cat": "dining",
+    "stroller": true,
+    "indoor": true,
+    "shade": true,
+    "restroomGrade": "A",
+    "freeParking": true,
+    "parkingTier": "free",
+    "tags": [
+      "dining",
+      "freeParking",
+      "highchair",
+      "takeout"
+    ],
+    "tip": "카일루아 저녁 씨푸드·키즈메뉴 $11·저녁 라이브 음악·무료 주차(월 휴무)."
+  },
+  "exp_cirque_auana": {
+    "id": "exp_cirque_auana",
+    "name": "태양의 서커스 '아우아나' (Cirque du Soleil 'Auana · 와이키키)",
+    "en": "Cirque du Soleil 'Auana",
+    "lat": 21.2783,
+    "lng": -157.8273,
+    "area": "와이키키",
+    "cat": "explore",
+    "stroller": true,
+    "indoor": true,
+    "shade": true,
+    "restroomGrade": "A",
+    "freeParking": false,
+    "parkingTier": "paid",
+    "tags": [
+      "explore",
+      "waikiki",
+      "indoor",
+      "stroller"
+    ],
+    "tip": "하와이 최초 상설 태양의 서커스·80분 실내 쇼·17:30 첫 회차·만 2세 무료(월·화 휴무)."
+  },
+  "exp_glass_bottom": {
+    "id": "exp_glass_bottom",
+    "name": "하와이 글래스 바텀 보트 (Hawaii Glass Bottom Boats · 케왈로 베이신)",
+    "en": "Hawaii Glass Bottom Boats",
+    "lat": 21.2947,
+    "lng": -157.8568,
+    "area": "알라모아나",
+    "cat": "explore",
+    "stroller": false,
+    "indoor": false,
+    "shade": true,
+    "restroomGrade": "A",
+    "freeParking": false,
+    "parkingTier": "paid",
+    "tags": [
+      "explore",
+      "ocean"
+    ],
+    "tip": "힐튼 차 5분·1시간 유리바닥 보트·선내 화장실 완비·만 2세 무료."
+  },
+  "exp_sweet_land_farm": {
+    "id": "exp_sweet_land_farm",
+    "name": "스위트 랜드 팜 (Sweet Land Farm · 와이알루아 염소 체험 농장)",
+    "en": "Sweet Land Farm",
+    "lat": 21.5691,
+    "lng": -158.1226,
+    "area": "북부",
+    "cat": "explore",
+    "stroller": false,
+    "indoor": false,
+    "shade": true,
+    "restroomGrade": "A",
+    "freeParking": true,
+    "parkingTier": "free",
+    "tags": [
+      "explore",
+      "freeParking",
+      "animals"
+    ],
+    "tip": "목–토 09:00–14:00·입장 무료·염소 먹이주기($6)/젖짜기 투어(금·토)·산양유 젤라토."
+  },
+  "exp_skyline_halawa": {
+    "id": "exp_skyline_halawa",
+    "name": "호놀룰루 스카이라인 무인 고가 경전철 (Honolulu Skyline 2단계)",
+    "en": "Honolulu Skyline (Halawa Station)",
+    "lat": 21.3711,
+    "lng": -157.9338,
+    "area": "서부",
+    "cat": "explore",
+    "stroller": true,
+    "indoor": true,
+    "shade": true,
+    "restroomGrade": "B",
+    "freeParking": true,
+    "parkingTier": "free",
+    "tags": [
+      "explore",
+      "freeParking",
+      "indoor",
+      "stroller"
+    ],
+    "tip": "2025.10 공항·진주만 2단계 개통·맨 앞 통유리 뷰·만 5세 이하 무료(왕복 $10)."
+  },
+  "exp_chiefs_luau": {
+    "id": "exp_chiefs_luau",
+    "name": "치프스 루아우 (Chief's Luau · 카폴레이 정통 불쇼·루아우)",
+    "en": "Chief's Luau",
+    "lat": 21.334,
+    "lng": -158.0888,
+    "area": "서부",
+    "cat": "explore",
+    "stroller": true,
+    "indoor": false,
+    "shade": true,
+    "restroomGrade": "A",
+    "freeParking": false,
+    "parkingTier": "paid",
+    "tags": [
+      "explore",
+      "stroller"
+    ],
+    "tip": "오아후 최다 리뷰 정통 루아우·불쇼·만 0–4세 무료(월·수·목·금·일 · 주차 $13)."
+  },
+  "beach_kaiona": {
+    "id": "beach_kaiona",
+    "name": "카이오나 비치 파크 (와이마날로)",
+    "en": "Kaiona Beach Park",
+    "lat": 21.3259,
+    "lng": -157.6828,
+    "area": "동부",
+    "cat": "beach",
+    "stroller": true,
+    "indoor": false,
+    "shade": true,
+    "restroomGrade": "B",
+    "freeParking": true,
+    "parkingTier": "free",
+    "tags": [
+      "beach",
+      "freeParking",
+      "stroller"
+    ],
+    "tip": "고대 돌담 양어장(Pahonu Pond) 방파제로 겨울철에도 가장 잔잔한 와이마날로 유아 천연 풀장."
+  },
+  "beach_pokai": {
+    "id": "beach_pokai",
+    "name": "포카이 베이 비치 파크 (서부 와이아나에)",
+    "en": "Pōkaʻī Bay Beach Park",
+    "lat": 21.444,
+    "lng": -158.1921,
+    "area": "서부",
+    "cat": "beach",
+    "stroller": true,
+    "indoor": false,
+    "shade": true,
+    "restroomGrade": "B",
+    "freeParking": true,
+    "parkingTier": "free",
+    "tags": [
+      "beach",
+      "freeParking",
+      "stroller"
+    ],
+    "tip": "방파제 무파도 백사장 + 라이프가드 + 어린이 놀이터 완비(서부 차량 귀중품 보관 주의)."
+  },
+  "ev_kailua_markets": {
+    "id": "ev_kailua_markets",
+    "name": "카일루아 목요 파머스마켓(12/17) & 알로하 홈 마켓(12/20 · 무료)",
+    "en": "Kailua Farmers Market & Aloha Home Market",
+    "lat": 21.3944,
+    "lng": -157.7433,
+    "area": "동부",
+    "cat": "explore",
+    "stroller": true,
+    "indoor": false,
+    "shade": true,
+    "restroomGrade": "B",
+    "freeParking": true,
+    "parkingTier": "free",
+    "tags": [
+      "explore",
+      "freeParking",
+      "stroller"
+    ],
+    "tip": "12/17(목) 16–19시 파머스마켓(지붕 우천 OK) & 12/20(일) 09–14시 알로하 홈 마켓(무료)."
+  }
+};
+  Object.keys(addPlaces).forEach((k) => {
+    if (!M.places[k]) M.places[k] = addPlaces[k];
+    M.aliases[addPlaces[k].name] = k;
+    M.aliases[addPlaces[k].en] = k;
+  });
+  // 기존 핀과 좌표 공유하는 교차 연동·행사 alias 연결
+  const findId = (kw) => Object.keys(M.places).find((k) => ((M.places[k].name||'') + ' ' + (M.places[k].en||'')).toLowerCase().includes(kw));
+  const linkAlias = (aliasName, kw) => {
+    const id = findId(kw);
+    if (id) M.aliases[aliasName] = id;
+  };
+  linkAlias("와이알라에 비치 파크 (카할라 · 해변 교차 연동)", "waialae");
+  linkAlias("쿠알로아 리저널 파크 해변 (모자섬 · 해변 교차 연동)", "kualoa regional");
+  linkAlias("호놀룰루 동물원 연말 홀리데이 위켄드 (12/19 기차·산타 & 12/20·26·27)", "honolulu zoo");
+  linkAlias("알로힐라니 오셔나리움 스쿠버 산타 & 12/25 산타 포토 (무료)", "alohilani");
+  linkAlias("후킬라우 마켓플레이스 크리스마스 축제 (PCC 입구 · 12/17–23 무료)", "polynesian cultural");
+  linkAlias("알로하 카이 크리스마스 루아우 (씨라이프 파크 · 12/20까지 아동 무료)", "sea life park");
+  linkAlias("로열 하와이안 밴드 무료 콘서트 (이올라니 궁전 · 12/18 금 12:00)", "iolani");
+})();
+/* ALOHA_V130_NEW_PLACES_END */
