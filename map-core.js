@@ -1,5 +1,5 @@
 /**
- * Hawaii 2026 PWA — map-core.js (VER: v96 · Clean-Slate Unified Map Controller)
+ * Hawaii 2026 PWA — map-core.js (VER: v128 · Clean-Slate Unified Map Controller)
  * Zero-Build Vanilla ES6+ / Leaflet 1.9.4 / Single State Machine / 60fps rAF 3-Snap Drag Sheet
  *
  * 호스트 계약 (index.html 1:1 준수):
@@ -10,8 +10,9 @@
 (function (global) {
   'use strict';
 
-  const VER = 'v96';
+  const VER = 'v128';
   let _globalHandlersBound = false, _onGlobalOffline = null, _onGlobalOnline = null, _onGlobalForceOffline = null;
+  let _resizeObserver = null, _onOrientationChange = null, _resizeFollowTimer = null, _lastIsPc = null;
   const DEFAULT_CARTO_KEY = 'cb1_5lqc_1_b1c8abcda0e967a920c481a3';
   const CARTO_KEY_STORAGE = 'hawaii_map_carto_key';
   const ROUTE_PANE = 'alohaRoutePane';
@@ -387,7 +388,7 @@
 
       /* PC 모드 (body.pc-mode, >= 1024px) 좌측 400px 고정 사이드패널 */
       @media (min-width: 1024px) {
-        body.pc-mode .amap-root .amap-top { left: 16px; right: auto; width: 400px; }
+        body.pc-mode .amap-root .amap-top { left: 16px; right: auto; width: 400px; z-index: 465; }
         body.pc-mode .amap-root #aloha-sheet-root {
           left: 16px; right: auto; top: 112px; bottom: 82px; width: 400px; height: auto;
           border-radius: 16px; transform: translate3d(0, 0, 0) !important; display: none;
@@ -438,8 +439,14 @@
       if (!sheetEl) return;
       const isPc = typeof document !== 'undefined' && document.body.classList.contains('pc-mode') && (global.innerWidth || 0) >= 1024;
       if (isPc) {
+        sheetEl.style.transform = '';
+        if (footerEl) footerEl.style.transform = '';
+        if (fabsEl) fabsEl.style.transform = '';
         sheetEl.classList.toggle('open', currentSnap !== 'closed');
-        if (footerEl) footerEl.classList.toggle('show', currentSnap !== 'closed' && currentSnap !== 'peek');
+        if (footerEl) {
+          const hasFooterContent = footerEl.innerHTML.trim() !== '';
+          footerEl.classList.toggle('show', currentSnap !== 'closed' && !Store.listModeOpen && hasFooterContent);
+        }
         return;
       }
       sheetEl.style.transform = `translate3d(0, ${Math.round(currentY)}px, 0)`;
@@ -1551,7 +1558,7 @@
       `).join('');
     }
     const footer = _container.querySelector('#aloha-sheet-footer');
-    if (footer) footer.classList.remove('show');
+    if (footer) { footer.classList.remove('show'); footer.innerHTML = ''; }
   }
 
   /* -----------------------------------------------------------------------
@@ -2527,8 +2534,39 @@
           }
         }
         renderMarkers();
-        setTimeout(() => { if (_map && _map.invalidateSize) _map.invalidateSize(); }, 120);
-        setTimeout(() => { if (_map && _map.invalidateSize) _map.invalidateSize(); }, 450);
+        const getIsPcNow = () => typeof document !== 'undefined' && document.body.classList.contains('pc-mode') && (global.innerWidth || 0) >= 1024;
+        _lastIsPc = getIsPcNow();
+        const syncMapViewport = () => {
+          const applySync = () => {
+            if (_physics) _physics.recalcBounds();
+            if (_map && _map.invalidateSize) _map.invalidateSize({ animate: false, pan: false });
+            const nowIsPc = getIsPcNow();
+            if (nowIsPc !== _lastIsPc) {
+              _lastIsPc = nowIsPc;
+              if (Store.mode === 'RouteBuilder' && Store.lastRoute && Array.isArray(Store.lastRoute.coords) && Store.lastRoute.coords.length >= 2) {
+                fitMapBounds(Store.lastRoute.coords);
+              }
+            }
+          };
+          if (typeof global.requestAnimationFrame === 'function') global.requestAnimationFrame(applySync);
+          else applySync();
+          if (_resizeFollowTimer) clearTimeout(_resizeFollowTimer);
+          _resizeFollowTimer = setTimeout(applySync, 300);
+        };
+        if (_resizeObserver) { try { _resizeObserver.disconnect(); } catch (_) {} _resizeObserver = null; }
+        if (typeof global.ResizeObserver === 'function' && rootEl) {
+          _resizeObserver = new global.ResizeObserver(() => syncMapViewport());
+          _resizeObserver.observe(rootEl);
+        }
+        if (_onOrientationChange && typeof global.removeEventListener === 'function') {
+          global.removeEventListener('orientationchange', _onOrientationChange);
+        }
+        _onOrientationChange = () => syncMapViewport();
+        if (typeof global.addEventListener === 'function') {
+          global.addEventListener('orientationchange', _onOrientationChange);
+        }
+        setTimeout(() => { if (_map && _map.invalidateSize) _map.invalidateSize({ animate: false, pan: false }); }, 120);
+        setTimeout(() => { if (_map && _map.invalidateSize) _map.invalidateSize({ animate: false, pan: false }); }, 450);
       } else {
         DIAG.fallbackReason = 'leaflet_cdn_failed';
         showToast('⚠️ 지도 엔진(Leaflet) 로드 지연 — 네트워크 확인 후 새로고침해 주세요');
@@ -2699,6 +2737,12 @@
   function destroy() {
     try {
       unmount();
+      if (_resizeObserver) { try { _resizeObserver.disconnect(); } catch (_) {} _resizeObserver = null; }
+      if (_resizeFollowTimer) { clearTimeout(_resizeFollowTimer); _resizeFollowTimer = null; }
+      if (_onOrientationChange && typeof global.removeEventListener === 'function') {
+        global.removeEventListener('orientationchange', _onOrientationChange);
+        _onOrientationChange = null;
+      }
       if (_globalHandlersBound && typeof global.removeEventListener === 'function') {
         if (_onGlobalOffline) global.removeEventListener('offline', _onGlobalOffline);
         if (_onGlobalOnline) global.removeEventListener('online', _onGlobalOnline);
