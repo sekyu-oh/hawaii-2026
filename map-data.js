@@ -3169,3 +3169,190 @@
   M.aliases['Costco Waipio'] = 'mart_costco_waipio';
 })();
 /* ALOHA_V121_OAHU_COSTCO_ALIASES_END */
+/* ALOHA_V129_NEW_PLACES_START */
+(function () {
+  if (typeof window === 'undefined' || !window.HAWAII_MAP_DATA) return;
+  const M = window.HAWAII_MAP_DATA;
+  M.places = M.places || {};
+  M.aliases = M.aliases || {};
+  const addPlaces = {
+  "beach_kuilima_cove": {
+    "id": "beach_kuilima_cove",
+    "name": "쿠일리마 코브 (터틀베이)",
+    "en": "Kuilima Cove (Turtle Bay)",
+    "lat": 21.706,
+    "lng": -157.9982,
+    "area": "노스쇼어",
+    "cat": "beach",
+    "stroller": false,
+    "indoor": false,
+    "shade": false,
+    "restroomGrade": "B",
+    "freeParking": true,
+    "parkingTier": "free",
+    "tags": [
+      "beach",
+      "north",
+      "snorkel",
+      "freeParking"
+    ],
+    "tip": "12월 겨울에도 암초가 파도를 막아주는 노스쇼어 유일 유아 안전 라군. 리조트 북쪽 끝 무료 주차 20–30면(조기 만차 주의)."
+  },
+  "kids_city_alamoana": {
+    "id": "kids_city_alamoana",
+    "name": "키즈 시티 어드벤처 호놀룰루 (알라모아나 신점)",
+    "en": "Kids City Adventure Honolulu",
+    "lat": 21.2909,
+    "lng": -157.8437,
+    "area": "알라모아나",
+    "cat": "family",
+    "stroller": true,
+    "indoor": true,
+    "shade": true,
+    "restroomGrade": "A",
+    "freeParking": true,
+    "parkingTier": "free",
+    "tags": [
+      "indoor",
+      "kids",
+      "stroller",
+      "freeParking"
+    ],
+    "tip": "2026 가을 알라모아나 Mauka Wing 2층(Target 옆) 확장 이전. 무료 주차 + 대형 실내 키즈카페."
+  },
+  "food_tamafuji": {
+    "id": "food_tamafuji",
+    "name": "돈카츠 타마후지 (Tonkatsu Tamafuji · 카파훌루)",
+    "en": "Tonkatsu Tamafuji",
+    "lat": 21.275,
+    "lng": -157.8154,
+    "area": "와이키키",
+    "cat": "dining",
+    "stroller": true,
+    "indoor": true,
+    "shade": true,
+    "restroomGrade": "A",
+    "freeParking": false,
+    "parkingTier": "validated",
+    "tags": [
+      "dining",
+      "kapahulu",
+      "highchair",
+      "takeout"
+    ],
+    "tip": "숙소 차 4분 오아후 1티어 일식 돈카츠. 사전 예약 필수, Hee Hing Plaza 1시간 밸리데이션, 화요일 휴무."
+  },
+  "food_waiahole_poi": {
+    "id": "food_waiahole_poi",
+    "name": "와이아홀레 포이 팩토리 (Waiahole Poi Factory · 카네오헤)",
+    "en": "Waiahole Poi Factory",
+    "lat": 21.482,
+    "lng": -157.8452,
+    "area": "동부·북부",
+    "cat": "dining",
+    "stroller": true,
+    "indoor": false,
+    "shade": true,
+    "restroomGrade": "B",
+    "freeParking": true,
+    "parkingTier": "free",
+    "tags": [
+      "dining",
+      "freeParking",
+      "takeout"
+    ],
+    "tip": "쿠알로아·PCC 길목 하와이안 푸드 1티어. 무료 주차, Sweet Lady 디저트 필수. 화요일·12/25 휴무."
+  },
+  "food_pig_and_lady": {
+    "id": "food_pig_and_lady",
+    "name": "더 피그 앤 더 레이디 (The Pig & The Lady · 카이무키 신점)",
+    "en": "The Pig & The Lady Kaimuki",
+    "lat": 21.2825,
+    "lng": -157.7979,
+    "area": "카이무키",
+    "cat": "dining",
+    "stroller": true,
+    "indoor": true,
+    "shade": true,
+    "restroomGrade": "A",
+    "freeParking": false,
+    "parkingTier": "validated",
+    "tags": [
+      "dining",
+      "highchair",
+      "takeout"
+    ],
+    "tip": "2025.10 카이무키 Civil Beat Plaza 이전. 런치 쌀국수·반미 강추, 밸리데이션 주차, 월·12/25–26 휴무."
+  },
+  "food_off_the_hook": {
+    "id": "food_off_the_hook",
+    "name": "오프 더 훅 포케 마켓 (Off The Hook Poke Market · 마노아)",
+    "en": "Off The Hook Poke Market",
+    "lat": 21.31,
+    "lng": -157.8101,
+    "area": "마노아",
+    "cat": "dining",
+    "stroller": true,
+    "indoor": false,
+    "shade": true,
+    "restroomGrade": "B",
+    "freeParking": true,
+    "parkingTier": "free",
+    "tags": [
+      "dining",
+      "freeParking",
+      "takeout"
+    ],
+    "tip": "오아후 3대 포케(Cold Ginger Ahi). 무료 주차·현장 포장 추천, 일요일 휴무."
+  },
+  "food_adelas": {
+    "id": "food_adelas",
+    "name": "아델라스 컨트리 이터리 (Adela's Country Eatery · 카네오헤)",
+    "en": "Adela's Country Eatery",
+    "lat": 21.4182,
+    "lng": -157.8013,
+    "area": "동부",
+    "cat": "dining",
+    "stroller": false,
+    "indoor": false,
+    "shade": false,
+    "restroomGrade": "C",
+    "freeParking": true,
+    "parkingTier": "free",
+    "tags": [
+      "dining",
+      "freeParking",
+      "takeout"
+    ],
+    "tip": "수제 타로·우베 생면 파스타 100% 포장(1시간 전 사전 주문 필수). 호오말루히아 식물원 피크닉 추천."
+  },
+  "food_maui_brewing": {
+    "id": "food_maui_brewing",
+    "name": "마우이 브루잉 컴퍼니 와이키키 (Maui Brewing Co. · 비치콤버)",
+    "en": "Maui Brewing Co. Waikiki",
+    "lat": 21.2783,
+    "lng": -157.8273,
+    "area": "와이키키",
+    "cat": "dining",
+    "stroller": true,
+    "indoor": true,
+    "shade": true,
+    "restroomGrade": "A",
+    "freeParking": false,
+    "parkingTier": "paid",
+    "tags": [
+      "dining",
+      "waikiki",
+      "highchair",
+      "takeout"
+    ],
+    "tip": "숙소 도보 12분 넓은 오픈에어·키즈메뉴 $10–$12·평일 15–17시 해피아워 피자 $14."
+  }
+};
+  Object.keys(addPlaces).forEach((k) => {
+    if (!M.places[k]) M.places[k] = addPlaces[k];
+    M.aliases[addPlaces[k].name] = k;
+    M.aliases[addPlaces[k].en] = k;
+  });
+})();
+/* ALOHA_V129_NEW_PLACES_END */
