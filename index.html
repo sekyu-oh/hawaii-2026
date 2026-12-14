@@ -3401,7 +3401,7 @@ body.pc-mode .fmeta-right {
   color: var(--ink-2);
   font-size: 11.5px;
   font-weight: 700;
-  padding: 5px 8px;
+  padding: 5px 6.5px;
   border-radius: 999px;
   cursor: pointer;
   white-space: nowrap;
@@ -3425,6 +3425,7 @@ body.pc-mode .fmeta-right {
 .tier-seg-btn.active .ts-cnt { opacity: 0.92; color: #fff; }
 .tier-seg-btn.t-s.active { background: #b45309; color: #fff; }
 .tier-seg-btn.t-a.active { background: #0369a1; color: #fff; }
+.tier-seg-btn.t-b.active { background: #475569; color: #fff; }
 .tier-seg-btn.t-c.active { background: #be123c; color: #fff; }
 .tier-sort-btn {
   border: 1.5px solid var(--border);
@@ -6547,15 +6548,17 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
   function renderTierMetaBar(opts) {
     const scope = opts.scopeList || [];
     const cS = scope.filter((x) => x.tier === 'S').length;
-    const cAp = scope.filter((x) => x.tier === 'S' || x.tier === 'A').length;
+    const cA = scope.filter((x) => x.tier === 'A').length;
+    const cB = scope.filter((x) => x.tier === 'B').length;
     const cC = scope.filter((x) => x.tier === 'C').length;
     const tf = opts.tierVal || '전체';
     const sm = opts.sortVal || 'default';
     const p = opts.prefix;
     const tierBtns = [
-      { id: '전체', label: '전체', cnt: scope.length, cls: '' },
+      { id: '전체', label: '전체', cnt: null, cls: '' },
       { id: 'S', label: '👑S', cnt: cS, cls: 't-s' },
-      { id: 'A+', label: '👍A+', cnt: cAp, cls: 't-a' },
+      { id: 'A', label: '👍A', cnt: cA, cls: 't-a' },
+      { id: 'B', label: '👌B', cnt: cB, cls: 't-b' },
       ...(cC > 0 ? [{ id: 'C', label: '⚠️C', cnt: cC, cls: 't-c' }] : [])
     ];
     return `
@@ -6566,7 +6569,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
         </div>
         <div class="fmeta-right">
           <div class="tier-seg" role="group" aria-label="추천 등급 필터">
-            ${tierBtns.map((b) => `<button type="button" class="tier-seg-btn ${b.cls} ${tf === b.id ? 'active' : ''}" data-${p}-tier="${b.id}" aria-pressed="${tf === b.id ? 'true' : 'false'}">${b.label}<span class="ts-cnt">${b.cnt}</span></button>`).join('')}
+            ${tierBtns.map((b) => `<button type="button" class="tier-seg-btn ${b.cls} ${tf === b.id ? 'active' : ''}" data-${p}-tier="${b.id}" aria-pressed="${tf === b.id ? 'true' : 'false'}">${b.label}${b.cnt !== null ? `<span class="ts-cnt">${b.cnt}</span>` : ''}</button>`).join('')}
           </div>
           <button type="button" class="tier-sort-btn ${sm === 'tier' ? 'active' : ''}" data-${p}-sort="1" aria-pressed="${sm === 'tier' ? 'true' : 'false'}">${sm === 'tier' ? '👑 추천순' : '추천순 ↕'}</button>
         </div>
