@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=overlays-content">
   <title>Aloha 2026 · 하와이 가족 여행 가이드</title>
-  <link rel="manifest" href="manifest.json?v=v128">
+  <link rel="manifest" href="manifest.json?v=v129">
   <meta name="theme-color" content="#0b6e75">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="robots" content="noindex, nofollow, noarchive">
@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://commons.wikimedia.org" crossorigin>
   <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
   <link rel="dns-prefetch" href="https://cdn11.bigcommerce.com">
-  <!-- Google tag (gtag.js) · Aloha 2026 GA4 (v128) -->
+  <!-- Google tag (gtag.js) · Aloha 2026 GA4 (v129) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-MMJ1F44JE4"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -3347,7 +3347,192 @@ body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]
 /* === V57_PC_MODE_CSS_END === */
 
   
-  /* Structured Spot / Option Cards inside Detail Modal (v128) */
+  
+/* === v129: 4-Tier Rating Pills, Meta-Bar Tier/Sort Controls & Verdict Box === */
+.filter-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px 10px;
+  font-size: 12px;
+  color: var(--ink-3);
+  margin: 4px 2px 10px;
+}
+.fmeta-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+}
+.fmeta-right {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+}
+@media (min-width: 640px) {
+  .fmeta-right {
+    width: auto;
+    justify-content: flex-end;
+  }
+}
+body.pc-mode .fmeta-right {
+  width: auto;
+  justify-content: flex-end;
+}
+.tier-seg {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tier-seg::-webkit-scrollbar { display: none; }
+.tier-seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 28px;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+.tier-seg-btn:active { transform: scale(0.96); }
+.tier-seg-btn .ts-cnt {
+  font-size: 10.5px;
+  font-weight: 700;
+  opacity: 0.72;
+}
+.tier-seg-btn.active {
+  background: var(--ocean);
+  color: #fff;
+  box-shadow: 0 1px 3px rgba(15, 110, 110, 0.25);
+}
+.tier-seg-btn.active .ts-cnt { opacity: 0.92; color: #fff; }
+.tier-seg-btn.t-s.active { background: #b45309; color: #fff; }
+.tier-seg-btn.t-a.active { background: #0369a1; color: #fff; }
+.tier-seg-btn.t-c.active { background: #be123c; color: #fff; }
+.tier-sort-btn {
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  min-height: 32px;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.tier-sort-btn.active {
+  background: var(--ocean-soft);
+  border-color: var(--ocean);
+  color: var(--ocean);
+  font-weight: 800;
+}
+.tier-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10.8px;
+  font-weight: 800;
+  padding: 2.5px 7px;
+  border-radius: 999px;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+.tier-pill.tier-s { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+.tier-pill.tier-a { background: #e0f2fe; color: #075985; border-color: #38bdf8; }
+.tier-pill.tier-b { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+.tier-pill.tier-c { background: #fff1f2; color: #9f1239; border-color: #fda4af; }
+.e-card.is-tier-c {
+  border-left: 3px solid #f43f5e;
+}
+.tier-c-strip {
+  font-size: 11.8px;
+  line-height: 1.42;
+  color: #9f1239;
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  border-radius: 8px;
+  padding: 5px 9px;
+  margin: 0 0 7px;
+  font-weight: 600;
+}
+body.dark-mode .tier-c-strip {
+  background: rgba(244,63,94,0.14);
+  border-color: rgba(244,63,94,0.38);
+  color: #fda4af;
+}
+.tier-verdict-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin: 10px 0 12px;
+}
+.tier-verdict-box.tv-s { background: #fffbeb; border-color: #fcd34d; }
+.tier-verdict-box.tv-a { background: #f0f9ff; border-color: #bae6fd; }
+.tier-verdict-box.tv-c { background: #fff1f2; border-color: #fecdd3; }
+.tier-verdict-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.tier-score-chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.tier-score-chip {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-2);
+  background: rgba(255,255,255,0.85);
+  border: 1px solid rgba(27,36,44,0.1);
+  border-radius: 999px;
+  padding: 2px 7px;
+  white-space: nowrap;
+}
+.tier-verdict-reason {
+  font-size: 12.6px;
+  line-height: 1.5;
+  color: var(--ink);
+  font-weight: 600;
+}
+body.dark-mode .tier-pill.tier-s { background: rgba(245,158,11,0.22); color: #fcd34d; border-color: rgba(245,158,11,0.5); }
+body.dark-mode .tier-pill.tier-a { background: rgba(56,189,248,0.2); color: #7dd3fc; border-color: rgba(56,189,248,0.45); }
+body.dark-mode .tier-pill.tier-b { background: rgba(148,163,184,0.18); color: #cbd5e1; border-color: rgba(148,163,184,0.35); }
+body.dark-mode .tier-pill.tier-c { background: rgba(244,63,94,0.22); color: #fda4af; border-color: rgba(244,63,94,0.45); }
+body.dark-mode .tier-verdict-box.tv-s { background: rgba(245,158,11,0.12); border-color: rgba(245,158,11,0.35); }
+body.dark-mode .tier-verdict-box.tv-a { background: rgba(56,189,248,0.12); border-color: rgba(56,189,248,0.35); }
+body.dark-mode .tier-verdict-box.tv-c { background: rgba(244,63,94,0.12); border-color: rgba(244,63,94,0.35); }
+body.dark-mode .tier-score-chip { background: rgba(15,23,42,0.7); color: #e2e8f0; border-color: rgba(255,255,255,0.12); }
+body.sun-mode .tier-seg { background: #f3f4f6; border-color: #111827; }
+body.sun-mode .tier-sort-btn { border-color: #111827; color: #111827; }
+
+  /* Structured Spot / Option Cards inside Detail Modal (v129) */
   .spot-cards-wrap { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
   .spot-card { background: #ffffff; border: 1px solid #dbe4ee; border-radius: 12px; padding: 12px 13px; box-shadow: 0 1px 3px rgba(15,23,42,.04); }
   .spot-card-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 5px; }
@@ -3489,12 +3674,12 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v128"></script>
+<script src="schedule-data.js?v=v129"></script>
 <script>
 (function () {
-  const DATA_VER = 'v128'; window.DATA_VER = DATA_VER;
-  const APP_VER = 'v128';
-  const APP_UPDATED = '2026.12.14 12:30';
+  const DATA_VER = 'v129'; window.DATA_VER = DATA_VER;
+  const APP_VER = 'v129';
+  const APP_UPDATED = '2026.12.14 13:30';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
   const S = window.SCHEDULE_DATA;
@@ -3664,8 +3849,14 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     shopChecks: loadStore('hawaii2026_shop_checks', {}),
     expArea: '전체',
     expFilter: '전체',
+    expTier: '전체',
+    expSort: 'default',
+    beachTier: '전체',
+    beachSort: 'default',
     dinGenre: '전체',
     dinFilter: '전체',
+    dinTier: '전체',
+    dinSort: 'default',
     krwRate: Number(loadStore('hawaii2026_krw_rate', 1400)) || 1400,
     phraseStars: loadStore('hawaii2026_phrase_stars', {}),
     favs: loadStore('hawaii2026_favs', {}),
@@ -5862,8 +6053,8 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     state.tab = tab;
     if (subKey && subVal) state[subKey] = subVal;
       if (tab === 'hotel') state.hotelCat = 'all';
-    if (tab === 'dining') { state.diningArea = '전체'; state.dinGenre = '전체'; state.dinFilter = '전체'; }
-    if (tab === 'explore') { state.expFilter = '전체'; }
+    if (tab === 'dining') { state.diningArea = '전체'; state.dinGenre = '전체'; state.dinFilter = '전체'; state.dinTier = '전체'; }
+    if (tab === 'explore') { state.expArea = '전체'; state.expFilter = '전체'; state.expTier = '전체'; state.beachTier = '전체'; }
     if (tab === 'shopping') { state.shopMode = 'cat'; state.shopInstantCat = '전체'; state.shopGrocCat = '전체'; state.shopGiftCat = '전체'; state.shopDealCat = '전체'; state.shopSouvenirCat = '전체'; }
     render();
     requestAnimationFrame(() => {
@@ -6303,6 +6494,86 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     `;
   }
 
+
+  const TIER_META = {
+    S: { icon: '👑', short: 'S', label: 'S 필수', full: '👑 S 필수 (Must-Go)', rank: 4 },
+    A: { icon: '👍', short: 'A', label: 'A 강추', full: '👍 A 강추 (Great)', rank: 3 },
+    B: { icon: '👌', short: 'B', label: 'B 선택', full: '👌 B 동선 맞으면', rank: 2 },
+    C: { icon: '⚠️', short: 'C', label: 'C 주의', full: '⚠️ C 주의·보류', rank: 1 }
+  };
+
+  function matchTierFilter(item, tf) {
+    if (!tf || tf === '전체') return true;
+    const t = item && item.tier;
+    if (tf === 'S') return t === 'S';
+    if (tf === 'A+') return t === 'S' || t === 'A';
+    if (tf === 'C') return t === 'C';
+    return t === tf;
+  }
+
+  function sortListByTier(list, sortMode) {
+    if (sortMode !== 'tier') return list;
+    return list.slice().sort((a, b) => {
+      const ra = (TIER_META[a && a.tier] && TIER_META[a.tier].rank) || 0;
+      const rb = (TIER_META[b && b.tier] && TIER_META[b.tier].rank) || 0;
+      if (rb !== ra) return rb - ra;
+      const sa = a && a.tierScores ? (a.tierScores.value + a.tierScores.fame + a.tierScores.family) : 0;
+      const sb = b && b.tierScores ? (b.tierScores.value + b.tierScores.fame + b.tierScores.family) : 0;
+      return sb - sa;
+    });
+  }
+
+  function renderTierPill(item) {
+    const m = item && item.tier && TIER_META[item.tier];
+    if (!m) return '';
+    return `<span class="tier-pill tier-${item.tier.toLowerCase()}">${m.icon} ${m.label}</span>`;
+  }
+
+  function renderTierVerdictBox(item) {
+    const m = item && item.tier && TIER_META[item.tier];
+    if (!m) return '';
+    const s = item.tierScores;
+    return `
+      <div class="tier-verdict-box tv-${item.tier.toLowerCase()}">
+        <div class="tier-verdict-top">
+          <span class="tier-pill tier-${item.tier.toLowerCase()}">${m.full}</span>
+          ${s ? `<div class="tier-score-chips"><span class="tier-score-chip">가성비 ${s.value}/5</span><span class="tier-score-chip">명성 ${s.fame}/5</span><span class="tier-score-chip">가족 ${s.family}/5</span></div>` : ''}
+        </div>
+        ${item.tierReason ? `<div class="tier-verdict-reason">${esc(item.tierReason)}</div>` : ''}
+      </div>
+    `;
+  }
+
+  function renderTierMetaBar(opts) {
+    const scope = opts.scopeList || [];
+    const cS = scope.filter((x) => x.tier === 'S').length;
+    const cAp = scope.filter((x) => x.tier === 'S' || x.tier === 'A').length;
+    const cC = scope.filter((x) => x.tier === 'C').length;
+    const tf = opts.tierVal || '전체';
+    const sm = opts.sortVal || 'default';
+    const p = opts.prefix;
+    const tierBtns = [
+      { id: '전체', label: '전체', cnt: scope.length, cls: '' },
+      { id: 'S', label: '👑S', cnt: cS, cls: 't-s' },
+      { id: 'A+', label: '👍A+', cnt: cAp, cls: 't-a' },
+      ...(cC > 0 ? [{ id: 'C', label: '⚠️C', cnt: cC, cls: 't-c' }] : [])
+    ];
+    return `
+      <div class="filter-meta-bar">
+        <div class="fmeta-left">
+          <span>${esc(opts.noun)} <strong>${opts.count}곳</strong> / ${opts.total}곳</span>
+          ${opts.hasFilter ? `<button type="button" class="filter-reset-mini" id="${esc(opts.resetId)}">초기화 ✕</button>` : ''}
+        </div>
+        <div class="fmeta-right">
+          <div class="tier-seg" role="group" aria-label="추천 등급 필터">
+            ${tierBtns.map((b) => `<button type="button" class="tier-seg-btn ${b.cls} ${tf === b.id ? 'active' : ''}" data-${p}-tier="${b.id}" aria-pressed="${tf === b.id ? 'true' : 'false'}">${b.label}<span class="ts-cnt">${b.cnt}</span></button>`).join('')}
+          </div>
+          <button type="button" class="tier-sort-btn ${sm === 'tier' ? 'active' : ''}" data-${p}-sort="1" aria-pressed="${sm === 'tier' ? 'true' : 'false'}">${sm === 'tier' ? '👑 추천순' : '추천순 ↕'}</button>
+        </div>
+      </div>
+    `;
+  }
+
   function renderInfoModal(item, opts) {
     if (item && item.phrasePacks && item.phrasePacks.length && !window.PHRASE_PACKS) {
       ensureData(['phrases-data.js']).then(() => renderInfoModal(item, opts)).catch(() => {});
@@ -6316,8 +6587,8 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     openSheet(`
       <div class="sheet-sticky-head" style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
         <div>
-          ${item.badge ? `<span class="tag ${item.warn ? 'coral' : ''}">${esc(item.badge)}</span>` : ''}
-          <h3 style="margin:5px 0 0;font-size:18px;letter-spacing:-0.02em;">${esc(item.title || item.name)}</h3>
+          <div class="tag-row" style="margin-bottom:2px;">${renderTierPill(item)}${item.badge ? `<span class="tag ${item.warn ? 'coral' : ''}">${esc(item.badge)}</span>` : ''}</div>
+          <h3 style="margin:4px 0 0;font-size:18px;letter-spacing:-0.02em;">${esc(item.title || item.name)}</h3>
         </div>
         <div style="display:flex;gap:6px;flex-shrink:0;">
           ${fromAlbum ? '<button class="btn soft" id="sheet-back-album">← 사진으로</button>' : ''}
@@ -6328,6 +6599,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
         </div>
       </div>
       ${item.img ? `<img class="sheet-img" src="${esc(item.img)}" alt="${esc(item.title || item.name)}" decoding="async" fetchpriority="high" referrerpolicy="no-referrer" data-fb="sheet">` : ''}
+      ${renderTierVerdictBox(item)}
       ${(item.hours || item.when || item.fee) ? `
         <div class="kv-grid">
           ${(item.hours || item.when) ? `<div class="kv"><small>운영 / 일정</small>${esc(item.hours || item.when)}</div>` : ''}
@@ -6803,7 +7075,7 @@ ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-
       if (extraTips > 0) metaBits.push(`+${extraTips}팁`);
       if (item.review) metaBits.push('후기');
       return `
-      <div class="e-card clickable is-compact" data-ckey="${key}" data-cidx="${idx}" data-card-sid="${sid}">
+      <div class="e-card clickable is-compact ${item.tier === 'C' ? 'is-tier-c' : ''}" data-ckey="${key}" data-cidx="${idx}" data-card-sid="${sid}">
         <div class="e-head">
           ${item.img
             ? `<img class="e-thumb" src="${esc(thumbUrl(item.img, 240))}" alt="${esc(itemTitle)}" width="58" height="58" loading="${idx < 3 ? 'eager' : 'lazy'}" ${idx < 3 ? 'fetchpriority="high"' : ''} decoding="async" referrerpolicy="no-referrer" data-fb="thumb">`
@@ -6812,6 +7084,7 @@ ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-
               : ''}
           <div class="e-head-info">
             <div class="tag-row">
+              ${renderTierPill(item)}
               ${isExpKey ? (isInSched ? `<span class="tag sched-in" ${schedEv ? `data-rev-ev="${esc(schedEv.id)}" style="cursor:pointer;"` : ''}>📅 ${schedEv ? schedEv.date + ' 일정 →' : '일정 포함'}</span>` : '<span class="tag sched-opt">선택 후보</span>') : ''}
               ${item.badge ? `<span class="tag ${item.warn ? 'coral' : ''}">${esc(item.badge)}</span>` : ''}
               ${item.quickStop ? '<span class="tag quickstop">🚗 잠깐 들르기</span>' : ''}
@@ -6823,6 +7096,7 @@ ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-
           ${(isExpKey || key === 'restaurants' || key === 'events') ? `<button type="button" class="fav-star-btn ${isFav(itemTitle) ? 'on' : ''}" data-fav-title="${esc(itemTitle)}" aria-label="${isFav(itemTitle) ? '찜 해제' : '찜하기'}" aria-pressed="${isFav(itemTitle) ? 'true' : 'false'}">${isFav(itemTitle) ? '★' : '☆'}</button>` : ''}
         </div>
         ${item.familyCost ? `<div class="fam-cost-pill">👨‍👩‍👧‍👦 ${esc(item.familyCost)}</div>` : ''}
+        ${(item.tier === 'C' && item.tierReason) ? `<div class="tier-c-strip">⚠️ ${esc(item.tierReason)}</div>` : ''}
         ${renderCompactBullets(item.bullets || [], 2)}
         ${showInlineTbl ? `
           <button type="button" class="e-tbl-toggle" data-tbl-toggle="${tid}">
@@ -7216,17 +7490,23 @@ ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-
     let body = '';
     let activeMom = T.momKids;
     let activeFam = T.familyCourses;
+    let activeEvents = T.events;
     if (state.exploreSub === 'momKids') {
-      activeMom = filterExploreList(T.momKids);
+      const momScope = filterExploreList(T.momKids);
+      if (state.expTier === 'C' && !momScope.some((x) => x.tier === 'C')) state.expTier = '전체';
+      activeMom = sortListByTier(momScope.filter((it) => matchTierFilter(it, state.expTier)), state.expSort);
+      const hasMomFilter = (state.expFilter !== '전체' || state.expTier !== '전체' || state.expSort !== 'default');
       body = `
         <div class="notice-strip"><strong>학회 기간(12/15–18) 전용:</strong> 아빠 없이 숙소 도보권·단거리로 만 5세·만 2세와 편하게 다녀올 곳(우천 시 실내 포함)입니다.</div>
         ${qfBar}
+        ${renderTierMetaBar({ noun: '학회 코스', count: activeMom.length, total: T.momKids.length, tierVal: state.expTier, sortVal: state.expSort, hasFilter: hasMomFilter, resetId: 'btn-exp-reset-top', scopeList: momScope, prefix: 'exp' })}
         ${activeMom.length ? renderCards(activeMom, 'momKids') : renderExploreEmpty()}
       `;
     } else if (state.exploreSub === 'familyCourses') {
       const expAreas = ['전체', '와이키키·시내', '동부·카일루아', '노스쇼어·북부', '중부·서부'];
-      activeFam = filterExploreList(T.familyCourses, true);
-      const hasExpFilter = (state.expArea !== '전체' || state.expFilter !== '전체');
+      const famScope = filterExploreList(T.familyCourses, true);
+      activeFam = sortListByTier(famScope.filter((it) => matchTierFilter(it, state.expTier)), state.expSort);
+      const hasExpFilter = (state.expArea !== '전체' || state.expFilter !== '전체' || state.expTier !== '전체' || state.expSort !== 'default');
       body = `
         <div class="notice-strip warn"><strong>12/25 성탄절 체크:</strong> 유료 관광지는 대부분 휴무입니다. 성탄절 당일은 <strong>카일루아 비치·마카푸우 등대</strong>를 추천합니다.</div>
         <div class="sticky-filter-dock">
@@ -7235,37 +7515,36 @@ ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-
           </div>
           ${qfBar.replace('class="qfilter-strip"', 'class="qfilter-strip" style="margin-bottom:0;"')}
         </div>
-        <div class="filter-meta-bar">
-          <span>검색된 코스 <strong>${activeFam.length}곳</strong> / 전체 ${T.familyCourses.length}곳</span>
-          ${hasExpFilter ? '<button type="button" class="filter-reset-mini" id="btn-exp-reset-top">필터 초기화 ✕</button>' : ''}
-        </div>
+        ${renderTierMetaBar({ noun: '가족 코스', count: activeFam.length, total: T.familyCourses.length, tierVal: state.expTier, sortVal: state.expSort, hasFilter: hasExpFilter, resetId: 'btn-exp-reset-top', scopeList: famScope, prefix: 'exp' })}
         ${activeFam.length ? renderCards(activeFam, 'familyCourses') : renderExploreEmpty()}
       `;
     } else if (state.exploreSub === 'beaches') {
       const allB = T.beaches || [];
-      const bCats = ['전체', '유아 최상·수영OK', '와이키키·남부', '동부', '서부', '노스쇼어(관람)'];
-      const filteredB = allB.filter((b) => {
+      const bCats = ['전체', '유아 최상·수영OK', '와이키키·남부', '동부', '서부', '노스쇼어'];
+      const bScope = allB.filter((b) => {
         if (state.beachFilter === '전체') return true;
         if (state.beachFilter === '유아 최상·수영OK') return b.decLevel === 'safe';
-        if (state.beachFilter === '노스쇼어(관람)') return b.area === '노스쇼어';
         return b.area === state.beachFilter;
       });
+      const filteredB = sortListByTier(bScope.filter((b) => matchTierFilter(b, state.beachTier)), state.beachSort);
+      const hasBFilter = (state.beachFilter !== '전체' || state.beachTier !== '전체' || state.beachSort !== 'default');
       body = `
-        <div class="notice-strip warn"><strong>12월 겨울 파도 안전 기준:</strong> 남부·서부 라군은 잔잔해 만 5세·2세 물놀이 최상! <strong>노스쇼어 4곳·샌디 비치</strong>는 겨울 빅웨이브로 <strong>입수 금지(관람 전용)</strong>입니다.</div>
+        <div class="notice-strip warn"><strong>12월 겨울 파도 안전 기준:</strong> 남부·서부 라군과 <strong>노스쇼어 쿠일리마 코브</strong>는 유아 입수 OK! 나머지 <strong>노스쇼어 4곳·샌디 비치</strong>는 겨울 빅웨이브로 <strong>입수 금지(관람 전용)</strong>입니다.</div>
         <div class="chip-strip" id="beach-filter-strip">
           ${bCats.map((c) => `<button type="button" class="chip-btn ${state.beachFilter === c ? 'active' : ''}" data-bflt="${c}">${c}</button>`).join('')}
         </div>
+        ${renderTierMetaBar({ noun: '해변', count: filteredB.length, total: allB.length, tierVal: state.beachTier, sortVal: state.beachSort, hasFilter: hasBFilter, resetId: 'btn-beach-reset-top', scopeList: bScope, prefix: 'beach' })}
         <div class="beach-table-wrap">
           <table class="beach-tbl">
             <thead>
-              <tr><th>해변명</th><th>권역</th><th>유명도</th><th>12월 안전도</th><th>아이 적합</th><th>입장·주차</th></tr>
+              <tr><th>해변명</th><th>등급</th><th>권역</th><th>12월 안전도</th><th>아이 적합</th><th>입장·주차</th></tr>
             </thead>
             <tbody>
               ${filteredB.map((b) => `
                 <tr data-bscroll="${b.id}">
                   <td><strong>${esc(b.name)}</strong></td>
+                  <td style="white-space:nowrap;">${renderTierPill(b)}</td>
                   <td>${esc(b.area)}</td>
-                  <td style="color:#b45309;white-space:nowrap;">${esc(b.fame)}</td>
                   <td><span class="b-pill ${b.decLevel}">${esc(b.decSafety)}</span></td>
                   <td><span class="b-pill kid">${esc(b.kidFit)}</span></td>
                   <td>${esc(b.price.split('·')[0].trim())}</td>
@@ -7284,6 +7563,7 @@ ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-
               </div>
               <div class="beach-body">
                 <div class="beach-head">
+                  <div style="margin-bottom:4px;">${renderTierPill(b)}</div>
                   <h3 class="beach-title">${esc(b.name)}</h3>
                   <div class="beach-en">${esc(b.en)} · ${esc(b.fameNote)}</div>
                 </div>
@@ -7312,7 +7592,12 @@ ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-
     } else if (state.exploreSub === 'guidebook') {
       body = renderGuidebookBody();
     } else {
-      body = renderCards(T.events, 'events');
+      activeEvents = sortListByTier(T.events.filter((it) => matchTierFilter(it, state.expTier)), state.expSort);
+      const hasEvFilter = (state.expTier !== '전체' || state.expSort !== 'default');
+      body = `
+        ${renderTierMetaBar({ noun: '12월 행사', count: activeEvents.length, total: T.events.length, tierVal: state.expTier, sortVal: state.expSort, hasFilter: hasEvFilter, resetId: 'btn-exp-reset-top', scopeList: T.events, prefix: 'exp' })}
+        ${activeEvents.length ? renderCards(activeEvents, 'events') : renderExploreEmpty()}
+      `;
     }
 
     shell.innerHTML = `
@@ -7335,6 +7620,7 @@ ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-
           <div style="margin:-6px -2px 12px;border-radius:14px;overflow:hidden;cursor:zoom-in;" id="bsh-hero">
             <img src="${esc(b.img)}" alt="${esc(b.name)}" style="width:100%;max-height:240px;object-fit:cover;display:block;" referrerpolicy="no-referrer">
           </div>
+          ${renderTierVerdictBox(b)}
           <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
             <span class="b-pill ${b.decLevel}">12월: ${esc(b.decSafety)}</span>
             <span class="b-pill kid">만 5세·2세: ${esc(b.kidFit)}</span>
@@ -7365,6 +7651,14 @@ ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-
       shell.querySelectorAll('[data-bflt]').forEach((b) => b.addEventListener('click', () => {
         state.beachFilter = b.dataset.bflt; render();
       }));
+      shell.querySelectorAll('[data-beach-tier]').forEach((b) => b.addEventListener('click', () => {
+        state.beachTier = b.dataset.beachTier; render();
+      }));
+      shell.querySelectorAll('[data-beach-sort]').forEach((b) => b.addEventListener('click', () => {
+        state.beachSort = state.beachSort === 'tier' ? 'default' : 'tier'; render();
+      }));
+      const bRstTop = document.getElementById('btn-beach-reset-top');
+      if (bRstTop) bRstTop.addEventListener('click', () => { state.beachFilter = '전체'; state.beachTier = '전체'; state.beachSort = 'default'; render(); });
       shell.querySelectorAll('[data-bscroll]').forEach((tr) => tr.addEventListener('click', () => {
         const target = document.getElementById('bcard-' + tr.dataset.bscroll);
         if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -7429,11 +7723,13 @@ ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-
       if (eQfStrip) bindStripScroll(eQfStrip, 'explore-qfilter');
       shell.querySelectorAll('[data-earea]').forEach((b) => b.addEventListener('click', () => { if (eAreaStrip) state.stripScrolls['explore-area-chips'] = eAreaStrip.scrollLeft; state.expArea = b.dataset.earea; render(); }));
       shell.querySelectorAll('[data-ef]').forEach((b) => b.addEventListener('click', () => { if (eQfStrip) state.stripScrolls['explore-qfilter'] = eQfStrip.scrollLeft; state.expFilter = b.dataset.ef; render(); }));
+      shell.querySelectorAll('[data-exp-tier]').forEach((b) => b.addEventListener('click', () => { state.expTier = b.dataset.expTier; render(); }));
+      shell.querySelectorAll('[data-exp-sort]').forEach((b) => b.addEventListener('click', () => { state.expSort = state.expSort === 'tier' ? 'default' : 'tier'; render(); }));
       const expRstTop = document.getElementById('btn-exp-reset-top');
-      if (expRstTop) expRstTop.addEventListener('click', () => { state.expArea = '전체'; state.expFilter = '전체'; render(); });
+      if (expRstTop) expRstTop.addEventListener('click', () => { state.expArea = '전체'; state.expFilter = '전체'; state.expTier = '전체'; state.expSort = 'default'; render(); });
       const expRst = document.getElementById('btn-exp-reset');
-      if (expRst) expRst.addEventListener('click', () => { state.expArea = '전체'; state.expFilter = '전체'; render(); });
-      bindCards({ momKids: activeMom, familyCourses: activeFam, events: T.events });
+      if (expRst) expRst.addEventListener('click', () => { state.expArea = '전체'; state.expFilter = '전체'; state.expTier = '전체'; state.expSort = 'default'; render(); });
+      bindCards({ momKids: activeMom, familyCourses: activeFam, events: activeEvents });
     }
   }
 
@@ -7473,9 +7769,10 @@ ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-
     };
     const countDinFilter = (f) => f === '전체' ? dinScope.length : dinScope.filter((r) => matchDinFilter(r, f)).length;
 
-    const list = dinScope.filter((r) => matchDinFilter(r, state.dinFilter));
+    const preTierList = dinScope.filter((r) => matchDinFilter(r, state.dinFilter));
+    const list = sortListByTier(preTierList.filter((r) => matchTierFilter(r, state.dinTier)), state.dinSort);
 
-    const hasActiveFilter = (state.diningArea !== '전체' || state.dinGenre !== '전체' || state.dinFilter !== '전체');
+    const hasActiveFilter = (state.diningArea !== '전체' || state.dinGenre !== '전체' || state.dinFilter !== '전체' || state.dinTier !== '전체' || state.dinSort !== 'default');
 
     shell.innerHTML = `
       <div class="sticky-filter-dock">
@@ -7492,10 +7789,7 @@ ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-
           }).join('')}
         </div>
       </div>
-      <div class="filter-meta-bar">
-        <span>검색된 맛집 <strong>${list.length}곳</strong> / 전체 ${T.restaurants.length}곳</span>
-        ${hasActiveFilter ? '<button type="button" class="filter-reset-mini" id="btn-din-reset-top">필터 초기화 ✕</button>' : ''}
-      </div>
+      ${renderTierMetaBar({ noun: '맛집', count: list.length, total: T.restaurants.length, tierVal: state.dinTier, sortVal: state.dinSort, hasFilter: hasActiveFilter, resetId: 'btn-din-reset-top', scopeList: preTierList, prefix: 'din' })}
       ${list.length ? renderCards(list, 'restaurants') : `
         <div class="e-card" style="text-align:center;padding:22px 14px;color:var(--ink-2);">
           <div style="font-size:13.5px;font-weight:700;margin-bottom:10px;">선택한 조건에 맞는 맛집이 없습니다.</div>
@@ -7522,11 +7816,17 @@ ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-
     shell.querySelectorAll('[data-df]').forEach((b) => b.addEventListener('click', () => {
       state.dinFilter = b.dataset.df; render();
     }));
+    shell.querySelectorAll('[data-din-tier]').forEach((b) => b.addEventListener('click', () => {
+      state.dinTier = b.dataset.dinTier; render();
+    }));
+    shell.querySelectorAll('[data-din-sort]').forEach((b) => b.addEventListener('click', () => {
+      state.dinSort = state.dinSort === 'tier' ? 'default' : 'tier'; render();
+    }));
     const rstTop = document.getElementById('btn-din-reset-top');
-    if (rstTop) rstTop.addEventListener('click', () => { state.diningArea = '전체'; state.dinGenre = '전체'; state.dinFilter = '전체'; render(); });
+    if (rstTop) rstTop.addEventListener('click', () => { state.diningArea = '전체'; state.dinGenre = '전체'; state.dinFilter = '전체'; state.dinTier = '전체'; state.dinSort = 'default'; render(); });
     const rst = document.getElementById('btn-din-reset');
     if (rst) rst.addEventListener('click', () => {
-      state.diningArea = '전체'; state.dinGenre = '전체'; state.dinFilter = '전체'; render();
+      state.diningArea = '전체'; state.dinGenre = '전체'; state.dinFilter = '전체'; state.dinTier = '전체'; state.dinSort = 'default'; render();
     });
     bindCards({ restaurants: list });
   }
@@ -8324,7 +8624,7 @@ ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-
 })();
 
 </script>
-  <script src="./map-routing.js?v=v128"></script>
+  <script src="./map-routing.js?v=v129"></script>
 <script id="aloha-offline-slot-v112">
 (function(){
   if (window.__alohaOfflineMounterV90) return;
@@ -8332,7 +8632,7 @@ ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-
 
   var LAZY_SCRIPTS = ['explore-data.js','dining-tips-data.js','shopping-data.js','guidebook-data.js','phrases-data.js','map-data.js'];
   function preloadAllLazyScripts(){
-    var ver = window.DATA_VER || 'v128';
+    var ver = window.DATA_VER || 'v129';
     return Promise.allSettled(LAZY_SCRIPTS.map(function(src){
       var exists = document.querySelector('script[src*="' + src + '"]');
       if (exists) return Promise.resolve();
