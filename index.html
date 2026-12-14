@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://commons.wikimedia.org" crossorigin>
   <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
   <link rel="dns-prefetch" href="https://cdn11.bigcommerce.com">
-  <!-- Google tag (gtag.js) · Aloha 2026 GA4 (v125) -->
+  <!-- Google tag (gtag.js) · Aloha 2026 GA4 (v126) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-MMJ1F44JE4"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -3297,7 +3297,7 @@ body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]
 /* === V57_PC_MODE_CSS_END === */
 
   
-  /* Structured Spot / Option Cards inside Detail Modal (v125) */
+  /* Structured Spot / Option Cards inside Detail Modal (v126) */
   .spot-cards-wrap { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
   .spot-card { background: #ffffff; border: 1px solid #dbe4ee; border-radius: 12px; padding: 12px 13px; box-shadow: 0 1px 3px rgba(15,23,42,.04); }
   .spot-card-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 5px; }
@@ -3439,11 +3439,11 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v125"></script>
+<script src="schedule-data.js?v=v126"></script>
 <script>
 (function () {
-  const DATA_VER = 'v125'; window.DATA_VER = DATA_VER;
-  const APP_VER = 'v125';
+  const DATA_VER = 'v126'; window.DATA_VER = DATA_VER;
+  const APP_VER = 'v126';
   const APP_UPDATED = '2026.12.13 10:40';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
@@ -6553,7 +6553,7 @@ ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-
               <h3 class="e-title">${esc(day.label)} <span style="font-weight:500;color:var(--ink-2);font-size:13px;">· ${esc(day.sub)}</span></h3>
               ${day.isOpenDay ? '<span class="tag muted">추천 구성일</span>' : ''}
             </div>
-            ${day.date === '12/14' ? `<button type="button" class="exp-link-btn" data-jump-icn="1" style="margin:6px 0 10px;width:100%;"><span class="exp-link-main"><strong>✈️ 인천공항 T2 200% 즐기기 (6–8시간 코스)</strong><small>KE051 22:20 출발 · 마티나 라운지 · 타요/뽀로로 · 전망대</small></span><span class="exp-link-arr">가이드 →</span></button>` : ''}
+            ${day.date === '12/14' ? `<button type="button" class="exp-link-btn" data-jump-icn="1" style="margin:6px 0 10px;width:100%;"><span class="exp-link-main"><strong>✈️ 인천공항 T2 200% 즐기기 (6–8시간 코스)</strong><small>14:00 간석 출발 · 장인어른 하차 · 16:35 마티나 · 23:30 첫 기내식</small></span><span class="exp-link-arr">가이드 →</span></button>` : ''}
             ${dayEvs.map((ev) => {
               const st = EV_STATUS[ev.type] || EV_STATUS.open;
               return `
@@ -8274,7 +8274,7 @@ ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-
 })();
 
 </script>
-  <script src="./map-routing.js?v=v125"></script>
+  <script src="./map-routing.js?v=v126"></script>
 <script id="aloha-offline-slot-v112">
 (function(){
   if (window.__alohaOfflineMounterV90) return;
@@ -8282,7 +8282,7 @@ ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-
 
   var LAZY_SCRIPTS = ['explore-data.js','dining-tips-data.js','shopping-data.js','guidebook-data.js','phrases-data.js','map-data.js'];
   function preloadAllLazyScripts(){
-    var ver = window.DATA_VER || 'v125';
+    var ver = window.DATA_VER || 'v126';
     return Promise.allSettled(LAZY_SCRIPTS.map(function(src){
       var exists = document.querySelector('script[src*="' + src + '"]');
       if (exists) return Promise.resolve();
