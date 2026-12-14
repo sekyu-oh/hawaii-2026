@@ -1797,3 +1797,291 @@
 }]);
 })(typeof window !== 'undefined' ? window : globalThis);
 /* ALOHA_V114_DINING_DRIVING_ADDITIONS_END */
+/* ALOHA_V129_DINING_TIERS_AND_ADDITIONS_START */
+(function () {
+  if (typeof window === 'undefined' || !window.TIPS_DATA || !Array.isArray(window.TIPS_DATA.restaurants)) return;
+  const R = window.TIPS_DATA.restaurants;
+
+  // 1) 신규 검증 맛집 6곳 추가
+  const addRest = [
+  {
+    "area": "와이키키·카파훌루",
+    "title": "돈카츠 타마후지 (Tonkatsu Tamafuji · 카파훌루)",
+    "nearBase": true,
+    "genre": "고기·플레이트",
+    "highchair": true,
+    "takeout": true,
+    "parking": true,
+    "badge": "숙소 차 4분 · 오아후 1티어 일식 돈카츠 · 예약 필수",
+    "hours": "월·수·목·금 16:00–21:30 · 토·일 11:00–14:00, 17:00–21:30 (화요일 휴무 · 12/25 전화 확인)",
+    "fee": "숙성 로스카츠 정식 $32.50 · 굴+히레 정식 $36 · 단품 카츠(1pc) $9 · 히레카츠 샌드 $14",
+    "familyCost": "4인 저녁 예상: $105–$125 (정식 2개 + 단품 카츠 1–2개 · 세금·팁 포함 / 포장 시 노팁 절약)",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Tonkatsu_Wako_(5740645689).jpg?width=800",
+    "officialUrl": "https://tamafuji-us.com/menu-en.html",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Tonkatsu+Tamafuji+449+Kapahulu+Ave+Honolulu",
+    "review": "오아후 최고 명성의 정통 일식 돈카츠 전문점으로 숙소에서 차로 4분(Hee Hing Plaza 2층) 거리입니다. 예약 난이도가 높지만 아기의자 완비·건물 1시간 주차 밸리데이션·포장 가능해 당일 취소석이나 도시락 포장으로 공략하면 아이와 어른 모두 대만족합니다.",
+    "bullets": [
+      "🍖 압도적 바삭함 & 유아 호응: 밥·미소된장국·양배추 포함 정식($32.50–$36) 외 단품 히레·치킨·새우카츠($9)와 히레카츠 샌드위치($14)로 5세·2세 맞춤 주문 가능.",
+      "📅 예약·워크인 팁: TableCheck 사전 예약 필수(식사 90분 제한 · 15분 지각 시 자동 취소). 예약 실패 시 주말 점심 오픈 15분 전 대기 또는 전화 포장 공략.",
+      "🅿️ 주차: 449 Kapahulu Ave Hee Hing Plaza 1층 유료 주차장 이용 시 첫 1시간 매장 밸리데이션 지원."
+    ],
+    "details": [
+      "전화: (808) 922-1212 · 예약: tablecheck.com/shops/tamafuji-us-kapahulu/reserve",
+      "철판 미소·계란토지 정식 등 일부 메뉴 제외하고 대부분 도시락 포장 가능(미소된장국 포함)."
+    ],
+    "gallery": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Tonkatsu_Wako_(5740645689).jpg?width=800",
+        "cap": "겉바속촉 숙성 로스카츠·히레카츠 정식"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Waikiki_Beach_Hawaii.jpg?width=800",
+        "cap": "숙소에서 차 4분 거리 카파훌루 맛집 라인"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Loco_Moco.jpg?width=800",
+        "cap": "밥·양배추·미소국과 함께 즐기는 든든한 한 끼"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Waikiki_Night_(23824789455).jpg?width=800",
+        "cap": "저녁 식사 후 와이키키 숙소 복귀 4분"
+      }
+    ]
+  },
+  {
+    "area": "노스쇼어·PCC 방면",
+    "title": "와이아홀레 포이 팩토리 (Waiahole Poi Factory · 카네오헤)",
+    "nearBase": false,
+    "genre": "고기·플레이트",
+    "highchair": false,
+    "takeout": true,
+    "parking": true,
+    "badge": "뵤도인·쿠알로아 길목 · 헬레나스 대체 로컬 1티어 · 무료 주차",
+    "hours": "수–월 10:00–18:00 (화요일 휴무 · 12/25 성탄절·1/1 휴무)",
+    "fee": "싱글 플레이트 $16.80 · 콤보 $20.30 · 치킨롱라이스 $10.50 · Sweet Lady 디저트 $8.40–$10.50",
+    "familyCost": "4인 점심 예상: $65–$75 (플레이트 2 + 치킨롱라이스 + 하우피아 디저트 · 노팁)",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Bowl_of_poi.jpg?width=800",
+    "officialUrl": "https://www.waiaholepoifactory.com/",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Waiahole+Poi+Factory+48-140+Kamehameha+Hwy+Kaneohe",
+    "review": "뵤도인 사원·쿠알로아 랜치·PCC로 올라가는 83번 해안도로 바로 길목에 있는 전통 하와이안 푸드 1티어입니다. 헬레나스 하와이안 푸드 겨울 휴무(12/20–1/5)를 완벽히 대체하며, 따뜻한 쿨롤로 위 코코넛 아이스크림 'Sweet Lady of Waiāhole'은 필수 디저트입니다.",
+    "bullets": [
+      "🌺 정통 하와이안 1티어: 칼루아 포크·라우라우·치킨 롱 라이스(당면 닭국으로 아이들이 밥 말아 먹기 최고)·로미 살몬·포이.",
+      "🍨 시그니처 디저트 필수: Sweet Lady of Waiāhole(따뜻한 쫀득 타로 쿨롤로 + 시원한 하우피아 코코넛 아이스크림, $8.40/$10.50).",
+      "🅿️ 무료 주차 & 캐주얼 야외 좌석: 전용 무료 주차장 완비, 예약 불필요 선착순 카운터 주문(화요일·12/25 휴무 주의)."
+    ],
+    "details": [
+      "주소: 48-140 Kamehameha Hwy, Kaneohe, HI 96744 (쿠알로아 랜치에서 차 5분 거리).",
+      "아기의자는 없으나 넓은 야외 피크닉 벤치 테이블이 있어 아이 동반에 편안합니다."
+    ],
+    "gallery": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Bowl_of_poi.jpg?width=800",
+        "cap": "하와이 전통 포이와 하와이안 플레이트"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Kaneohe_Bay,_Kaneohe_(503465)_(19782258662).jpg?width=800",
+        "cap": "카네오헤·와이아홀레 동부 해안 드라이브 길목"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Loco_Moco.jpg?width=800",
+        "cap": "푸짐한 로컬 스타일 하와이안 한 끼"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Turtle_Bay_Resort_%283971016828%29.jpg?width=800",
+        "cap": "쿠알로아·PCC 북부 이동 코스와 자연스러운 연계"
+      }
+    ]
+  },
+  {
+    "area": "다이아몬드헤드·동부",
+    "title": "더 피그 앤 더 레이디 (The Pig & The Lady · 카이무키 신점)",
+    "nearBase": false,
+    "genre": "우동·면",
+    "highchair": true,
+    "takeout": true,
+    "parking": true,
+    "badge": "2025.10 카이무키 확장 이전 · 제임스 비어드 후보 · 런치 강추",
+    "hours": "런치 수–일 11:00–14:00 · 디너 화–토 17:00–21:30 (월·12/25–26 휴무 / 12/20·24·27 특별 종일 오픈)",
+    "fee": "런치 쌀국수 $22 · 포 프렌치 딥 반미 $25 · 치킨윙 $21 · 오리·햄 죽 $24",
+    "familyCost": "4인 런치 예상: $85–$105 (메인 2–3개 공유 · 세금·팁 포함 / 디너 $140–$175)",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Vietnamese_B%C3%A1nh_m%C3%AC_(Banh_Mi)_Sandwich.jpg?width=800",
+    "officialUrl": "https://thepigandthelady.com/",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=The+Pig+and+The+Lady+3650+Waialae+Ave+Honolulu",
+    "review": "2025년 10월 차이나타운에서 카이무키(Civil Beat Plaza 1층, 숙소 차 8분)로 이전 재개장한 2026 제임스 비어드 세미파이널리스트입니다. 차이나타운 시절의 주차·치안 부담이 사라졌고, 디너보다 가성비 좋은 런치 타임 쌀국수·반미·죽 조합이 가족 외식에 딱 맞습니다.",
+    "bullets": [
+      "🍜 시그니처 메뉴: 진한 육수에 찍어 먹는 Phở French Dip 반미($25), 정통 Phở 75 쌀국수($22), 바삭한 Le Fried Chicken Wings($21).",
+      "👶 가족 팁: 아기의자 완비. 디너는 1접시 $38–$41로 비싸므로 가성비·아이 메뉴(쌀국수·죽) 모두 유리한 런치(11:00–14:00) 방문을 강추합니다.",
+      "🅿️ 주차 & 연말 일정: Civil Beat Plaza 주차장(Wilhelmina Rise 진입) 밸리데이션 할인. 12/25–26 휴무, 12/20·24·27은 특별 정상 영업."
+    ],
+    "details": [
+      "주소: 3650 Waialae Ave #120, Honolulu, HI 96816 (Goodwill 옆).",
+      "공식 웹사이트(thepigandthelady.com)에서 사전 예약 권장 (TableCheck 동명 매장은 도쿄 지점이니 주의)."
+    ],
+    "gallery": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Vietnamese_B%C3%A1nh_m%C3%AC_(Banh_Mi)_Sandwich.jpg?width=800",
+        "cap": "시그니처 포 프렌치 딥 반미 & 모던 베트남 요리"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Waikiki_Beach_Hawaii.jpg?width=800",
+        "cap": "와이키키 숙소에서 차 8분 거리 카이무키 맛집 거리"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Loco_Moco_at_Ethel%27s_Grill,_Honolulu,_Hawaii.jpg?width=800",
+        "cap": "현지 로컬과 셰프들이 인정하는 호놀룰루 대표 미식"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Pancake_Breakfast_(Unsplash).jpg?width=800",
+        "cap": "카이무키 코코헤드 카페와 함께 묶기 좋은 미식 권역"
+      }
+    ]
+  },
+  {
+    "area": "와이키키·카파훌루",
+    "title": "오프 더 훅 포케 마켓 (Off The Hook Poke Market · 마노아)",
+    "nearBase": false,
+    "genre": "씨푸드·새우",
+    "highchair": false,
+    "takeout": true,
+    "parking": true,
+    "badge": "오아후 3대 포케 · 생강·와사비 후리카케 시그니처 · 무료 주차",
+    "hours": "월–토 10:00–18:00 (일요일 휴무 · 12/25 전화 확인)",
+    "fee": "현장 포케 보울 Mini 약 $18 / Regular 약 $20 (온라인 앱 마크업 주의)",
+    "familyCost": "4인 포장 예상: $48–$55 (성인 Regular 2 + 사이드 밥·음료 · 노팁 · 아이 간식 별도)",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Different_sorts_of_Poke_fish,_Hawaii_(45553685834).jpg?width=800",
+    "officialUrl": "https://www.offthehookpokemarket.com/",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Off+The+Hook+Poke+Market+2908+E+Manoa+Rd+Honolulu",
+    "review": "오노 씨푸드·마구로 브라더스와 함께 오아후 3대 포케로 꼽히는 마노아 로컬 전설입니다. Cold Ginger Ahi(생강파기름 아히)와 Wasabi Furikake Ahi가 독보적이며 무료 주차장이 넉넉해 포장 후 숙소나 공원에서 즐기기 좋습니다.",
+    "bullets": [
+      "🐟 시그니처 추천: Cold Ginger Ahi(향긋한 생강파 소스 · 1순위), Wasabi Furikake Ahi, Miso Ginger Tako.",
+      "💵 현장 주문 필수: 온라인 앱 픽업($27+)보다 매장 현장 구매($18–$20)가 훨씬 저렴합니다.",
+      "👶 유아 참고: 생선회 포장 전문(아기의자 없음)이므로 만 5세·2세용 무수비·밥·간식을 함께 챙기면 완벽합니다."
+    ],
+    "details": [
+      "주소: 2908 E Manoa Rd, Honolulu, HI 96822 (숙소에서 차 12분 · 전용 무료 주차장 완비).",
+      "점심 피크(12:00–13:30) 전 11시경 방문 시 대기 짧고 인기 메뉴 품절 방지 가능."
+    ],
+    "gallery": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Different_sorts_of_Poke_fish,_Hawaii_(45553685834).jpg?width=800",
+        "cap": "신선한 아히 참치로 매일 무쳐내는 오아후 3대 포케"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Poke bowl at home.jpg?width=800",
+        "cap": "숙소 2510호 저녁 포장용으로도 완벽한 포케 보울"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Kaneohe_Bay,_Kaneohe_(503465)_(19782258662).jpg?width=800",
+        "cap": "마노아 밸리 녹음 속 한적한 로컬 상권"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Waikiki_Beach_Hawaii.jpg?width=800",
+        "cap": "와이키키에서 차 12분 거리"
+      }
+    ]
+  },
+  {
+    "area": "다이아몬드헤드·동부",
+    "title": "아델라스 컨트리 이터리 (Adela's Country Eatery · 카네오헤)",
+    "nearBase": false,
+    "genre": "우동·면",
+    "highchair": false,
+    "takeout": true,
+    "parking": true,
+    "badge": "우베·타로 수제 생면 파스타 · 100% 포장 · 1시간 전 사전 주문 필수",
+    "hours": "월·화·목·금·토 10:30–19:30 · 수 10:30–15:30 (일요일·12/25 휴무)",
+    "fee": "수제 생면 파스타 베이스 $17.99 + 토핑($8.99–$11.99) = 1접시 약 $27–$30 (대용량)",
+    "familyCost": "4인 포장 예상: $66–$75 (대용량 파스타 2접시 + 우베 치즈케이크 · 노팁)",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Kaneohe_Bay,_Kaneohe_(503465)_(19782258662).jpg?width=800",
+    "officialUrl": "https://www.adelascountryeatery.com/",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Adelas+Country+Eatery+45-1151+Kamehameha+Hwy+Kaneohe",
+    "review": "하와이산 타로(Kalo)·빵나무열매(Ulu)·자색고구마·모링가로 직접 뽑은 수제 생면 파스타로 미국 전역에서 주목받는 카네오헤 명소입니다. 단, 100% 포장 전용(좌석·화장실 없음)이고 조리에 45–60분이 걸리므로 호오말루히아 식물원 피크닉 1시간 전에 미리 전화 주문하고 픽업하는 전략이 필수입니다.",
+    "bullets": [
+      "🍝 추천 조합: 바삭한 레촌(Lechon) 삼겹살 + 오키나와 자색고구마/모링가 면(갈릭버터·알프레도 소스는 아이들도 잘 먹음) + 우베 치즈케이크.",
+      "⏱️ 1시간 전 사전 주문 필수: 주문 즉시 조리해 45–60분 소요. 전화 (808) 236-2366 또는 웹사이트 사전 주문 후 픽업!",
+      "🧺 피크닉 연계 꿀팁: 매장 내 좌석·화장실이 없으므로 차 5분 거리 호오말루히아 식물원이나 카네오헤 비치 파크에서 피크닉 추천."
+    ],
+    "details": [
+      "주소: 45-1151 Kamehameha Hwy #2, Kaneohe, HI 96744 (무료 주차장 완비).",
+      "1접시 양이 성인 1.5–2인분 수준이라 2접시 + 디저트면 4인 가족이 충분히 나눠 먹습니다."
+    ],
+    "gallery": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Kaneohe_Bay,_Kaneohe_(503465)_(19782258662).jpg?width=800",
+        "cap": "카네오헤 베이와 코올라우 산맥 인근 로컬 맛집"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Loco_Moco.jpg?width=800",
+        "cap": "푸짐한 하와이 로컬 식재료 수제 요리"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Cheesecake_alla_fragola.jpg?width=800",
+        "cap": "인기 디저트 우베·구아바 치즈케이크"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Bowl_of_poi.jpg?width=800",
+        "cap": "타로(Kalo)·울루(Ulu) 등 하와이 토종 식재료 활용"
+      }
+    ]
+  },
+  {
+    "area": "와이키키·카파훌루",
+    "title": "마우이 브루잉 컴퍼니 와이키키 (Maui Brewing Co. · 비치콤버)",
+    "nearBase": true,
+    "genre": "고기·플레이트",
+    "highchair": true,
+    "takeout": true,
+    "parking": false,
+    "badge": "숙소 도보 12분 · 키즈메뉴 $10 · 평일 15–17시 해피아워 피자 $14",
+    "hours": "매일 11:00–23:00 (해피아워 월–금 15:00–17:00 · 라이브 음악 매일 20:00–22:30)",
+    "fee": "버거·샌드위치 $19 · 크래프트 피자 $19–$24 (해피아워 $14) · 키즈메뉴(5종) $10–$12",
+    "familyCost": "4인 저녁 예상: $90–$115 (성인 메인 2 + 키즈 1–2 · 세금·팁 포함 / 해피아워 시 $70대)",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Waikiki_Beach_Hawaii.jpg?width=800",
+    "officialUrl": "https://www.mbcrestaurants.com/waikiki/",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Maui+Brewing+Co+2300+Kalakaua+Ave+Honolulu",
+    "review": "아웃리거 와이키키 비치콤버 2층의 탁 트인 오픈에어 대형 레스토랑입니다. 아기의자·유모차 동선이 넓고 키즈메뉴 5종($10–$12)이 알차며, 평일 15:00–17:00 해피아워(피자 $14·애피타이저 반값·맥주 $2 할인)에 맞춰 이른 저녁을 먹으면 가성비와 분위기를 모두 잡을 수 있습니다.",
+    "bullets": [
+      "👶 가족 안전빵 구성: 미니 콘도그·치즈피자·치킨카츠 핑거·그릴드 치즈 각 $10, 치즈버거 $12 등 만 12세 이하 키즈메뉴 5종 완비.",
+      "🍻 평일 해피아워 공략(월–금 15:00–17:00): 크래프트 피자 $14, 일부 애피타이저 50% 할인, 하와이 로컬 수제맥주 $2 할인으로 4인 식비 절약!",
+      "🚶 도보 접근 권장: 숙소에서 칼라카우아 애비뉴 따라 도보 12분(호텔 주차장 유료·혼잡하므로 도보 이동이 훨씬 편합니다)."
+    ],
+    "details": [
+      "주소: 2300 Kalakaua Ave, Honolulu, HI 96815 (OUTRIGGER Waikiki Beachcomber 2층).",
+      "좌석이 넓어 워크인도 가능하나 18:00–20:00 피크에는 공식 사이트 사전 예약 권장."
+    ],
+    "gallery": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Waikiki_Beach_Hawaii.jpg?width=800",
+        "cap": "와이키키 중심 칼라카우아 애비뉴 2층 오픈에어"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Waikiki_Night_(23824789455).jpg?width=800",
+        "cap": "매일 저녁 20시 라이브 음악과 활기찬 와이키키 분위기"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Loco_Moco.jpg?width=800",
+        "cap": "버거·피자·키즈밀까지 온 가족 실패 없는 메뉴"
+      },
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ala_Moana_Centerstage_at_the_Ala_Mona_Center.jpg?width=800",
+        "cap": "쇼핑·해변 산책 후 도보로 들르기 좋은 중심 입지"
+      }
+    ]
+  }
+];
+  addRest.forEach((item) => {
+    if (!R.some((x) => x.title === item.title)) R.push(item);
+  });
+
+  // 2) 전체 맛집 63곳 4단계 등급(S/A/B/C) · 3축 점수 · 판정 사유 주입
+  const TIER_MAP = {"마루가메 우동 와이키키": ["S", 5, 5, 5, "숙소 도보 12분·4인 $35–$50 노팁 최강 가성비 + 5세·2세 우동 선호도 1위"], "스테이크 섁 (Steak Shack)": ["A", 5, 5, 4, "4인 $40–$55 와이키키 비치 앞 초가성비 스테이크 포장(좌석 협소·노팁)"], "레인보우 드라이브인": ["A", 5, 5, 4, "숙소 차 4분·무료 주차·4인 $38–$52 원조 로코모코, 야외 좌석·포장 편리"], "츠루톤탄 와이키키": ["B", 3, 4, 5, "키즈밀·쾌적한 실내는 최고이나 4인 $80–$110로 마루가메 대비 가성비 낮음"], "레오나즈 베이커리 본점": ["S", 5, 5, 5, "숙소 차 6분·무료 주차·4인 $12–$22 갓 튀긴 말라사다 원조 필수 간식"], "듀크스 와이키키 (Duke's)": ["C", 2, 5, 4, "비치프론트 명성·12/25 영업·훌라파이는 유명하나 4인 $95–$145 식사 가성비 낮음(훌라파이·런치 뷔페만 추천)"], "아일랜드 빈티지 커피": ["A", 4, 5, 4, "새벽 5시 오픈·원조 아사이볼·코나 커피, 줄 서기 전 아침 일찍 포장 추천"], "릴리하 베이커리 알라모아나": ["B", 3, 5, 5, "코코퍼프 포장은 $15–$25 강추이나 정식 식사는 4인 $65–$95로 무난한 수준"], "지오바니 새우트럭 카카아코": ["S", 5, 5, 5, "에어컨 실내 H마트 2층 + 1시간 무료 주차 + 4인 $45–$60, 노스쇼어 줄 없이 원조 새우"], "알라모아나 마카이 마켓 푸드코트": ["S", 5, 4, 5, "4인 $35–$55 노팁 + 무료 주차 + 수유실·화장실·30여 매장, 아이 취향 맞추기 최강"], "하이웨이 인 카카아코": ["B", 4, 4, 5, "1947년 하와이안 전통·화요일 15시 이후 키즈 무료 혜택 시 가성비 상승"], "니코스 피어 38 (Nico's)": ["B", 4, 4, 4, "항구 직송 씨푸드·넓은 무료 주차, 다운타운/공항 방면 이동 시 무난한 선택"], "파이오니어 살룬 몬사라트": ["S", 5, 5, 5, "숙소 차 5분·무료 주차·4인 $55–$75 다이아몬드헤드 직후 필수 로컬 플레이트"], "다이아몬드 헤드 마켓 & 그릴": ["A", 5, 5, 4, "블루베리 크림치즈 스콘 전설·무료 주차 포장, 12/21 다이아몬드헤드 동선 최적"], "부츠 앤 키모스 (카일루아)": ["A", 4, 5, 4, "마카다미아넛 팬케이크 전국구 명성·무료 주차(화·수 휴무 및 웨이팅 주의)"], "칼라파와이 마켓 (카일루아/와이마날로)": ["B", 4, 4, 4, "카일루아 비치 입구 감성 델리·피크닉 포장용으로 깔끔한 동선 보완"], "지오바니 새우트럭 (카후쿠/할레이바)": ["S", 5, 5, 4, "하와이 상징 원조 새우트럭·4인 $45–$60 노팁(현금·물티슈 지참, 야외 파리 주의)"], "마츠모토 쉐이브 아이스": ["S", 5, 5, 5, "할레이바 대표 명물·4인 $15–$24 노팁, 5세·2세 최고의 노스쇼어 간식(12/25 휴무)"], "테즈 베이커리 (Ted's Bakery)": ["A", 5, 5, 4, "초콜릿 하우피아 파이 본점·무료 주차·4인 $40–$58 가성비 노스쇼어 한 끼"], "쿠아 아이나 버거 (할레이바)": ["B", 4, 5, 4, "1975년 원조 용암석 버거 명성 높으나 전용 주차 협소·할레이바 대기 감안 필요"], "블루 워터 슈림프 & 씨푸드 (힐튼 레인보우 바자)": ["S", 5, 4, 5, "힐튼 학회장 바로 내부·4인 $40–$55 노팁, 학회 기간 점심 합류 최강 가성비"], "미 바비큐 (Me Bar-B-Que · 와이키키 숙소 도보 5분)": ["S", 5, 5, 5, "숙소 도보 5분·4인 $35–$48 압도적 양의 로컬 한식 BBQ, 2510호 저녁 포장 1티어"], "베어풋 비치 카페 (Barefoot Beach Cafe · 퀸즈 서프 비치)": ["A", 5, 4, 5, "숙소 도보 7분·오션프론트 노팁 가성비($40–$55), 해변 물놀이 직후 식사 최고"], "무수비 카페 이야스메 (Musubi Cafe IYASUME)": ["S", 5, 5, 5, "숙소 도보 5분·4인 $20–$30 초가성비 아침·피크닉·투어 비상식량 1순위"], "오노 씨푸드 (Ono Seafood)": ["S", 5, 5, 4, "하와이 원조 포케 1티어·4인 $40–$55 노팁·무료 주차, 숙소 포장 저녁 최고"], "파야 피시 마켓 와이키키 (Paia Fish Market)": ["S", 5, 5, 5, "숙소 도보 12분·신선 생선구이+키즈 피시앤칩스·아기의자 완비, 가족 만족도 최상"], "울프강 스테이크하우스 와이키키 (해피아워 · W Lanai)": ["C", 2, 5, 3, "명성 최상이나 해피아워도 4인 $135–$175 고비용·유아 동반 피로도 높음(특별한 날만)"], "에그슨 띵스 와이키키 (Eggs 'n Things)": ["B", 4, 5, 5, "숙소 도보 7분·키즈메뉴/아기의자 완비이나 대기 길고 4인 $65–$85 무난한 관광지 브런치"], "몽키포드 키친 와이키키 (Monkeypod Kitchen)": ["A", 4, 5, 5, "만 3세 미만 키즈 파스타 무료 + 비치프론트 + 해피아워 피자·마이타이 가성비 우수"], "아란치노 디 마레 (Arancino di Mare)": ["B", 3, 5, 4, "숙소 도보 4분·성게알 파스타 명성 최상이나 4인 $110–$145로 가격대 높음"], "코노스 와이키키 (Kono's Northshore)": ["A", 5, 4, 4, "4인 $45–$60 노팁·12시간 훈연 칼루아 포크, 빠르고 든든한 아침·간식"], "트로픽스 바 앤 그릴 (힐튼 하와이안 빌리지)": ["C", 2, 3, 4, "힐튼 라군·불꽃놀이 위치는 좋으나 4인 $90–$120 대비 맛 가성비 낮음(블루워터/구피 추천)"], "와이올라 쉐이브 아이스 (Waiola Shave Ice)": ["A", 5, 5, 5, "1940년 전통·숙소 차 5분·4인 $18–$25 노팁, 부드러운 눈꽃 빙수 로컬 1티어"], "하우스 위드아웃 어 키 (할레쿨라니 선셋·훌라)": ["C", 2, 5, 3, "할레쿨라니 석양 라이브 훌라 명성 최상이나 4인 $130–$175+ 고비용·기념일 전용"], "헤븐리 아일랜드 라이프스타일 (Heavenly)": ["B", 4, 4, 4, "유기농 브런치·해피아워 깔끔하나 4인 $70–$95로 주변 대안 풍부"], "사이드 스트리트 인 (Side Street Inn)": ["A", 4, 5, 4, "셰프들이 찾는 대용량 로컬 전설(호파카/비치워크), 2–3메뉴로 4인 푸짐+남은 음식 포장"], "지피스 (Zippy's · 맥컬리 / 카파훌루)": ["A", 5, 4, 5, "하와이 국민 패밀리 식당·무료 주차·키즈밀·4인 $45–$60 노팁 포장 가능"], "모쿠 키친 (Moku Kitchen · SALT 카카아코)": ["A", 5, 4, 5, "해피아워 화덕피자 $12·칠드런스센터 차 3분·아기의자 완비, 카카아코 가성비 최고"], "헬레나스 하와이안 푸드 (Helena's Hawaiian Food)": ["C", 4, 5, 2, "제임스 비어드 수상 명성 S급이나 12/20–1/5 겨울 휴무 + 아기의자 없음(12/15–19만 가능)"], "코나 브루잉 컴퍼니 펍 (코코 마리나)": ["A", 4, 4, 5, "하나우마·씨라이프 직후 마리나 뷰·무료 주차·키즈밀, 동부 일정 식사 최적"], "보가츠 카페 (Bogart's Cafe · 몬사라트)": ["B", 4, 4, 4, "숙소 차 5분 유명 브런치(볶음밥·아사이볼), 주차 협소 및 웨이팅 감안"], "코코 헤드 카페 (Koko Head Cafe · 카이무키)": ["A", 4, 5, 4, "호놀룰루 1티어 브런치 명성·아이 좋아할 콘플레이크 프렌치토스트(오전 일찍 추천)"], "오버 이지 카일루아 (Over Easy)": ["B", 4, 5, 4, "카일루아 1티어 브런치·무료 주차, 부츠앤키모스 휴무일(화·수) 완벽 대안"], "아일랜드 스노우 카일루아 (Island Snow)": ["A", 5, 5, 5, "오바마 단골 쉐이브아이스·4인 $18–$25 노팁, 카일루아 비치 직후 필수 간식"], "하우 트리 (Hau Tree · 카이마나 비치)": ["C", 2, 5, 3, "산스수시 비치 바로 앞 분위기 최상이나 브런치 4인 $95–$130 고비용"], "세븐 브라더스 버거 (Seven Brothers · 라이에/카후쿠)": ["S", 5, 5, 5, "12/22 PCC 바로 옆·무료 주차·4인 $55–$70 하와이 1티어 수제버거·아기의자 완비"], "카후쿠 팜스 (Kahuku Farms)": ["B", 4, 4, 5, "농장 직송 카페·무료 주차·노팁, 노스쇼어 여유 시 건강한 간식/점심 경유"], "로미스 카후쿠 새우 (Romy's Kahuku Prawns)": ["A", 5, 5, 4, "양식장 직영 원조·무료 주차·4인 $45–$60 노팁(대기 시간 30–50분 유의)"], "할레이바 볼스 (Haleiwa Bowls)": ["A", 5, 4, 4, "노스쇼어 1티어 아사이볼·무료 주차·노팁, 할레이바 입구 간편 간식"], "로이스 비치 하우스 (Roy's Beach House · 터틀베이)": ["C", 2, 5, 3, "터틀베이 선셋 명소이나 4인 $130–$170 고비용·노스쇼어 저녁 복귀 운전 부담"], "할레이바 조스 하이쿠 가든스 (Haleiwa Joe's · 카네오헤)": ["B", 3, 5, 4, "코올라우 절벽·잉어 연못 뷰 최상이나 4인 $115–$150·예약 불가 오픈런 대기 필수"], "구피 카페 앤 다인 (Goofy Cafe & Dine · 힐튼 본점 & 트윈 핀 신점)": ["A", 4, 5, 5, "힐튼 도보 3분 + 숙소 도보 3분 2호점(2026 신규), 아기의자·브런치 동선 최강"], "카츠 미도리 스시 도쿄 (Katsumidori Sushi · 프린스 와이키키 1층)": ["A", 4, 4, 5, "힐튼 도보 5분·포장 무료 발렛·계란/연어초밥 아이 호응 좋아 학회 점심·저녁 유용"], "울루라니 하와이안 쉐이브 아이스 (Ululani's · 카파훌루)": ["S", 5, 5, 5, "레오나즈 바로 맞은편·4인 $18–$25 마우이발 1티어 빙수, 레오나즈와 1+1 필수 코스"], "코나 커피 퍼베이어스 (Kona Coffee Purveyors · 퀸아망 1티어)": ["A", 4, 5, 4, "숙소 도보 10분·4인 $30–$42 퀸아망·흑임자 페이스트리 최상(오전 줄 주의)"], "치즈케이크 팩토리 와이키키 (The Cheesecake Factory)": ["B", 3, 5, 5, "키즈메뉴·아기의자·실패 없는 안전빵이나 4인 $95–$130+ 대기가 길어 비상 대안용"], "마구로 브라더스 하와이 (Maguro Brothers · 와이키키 포케·사시미)": ["S", 5, 5, 4, "숙소 도보 12분·4인 $45–$65 노팁, 2510호 저녁 포장용 신선 포케·사시미 1티어"], "돈카츠 타마후지 (Tonkatsu Tamafuji · 카파훌루)": ["A", 4, 5, 4, "숙소 차 4분·오아후 1티어 돈카츠·아기의자·주차 1시간 밸리데이션(단 예약 필수·화 휴무)"], "와이아홀레 포이 팩토리 (Waiahole Poi Factory · 카네오헤)": ["S", 5, 5, 4, "뵤도인·쿠알로아·PCC 길목 무료 주차·헬레나스 휴무 완벽 대체 + Sweet Lady 디저트 필수"], "더 피그 앤 더 레이디 (The Pig & The Lady · 카이무키 신점)": ["A", 4, 5, 4, "2025.10 카이무키 신점·제임스 비어드 후보·런치 쌀국수/반미 가성비 우수(월·12/25–26 휴무)"], "오프 더 훅 포케 마켓 (Off The Hook Poke Market · 마노아)": ["A", 5, 5, 3, "오아후 3대 포케·무료 주차·4인 $48–$55 노팁 포장(일 휴무·생선회 위주라 아이 간식 별도)"], "아델라스 컨트리 이터리 (Adela's Country Eatery · 카네오헤)": ["B", 4, 5, 3, "수제 타로·우베 생면 파스타 명성 최상이나 100% 포장·1시간 전 사전 주문 필수(식물원 피크닉 추천)"], "마우이 브루잉 컴퍼니 와이키키 (Maui Brewing Co. · 비치콤버)": ["A", 4, 4, 5, "숙소 도보권·키즈메뉴 5종($10–$12)·넓은 홀·평일 15–17시 해피아워 피자 $14 가성비 우수"]};
+  R.forEach((it) => {
+    const rec = TIER_MAP[it.title];
+    if (rec) {
+      it.tier = rec[0];
+      it.tierScores = { value: rec[1], fame: rec[2], family: rec[3] };
+      it.tierReason = rec[4];
+    }
+  });
+})();
+/* ALOHA_V129_DINING_TIERS_AND_ADDITIONS_END */
