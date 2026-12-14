@@ -1,12 +1,12 @@
 # 🌺 Aloha 2026 — 코드·기능 상세 설명서 및 AI/유지보수 인수인계 자료
 
 > **처음 이 저장소를 여는 Gemini 또는 개발자라면 반드시 이 파일(`GEMINI_HANDOVER.md`)을 가장 먼저 읽으세요.**
-> 본 문서는 **Aloha 2026 (`v127`, 2026-12-14 기준)** 저장소의 전체 코드 구조, 메뉴별 기능, 지도·오프라인 풀팩 아키텍처, 절대 변경 금지 가족·예약 데이터, 로컬 검증 및 배포 절차, 그리고 `v90–v114` 동안 실제로 발생했던 모든 장애 이력과 근본 해결책을 망라한 공식 인수인계 매뉴얼입니다.
+> 본 문서는 **Aloha 2026 (`v128`, 2026-12-14 기준)** 저장소의 전체 코드 구조, 메뉴별 기능, 지도·오프라인 풀팩 아키텍처, 절대 변경 금지 가족·예약 데이터, 로컬 검증 및 배포 절차, 그리고 `v90–v114` 동안 실제로 발생했던 모든 장애 이력과 근본 해결책을 망라한 공식 인수인계 매뉴얼입니다.
 
 - **GitHub 저장소:** `https://github.com/sekyu-oh/hawaii-2026` (Public, `main` 브랜치)
 - **실서비스 URL (GitHub Pages):** `https://sekyu-oh.github.io/hawaii-2026/`
 - **기술 스택:** Zero-Build Vanilla HTML5 / CSS3 / ES6+ JavaScript · Leaflet 1.9.4 · Offline-First PWA (Service Worker + Cache API + IndexedDB)
-- **현재 최신 안정 버전:** `v127` (총 16개 파일, `GEMINI_HANDOVER.md` 포함)
+- **현재 최신 안정 버전:** `v128` (총 16개 파일, `GEMINI_HANDOVER.md` 포함)
 
 ---
 
@@ -275,6 +275,12 @@ EOF
    - **STEP 4 (항상 맨 마지막!):** `sw.js` — `sw.js`를 먼저 커밋하면 아직 올라가지 않은 새 JS/HTML을 구버전 상태로 프리캐시하는 레이스 컨디션이 발생합니다.
 
 ---
+
+
+### `v128` (2026-12-14 출발 직전 태블릿 세로·가로 회전 및 PC 모드 7대 안정화 핫픽스)
+- **`map-core.js` (`v128`)**: (1) 세로→가로(`pc-mode`) 회전 시 인라인 `transform` 초기화 및 목록 모드(`Store.listModeOpen`)에서 빈/이전 푸터 노출 차단, (2) `.amap-root` `ResizeObserver` + `orientationchange` 리스너(`rAF` + 300ms 후속 `invalidateSize`) 및 `isPc` 전환 시 경로 `fitMapBounds` 재실행(`destroy()` 해제 포함), (3) PC 모드 `.amap-top` `z-index: 465` 상향으로 검색 자동완성·필터·14일 바 가림 해소.
+- **`index.html` (`v128`)**: (4) PC 모드 우측 드로어 `.sheet-bg { padding: 0 }`, 닫기 애니메이션 우측 분기(`translate3d(100%, 0, 0)`), 터치 드래그 `pc-mode` 차단, (5) 인천공항 가이드 기본 펼침 키 `'icn_plan_a'` → `'icn_plan_final'` 3곳 동기화, (6) 1024–1279px 가로 2열 카드 그리드 내부 `.e-inline-tbl.is-rtbl` 자동 스택 카드화, (7) `.sheet-sticky-head` 기본 `display: flex` 적용, `APP_UPDATED` `2026.12.14 12:30` 갱신.
+- **`sw.js` (`v128`)**: 캐시 버전 및 프리캐시 쿼리 `v128` 동기화.
 
 ## 9. 과거 장애·버그 발생 이력 및 근본 해결 방법 (Post-Mortem: v90–v108)
 
