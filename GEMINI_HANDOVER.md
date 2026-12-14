@@ -1,12 +1,12 @@
 # 🌺 Aloha 2026 — 코드·기능 상세 설명서 및 AI/유지보수 인수인계 자료
 
 > **처음 이 저장소를 여는 Gemini 또는 개발자라면 반드시 이 파일(`GEMINI_HANDOVER.md`)을 가장 먼저 읽으세요.**
-> 본 문서는 **Aloha 2026 (`v126`, 2026-12-14 기준)** 저장소의 전체 코드 구조, 메뉴별 기능, 지도·오프라인 풀팩 아키텍처, 절대 변경 금지 가족·예약 데이터, 로컬 검증 및 배포 절차, 그리고 `v90–v114` 동안 실제로 발생했던 모든 장애 이력과 근본 해결책을 망라한 공식 인수인계 매뉴얼입니다.
+> 본 문서는 **Aloha 2026 (`v127`, 2026-12-14 기준)** 저장소의 전체 코드 구조, 메뉴별 기능, 지도·오프라인 풀팩 아키텍처, 절대 변경 금지 가족·예약 데이터, 로컬 검증 및 배포 절차, 그리고 `v90–v114` 동안 실제로 발생했던 모든 장애 이력과 근본 해결책을 망라한 공식 인수인계 매뉴얼입니다.
 
 - **GitHub 저장소:** `https://github.com/sekyu-oh/hawaii-2026` (Public, `main` 브랜치)
 - **실서비스 URL (GitHub Pages):** `https://sekyu-oh.github.io/hawaii-2026/`
 - **기술 스택:** Zero-Build Vanilla HTML5 / CSS3 / ES6+ JavaScript · Leaflet 1.9.4 · Offline-First PWA (Service Worker + Cache API + IndexedDB)
-- **현재 최신 안정 버전:** `v126` (총 16개 파일, `GEMINI_HANDOVER.md` 포함)
+- **현재 최신 안정 버전:** `v127` (총 16개 파일, `GEMINI_HANDOVER.md` 포함)
 
 ---
 
@@ -367,6 +367,11 @@ EOF
 
 ### v124 (2026-12-12) — Day 1 타임테이블 카드 겹침 해소 (체크인 16:00–17:45 / 코스트코 18:00–20:30)
 - **`schedule-data.js`**: 12/14(월) `Aston Sunset 체크인`(`16:00–17:45`)과 `하와이카이 코스트코 장보기·저녁`(`18:00–20:30`) 시간 간격을 분리해 일정표 카드가 2열로 좁아지지 않고 전체 폭으로 표시되도록 조정.
+
+### v127 (2026-12-14) — 태블릿 PWA 가로모드(PC 보기) 잠금 해제 (`manifest.json` orientation: any)
+- **원인:** `manifest.json`의 `"orientation": "portrait"` 설정 때문에 안드로이드 태블릿에서 설치형 PWA로 실행 시 가로모드(PC 레이아웃)가 강제 차단됨.
+- **해결:** `manifest.json`의 `orientation`을 `"any"`로 변경하고 `index.html`의 manifest 링크에 `?v=v127` 캐시 버스팅 적용.
+- **배포 파일 (4개):** `manifest.json` → `index.html` → `GEMINI_HANDOVER.md` → `sw.js` (마지막)
 
 ### v126 (2026-12-14) — 인천공항(T2) 가이드 1순위 확정 동선 개편 (장인어른 하차 · 16:35 마티나 · 23:30 첫 기내식)
 - **배경:** 12/14(월) 14:00 간석래미안자이 출발 시 장인어른 차량 드롭오프(주차·셔틀 0분, 겨울 외투 차량 보관으로 코트룸 생략) 및 KE051 첫 기내식(23:20–00:15) 완식 계획을 반영해 `guidebook-data.js`의 `incheonAirport` 섹션을 재설계.
