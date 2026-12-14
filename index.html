@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=overlays-content">
   <title>Aloha 2026 · 하와이 가족 여행 가이드</title>
-  <link rel="manifest" href="manifest.json?v=v127">
+  <link rel="manifest" href="manifest.json?v=v128">
   <meta name="theme-color" content="#0b6e75">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="robots" content="noindex, nofollow, noarchive">
@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://commons.wikimedia.org" crossorigin>
   <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
   <link rel="dns-prefetch" href="https://cdn11.bigcommerce.com">
-  <!-- Google tag (gtag.js) · Aloha 2026 GA4 (v127) -->
+  <!-- Google tag (gtag.js) · Aloha 2026 GA4 (v128) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-MMJ1F44JE4"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -2236,6 +2236,10 @@ body.sun-mode .sticky-filter-dock { background: #ffffff; }
   position: sticky;
   top: 0;
   z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
   background: var(--surface);
   padding: 6px 16px 10px;
   margin: 0 -16px 8px;
@@ -3064,6 +3068,7 @@ body.map-tab-active #btn-top { display: none !important; }
   body.pc-mode .sheet-bg {
     align-items: stretch;
     justify-content: flex-end;
+    padding: 0;
   }
   body.pc-mode .sheet-shell {
     width: 540px;
@@ -3294,10 +3299,55 @@ body.sun-mode .rtbl-wrap[data-view="card"] td[data-role="wide"][data-tone="tip"]
   .e-inline-tbl.is-rtbl td[data-role="wide"][data-tone="tip"]::before { color: #b45309; }
 }
 
+/* Tablet Landscape (1024-1279px) 2-Column PC Card Grid -> Auto Stacked Cards for Inline Tables */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  body.pc-mode .pc-card-grid .e-inline-tbl.is-rtbl table,
+  body.pc-mode .pc-card-grid .e-inline-tbl.is-rtbl tbody {
+    display: flex; flex-direction: column; gap: 8px; width: 100%; border: none; background: transparent;
+  }
+  body.pc-mode .pc-card-grid .e-inline-tbl.is-rtbl thead { display: none; }
+  body.pc-mode .pc-card-grid .e-inline-tbl.is-rtbl tbody tr {
+    display: flex; flex-direction: column; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 11px; overflow: hidden;
+  }
+  body.pc-mode .pc-card-grid .e-inline-tbl.is-rtbl td {
+    display: block; width: 100%; border: none !important; padding: 0;
+    word-break: keep-all; overflow-wrap: break-word;
+  }
+  body.pc-mode .pc-card-grid .e-inline-tbl.is-rtbl td.shop-chk-cell {
+    display: flex; align-items: center; gap: 6px; padding: 7px 11px 0; background: var(--surface-2);
+  }
+  body.pc-mode .pc-card-grid .e-inline-tbl.is-rtbl td[data-role="title"] {
+    padding: 8px 11px; background: var(--surface-2); font-size: 13.5px; font-weight: 800;
+    border-bottom: 1px solid var(--border) !important;
+  }
+  body.pc-mode .pc-card-grid .e-inline-tbl.is-rtbl td[data-role="kv"] {
+    display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 6px; padding: 6px 11px; font-size: 12.5px; line-height: 1.45;
+  }
+  body.pc-mode .pc-card-grid .e-inline-tbl.is-rtbl td[data-role="kv"]::before {
+    content: attr(data-label); font-size: 11px; font-weight: 700; color: var(--ink-2);
+  }
+  body.pc-mode .pc-card-grid .e-inline-tbl.is-rtbl td[data-role="wide"] {
+    display: flex; flex-direction: column; gap: 2px; padding: 7px 11px; font-size: 12.5px; line-height: 1.48;
+    background: rgba(11,110,117,0.045); border-top: 1px solid rgba(15,23,42,0.06) !important;
+  }
+  body.pc-mode .pc-card-grid .e-inline-tbl.is-rtbl td[data-role="wide"]::before {
+    content: attr(data-label); font-size: 10.5px; font-weight: 800; color: var(--ocean);
+  }
+  body.pc-mode .pc-card-grid .e-inline-tbl.is-rtbl td[data-role="wide"][data-tone="tip"] {
+    background: #fffbeb; border-left: 3px solid #d97706 !important;
+  }
+  body.pc-mode .pc-card-grid .e-inline-tbl.is-rtbl td[data-role="wide"][data-tone="tip"]::before { color: #b45309; }
+  body.dark-mode.pc-mode .pc-card-grid .e-inline-tbl.is-rtbl td[data-role="wide"][data-tone="tip"] {
+    background: rgba(245,158,11,0.12); border-left-color: #f59e0b !important;
+  }
+  body.dark-mode.pc-mode .pc-card-grid .e-inline-tbl.is-rtbl td[data-role="wide"][data-tone="tip"]::before { color: #fcd34d; }
+}
+
 /* === V57_PC_MODE_CSS_END === */
 
   
-  /* Structured Spot / Option Cards inside Detail Modal (v127) */
+  /* Structured Spot / Option Cards inside Detail Modal (v128) */
   .spot-cards-wrap { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
   .spot-card { background: #ffffff; border: 1px solid #dbe4ee; border-radius: 12px; padding: 12px 13px; box-shadow: 0 1px 3px rgba(15,23,42,.04); }
   .spot-card-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 5px; }
@@ -3439,12 +3489,12 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v127"></script>
+<script src="schedule-data.js?v=v128"></script>
 <script>
 (function () {
-  const DATA_VER = 'v127'; window.DATA_VER = DATA_VER;
-  const APP_VER = 'v127';
-  const APP_UPDATED = '2026.12.13 10:40';
+  const DATA_VER = 'v128'; window.DATA_VER = DATA_VER;
+  const APP_VER = 'v128';
+  const APP_UPDATED = '2026.12.14 12:30';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
   const S = window.SCHEDULE_DATA;
@@ -3606,7 +3656,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     exploreSub: 'familyCourses',
     beachFilter: '전체',
     guideSub: 'incheonAirport',
-    guideOpen: { 'icn_plan_a': true, 'dp-hana': true, 'gb-lp': true, 'db-carmore4': true, 'gt-trafalgar': true },
+    guideOpen: { 'icn_plan_final': true, 'dp-hana': true, 'gb-lp': true, 'db-carmore4': true, 'gt-trafalgar': true },
     cardTblClosed: {},
     shopAllCollapsed: true,
     shopMode: 'cat',
@@ -4443,7 +4493,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
     const curve = 'cubic-bezier(0.32, 0.72, 0, 1)';
     sheetShell.style.transition = `transform ${ms}ms ${curve}`;
     sheetBackdrop.style.transition = `opacity ${ms}ms ${curve}`;
-    sheetShell.style.transform = 'translate3d(0, 100%, 0)';
+    sheetShell.style.transform = document.body.classList.contains('pc-mode') ? 'translate3d(100%, 0, 0)' : 'translate3d(0, 100%, 0)';
     sheetBackdrop.style.opacity = '0';
 
     const finish = () => {
@@ -4550,7 +4600,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
   let shSamples = [];
 
   sheetShell.addEventListener('touchstart', (e) => {
-    if (!sheetIsOpen || e.touches.length !== 1) return;
+    if (!sheetIsOpen || e.touches.length !== 1 || document.body.classList.contains('pc-mode')) return;
     const t = e.touches[0];
     shStartX = t.clientX;
     shStartY = t.clientY;
@@ -4572,7 +4622,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
   }, { passive: true });
 
   sheetShell.addEventListener('touchmove', (e) => {
-    if (!sheetIsOpen || e.touches.length !== 1) return;
+    if (!sheetIsOpen || e.touches.length !== 1 || document.body.classList.contains('pc-mode')) return;
     const t = e.touches[0];
     const dx = t.clientX - shStartX;
     const dy = t.clientY - shStartY;
@@ -4604,7 +4654,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
   }, { passive: false });
 
   function endSheetTouch() {
-    if (shLock !== 'drag') {
+    if (document.body.classList.contains('pc-mode') || shLock !== 'drag') {
       shLock = null;
       return;
     }
@@ -6196,7 +6246,7 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
         state.tab = 'explore';
         state.exploreSub = 'guidebook';
         state.guideSub = 'incheonAirport';
-        state.guideOpen['icn_plan_a'] = true;
+        state.guideOpen['icn_plan_final'] = true;
         render();
         window.scrollTo({ top: 0, behavior: 'instant' });
       });
@@ -6666,7 +6716,7 @@ ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-
       state.tab = 'explore';
       state.exploreSub = 'guidebook';
       state.guideSub = 'incheonAirport';
-      state.guideOpen['icn_plan_a'] = true;
+      state.guideOpen['icn_plan_final'] = true;
       render();
       window.scrollTo({ top: 0, behavior: 'instant' });
     }));
@@ -8274,7 +8324,7 @@ ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-
 })();
 
 </script>
-  <script src="./map-routing.js?v=v127"></script>
+  <script src="./map-routing.js?v=v128"></script>
 <script id="aloha-offline-slot-v112">
 (function(){
   if (window.__alohaOfflineMounterV90) return;
@@ -8282,7 +8332,7 @@ ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-
 
   var LAZY_SCRIPTS = ['explore-data.js','dining-tips-data.js','shopping-data.js','guidebook-data.js','phrases-data.js','map-data.js'];
   function preloadAllLazyScripts(){
-    var ver = window.DATA_VER || 'v127';
+    var ver = window.DATA_VER || 'v128';
     return Promise.allSettled(LAZY_SCRIPTS.map(function(src){
       var exists = document.querySelector('script[src*="' + src + '"]');
       if (exists) return Promise.resolve();
