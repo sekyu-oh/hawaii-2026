@@ -2814,13 +2814,12 @@
 })();
 /* ALOHA_V130_DINING_ADDITIONS_END */
 
-/* ALOHA_V131_HOTEL_CHECKIN_DOCS_START */
+/* ALOHA_V132_HOTEL_REORG_AND_TRASH_START */
 (function () {
   const T = window.TIPS_DATA;
   if (!T || !Array.isArray(T.hotelInfo)) return;
   const H = T.hotelInfo;
 
-  // Helper: safe string replace across item fields
   function deepReplace(obj, pairs) {
     if (typeof obj === 'string') {
       let s = obj;
@@ -2834,16 +2833,13 @@
     return obj;
   }
 
-  // 1) 기존 카드 내 체크인 공식 서류(2026-12-15 수령) 기준 변경·확정 수치 동기화
-  // - 주차 게이트 키 보증금 $100 -> $150 (환불, 미반납/분실/파손/도난 시 미환불)
-  // - 정숙시간 22:00–09:00 -> 22:00–07:00 / 금연 벌금 $500+ -> $425
+  // 1) 기존 카드 최신화 (체크인 서류 3종 + 25층 쓰레기실 실사 기준)
   H.forEach((item) => {
     if (!item || !item.title) return;
     if (item._v103CheckinBilling || item.title.includes('체크인') || item.title.includes('주차장')) {
       deepReplace(item, [
         ['주차카드 보증금 $100(환불)', '주차 게이트키 보증금 $150(환불)'],
         ['게이트 카드($100 보증금)', '게이트 키($150 보증금)'],
-        ['게이트 카드($100 보증금) ·', '게이트 키($150 보증금) ·'],
         ['보증금 $100, 체크아웃 환불', '보증금 $150, 체크아웃 환불'],
         ['보증금 $100 별도 발급', '보증금 $150 별도 발급'],
         ['보증금 $100 환불 가능', '보증금 $150 환불 가능'],
@@ -2862,7 +2858,7 @@
       if (Array.isArray(item.bullets)) {
         item.bullets = item.bullets.map((b) =>
           b.includes('중간 청소(공식 규정)')
-            ? '🧹 하우스키핑(체크인 공식 안내): 매일 청소 아님! **5박 이상 투숙 시 3일마다 1회(08:00–16:00)** 제공 · 주방 관련 청소는 제외 · 비품(수건·커피 등)은 요청 시 수시 보충'
+            ? '🧹 하우스키핑(공식 안내): 매일 청소 아님! **5박 이상 투숙 시 3일마다 1회(08:00–16:00)** 제공 · 주방 작업 제외 · 비품(수건·커피 등)은 요청 시 수시 보충'
             : b
         );
       }
@@ -2872,7 +2868,7 @@
             return '🛋️ 거실 소파베드 침구 위치(공식 안내): 소파베드용 **베개와 이불은 침실 옷장 선반(bedroom closet shelf)**에 기본 비치되어 있습니다.';
           }
           if (d.includes('13박 무료 중간 청소 예약')) {
-            return '🧹 13박 하우스키핑(공식 안내): 5박 이상 투숙 시 **3일마다 1회(08:00–16:00)** 제공되며, 주방 설거지·조리 관련 청소는 포함되지 않습니다.';
+            return '🧹 13박 하우스키핑(공식 안내): 5박 이상 투숙 시 **3일마다 1회(08:00–16:00)** 제공되며, 주방 관련 청소는 포함되지 않습니다.';
           }
           return d;
         });
@@ -2880,14 +2876,22 @@
     }
     if (item.title.includes('무료 셀프 주차장')) {
       if (Array.isArray(item.bullets) && !item.bullets.some((b) => b.includes('추가 차량'))) {
-        item.bullets.push('🚙 체크인 공식 주차 안내: **2층 이상(2nd floor & above)** 주차 권장 · 상층 주차장에서 엘리베이터 홀 진입 시 **객실 키 필수** · 추가 차량은 로비 무인정산기에서 24시간 **$35.00 + 3%** · 대형 밴/초과 차량 불가 · **차 안에 귀중품 절대 보관 금지**');
+        item.bullets.push('🚙 체크인 공식 주차 안내: **2층 이상(2nd floor & above)** 주차 권장 · 상층 주차장→엘리베이터 홀 진입 시 **객실 키 필수** · 추가 차량 24시간 **$35.00 + 3%** · 대형 밴/초과 차량 불가 · **차 안 귀중품 보관 금지**');
       }
+    }
+    if (item.title.includes('풀키친')) {
+      // 기존 '유리병·큰 박스는 슈트 옆 바닥 이용' 오기 수정 -> 바닥 방치 금지, 1층 쓰레기장 직접 배출
+      deepReplace(item, [
+        ['25층 복도 끝 세탁실 옆 [TRASH] 문 열어 묶은 봉투만 투입 (유리병·피자박스 금지)', '각 층 세탁실(2513호 옆) 맞은편 오른쪽 [RUBBISH] 문에 묶은 봉투만 투입 (왼쪽 SOILED LINEN 금지 · 유리병/박스는 1층 쓰레기장)'],
+        ['25층 복도 끝 [TRASH] 금속 슈트에 묶은 봉투만 투입', '각 층 세탁실 맞은편 오른쪽 [RUBBISH] 슈트에 묶은 일반 봉투만 투입 (왼쪽 SOILED LINEN 직원 전용)'],
+        ['유리병·큰 박스는 슈트 옆 바닥/분리수거함 이용', '🚨 유리병·큰 박스는 바닥 방치 금지! 반드시 1층(Ground Floor) 쓰레기장으로 직접 배출']
+      ]);
     }
     if (item.title.includes('어메니티 피($35+세금)')) {
       if (Array.isArray(item.bullets)) {
         item.bullets = item.bullets.map((b) =>
           b.includes('기타 포함 혜택')
-            ? '📶 공식 포함 혜택 전체: 전 구역 **Wi-Fi (`WIFI@SUN`)**, **DVDNOW 영화 대여**(로비 보안데스크 맞은편 키오스크), 로비 일간 신문, 수영장·비치타월, 객실 커피·티 패킷(요청 시 보충), 객실 금고, 시내·무료(Toll-free) 전화, 비숍 박물관 & HoMA 무료 입장'
+            ? '📶 공식 포함 혜택 전체: 전 구역 **Wi-Fi (`WIFI@SUN`)**, **DVDNOW 영화 대여**(로비 보안데스크 맞은편), 로비 일간 신문, 수영장·비치타월, 객실 커피·티 패킷(요청 시 보충), 객실 금고, 시내·무료전화, 비숍 박물관 & HoMA 무료 입장'
             : b
         );
       }
@@ -2940,13 +2944,13 @@
     }
   });
 
-  // 2) 체크인 공식 서류(웰컴 레터 1–2p + 객실 기기 그림 + 하우스 룰) 신규 요약 카드 2종 추가
+  // 2) 신규 카드 3종 추가 (공식 안내 · 쓰레기/청소 완전 가이드 · 하우스 룰)
   const newCards = [
     {
-      _v131CheckinOfficial: true,
-      cat: 'room',
-      title: '📄 체크인 공식 안내 · Wi-Fi · 객실 기기(샤워·분쇄기·소파베드) · 연락처',
-      badge: '12/15 체크인 서류 원문 반영 · Wi-Fi WIFI@SUN · 샤워기 링 PULL DOWN',
+      _v132CheckinOfficial: true,
+      cat: 'stay',
+      title: '📄 Wi-Fi · 객실 기기(샤워·분쇄기·소파베드) · 필수 연락처',
+      badge: '12/15 체크인 공식 서류 · Wi-Fi WIFI@SUN · 샤워기 링 PULL DOWN',
       emblem: '공식안내',
       hours: '체크인 16:00 / 체크아웃 11:00 (Express 체크아웃: 전날 저녁 프런트 신청)',
       fee: '어메니티피 $35+세금/박 · 주차키 보증금 $150 · 피트니스 Fob $75 · 체크카드 보증금 $100',
@@ -2954,50 +2958,85 @@
       imgQuery: 'Aston Waikiki Sunset welcome letter room guide',
       officialUrl: 'https://www.astonwaikikisunset.com/',
       mapUrl: 'https://www.google.com/maps/search/?api=1&query=Aston+Waikiki+Sunset+229+Paoakalani+Ave+Honolulu+HI+96815',
-      review: '체크인 시 프런트에서 받은 Aqua-Aston 공식 웰컴 레터(1–2페이지)와 객실 기기 사용 그림 안내서의 핵심 실전 정보만 빠짐없이 정리했습니다.',
+      review: '체크인 시 수령한 Aqua-Aston 공식 웰컴 레터(1–2페이지)와 객실 기기 그림 안내서의 핵심 실전 정보만 정리했습니다.',
       bullets: [
-        '📶 **Wi-Fi 접속 정보**: 네트워크(SSID) **`WIFI@SUN`** / 접속 코드 **`Last Name & Room #`** (성 + 호실 번호)',
-        '🚿 **샤워기 전환법(매우 중요!)**: ① 물 틀기 → ② 온도 조절 → ③ 욕조 수도꼭지(Spout) 아래쪽 **링을 아래로 당기기(PULL DOWN)**!',
-        '🧹 **하우스키핑 & 쓰레기 & 침구**: **5박 이상 투숙 시 3일마다 1회(08:00–16:00)** 청소(주방 작업 제외) · 쓰레기 슈트는 **각 층 세탁실(13호 옆) 맞은편**(복도 방치 금지) · 소파베드 베개·이불은 **침실 옷장 선반**에 비치',
-        '📞 **필수 연락처 & 전화기**: 분실물(객실 내) 하우스키핑 **내선 43** / 분실물(공용구역)·보안 **`1-808-368-9601`** / 긴급(화재·경찰·구급) **`911`** · 전화기 빨간불=메시지(수신 버튼) · 모닝콜=검은 메시지 버튼 또는 프런트'
+        '📶 **Wi-Fi 접속**: 네트워크(SSID) **`WIFI@SUN`** / 접속 코드 **`Last Name & Room #`** (성 + 호실 번호)',
+        '🚿 **샤워기 전환법(필독!)**: ① 물 틀기 → ② 온도 조절 → ③ 욕조 수도꼭지(Spout) 아래쪽 **링을 아래로 당기기(PULL DOWN)**!',
+        '🛋️ **소파베드 & 분쇄기**: 소파베드는 쿠션을 먼저 빼낸 뒤 앞쪽 프레임을 당겨 펼치기(**베개·이불은 침실 옷장 선반**에 비치) · 음식물 분쇄기는 **물 먼저 틀고** 벽 스위치 ON(뼈·포크·금속 절대 금지)',
+        '📞 **필수 연락처 & 전화기**: 분실물(객실)·하우스키핑 **내선 43** / 분실물(공용)·보안 **`1-808-368-9601`** (24h 보안 `808-888-2736`) / 긴급 **`911`** · 전화기 빨간불=메시지 · 모닝콜=검은 메시지 버튼 또는 프런트(`0`)'
       ],
       table: {
-        title: '체크인 공식 서류 기준 객실 기기 · 시설 · 시간 한눈에 보기',
+        title: '체크인 공식 서류 기준 객실 기기 · 시설 · 시간 요약표',
         checkable: false,
         headers: ['항목', '공식 위치 / 시간 / 요금', '실전 사용법 & 주의'],
         rows: [
           ['Wi-Fi', 'SSID: WIFI@SUN', 'Access Code: Last Name & Room # (전 구역 무료)'],
           ['샤워기 전환', '욕실 욕조 수도꼭지', '① 물 틀기 → ② 온도 조절 → ③ 수도꼭지 아래 링을 아래로 당기기(PULL DOWN)'],
-          ['음식물 분쇄기\n(Disposer)', '주방 싱크대 벽 스위치', '반드시 물 먼저 틀고 스위치 ON · 뼈·포크·금속류 절대 투입 금지'],
-          ['소파베드', '거실 소파', '등/좌석 쿠션을 먼저 빼낸 뒤 앞쪽에서 침대 프레임 당겨 펼치기 (베개·이불=침실 옷장 선반)'],
-          ['하우스키핑\n& 쓰레기', '3일마다 08:00–16:00\n(주방 청소 제외)', '쓰레기 슈트=각 층 세탁실 맞은편(복도 방치 금지) · 어메니티/커피·티 요청 시 보충'],
-          ['세탁실 / 유료세탁', '각 층 13호 옆 ($2.25/$2.25)\n유료 08:30→18:00', '동전 교환은 프런트 · 유료 세탁·드라이는 08:30 전 접수 시 당일 18:00 수령(일·공휴일 휴무)'],
-          ['5층 미니마트\n& 6층 데크', '5F 마트 08:00–20:00\n6F 수영·BBQ 09:00–21:00', '6F 피트니스 07:00–21:00(최대 6명, Fob 보증금 $75) · BBQ 선착순 · 로비 DVDNOW 무료'],
-          ['주차장 &\nExpress 체크아웃', '1대 무료(키 보증금 $150)\n추가 $35+3% / 24h', '2층 이상 주차 권장 · 상층→엘리베이터 홀 객실키 필수 · Express 체크아웃은 출국 전날(12/26) 저녁 프런트 신청']
+          ['음식물 분쇄기', '주방 싱크대 벽 스위치', '반드시 물 먼저 틀고 스위치 ON · 뼈·포크·금속류 절대 투입 금지'],
+          ['소파베드', '거실 소파', '쿠션 먼저 빼고 앞쪽에서 프레임 당겨 펼치기 (베개·이불=침실 옷장 선반)'],
+          ['5층 마트 · 6층 데크', '5F 마트 08:00–20:00\n6F 수영·BBQ 09:00–21:00', '6F 피트니스 07:00–21:00(최대 6명, Fob 보증금 $75) · BBQ 선착순 · 로비 DVDNOW 무료'],
+          ['Express 체크아웃', '12/26(출국 전날) 저녁', '프런트에 미리 신청하면 체크아웃 날 아침 줄 서지 않고 간편 퇴실 가능']
         ]
       },
       details: [
         '💳 [신용/체크카드 안내] Visa·MasterCard·Amex·Diners·JCB·Discover 사용 가능. 체크카드(Debit Card) 사용 시 $100 보증금이 청구되며 체크아웃 후 하우스키핑 객실 점검 완료 시 환불됩니다.',
-        '🎬 [어메니티 피($35+세금/박) 공식 포함 항목] DVDNOW 영화 대여(로비 보안데스크 맞은편), 전 구역 Wi-Fi, 로비 일간 신문, 수영장·비치타월, 커피·티 패킷(요청 시 보충), 객실 금고, 시내·무료전화, 비숍 박물관 & 호놀룰루 미술관 무료 입장(성인 1인 + 17세 미만 자녀).'
+        '🎬 [어메니티 피($35+세금/박) 포함 항목] DVDNOW 영화 대여(로비 보안데스크 맞은편), 전 구역 Wi-Fi, 로비 일간 신문, 수영장·비치타월, 커피·티 패킷(요청 시 보충), 객실 금고, 시내·무료전화, 비숍 박물관 & HoMA 무료 입장(성인 1인 + 17세 미만 자녀).'
       ]
     },
     {
-      _v131HouseRules: true,
-      cat: 'room',
-      title: '⚠️ 체크인 공식 하우스 룰 · 벌금·안전 필독 (요리연기·샤워·발코니)',
+      _v132TrashGuide: true,
+      cat: 'rules',
+      title: '🗑️ 25층 쓰레기 슈트(RUBBISH vs SOILED LINEN) · 1층 배출 · 청소',
+      badge: '오른쪽 RUBBISH만 사용 · 유리병·박스 1층 직접 배출 · 바닥 방치 금지',
+      emblem: '쓰레기·청소',
+      hours: '쓰레기 슈트 상시 이용 · 하우스키핑 3일마다 08:00–16:00 (주방 제외)',
+      fee: '전용 봉투 불필요(일반 비닐봉지 묶어 사용) · 바닥 방치/규정 위반 CCTV 단속 주의',
+      img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Laundry_room_in_apartment_building.png?width=800',
+      imgQuery: 'Aston Waikiki Sunset trash chute rubbish soiled linen ground floor',
+      officialUrl: 'https://www.astonwaikikisunset.com/',
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Aston+Waikiki+Sunset+229+Paoakalani+Ave+Honolulu+HI+96815',
+      review: '25층 쓰레기실(세탁실 2513호 옆 맞은편)의 문 2개와 부착 안내문 원문, 실제 투숙객 후기를 바탕으로 품목별 배출법과 3일 주기 청소 팁을 한 번에 정리했습니다.',
+      bullets: [
+        '🚪 **문 2개 구분(절대 헷갈리지 않기!)**: 왼쪽 **`SOILED LINEN`**(열쇠 잠금)은 **하우스키핑 직원 전용 세탁물 투입구**(투숙객 사용·앞 방치 금지) · 오른쪽 **`RUBBISH`**만 투숙객용 일반 쓰레기 슈트!',
+        '🛍️ **일반 쓰레기·포케 용기·맥주캔**: 한국식 종량제 봉투 없이 **마트·ABC스토어 비닐봉지나 일반 봉투에 넣어 단단히 묶은 뒤** 오른쪽 `RUBBISH` 슈트에 투입! 포케·방울토마토 플라스틱 용기는 물기·소스 비우고(국물/기름 시 **비닐 2겹**), 맥주캔은 비워서 묶어 투입 가능.',
+        '🍾 **유리병·큰 박스·포장재는 1층 쓰레기장(Ground Floor Trash Room)**: 공식 안내문에 `BOXES, PACKING, LARGE ITEMS, GLASS AND BOTTLES MUST BE TAKEN TO TRASH ROOM ON GROUND FLOOR` 명시! 25층에서 떨어뜨리면 유리 파손·슈트 막힘 위험이 있고 **바닥 방치도 금지(CCTV 단속)**입니다.',
+        '🧹 **3일마다 청소 & 객실 큰 쓰레기통 주의**: 5박 이상 투숙 시 **3일마다 1회(08:00–16:00, 주방 작업 제외)** 청소(월요일 체크인 시 첫 청소 수/목 여부는 내선 `43`·프런트 `0` 확인). **객실 큰 쓰레기통에 유리병을 일반 쓰레기와 섞어 넣지 마세요**(청소 시 통째로 슈트에 버릴 위험) — 유리병은 별도 봉지에 모아 1층으로!'
+      ],
+      table: {
+        title: '품목별 쓰레기 배출 & 하우스키핑 한눈에 보기',
+        checkable: false,
+        headers: ['품목 / 상황', '배출 장소', '실전 방법 & 주의사항'],
+        rows: [
+          ['일반 가정용 쓰레기\n(휴지·과자봉지 등)', '25층 오른쪽\n[RUBBISH] 슈트', '일반 마트/주방 비닐봉지에 소–중형 크기로 담아 단단히 묶어 투입 (억지로 밀어 넣기 금지)'],
+          ['포케·방울토마토 용기\n& 물기 있는 음식물', '25층 오른쪽\n[RUBBISH] 슈트', '소스·물기를 최대한 비운 뒤(필요 시 헹굼) 비닐 2겹으로 단단히 묶어 누수 방지'],
+          ['빈 맥주캔 · 알루미늄 캔', '25층 [RUBBISH] 또는\n1층 쓰레기장(HI-5)', '남은 음료 비운 뒤 봉지에 묶어 슈트 투입 가능 (HI-5 재활용 원할 때만 1층 배출)'],
+          ['유리병(맥주·와인·소스)\n· 큰 박스(피자/택배) · 대형 포장재', '1층 쓰레기장\n(Ground Floor Trash Room)', '슈트 투입·바닥 방치 절대 금지! 객실 큰 쓰레기통에도 섞지 말고 별도 봉지에 모아 외출 시 1층 배출'],
+          ['왼쪽 [SOILED LINEN] 문', '❌ 투숙객 사용 금지', '하우스키핑 직원 전용 세탁물 투입구(열쇠 잠금) · 앞 바닥에 수건/쓰레기 놓기 금지'],
+          ['3일마다 하우스키핑\n(08:00–16:00)', '객실 내 청소\n(주방 작업 제외)', '쓰레기통 밖 박스·병은 소지품으로 오해해 안 치울 수 있음 → 꼭 버릴 박스는 접어 쓰레기통 옆에 두고 "TRASH" 메모']
+        ]
+      },
+      details: [
+        '📍 [1층 쓰레기장 문 위치 찾는 법] 온라인에 1층 상세 동선이 공개되어 있지 않으므로, 처음 내려가실 때 1층 프런트나 24시간 보안 데스크(`1-808-368-9601`)에 **"Excuse me, where is the ground floor trash room for glass bottles and boxes?"** 한마디만 물어보시면 바로 안내해 줍니다.',
+        '📞 [첫 청소 날짜 확인 영어] 객실 전화 `43`(하우스키핑) 또는 `0`(프런트): **"Hi, Room 2510. Which day is our first housekeeping service? Wednesday or Thursday?"**'
+      ]
+    },
+    {
+      _v132HouseRules: true,
+      cat: 'rules',
+      title: '⚠️ 하우스 룰 · 벌금·안전 필독 (요리연기·샤워·발코니)',
       badge: '요리연기 복도 환기 절대금지 · 샤워 누수 최소 $150 · 금연 $425',
-      emblem: '주의사항',
+      emblem: '하우스룰',
       hours: '야간 정숙시간 22:00–07:00 (22시 이후 비투숙객 로비 위층 출입 금지)',
       fee: '흡연 $425 · 샤워 누수 피해 최소 $150 · 주차키 미반납/분실 $150',
       img: 'https://images.trvl-media.com/lodging/96000000/96000000/95993700/95993699/f178d2ad.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill',
       imgQuery: 'Aston Waikiki Sunset house rules kitchen balcony safety',
       officialUrl: 'https://www.astonwaikikisunset.com/',
       mapUrl: 'https://www.google.com/maps/search/?api=1&query=Aston+Waikiki+Sunset+229+Paoakalani+Ave+Honolulu+HI+96815',
-      review: '체크인 시 받은 공식 House Rules(06.15.26 개정) 및 웰컴 레터 중 실제 가족 투숙·요리·물놀이 중 벌금이나 사고로 이어지기 쉬운 핵심 규칙만 추렸습니다.',
+      review: '체크인 시 받은 공식 House Rules(06.15.26 개정) 및 웰컴 레터 중 가족 투숙·요리·물놀이 중 벌금이나 사고로 이어지기 쉬운 핵심 규칙만 추렸습니다.',
       bullets: [
-        '🚨 **[초중요] 요리 연기 환기 규칙**: 객실 내 연기 감지기는 건물 중앙 경보와 분리되어 있지만, **복도 감지기는 건물 전체 화재 경보와 직결**됩니다! 요리 중 연기가 나면 **반드시 발코니 문·창문으로만 환기**하고, **절대 현관문을 열어 복도로 연기를 빼지 마세요!**',
+        '🚨 **[초중요] 요리 연기 환기 규칙**: 객실 내 감지기는 중앙 경보와 분리되어 있지만, **복도 감지기는 건물 전체 화재 경보와 직결**됩니다! 요리 중 연기가 나면 **반드시 발코니 문·창문으로만 환기**하고, **절대 현관문을 열어 복도로 연기를 빼지 마세요!**',
         '🚿 **샤워 커튼 안쪽 필수 (최소 $150 벌금)**: 샤워 시 커튼을 반드시 **욕조 안쪽**으로 넣고 물이 넘치지 않게 주의하세요. 욕실 바닥·카펫·아래층 누수 피해 시 **최소 $150**가 청구됩니다.',
-        '🏖️ **발코니(라나이) & 스프링클러 금지**: 발코니 난간에 **수건·수영복 널기 금지**, 발코니에서 **BBQ·취사 금지**, 물건 투척 금지, **천장 스프링클러 헤드에 옷·물건 걸기 절대 금지**(대규모 누수). 바람이 강하니 현관·발코니 문이 쾅 닫히지 않게 주의!',
+        '🏖️ **발코니(라나이) & 스프링클러 금지**: 발코니 난간에 **수건·수영복 널기 금지**, 발코니에서 **BBQ·취사 금지**, 물건 투척 금지, **천장 스프링클러 헤드에 옷·물건 걸기 절대 금지**(대규모 누수). 강풍에 현관·발코니 문이 쾅 닫히지 않게 주의!',
         '🚭 **금연($425) · 복도 · 정숙(22:00–07:00)**: 객실·발코니·출입구/창문 20ft 이내 전자담배 포함 완전 금연(**$425**). 복도에 신발·옷·쓰레기·유모차 방치 금지. 야간 정숙시간 **22:00–07:00**(파티 금지).'
       ],
       table: {
@@ -3012,7 +3051,7 @@
           ['천장 스프링클러', '스프링클러 헤드에 옷걸이·빨래·물건 걸기 절대 금지', '파손 시 대규모 침수 피해 배상'],
           ['복도 / 통로', '신발·옷·쓰레기·유모차 등 모든 물품 객실 내 보관', '복도 통행 방해·안전 규정 위반'],
           ['수영장 & 6층 데크', '09:00–21:00 · 안전요원 없음 · 유리용기/대형 매트·튜브/음주 금지', '입수 전 샤워 & 건물 진입 전 물기 완전 제거 필수'],
-          ['지하/지상 주차장', '지정 구역 주차 · 차 안에 귀중품 절대 보관 금지', '차량 도난·파손 시 호텔/관리사무소 면책']
+          ['주차장 차량', '지정 구역 전면 주차 · 차 안에 귀중품 절대 보관 금지', '후면주차 벌금 · 도난/파손 시 호텔 면책']
         ]
       },
       details: [
@@ -3021,12 +3060,44 @@
     }
   ];
 
-  // Insert the 2 new official check-in cards right after the parking card (index 3) so they appear prominently
-  const insertAt = Math.min(3, H.length);
-  newCards.reverse().forEach((card) => {
-    if (!H.some((x) => x.title === card.title)) {
-      H.splice(insertAt, 0, card);
+  newCards.forEach((card) => {
+    if (!H.some((x) => x.title === card.title)) H.push(card);
+  });
+
+  // 3) 숙소 탭 5개 카테고리 재분류 및 투숙 중 자주 보는 순서로 정렬
+  // stay(객실·기기·Wi-Fi) -> rules(쓰레기·청소·규칙) -> amenity(세탁·타월·마트) -> deck6(6층 수영·BBQ·공사) -> checkin(체크인·주차·정산)
+  H.forEach((item) => {
+    const t = item.title || '';
+    if (item._v132CheckinOfficial || t.includes('풀키친') || t.includes('어메니티 피')) {
+      item.cat = 'stay';
+    } else if (item._v132TrashGuide || item._v132HouseRules) {
+      item.cat = 'rules';
+    } else if (t.includes('세탁실') || t.includes('비치타월')) {
+      item.cat = 'amenity';
+    } else if (t.includes('BBQ') || t.includes('온수 수영장')) {
+      item.cat = 'deck6';
+    } else {
+      item.cat = 'checkin';
     }
   });
+
+  const catOrder = { stay: 1, rules: 2, amenity: 3, deck6: 4, checkin: 5 };
+  function cardRank(item) {
+    const t = item.title || '';
+    if (item._v132CheckinOfficial) return 10;
+    if (t.includes('풀키친')) return 11;
+    if (t.includes('어메니티 피')) return 12;
+    if (item._v132TrashGuide) return 20;
+    if (item._v132HouseRules) return 21;
+    if (t.includes('세탁실')) return 30;
+    if (t.includes('비치타월')) return 31;
+    if (t.includes('온수 수영장')) return 40;
+    if (t.includes('BBQ')) return 41;
+    if (t.includes('주차장')) return 50;
+    if (t.includes('층별 구조')) return 51;
+    if (item._v103CheckinBilling) return 52;
+    return (catOrder[item.cat] || 9) * 10 + 9;
+  }
+  H.sort((a, b) => cardRank(a) - cardRank(b));
 })();
-/* ALOHA_V131_HOTEL_CHECKIN_DOCS_END */
+/* ALOHA_V132_HOTEL_REORG_AND_TRASH_END */
