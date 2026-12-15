@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=overlays-content">
   <title>Aloha 2026 · 하와이 가족 여행 가이드</title>
-  <link rel="manifest" href="manifest.json?v=v131">
+  <link rel="manifest" href="manifest.json?v=v132">
   <meta name="theme-color" content="#0b6e75">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="robots" content="noindex, nofollow, noarchive">
@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://commons.wikimedia.org" crossorigin>
   <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
   <link rel="dns-prefetch" href="https://cdn11.bigcommerce.com">
-  <!-- Google tag (gtag.js) · Aloha 2026 GA4 (v131) -->
+  <!-- Google tag (gtag.js) · Aloha 2026 GA4 (v132) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-MMJ1F44JE4"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -3675,12 +3675,12 @@ body:not(.pc-mode) .map-shell { top: calc(54px + env(safe-area-inset-top, 0px)) 
   </div>
   <div id="sw-update-bar" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었습니다</span><button type="button" id="sw-reload-btn">새로고침</button></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="schedule-data.js?v=v131"></script>
+<script src="schedule-data.js?v=v132"></script>
 <script>
 (function () {
-  const DATA_VER = 'v131'; window.DATA_VER = DATA_VER;
-  const APP_VER = 'v131';
-  const APP_UPDATED = '2026.12.15 09:00';
+  const DATA_VER = 'v132'; window.DATA_VER = DATA_VER;
+  const APP_VER = 'v132';
+  const APP_UPDATED = '2026.12.15 10:30';
   window.SCHEDULE_DATA = window.SCHEDULE_DATA || { days: [], events: [] };
   window.TIPS_DATA = window.TIPS_DATA || { restaurants: [], momKids: [], familyCourses: [], events: [], drivingCards: [], safetyTips: [], hotelInfo: [], parkingTable: [], packing: [], shopping: {} };
   const S = window.SCHEDULE_DATA;
@@ -7883,12 +7883,15 @@ ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-
     let body = '';
     let filteredHotelInfo = T.hotelInfo || [];
     if (state.hotelSub === 'hotel') {
+      const hAll = T.hotelInfo || [];
+      const hCnt = (id) => hAll.filter((x) => x.cat === id).length;
       const hCats = [
-        { id: 'all', label: '전체 (' + (T.hotelInfo || []).length + ')' },
-        { id: 'checkin', label: '체크인·주차' },
-        { id: 'room', label: '객실·풀키친·혜택' },
-        { id: 'amenity', label: '세탁·타월·마트' },
-        { id: 'deck6', label: '6층 수영·BBQ·공사' }
+        { id: 'all', label: '전체 (' + hAll.length + ')' },
+        { id: 'stay', label: '객실·기기·Wi-Fi (' + hCnt('stay') + ')' },
+        { id: 'rules', label: '쓰레기·청소·규칙 (' + hCnt('rules') + ')' },
+        { id: 'amenity', label: '세탁·타월·마트 (' + hCnt('amenity') + ')' },
+        { id: 'deck6', label: '6층 수영·BBQ (' + hCnt('deck6') + ')' },
+        { id: 'checkin', label: '체크인·주차·정산 (' + hCnt('checkin') + ')' }
       ];
       filteredHotelInfo = state.hotelCat === 'all'
         ? (T.hotelInfo || [])
@@ -8627,7 +8630,7 @@ ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-
 })();
 
 </script>
-  <script src="./map-routing.js?v=v131"></script>
+  <script src="./map-routing.js?v=v132"></script>
 <script id="aloha-offline-slot-v112">
 (function(){
   if (window.__alohaOfflineMounterV90) return;
@@ -8635,7 +8638,7 @@ ${(item.bullets && item.bullets.length) ? `<div class="sec-box"><div class="sec-
 
   var LAZY_SCRIPTS = ['explore-data.js','dining-tips-data.js','shopping-data.js','guidebook-data.js','phrases-data.js','map-data.js'];
   function preloadAllLazyScripts(){
-    var ver = window.DATA_VER || 'v131';
+    var ver = window.DATA_VER || 'v132';
     return Promise.allSettled(LAZY_SCRIPTS.map(function(src){
       var exists = document.querySelector('script[src*="' + src + '"]');
       if (exists) return Promise.resolve();
