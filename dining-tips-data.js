@@ -2813,3 +2813,220 @@
   }
 })();
 /* ALOHA_V130_DINING_ADDITIONS_END */
+
+/* ALOHA_V131_HOTEL_CHECKIN_DOCS_START */
+(function () {
+  const T = window.TIPS_DATA;
+  if (!T || !Array.isArray(T.hotelInfo)) return;
+  const H = T.hotelInfo;
+
+  // Helper: safe string replace across item fields
+  function deepReplace(obj, pairs) {
+    if (typeof obj === 'string') {
+      let s = obj;
+      pairs.forEach(([a, b]) => { s = s.split(a).join(b); });
+      return s;
+    }
+    if (Array.isArray(obj)) return obj.map((v) => deepReplace(v, pairs));
+    if (obj && typeof obj === 'object') {
+      Object.keys(obj).forEach((k) => { obj[k] = deepReplace(obj[k], pairs); });
+    }
+    return obj;
+  }
+
+  // 1) 기존 카드 내 체크인 공식 서류(2026-12-15 수령) 기준 변경·확정 수치 동기화
+  // - 주차 게이트 키 보증금 $100 -> $150 (환불, 미반납/분실/파손/도난 시 미환불)
+  // - 정숙시간 22:00–09:00 -> 22:00–07:00 / 금연 벌금 $500+ -> $425
+  H.forEach((item) => {
+    if (!item || !item.title) return;
+    if (item._v103CheckinBilling || item.title.includes('체크인') || item.title.includes('주차장')) {
+      deepReplace(item, [
+        ['주차카드 보증금 $100(환불)', '주차 게이트키 보증금 $150(환불)'],
+        ['게이트 카드($100 보증금)', '게이트 키($150 보증금)'],
+        ['게이트 카드($100 보증금) ·', '게이트 키($150 보증금) ·'],
+        ['보증금 $100, 체크아웃 환불', '보증금 $150, 체크아웃 환불'],
+        ['보증금 $100 별도 발급', '보증금 $150 별도 발급'],
+        ['보증금 $100 환불 가능', '보증금 $150 환불 가능'],
+        ['보증금 $100 환불 · 미반납 시 차감', '보증금 $150 환불 · 미반납/분실/파손/도난 시 미환불'],
+        ['보증금 $100 전액 환불', '보증금 $150 전액 환불'],
+        ['$100 보증금 환불', '$150 보증금 환불'],
+        ['주차 게이트 카드($100) 환불', '주차 게이트 키($150) 환불'],
+        ['a $100 deposit', 'a $150 deposit'],
+        ['($100 deposit)', '($150 deposit)'],
+        ['보증금 100달러', '보증금 150달러'],
+        ['22:00–09:00', '22:00–07:00'],
+        ['$500+ 벌금', '$425 벌금']
+      ]);
+    }
+    if (item.title.includes('층별 구조(1–6층)')) {
+      if (Array.isArray(item.bullets)) {
+        item.bullets = item.bullets.map((b) =>
+          b.includes('중간 청소(공식 규정)')
+            ? '🧹 하우스키핑(체크인 공식 안내): 매일 청소 아님! **5박 이상 투숙 시 3일마다 1회(08:00–16:00)** 제공 · 주방 관련 청소는 제외 · 비품(수건·커피 등)은 요청 시 수시 보충'
+            : b
+        );
+      }
+      if (Array.isArray(item.details)) {
+        item.details = item.details.map((d) => {
+          if (d.includes('거실 퀸 소파베드 침구 요청')) {
+            return '🛋️ 거실 소파베드 침구 위치(공식 안내): 소파베드용 **베개와 이불은 침실 옷장 선반(bedroom closet shelf)**에 기본 비치되어 있습니다.';
+          }
+          if (d.includes('13박 무료 중간 청소 예약')) {
+            return '🧹 13박 하우스키핑(공식 안내): 5박 이상 투숙 시 **3일마다 1회(08:00–16:00)** 제공되며, 주방 설거지·조리 관련 청소는 포함되지 않습니다.';
+          }
+          return d;
+        });
+      }
+    }
+    if (item.title.includes('무료 셀프 주차장')) {
+      if (Array.isArray(item.bullets) && !item.bullets.some((b) => b.includes('추가 차량'))) {
+        item.bullets.push('🚙 체크인 공식 주차 안내: **2층 이상(2nd floor & above)** 주차 권장 · 상층 주차장에서 엘리베이터 홀 진입 시 **객실 키 필수** · 추가 차량은 로비 무인정산기에서 24시간 **$35.00 + 3%** · 대형 밴/초과 차량 불가 · **차 안에 귀중품 절대 보관 금지**');
+      }
+    }
+    if (item.title.includes('어메니티 피($35+세금)')) {
+      if (Array.isArray(item.bullets)) {
+        item.bullets = item.bullets.map((b) =>
+          b.includes('기타 포함 혜택')
+            ? '📶 공식 포함 혜택 전체: 전 구역 **Wi-Fi (`WIFI@SUN`)**, **DVDNOW 영화 대여**(로비 보안데스크 맞은편 키오스크), 로비 일간 신문, 수영장·비치타월, 객실 커피·티 패킷(요청 시 보충), 객실 금고, 시내·무료(Toll-free) 전화, 비숍 박물관 & HoMA 무료 입장'
+            : b
+        );
+      }
+    }
+    if (item.title.includes('세탁실')) {
+      item.fee = '셀프 세탁 $2.25 / 건조 $2.25 (체크인 공식 안내 · 동전 교환은 프런트)';
+      item.badge = '각 층 13호실 옆(2513호 옆) · 세탁 $2.25 · 건조 $2.25';
+      if (Array.isArray(item.bullets)) {
+        item.bullets = item.bullets.map((b) => {
+          if (b.includes('위치:')) return '📍 정확한 위치(공식 안내): 각 층 **13호 라인 옆(25층은 2513호 옆)** 코인 세탁실 · 맞은편이 쓰레기 슈트!';
+          if (b.includes('최근 요금')) return '💵 공식 요금: **세탁기 $2.25 / 건조기 $2.25** (동전 교환은 **1층 프런트 데스크**에서 가능 · 기기별 앱/동전 병행 여부 확인)';
+          return b;
+        });
+        if (!item.bullets.some((b) => b.includes('유료 세탁·드라이클리닝'))) {
+          item.bullets.push('👔 유료 세탁·드라이클리닝(Commercial): 프런트에서 봉투·전표 수령 후 **오전 08:30 전 접수 시 당일 18:00 이후 수령** (일요일·공휴일 휴무)');
+        }
+      }
+    }
+    if (item.title.includes('BBQ 그릴')) {
+      item.fee = '투숙객 무료 · 선착순(First-come, first-served) 공식 확정';
+      if (Array.isArray(item.bullets)) {
+        item.bullets = item.bullets.map((b) =>
+          b.includes('예약 여부')
+            ? '📋 이용 방식(공식 확정): **매일 09:00–21:00 무료 선착순(First-come, first-served)** · 6층 데크 내 **유리병·유리용기·유리 조리기구 반입 금지** · **객실 발코니(라나이) BBQ·화기 사용 절대 금지!**'
+            : b
+        );
+      }
+      deepReplace(item, [['22:00–09:00', '22:00–07:00']]);
+    }
+    if (item.title.includes('온수 수영장')) {
+      item.hours = '수영장·라운지 09:00–21:00 / 피트니스 07:00–21:00 (최대 6명 · Fob 보증금 $75)';
+      if (Array.isArray(item.bullets)) {
+        item.bullets = item.bullets.map((b) =>
+          b.includes('6층 기타 시설')
+            ? '🏋️ **6층 피트니스 센터(07:00–21:00)**: 동시 최대 **6명** 제한 · 출입용 Fob 키는 프런트에서 **환불 보증금 $75**로 대여 · 6층 라운지(09:00–21:00) 정상 개방'
+            : b
+        );
+        if (!item.bullets.some((b) => b.includes('대형 매트'))) {
+          item.bullets.push('🚫 **수영장·데크 공식 안전 수칙**: 투숙객 전용 · **안전요원 없음(아이 상시 보호)** · **유리 용기, 대형 매트·대형 튜브(flotation devices) 반입 금지** · 입수 전 샤워 & 건물 진입 전 물기 완전 제거 · 다이빙/점프/장난 금지 · **공용구역 음주(개봉 주류 포함) 금지**');
+        }
+      }
+      if (item.table && Array.isArray(item.table.rows)) {
+        item.table.rows = item.table.rows.map((r) => {
+          if (r[0] && r[0].includes('피트니스')) {
+            return ['피트니스 센터', '✅ 07:00–21:00 (최대 6명)', '• 프런트에서 Fob 키 대여(환불 보증금 $75)\n• 운동화 착용 필수 · 안전상 어린이 출입 제한'];
+          }
+          return r;
+        });
+      }
+    }
+  });
+
+  // 2) 체크인 공식 서류(웰컴 레터 1–2p + 객실 기기 그림 + 하우스 룰) 신규 요약 카드 2종 추가
+  const newCards = [
+    {
+      _v131CheckinOfficial: true,
+      cat: 'room',
+      title: '📄 체크인 공식 안내 · Wi-Fi · 객실 기기(샤워·분쇄기·소파베드) · 연락처',
+      badge: '12/15 체크인 서류 원문 반영 · Wi-Fi WIFI@SUN · 샤워기 링 PULL DOWN',
+      emblem: '공식안내',
+      hours: '체크인 16:00 / 체크아웃 11:00 (Express 체크아웃: 전날 저녁 프런트 신청)',
+      fee: '어메니티피 $35+세금/박 · 주차키 보증금 $150 · 피트니스 Fob $75 · 체크카드 보증금 $100',
+      img: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_limit,q_75,w_1200/v1/crm/hawaii/Aston-Waikiki-Sunset_Exterior_Horz_6720x4480-large_CECE9802-2E13-4484-859DDA5C88182219_d8125f95-0274-44ca-80d2c26109d269ad.jpg',
+      imgQuery: 'Aston Waikiki Sunset welcome letter room guide',
+      officialUrl: 'https://www.astonwaikikisunset.com/',
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Aston+Waikiki+Sunset+229+Paoakalani+Ave+Honolulu+HI+96815',
+      review: '체크인 시 프런트에서 받은 Aqua-Aston 공식 웰컴 레터(1–2페이지)와 객실 기기 사용 그림 안내서의 핵심 실전 정보만 빠짐없이 정리했습니다.',
+      bullets: [
+        '📶 **Wi-Fi 접속 정보**: 네트워크(SSID) **`WIFI@SUN`** / 접속 코드 **`Last Name & Room #`** (성 + 호실 번호)',
+        '🚿 **샤워기 전환법(매우 중요!)**: ① 물 틀기 → ② 온도 조절 → ③ 욕조 수도꼭지(Spout) 아래쪽 **링을 아래로 당기기(PULL DOWN)**!',
+        '🧹 **하우스키핑 & 쓰레기 & 침구**: **5박 이상 투숙 시 3일마다 1회(08:00–16:00)** 청소(주방 작업 제외) · 쓰레기 슈트는 **각 층 세탁실(13호 옆) 맞은편**(복도 방치 금지) · 소파베드 베개·이불은 **침실 옷장 선반**에 비치',
+        '📞 **필수 연락처 & 전화기**: 분실물(객실 내) 하우스키핑 **내선 43** / 분실물(공용구역)·보안 **`1-808-368-9601`** / 긴급(화재·경찰·구급) **`911`** · 전화기 빨간불=메시지(수신 버튼) · 모닝콜=검은 메시지 버튼 또는 프런트'
+      ],
+      table: {
+        title: '체크인 공식 서류 기준 객실 기기 · 시설 · 시간 한눈에 보기',
+        checkable: false,
+        headers: ['항목', '공식 위치 / 시간 / 요금', '실전 사용법 & 주의'],
+        rows: [
+          ['Wi-Fi', 'SSID: WIFI@SUN', 'Access Code: Last Name & Room # (전 구역 무료)'],
+          ['샤워기 전환', '욕실 욕조 수도꼭지', '① 물 틀기 → ② 온도 조절 → ③ 수도꼭지 아래 링을 아래로 당기기(PULL DOWN)'],
+          ['음식물 분쇄기\n(Disposer)', '주방 싱크대 벽 스위치', '반드시 물 먼저 틀고 스위치 ON · 뼈·포크·금속류 절대 투입 금지'],
+          ['소파베드', '거실 소파', '등/좌석 쿠션을 먼저 빼낸 뒤 앞쪽에서 침대 프레임 당겨 펼치기 (베개·이불=침실 옷장 선반)'],
+          ['하우스키핑\n& 쓰레기', '3일마다 08:00–16:00\n(주방 청소 제외)', '쓰레기 슈트=각 층 세탁실 맞은편(복도 방치 금지) · 어메니티/커피·티 요청 시 보충'],
+          ['세탁실 / 유료세탁', '각 층 13호 옆 ($2.25/$2.25)\n유료 08:30→18:00', '동전 교환은 프런트 · 유료 세탁·드라이는 08:30 전 접수 시 당일 18:00 수령(일·공휴일 휴무)'],
+          ['5층 미니마트\n& 6층 데크', '5F 마트 08:00–20:00\n6F 수영·BBQ 09:00–21:00', '6F 피트니스 07:00–21:00(최대 6명, Fob 보증금 $75) · BBQ 선착순 · 로비 DVDNOW 무료'],
+          ['주차장 &\nExpress 체크아웃', '1대 무료(키 보증금 $150)\n추가 $35+3% / 24h', '2층 이상 주차 권장 · 상층→엘리베이터 홀 객실키 필수 · Express 체크아웃은 출국 전날(12/26) 저녁 프런트 신청']
+        ]
+      },
+      details: [
+        '💳 [신용/체크카드 안내] Visa·MasterCard·Amex·Diners·JCB·Discover 사용 가능. 체크카드(Debit Card) 사용 시 $100 보증금이 청구되며 체크아웃 후 하우스키핑 객실 점검 완료 시 환불됩니다.',
+        '🎬 [어메니티 피($35+세금/박) 공식 포함 항목] DVDNOW 영화 대여(로비 보안데스크 맞은편), 전 구역 Wi-Fi, 로비 일간 신문, 수영장·비치타월, 커피·티 패킷(요청 시 보충), 객실 금고, 시내·무료전화, 비숍 박물관 & 호놀룰루 미술관 무료 입장(성인 1인 + 17세 미만 자녀).'
+      ]
+    },
+    {
+      _v131HouseRules: true,
+      cat: 'room',
+      title: '⚠️ 체크인 공식 하우스 룰 · 벌금·안전 필독 (요리연기·샤워·발코니)',
+      badge: '요리연기 복도 환기 절대금지 · 샤워 누수 최소 $150 · 금연 $425',
+      emblem: '주의사항',
+      hours: '야간 정숙시간 22:00–07:00 (22시 이후 비투숙객 로비 위층 출입 금지)',
+      fee: '흡연 $425 · 샤워 누수 피해 최소 $150 · 주차키 미반납/분실 $150',
+      img: 'https://images.trvl-media.com/lodging/96000000/96000000/95993700/95993699/f178d2ad.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill',
+      imgQuery: 'Aston Waikiki Sunset house rules kitchen balcony safety',
+      officialUrl: 'https://www.astonwaikikisunset.com/',
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Aston+Waikiki+Sunset+229+Paoakalani+Ave+Honolulu+HI+96815',
+      review: '체크인 시 받은 공식 House Rules(06.15.26 개정) 및 웰컴 레터 중 실제 가족 투숙·요리·물놀이 중 벌금이나 사고로 이어지기 쉬운 핵심 규칙만 추렸습니다.',
+      bullets: [
+        '🚨 **[초중요] 요리 연기 환기 규칙**: 객실 내 연기 감지기는 건물 중앙 경보와 분리되어 있지만, **복도 감지기는 건물 전체 화재 경보와 직결**됩니다! 요리 중 연기가 나면 **반드시 발코니 문·창문으로만 환기**하고, **절대 현관문을 열어 복도로 연기를 빼지 마세요!**',
+        '🚿 **샤워 커튼 안쪽 필수 (최소 $150 벌금)**: 샤워 시 커튼을 반드시 **욕조 안쪽**으로 넣고 물이 넘치지 않게 주의하세요. 욕실 바닥·카펫·아래층 누수 피해 시 **최소 $150**가 청구됩니다.',
+        '🏖️ **발코니(라나이) & 스프링클러 금지**: 발코니 난간에 **수건·수영복 널기 금지**, 발코니에서 **BBQ·취사 금지**, 물건 투척 금지, **천장 스프링클러 헤드에 옷·물건 걸기 절대 금지**(대규모 누수). 바람이 강하니 현관·발코니 문이 쾅 닫히지 않게 주의!',
+        '🚭 **금연($425) · 복도 · 정숙(22:00–07:00)**: 객실·발코니·출입구/창문 20ft 이내 전자담배 포함 완전 금연(**$425**). 복도에 신발·옷·쓰레기·유모차 방치 금지. 야간 정숙시간 **22:00–07:00**(파티 금지).'
+      ],
+      table: {
+        title: '벌금·사고 예방 핵심 하우스 룰 요약표',
+        checkable: false,
+        headers: ['구역 / 상황', '절대 금지 / 필수 수칙', '위반 시 리스크'],
+        rows: [
+          ['주방 요리 연기', '발코니 문·창문으로만 환기 (현관→복도 환기 절대 금지!)', '복도 감지기 작동 시 건물 전체 대피 경보 발령'],
+          ['욕실 샤워', '샤워 커튼 반드시 욕조 안쪽 · 욕조 물 넘침 주의', '바닥·카펫·아래층 누수 피해 시 최소 $150 청구'],
+          ['흡연 / 전자담배', '객실·발코니·공용구역 및 출입구/창문 20ft 이내 금연', '위반 건당 $425 탈취 벌금 의무 부과'],
+          ['발코니(라나이)', '수건·수영복 널기 금지 · BBQ/취사 금지 · 물건 투척 금지', '규정 위반 과태료·퇴실 조치 · 강풍 문 닫힘 주의'],
+          ['천장 스프링클러', '스프링클러 헤드에 옷걸이·빨래·물건 걸기 절대 금지', '파손 시 대규모 침수 피해 배상'],
+          ['복도 / 통로', '신발·옷·쓰레기·유모차 등 모든 물품 객실 내 보관', '복도 통행 방해·안전 규정 위반'],
+          ['수영장 & 6층 데크', '09:00–21:00 · 안전요원 없음 · 유리용기/대형 매트·튜브/음주 금지', '입수 전 샤워 & 건물 진입 전 물기 완전 제거 필수'],
+          ['지하/지상 주차장', '지정 구역 주차 · 차 안에 귀중품 절대 보관 금지', '차량 도난·파손 시 호텔/관리사무소 면책']
+        ]
+      },
+      details: [
+        '🌬️ [강풍 문 닫힘 주의] 하와이는 무역풍이 강해 발코니 문과 현관문을 동시에 열면 문이 세게 쾅 닫힐 수 있습니다. 연석·연아 손 끼임 사고를 막기 위해 항상 문을 잡고 천천히 닫아주세요.'
+      ]
+    }
+  ];
+
+  // Insert the 2 new official check-in cards right after the parking card (index 3) so they appear prominently
+  const insertAt = Math.min(3, H.length);
+  newCards.reverse().forEach((card) => {
+    if (!H.some((x) => x.title === card.title)) {
+      H.splice(insertAt, 0, card);
+    }
+  });
+})();
+/* ALOHA_V131_HOTEL_CHECKIN_DOCS_END */
