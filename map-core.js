@@ -10,7 +10,7 @@
 (function (global) {
   'use strict';
 
-  const VER = 'v135';
+  const VER = 'v136';
   let _globalHandlersBound = false, _onGlobalOffline = null, _onGlobalOnline = null, _onGlobalForceOffline = null;
   let _resizeObserver = null, _onOrientationChange = null, _resizeFollowTimer = null, _lastIsPc = null;
   const DEFAULT_CARTO_KEY = 'cb1_5lqc_1_b1c8abcda0e967a920c481a3';
@@ -2185,6 +2185,37 @@
       }
       return;
     }
+    if (act === 'fit-oahu') {
+      if (Store.boundsOnly) {
+        Store.boundsOnly = false;
+        renderMarkers();
+      }
+      _container.querySelector('.amap-rebounds-pill')?.classList.remove('show');
+      const bbox = (_data && _data.BBOX) || { minLat: 21.245, maxLat: 21.72, minLng: -158.29, maxLng: -157.64 };
+      const oahuCoords = [[bbox.minLat, bbox.minLng], [bbox.maxLat, bbox.maxLng]];
+      if (_map && global.L) {
+        try {
+          const isPc = typeof document !== 'undefined' && document.body.classList.contains('pc-mode') && (global.innerWidth || 0) >= 1024;
+          const bnd = global.L.latLngBounds(oahuCoords);
+          if (isPc) {
+            _map.fitBounds(bnd, { paddingTopLeft: [420, 28], paddingBottomRight: [28, 28], animate: true });
+          } else {
+            const visH = _physics ? _physics.getVisibleHeight() : 0;
+            const mapH = (_map.getSize && _map.getSize().y) || (global.innerHeight || 740);
+            const topPad = Store.mode === 'Explore' ? 114 : 66;
+            const botPad = visH > 20
+              ? Math.min(visH + 18, Math.max(40, mapH - topPad - 130))
+              : 68;
+            _map.fitBounds(bnd, { paddingTopLeft: [16, topPad], paddingBottomRight: [56, botPad], animate: true });
+          }
+          setTimeout(() => {
+            _container && _container.querySelector('.amap-rebounds-pill')?.classList.remove('show');
+          }, 350);
+        } catch (_) {}
+      }
+      showToast('🏝️ 오아후 전체 보기');
+      return;
+    }
     if (act === 'toggle-walk-rings') {
       Store.walkRingsOn = !Store.walkRingsOn;
       btn.classList.toggle('active', Store.walkRingsOn);
@@ -2393,7 +2424,7 @@
 
           <div class="amap-fabs">
             <button type="button" class="amap-fab sos" data-action="sos-restroom" title="가까운 화장실 A">🚻A</button>
-            <button type="button" class="amap-fab" data-action="toggle-walk-rings" title="숙소 도보 5·10·15분">🏠</button>
+            <button type="button" class="amap-fab" data-action="fit-oahu" title="오아후 전체보기" aria-label="오아후 전체보기">🏝️</button>
             <button type="button" class="amap-fab" data-action="locate-gps" title="현위치">🎯</button>
           </div>
 
