@@ -3919,3 +3919,117 @@
   M.aliases['Target Oahu Waikiki'] = 'mart_target_waikiki';
 })();
 /* ALOHA_V133_TARGET_WAIKIKI_END */
+
+/* ALOHA_V134_MAP_FILTERS_CURATION_START */
+(function () {
+  const M = window.HAWAII_MAP_DATA;
+  if (!M || !M.places) return;
+  const P = M.places;
+
+  // 1) 들르기(quickStop) 최상위 플래그 동기화 (25곳 정상화)
+  Object.values(P).forEach((p) => {
+    if (p && Array.isArray(p.tags) && p.tags.includes('quickStop')) {
+      p.quickStop = true;
+    }
+  });
+
+  // 2) 🎉 연말행사(holidayEvent) — 12/14–27 실제 방문 가능한 크리스마스·홀리데이 행사·조명·쇼 스팟 엄선
+  const holidayEventIds = new Set([
+    'ev_city_lights',
+    'ev_hilton_fireworks',
+    'ev_alamoana_santa',
+    'ev_kcc_market',
+    'moolelo_xmas',
+    'ward_village_park',
+    'mk_royal_hawaiian',
+    'mk_intl_marketplace',
+    'mk_waikiki_beach_walk',
+    'mk_alohilani_oceanarium',
+    'moana_surfrider',
+    'kuhio_hula_mound',
+    'fc_honolulu_zoo',
+    'fc_pcc',
+    'fc_sea_life_park'
+  ]);
+  Object.keys(P).forEach((id) => {
+    const p = P[id];
+    if (!p || id === 'ev_xmas_summary') return;
+    if (holidayEventIds.has(id) || (p.cat === 'event' && id !== 'ev_xmas_summary')) {
+      p.holidayEvent = true;
+    }
+  });
+
+  // 3) 🎄 12/25 성탄절 확정 영업·개방 스팟 엄선 (xmasOpen === true)
+  // 미검증 일반 식당·푸드트럭 제외, 12/25 실제 개방/영업이 확인된 핵심 스팟만 표시
+  const xmasConfirmedOpenIds = new Set([
+    // 마트·쇼핑몰 (12/25 정상 영업 확인)
+    'mart_don_quijote',
+    'mart_abc_waikiki',
+    'waikiki_market',
+    'mk_intl_marketplace',
+    'mk_royal_hawaiian',
+    'mk_waikiki_beach_walk',
+    // 연말 행사·호텔 로비 무료 볼거리 (12/25 운영)
+    'ev_hilton_fireworks',
+    'ev_city_lights',
+    'mk_alohilani_oceanarium',
+    'moana_surfrider',
+    // 365일 무료 개방 대표 해변·라군·공원·전망대
+    'mk_kuhio_beach',
+    'mk_hilton_lagoon',
+    'mk_kapiolani_park',
+    'mk_sans_souci',
+    'fc_kailua_beach',
+    'fc_koolina',
+    'fc_halona_sandy',
+    'fc_dh_beach_kahala',
+    'fc_waialae_beach',
+    'fc_waimanalo_beach',
+    'fc_laniakea_turtle',
+    'fc_laie_point',
+    'fc_makapuu_lookout',
+    'fc_makapuu_trail',
+    'fc_kualoa_regional',
+    'beach_kuilima_cove',
+    'beach_kaiona',
+    'beach_pokai',
+    'spot_haleiwa_alii_beach',
+    'sunset_beach',
+    'waimea_bay_beach',
+    // 12/25 영업 확인 호텔 다이닝
+    'rs_hau_tree',
+    'rs_house_without_key',
+    'rs_tropics_bar',
+    'rs_dukes'
+  ]);
+
+  const xmasConfirmedClosedIds = new Set([
+    'mart_costco_iwilei',
+    'mart_costco_hawaii_kai',
+    'mart_costco_kapolei',
+    'mart_costco_waipio',
+    'mart_target_alamoana',
+    'mart_target_waikiki',
+    'mart_walmart_keeamoku',
+    'mart_foodland_alamoana',
+    'fc_honolulu_zoo',
+    'fc_bishop_museum',
+    'fc_homa',
+    'fc_pearl_harbor',
+    'fc_pcc',
+    'fc_hanauma_bay',
+    'fc_diamond_head',
+    'fc_kualoa_ranch'
+  ]);
+
+  Object.keys(P).forEach((id) => {
+    const p = P[id];
+    if (!p) return;
+    if (xmasConfirmedOpenIds.has(id)) {
+      p.xmasOpen = true;
+    } else if (xmasConfirmedClosedIds.has(id)) {
+      p.xmasOpen = false;
+    }
+  });
+})();
+/* ALOHA_V134_MAP_FILTERS_CURATION_END */
