@@ -10,7 +10,7 @@
 (function (global) {
   'use strict';
 
-  const VER = 'v136';
+  const VER = 'v137';
   let _globalHandlersBound = false, _onGlobalOffline = null, _onGlobalOnline = null, _onGlobalForceOffline = null;
   let _resizeObserver = null, _onOrientationChange = null, _resizeFollowTimer = null, _lastIsPc = null;
   const DEFAULT_CARTO_KEY = 'cb1_5lqc_1_b1c8abcda0e967a920c481a3';
@@ -2191,22 +2191,21 @@
         renderMarkers();
       }
       _container.querySelector('.amap-rebounds-pill')?.classList.remove('show');
-      const bbox = (_data && _data.BBOX) || { minLat: 21.245, maxLat: 21.72, minLng: -158.29, maxLng: -157.64 };
-      const oahuCoords = [[bbox.minLat, bbox.minLng], [bbox.maxLat, bbox.maxLng]];
+      const oahuCoords = [[21.252, -158.282], [21.712, -157.648]];
       if (_map && global.L) {
         try {
           const isPc = typeof document !== 'undefined' && document.body.classList.contains('pc-mode') && (global.innerWidth || 0) >= 1024;
           const bnd = global.L.latLngBounds(oahuCoords);
           if (isPc) {
-            _map.fitBounds(bnd, { paddingTopLeft: [420, 28], paddingBottomRight: [28, 28], animate: true });
+            _map.fitBounds(bnd, { paddingTopLeft: [420, 20], paddingBottomRight: [20, 20], animate: true });
           } else {
             const visH = _physics ? _physics.getVisibleHeight() : 0;
             const mapH = (_map.getSize && _map.getSize().y) || (global.innerHeight || 740);
-            const topPad = Store.mode === 'Explore' ? 114 : 66;
+            const topPad = Store.mode === 'Explore' ? 108 : 62;
             const botPad = visH > 20
-              ? Math.min(visH + 18, Math.max(40, mapH - topPad - 130))
-              : 68;
-            _map.fitBounds(bnd, { paddingTopLeft: [16, topPad], paddingBottomRight: [56, botPad], animate: true });
+              ? Math.min(visH + 14, Math.max(36, mapH - topPad - 120))
+              : 62;
+            _map.fitBounds(bnd, { paddingTopLeft: [8, topPad], paddingBottomRight: [8, botPad], animate: true });
           }
           setTimeout(() => {
             _container && _container.querySelector('.amap-rebounds-pill')?.classList.remove('show');
@@ -2516,7 +2515,7 @@
       if (global.L && typeof global.L.map === 'function') {
         const L = global.L;
         const canvas = _container.querySelector('#amap-leaflet-canvas');
-        _map = L.map(canvas, { center: [21.38, -157.88], zoom: 11, zoomControl: false, attributionControl: true });
+        _map = L.map(canvas, { center: [21.38, -157.88], zoom: 11, zoomSnap: 0.1, zoomDelta: 0.5, zoomControl: false, attributionControl: true });
         const rp = _map.createPane(ROUTE_PANE); rp.style.zIndex = '430';
         const bp = _map.createPane(BADGE_PANE); bp.style.zIndex = '615';
         _markerGroup = L.layerGroup().addTo(_map);
