@@ -1,12 +1,12 @@
 # 🌺 Aloha 2026 — 코드·기능 상세 설명서 및 AI/유지보수 인수인계 자료
 
 > **처음 이 저장소를 여는 Gemini 또는 개발자라면 반드시 이 파일(`GEMINI_HANDOVER.md`)을 가장 먼저 읽으세요.**
-> 본 문서는 **Aloha 2026 (`v136`, 2026-12-15 기준)** 저장소의 전체 코드 구조, 메뉴별 기능, 지도·오프라인 풀팩 아키텍처, 절대 변경 금지 가족·예약 데이터, 로컬 검증 및 배포 절차, 그리고 `v90–v114` 동안 실제로 발생했던 모든 장애 이력과 근본 해결책을 망라한 공식 인수인계 매뉴얼입니다.
+> 본 문서는 **Aloha 2026 (`v137`, 2026-12-15 기준)** 저장소의 전체 코드 구조, 메뉴별 기능, 지도·오프라인 풀팩 아키텍처, 절대 변경 금지 가족·예약 데이터, 로컬 검증 및 배포 절차, 그리고 `v90–v114` 동안 실제로 발생했던 모든 장애 이력과 근본 해결책을 망라한 공식 인수인계 매뉴얼입니다.
 
 - **GitHub 저장소:** `https://github.com/sekyu-oh/hawaii-2026` (Public, `main` 브랜치)
 - **실서비스 URL (GitHub Pages):** `https://sekyu-oh.github.io/hawaii-2026/`
 - **기술 스택:** Zero-Build Vanilla HTML5 / CSS3 / ES6+ JavaScript · Leaflet 1.9.4 · Offline-First PWA (Service Worker + Cache API + IndexedDB)
-- **현재 최신 안정 버전:** `v136` (총 16개 파일, `GEMINI_HANDOVER.md` 포함)
+- **현재 최신 안정 버전:** `v137` (총 16개 파일, `GEMINI_HANDOVER.md` 포함)
 
 ---
 
@@ -439,3 +439,7 @@ EOF
 - **우측 하단 FAB 3버튼 정비 (`map-core.js`)**: 불필요한 `🏠` (숙소 도보 5·10·15분) 버튼을 제거하고, **`🏝️` (오아후 전체보기, `data-action="fit-oahu"`)** 버튼으로 교체 (`🚻A` → `🏝️` → `🎯`).
 - **뷰포트 전용 줌아웃**: 현재 필터·선택 장소·바텀시트 상태를 유지한 채 지도 카메라만 오아후 전체 경계(`BBOX`)로 `fitBounds` 이동. 바텀시트 노출 높이와 우측 FAB 폭을 고려한 동적 패딩 적용 및 `이 지역에서 검색(boundsOnly)` 자동 해제.
 - **버전 동기화**: `map-core.js`, `index.html`, `GEMINI_HANDOVER.md`, `sw.js` → `v136`.
+### v137 (2026-12-15) — 오아후 전체보기 소수점 줌(`zoomSnap: 0.1`) 꽉 찬 화면 최적화
+- **소수점 줌 허용 (`map-core.js`)**: Leaflet 기본 정수 줌(`zoomSnap: 1`) 때문에 전체보기 시 `z=9`(너무 작음)와 `z=10`(좌우 잘림) 사이에서 뚝 떨어지던 문제를 `zoomSnap: 0.1, zoomDelta: 0.5`로 해결.
+- **오아후 해안선 밀착 경계 + 좌우 8px 여백**: `[[21.252, -158.282], [21.712, -157.648]]` 및 `paddingTopLeft: [8, topPad]`, `paddingBottomRight: [8, botPad]`로 모바일 화면 가로 약 96%에 오아후 섬이 잘림 없이 꽉 차도록 조정.
+- **버전 동기화**: `map-core.js`, `index.html`, `GEMINI_HANDOVER.md`, `sw.js` → `v137`.
