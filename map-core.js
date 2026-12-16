@@ -10,7 +10,7 @@
 (function (global) {
   'use strict';
 
-  const VER = 'v128';
+  const VER = 'v135';
   let _globalHandlersBound = false, _onGlobalOffline = null, _onGlobalOnline = null, _onGlobalForceOffline = null;
   let _resizeObserver = null, _onOrientationChange = null, _resizeFollowTimer = null, _lastIsPc = null;
   const DEFAULT_CARTO_KEY = 'cb1_5lqc_1_b1c8abcda0e967a920c481a3';
@@ -32,8 +32,12 @@
     { id: 'all', label: '전체' },
     { id: 'schedule', label: '일정동선' },
     { id: 'drive', label: '드라이브' },
-    { id: 'explore', label: '명소·해변' },
     { id: 'food', label: '맛집' },
+    { id: 'beach', label: '🏖️ 해변·바다' },
+    { id: 'nature', label: '🌿 자연·전망' },
+    { id: 'activity', label: '🎡 체험·공연' },
+    { id: 'culture', label: '🏛️ 역사·문화' },
+    { id: 'town', label: '🛍️ 타운·쇼핑' },
     { id: 'fav', label: '찜' }
   ]);
 
@@ -998,7 +1002,8 @@
       const f = Store.filter;
       if (f === 'all') return true;
       if (f === 'fav') return isRecFav(r);
-      if (f === 'explore') return ['explore', 'momkids', 'beach', 'family'].includes((r.cat || '').toLowerCase());
+      if (f === 'beach' || f === 'nature' || f === 'activity' || f === 'culture' || f === 'town') return r.sightGroup === f;
+      if (f === 'explore') return Boolean(r.sightGroup) || ['explore', 'momkids', 'beach', 'family'].includes((r.cat || '').toLowerCase());
       if (f === 'food') return ['dining', 'food', 'cafe'].includes((r.cat || '').toLowerCase());
       if (f === 'indoor') return (r.cat || '').toLowerCase() === 'indoor' || (r.tags || []).includes('indoor');
       if (f === 'parking') return (r.cat || '').toLowerCase() === 'parking' || Boolean(r.parking) || Boolean(r.freeParking) || r.parkingTier === 'free';
