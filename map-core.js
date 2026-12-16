@@ -32,17 +32,19 @@
     { id: 'all', label: '전체' },
     { id: 'schedule', label: '일정동선' },
     { id: 'drive', label: '드라이브' },
+    { id: 'explore', label: '명소·해변' },
     { id: 'food', label: '맛집' },
-    { id: 'indoor', label: '실내' },
     { id: 'fav', label: '찜' }
   ]);
 
   const EXTRA_FILTERS = Object.freeze([
-    { id: 'parking', label: '🅿️ 주차' },
-    { id: 'mart', label: '🛒 마트' },
+    { id: 'indoor', label: '☔ 실내' },
     { id: 'quick', label: '🚗 들르기' },
+    { id: 'mart', label: '🛒 마트' },
+    { id: 'parking', label: '🅿️ 무료주차' },
     { id: 'restroom', label: '🚻 화장실 A' },
-    { id: 'xmas', label: '🎄 12/25 성탄절' }
+    { id: 'events', label: '🎉 연말행사' },
+    { id: 'xmas', label: '🎄 12/25 확정' }
   ]);
 
   const DIAG = {
@@ -996,14 +998,16 @@
       const f = Store.filter;
       if (f === 'all') return true;
       if (f === 'fav') return isRecFav(r);
+      if (f === 'explore') return ['explore', 'momkids', 'beach', 'family'].includes((r.cat || '').toLowerCase());
       if (f === 'food') return ['dining', 'food', 'cafe'].includes((r.cat || '').toLowerCase());
-      if (f === 'indoor') return (r.cat || '').toLowerCase() === 'indoor' || (r.tags || []).includes('indoor') || r.shade === true;
+      if (f === 'indoor') return (r.cat || '').toLowerCase() === 'indoor' || (r.tags || []).includes('indoor');
       if (f === 'parking') return (r.cat || '').toLowerCase() === 'parking' || Boolean(r.parking) || Boolean(r.freeParking) || r.parkingTier === 'free';
       if (f === 'mart') return (r.cat || '').toLowerCase() === 'mart' || (r.cat || '').toLowerCase() === 'shopping';
-      if (f === 'quick') return Boolean(r.quickStop);
+      if (f === 'quick') return Boolean(r.quickStop) || (r.tags || []).includes('quickStop');
       if (f === 'restroom') return r.restroomGrade === 'A';
       if (f === 'schedule') return _placeToDays.has(r.id);
-      if (f === 'xmas') return E ? E.isOpenOnChristmas(r) : true;
+      if (f === 'events') return Boolean(r.holidayEvent) || ((r.cat || '').toLowerCase() === 'event' && r.id !== 'ev_xmas_summary');
+      if (f === 'xmas') return r.xmasOpen === true;
       return true;
     });
   }
