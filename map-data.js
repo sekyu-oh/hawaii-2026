@@ -3880,3 +3880,42 @@
   linkAlias("로열 하와이안 밴드 무료 콘서트 (이올라니 궁전 · 12/18 금 12:00)", "iolani");
 })();
 /* ALOHA_V130_NEW_PLACES_END */
+
+/* ALOHA_V133_TARGET_WAIKIKI_START */
+(function () {
+  const M = window.HAWAII_MAP_DATA;
+  if (!M || !M.places) return;
+  M.aliases = M.aliases || {};
+
+  // 1) 기존 타깃 알라모아나 표기 보강 ('타겟'·'타깃'·'Target' 모두 검색되도록)
+  if (M.places.mart_target_alamoana) {
+    M.places.mart_target_alamoana.name = '타겟·타깃 알라모아나 (Target Ala Moana)';
+    M.places.mart_target_alamoana.en = 'Target Oahu Honolulu Ala Moana';
+    M.places.mart_target_alamoana.tip = '매일 07:00–23:59(12월 기준) · 알라모아나 무료 주차 · 유아용품·간식·기념품 최적 (12/25 휴무)';
+    M.aliases['타겟 알라모아나'] = 'mart_target_alamoana';
+    M.aliases['타깃 알라모아나'] = 'mart_target_alamoana';
+    M.aliases['Target Ala Moana'] = 'mart_target_alamoana';
+  }
+
+  // 2) 타겟 와이키키점 신규 핀 추가 (2345 Kūhiō Ave · 인터내셔널 마켓 플레이스 · 숙소 도보 11분)
+  M.places.mart_target_waikiki = {
+    name: '타겟·타깃 와이키키 (Target Waikiki)',
+    en: 'Target Oahu Waikiki',
+    lat: 21.2784,
+    lng: -157.8258,
+    cat: 'mart',
+    area: '와이키키·시내',
+    precision: 'rooftop',
+    sharedComplexId: 'intl_market',
+    tags: ['mart', 'indoor', 'restroom', 'stroller'],
+    restroomGrade: 'A',
+    parkingTier: 'paid',
+    shade: true,
+    tip: '숙소 도보 11분(2345 Kūhiō Ave · 인터내셔널 마켓 플레이스 1–2층) · 매일 07:00–23:00(스벅 07–20시) · 우유·유아간식·생필품 수시 보충 최적 (주차 $25 구매 시 1시간 무료)'
+  };
+  M.aliases['타겟 와이키키'] = 'mart_target_waikiki';
+  M.aliases['타깃 와이키키'] = 'mart_target_waikiki';
+  M.aliases['Target Waikiki'] = 'mart_target_waikiki';
+  M.aliases['Target Oahu Waikiki'] = 'mart_target_waikiki';
+})();
+/* ALOHA_V133_TARGET_WAIKIKI_END */
