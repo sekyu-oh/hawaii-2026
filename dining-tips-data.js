@@ -938,13 +938,18 @@
   // =========================================================================
   window.TIPS_DATA.parkingTable = [
     { place: 'Aston Waikiki Sunset (숙소)', fee: '무료 (셀프)', note: '2026.09.01부터 무료 · 높이 제한 6ft(183cm) · 게이트 카드 보증금 환불', url: M + 'Aston+Waikiki+Sunset+229+Paoakalani+Ave' },
-    { place: '알라모아나 센터 & 매직 아일랜드', fee: '무료', note: '11,000면 이상 대형 무료 · 매직 아일랜드 22시 이후 견인 주의', url: M + 'Ala+Moana+Center+Honolulu' },
+    { place: '알라와이 소형 보트 하버 (힐튼 도보 5분)', fee: '무료 6시간 / $1/시간', note: '듀크 라군 앞 300면 무료(04:30–22:30·6시간) / 329면 $1/시간(24h·카드/QR). MR TOW 즉시 견인($165) 주의', url: M + 'Ala+Wai+Small+Boat+Harbor+Parking+Honolulu' },
+    { place: '매직 아일랜드 · 알라모아나 비치 파크', fee: '무료 (약 950면)', note: '04:00–22:00 공원 이용객 무료 · Atkinson Dr 진입(힐튼 도보 19–21분) · 22시 이후 견인 및 차내 귀중품 주의', url: M + 'Magic+Island+Parking+Lot+Honolulu' },
+    { place: '알라모아나 센터 (쇼핑객 전용)', fee: '쇼핑객 무료 (10시 개장)', note: '⚠️ 비쇼핑객·오전 10시 전 외부 이동 시 LPR 단속(벌금 최대 $150) 주의 — 공원·해변은 매직 아일랜드 이용', url: M + 'Ala+Moana+Center+Honolulu' },
+    { place: '와일라나 주차장 (Wailana Garage · 힐튼 도보 3분)', fee: '주간 $20 정액 / $4/시간', note: '08:00–17:00 $20 정액(24시간 $45) · 알라와이 만차·우천 시 최강 실내 백업', url: M + '1860+Ala+Moana+Blvd+Honolulu' },
+    { place: '알라와이 블러바드 운하변 노상', fee: '무료 (운하 측)', note: '⚠️ 월·금 08:30–11:30 도로청소 즉시 견인($200+) — 금요일 오전 절대 주차 금지!', url: M + 'Ala+Wai+Blvd+Honolulu' },
+    { place: '하와이 컨벤션 센터 (장기 폐쇄)', fee: '이용 불가 (2026–2028)', note: '2026.01.05–2028년 초 리노베이션으로 평일 주차장 전면 폐쇄', url: M + 'Hawaii+Convention+Center+Honolulu' },
     { place: '호놀룰루 동물원 / 쿠히오 비치', fee: '$1.50 / 시간', note: '최대 4시간 · Kapahulu Ave 진입 (숙소 도보 7분이라 도보 추천)', url: M + 'Honolulu+Zoo+Parking+Lot' },
     { place: '와이키키 셸 (카피올라니 공원)', fee: '무료', note: 'Monsarrat Ave 맞은편 · 공원·동물원·카이마나 비치 이용 시 유용', url: M + 'Waikiki+Shell+Parking+Honolulu' },
     { place: '비숍 박물관 (Bishop Museum)', fee: '$10 / 일', note: '선착순 · 주차장 내 QR 코드 모바일 결제', url: M + 'Bishop+Museum+Honolulu' },
     { place: '호놀룰루 미술관 (HoMA)', fee: '$3/시간 (최대 $8)', note: '1111 Victoria St 아트스쿨 주차장 · 카드 전용 (발리데이션 확인)', url: M + 'Honolulu+Museum+of+Art+Parking+1111+Victoria+St' },
     { place: '로열 하와이안 센터', fee: '1시간 무료(조건부)', note: '$25 이상 구매 밸리데이션 시 1시간 무료 + 2·3시간째 각 $3 (카드 전용)', url: M + 'Royal+Hawaiian+Center+Parking+Garage' },
-    { place: '힐튼 하와이안 빌리지', fee: '셀프 $72.25 / 일 (행사 $15 확인)', note: '매우 비쌈 · 우버 이용 또는 포트 드루시/할레 코아 주차장 권장', url: M + 'Hilton+Hawaiian+Village+Honolulu' },
+    { place: '힐튼 하와이안 빌리지', fee: '셀프 $72.25+세금 (행사 $15 확인)', note: 'IEEE CDC 밸리데이션($15) 확인 · 미제공 시 알라와이 보트하버($0/$1/h) 또는 와일라나($20) 권장 (할레코아 일반 $100 비추천)', url: M + 'Hilton+Hawaiian+Village+Honolulu' },
     { place: '하나우마 베이 자연보호구역', fee: '$3 / 대 (현금 전용)', note: '15분 내 출차 시 환불 · 09시 이후 만차 잦아 이른 오전 예약 추천', url: M + 'Hanauma+Bay+Nature+Preserve+Honolulu' },
     { place: '진주만 국립 기념관', fee: '$7 / 일', note: '당일 주차장 내 QR 코드 결제 (사전 결제 불가)', url: M + 'Pearl+Harbor+National+Memorial+Honolulu' },
     { place: '씨라이프 파크 (12/23 확정)', fee: '$18 + 세금', note: '신용카드 전용 (현금 불가)', url: M + 'Sea+Life+Park+Hawaii+Waimanalo' },
@@ -1762,11 +1767,11 @@
   "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ala+Wai+Small+Boat+Harbor+Parking+Honolulu",
   "review": "숙소(Aston Waikiki Sunset)에서 힐튼 학회장까지 도보 30–35분(2.3km) 거리입니다. 화–금 4일간 '오전 도보 + 오후 핑크라인 트롤리 복귀'와 '알라와이 보트하버 $1/시간·알라모아나 무료 주차'를 섞어 쓰면 주차비를 $200 이상 아낍니다.",
   "bullets": [
-    "🥇 최강 가성비 주차 ① 알라와이 보트하버 공영주차장: 힐튼 라군 도보 5분, 시간당 단 $1.00! 오전 08:00–08:30 도착 시 빈자리 넉넉(키오스크 번호판 입력 선결제).",
+    "🥇 최강 가성비 주차 ① 알라와이 소형 보트 하버: 듀크 라군 앞 300면 무료(04:30–22:30·최대 6시간) + 329면 유료 $1/시간(24h·카드/QR 선불). 6시간 초과·허가구역은 MR TOW($165) 즉시 견인되니 종일 체류 시 $1/시간 구역 추천!",
     "🥈 최강 가성비 주차 ② 힐튼 학회 Function 밸리데이션: IEEE CDC 등록 데스크에서 당일 행사 주차 도장(Validation)을 받으면 힐튼 셀프주차 $72.25 → $15로 대폭 할인!",
-    "🥉 무료 주차 ③ 알라모아나 센터: 무료 주차 후 힐튼까지 도보 12–15분(유모차 평지). 오후 학회 끝나고 마카이 푸드코트·레고 스토어·푸드랜드 장보기까지 원스톱!",
+    "🥉 무료 주차 ③ 매직 아일랜드 공원 주차장: 약 950면 100% 무료(04:00–22:00, Atkinson Dr 진입, 힐튼 도보 19–21분). 엄마·아이는 방파제 라군 물놀이 최적! (⚠️ 알라모아나 센터 무료 구역은 10시 전 비쇼핑객 LPR 최대 $150 단속 주의)",
     "🚶 차 없는 날 조합 (1–2일 추천): 오전에 가족 다같이 해변·칼라카우아 산책 겸 힐튼으로 도보 이동 → 점심 합류(블루 워터 슈림프·구피·카츠 미도리·트로픽스) → 오후 핑크라인 2층 트롤리(JCB $0 / 일반 $18)로 숙소 복귀!",
-    "⚠️ 절대 피할 주차: 힐튼 일반 셀프주차($72.25/일) · 포트 드루시 할레코아 비군인($95/24h)."
+    "⚠️ 절대 피할 주차 & 백업: 힐튼 일반($72.25+세금)·할레코아 비군인($100/일)·컨벤션센터(2026–2028 폐쇄)·금요일 08:30 알라와이 운하변(청소 견인)·노상 미터 가짜 QR 주의! 만차 시 실내 백업은 와일라나 주차장(08:00–17:00 $20 정액, 도보 3분)."
   ],
   "details": [
     "오전 08:30 학회 출근 시간에는 핑크라인 트롤리(10:00 첫차)가 아직 운행하지 않으므로, 갈 때는 도보 또는 자차·우버를 이용하고 돌아올 때 트롤리를 타는 동선이 정석입니다.",
