@@ -1006,7 +1006,7 @@
       if (f === 'explore') return Boolean(r.sightGroup) || ['explore', 'momkids', 'beach', 'family'].includes((r.cat || '').toLowerCase());
       if (f === 'food') return ['dining', 'food', 'cafe'].includes((r.cat || '').toLowerCase());
       if (f === 'indoor') return (r.cat || '').toLowerCase() === 'indoor' || (r.tags || []).includes('indoor');
-      if (f === 'parking') return (r.cat || '').toLowerCase() === 'parking' || Boolean(r.parking) || Boolean(r.freeParking) || r.parkingTier === 'free';
+      if (f === 'parking') return (r.cat || '').toLowerCase() === 'parking' && r.parkingTier === 'free';
       if (f === 'mart') return (r.cat || '').toLowerCase() === 'mart' || (r.cat || '').toLowerCase() === 'shopping';
       if (f === 'quick') return Boolean(r.quickStop) || (r.tags || []).includes('quickStop');
       if (f === 'restroom') return r.restroomGrade === 'A';
@@ -1508,7 +1508,7 @@
           const thumb = rich && (rich.img || (Array.isArray(rich.gallery) && rich.gallery[0] && (rich.gallery[0].src || rich.gallery[0][0])));
           const feeTxt = (rich && rich.fee) || rec.fee || '';
           const tipTxt = rec.tip || (rich && (rich.review || rich.desc || (Array.isArray(rich.bullets) && rich.bullets[0]))) || '';
-          if (rec.parkingTier === 'free' || (rich && /무료/.test(rich.fee || ''))) badges.push('<span class="amap-badge">무료주차</span>');
+          if (rec.parkingTier === 'free') badges.push('<span class="amap-badge">무료주차</span>');
           return `
             <div class="amap-badges" style="margin-bottom:8px;">${badges.slice(0, 3).join('')}</div>
             ${(thumb || tipTxt || feeTxt) ? `
