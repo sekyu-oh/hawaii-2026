@@ -1,4 +1,4 @@
-// 하와이 가족 여행 2026 — 14일 일정 데이터 (v46.1)
+// 하와이 가족 여행 2026 — 14일 일정 데이터 (v141)
 window.SCHEDULE_DATA = {
   "days": [
     {
@@ -38,7 +38,7 @@ window.SCHEDULE_DATA = {
       "short": "18",
       "dow": "금",
       "label": "12/18(금)",
-      "sub": "학회·불꽃",
+      "sub": "하나우마·전망대",
       "isOpenDay": false
     },
     {
@@ -515,48 +515,64 @@ window.SCHEDULE_DATA = {
       ]
     },
     {
-      "id": "12/18-dad",
+      "id": "d18-1",
       "date": "12/18",
-      "start": "08:30",
-      "end": "17:30",
-      "time": "08:30–17:30",
-      "title": "아빠: IEEE CDC",
-      "type": "dad",
-      "whoLabel": "아빠 (오세규)",
-      "place": "Hilton Hawaiian Village",
-      "booking": "IEEE CDC 2026 확정",
-      "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Duke_Kahanamoku_Lagoon_in_Waikiki_%2821987935366%29.jpg?width=640",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=2005+Kalia+Road+Honolulu+HI+96815",
-      "points": [
-        "공식 기술 세션 08:30–17:30 (점심 12:00–13:30)",
-        "저녁 학회 행사 불참, 18:10 전후 숙소 귀가"
+      "start": "08:00",
+      "end": "15:00",
+      "time": "08:00–15:00",
+      "exploreRefs": [
+        {
+          "sub": "familyCourses",
+          "title": "하나우마 베이 스노클링",
+          "label": "하나우마 베이 상세·사진"
+        }
       ],
-      "tips": [
-        "엄마+아이들이 힐튼 라군으로 오면 점심·종료 후 합류하기 최고 동선"
+      "title": "하나우마 베이",
+      "type": "confirmed",
+      "whoLabel": "온 가족 4인",
+      "place": "100 Hanauma Bay Rd",
+      "booking": "방문 완료 · 실제 일정",
+      "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Hanauma_Bay.jpg?width=800",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Hanauma+Bay+Nature+Preserve+HI",
+      "jumpTab": {
+        "tab": "explore",
+        "sub": "familyCourses",
+        "label": "하나우마 베이 상세 보기"
+      },
+      "points": [
+        "08:00 숙소 출발 → 09:00 하나우마 베이 입장",
+        "15:00까지 6시간 동안 여유롭게 스노클링 및 해변 휴식"
       ]
     },
     {
-      "id": "12/18-mom",
+      "id": "d18-2",
       "date": "12/18",
-      "start": "10:00",
-      "end": "16:30",
-      "time": "10:00–16:30",
-      "title": "엄마+아이 휴양·쇼핑",
-      "type": "open",
-      "whoLabel": "엄마 + 연석(5세)·연아(2세)",
-      "place": "해변 · 숙소 수영장 · 쇼핑몰",
-      "booking": "자유 일정",
-      "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Kuhio_Beach_Park.jpg?width=640",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kuhio+Beach+Park+Waikiki",
-      "jumpTab": {
-        "tab": "shopping",
-        "label": "쇼핑몰·득템 가이드 보기"
-      },
+      "start": "15:10",
+      "end": "16:00",
+      "time": "15:10–16:00",
+      "exploreRefs": [
+        {
+          "sub": "familyCourses",
+          "title": "72번 동부 해안 전망대 (할로나 블로우홀 · 샌디 비치)",
+          "label": "할로나·라나이 전망대 상세·사진"
+        },
+        {
+          "sub": "familyCourses",
+          "title": "한국지도마을 전망대 (하와이 카이 룩아웃)",
+          "label": "하와이카이 전망대 상세·사진"
+        }
+      ],
+      "title": "동부 해안 전망대 드라이브",
+      "type": "confirmed",
+      "whoLabel": "온 가족 4인",
+      "place": "72번 해안도로 (라나이 · 할로나 · 하와이카이)",
+      "booking": "방문 완료 · 실제 일정",
+      "img": "https://commons.wikimedia.org/wiki/Special:FilePath/HI_Oahu_Halona_Blowhole_Lookout1.jpg?width=800",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Halona+Blowhole+Lookout+Honolulu+HI",
       "points": [
-        "추천 3단 리듬: 오전 외출(09:30–12:00) → 숙소 점심·만 2세 낮잠(12:00–14:30) → 오후 가벼운 산책(14:30–17:00)",
-        "해변·수영장: 숙소 6층 수영장, 쿠히오 비치 방파제(파도 잔잔), 힐튼 듀크 카하나모쿠 라군",
-        "쇼핑몰: 알라모아나 센터, 인터내셔널 마켓플레이스, 로열 하와이안 센터, 타깃·월마트",
-        "주요 가족 관광 코스는 학회 끝난 12/19–12/26 4인 완전체 일정에 집중 배치"
+        "15:10–15:20 라나이 전망대(Lānaʻi Lookout) 감상",
+        "15:30–15:45 할로나 블로우홀 전망대(Hālona Blowhole) 관람",
+        "15:55–16:00 하와이카이 전망대(한국지도마을 전망대) 경유 후 복귀"
       ]
     },
     {
@@ -580,8 +596,8 @@ window.SCHEDULE_DATA = {
       "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Duke_Kahanamoku_Lagoon_in_Waikiki_%2821987935366%29.jpg?width=640",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Duke+Kahanamoku+Lagoon+Honolulu",
       "points": [
-        "학회 마지막 날 밤 19:45 와이키키 해변 무료 불꽃놀이",
-        "17:30 학회 종료 후 힐튼에서 합류해 저녁 후 관람 최적"
+        "금요일 밤 19:45 와이키키 해변 무료 불꽃놀이",
+        "동부 해안 일정 후 숙소 휴식·저녁 식사 뒤 여유롭게 관람"
       ],
       "tips": [
         "Steak Shack(2161 Kalia Rd) 포장 후 19:20경 해변 자리 잡기 추천"
@@ -1313,11 +1329,10 @@ window.SCHEDULE_DATA = {
     '12/15-dad': ['cdc_conference'],
     '12/16-dad': ['cdc_conference'],
     '12/17-dad': ['cdc_conference'],
-    '12/18-dad': ['cdc_conference'],
+    'd18-1': ['hanauma_bay'],
     '12/15-mom': ['mom_kids_waikiki', 'zoo_aquarium'],
     '12/16-mom': ['mom_kids_waikiki', 'homa_free'],
     '12/17-mom': ['mom_kids_waikiki', 'outlet_shopping'],
-    '12/18-mom': ['mom_kids_waikiki', 'beach_rental'],
     'd19-1': ['dole'],
     'd19-2': ['waimea'],
     'd19-3': ['haleiwa'],
