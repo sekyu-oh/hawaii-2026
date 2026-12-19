@@ -1,4 +1,4 @@
-// 하와이 가족 여행 2026 — 14일 일정 데이터 (v141)
+// 하와이 가족 여행 2026 — 14일 일정 데이터 (v142)
 window.SCHEDULE_DATA = {
   "days": [
     {
@@ -46,7 +46,7 @@ window.SCHEDULE_DATA = {
       "short": "19",
       "dow": "토",
       "label": "12/19(토)",
-      "sub": "돌·노스쇼어",
+      "sub": "수영장·BBQ",
       "isOpenDay": true
     },
     {
@@ -86,7 +86,7 @@ window.SCHEDULE_DATA = {
       "short": "24",
       "dow": "목",
       "label": "12/24(목)",
-      "sub": "하나우마·이브",
+      "sub": "자유·이브",
       "isOpenDay": true
     },
     {
@@ -606,101 +606,65 @@ window.SCHEDULE_DATA = {
     {
       "id": "d19-1",
       "date": "12/19",
-      "start": "09:00",
-      "end": "11:15",
-      "time": "09:00–11:15",
-      "exploreRefs": [
-        {
-          "sub": "familyCourses",
-          "title": "돌 플랜테이션 (파인애플 기차)",
-          "label": "돌 플랜테이션 상세·사진"
-        }
-      ],
-      "title": "돌 플랜테이션",
-      "type": "recommended",
+      "start": "09:30",
+      "end": "12:00",
+      "time": "09:30–12:00",
+      "title": "숙소 6층 수영장 물놀이",
+      "type": "confirmed",
       "whoLabel": "온 가족 4인",
-      "place": "64-1550 Kamehameha Hwy (차 35–40분)",
-      "booking": "추천 필수 · 현장 발권",
-      "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Dole_Pineapple_Plantation%2C_Oahu%2C_Hawaii%2C_USA1.jpg?width=640",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Dole+Plantation+Wahiawa+HI",
-      "jumpTab": {
-        "tab": "explore",
-        "sub": "familyCourses",
-        "label": "돌 플랜테이션 상세 보기"
-      },
+      "place": "Aston Waikiki Sunset 6층 레크리에이션 덱",
+      "booking": "숙소 무료 이용",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=229+Paoakalani+Ave+Honolulu+HI+96815",
       "points": [
-        "09:00 숙소 출발 → 09:30 돌 플랜테이션 개장 직후 도착 (무료 주차 여유)",
-        "09:00 숙소 출발 → 09:30 개장 맞춰 입장 (사전 예약 없음, 현장 선착순 발권)",
-        "파인애플 익스프레스 기차 20분(성인 $15 / 만 4–12세 $12.85 / 만 3세 이하 무료) + 돌휩 아이스크림"
+        "여유롭게 아침 식사 후 6층 온수 수영장에서 아이들과 물놀이",
+        "객실 바로 아래층이라 물놀이 후 샤워·점심·만 2세 낮잠 동선이 가장 편안함"
       ],
       "tips": [
-        "방문자 센터 입장 무료 · 4인 완전체 첫날 체력 최상일 때 노스쇼어 길목으로 묶기 최적"
+        "11:00 전 프런트 연박(2구간) 서명·키 재활성화 여부 확인"
       ]
     },
     {
       "id": "d19-2",
       "date": "12/19",
-      "start": "11:30",
-      "end": "13:15",
-      "time": "11:30–13:15",
-      "exploreRefs": [
-        {
-          "sub": "familyCourses",
-          "title": "와이메아 밸리 (식물원+폭포)",
-          "label": "와이메아 밸리 상세·사진"
-        }
-      ],
-      "title": "와이메아 밸리 (경유)",
+      "start": "14:00",
+      "end": "16:00",
+      "time": "14:00–16:00",
+      "title": "BBQ 장보기 (마트·정육)",
       "type": "recommended",
-      "whoLabel": "온 가족 4인",
-      "place": "59-864 Kamehameha Hwy (돌에서 20분)",
-      "booking": "경유 추천 · 현장 발권",
-      "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Waimea_Falls%2C_O%CA%BBahu_(2024)-104A4148.jpg?width=800",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Waimea+Valley+Haleiwa+HI",
+      "whoLabel": "온 가족 4인 (또는 아빠 단독)",
+      "place": "세이프웨이 카파훌루 · 돈키호테 · 푸드랜드 팜스",
+      "booking": "자차 장보기 (차 7–15분)",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Safeway+Kapahulu+Honolulu+HI",
       "jumpTab": {
-        "tab": "explore",
-        "sub": "familyCourses",
-        "label": "와이메아 밸리 상세 보기"
+        "tab": "shopping",
+        "label": "마트·쇼핑 가이드 보기"
       },
       "points": [
-        "12/1–30 매일 09:00–16:00 운영 (성인 $26 / 만 5세 $18 / 만 2세 무료)",
-        "완전 포장길이라 유모차로 폭포까지 편안하게 산책 가능 (셔틀 별도 유료)"
+        "낮잠·휴식 전후로 BBQ용 스테이크·소시지·옥수수·채소·과일·음료 장보기",
+        "추천 마트: 세이프웨이 카파훌루(차 7분 · 정육·채소 쾌적), 돈키호테(차 12분 · 가성비·한식 소스), 알라모아나 푸드랜드 팜스(차 12분 · 포케·스테이크)"
       ],
       "tips": [
-        "체력이 부족하면 생략하고 바로 할레이바 타운 점심·산책으로 전환 가능"
+        "출발 전 객실에 BBQ용 알루미늄 호일·집게·키친타월·일회용 접시 유무 확인"
       ]
     },
     {
       "id": "d19-3",
       "date": "12/19",
-      "start": "13:30",
-      "end": "15:30",
-      "time": "13:30–15:30",
-      "exploreRefs": [
-        {
-          "sub": "familyCourses",
-          "title": "할레이바 타운 (Haleiwa Town)",
-          "label": "할레이바 타운 상세·사진"
-        }
-      ],
-      "title": "할레이바 타운 (경유)",
-      "type": "recommended",
+      "start": "17:00",
+      "end": "19:30",
+      "time": "17:00–19:30",
+      "title": "Aston 6층 가족 BBQ",
+      "type": "confirmed",
       "whoLabel": "온 가족 4인",
-      "place": "할레이바 타운 → 숙소 복귀",
-      "booking": "경유 추천",
-      "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Matsumoto_Shave_Ice_(4571070822).jpg?width=640",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Haleiwa+Town+Oahu+HI",
-      "jumpTab": {
-        "tab": "explore",
-        "sub": "familyCourses",
-        "label": "할레이바 타운 가이드 보기"
-      },
+      "place": "Aston Waikiki Sunset 6층 레크리에이션 덱",
+      "booking": "숙소 무료 가스 그릴",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=229+Paoakalani+Ave+Honolulu+HI+96815",
       "points": [
-        "할레이바 스토어 로츠(마츠모토 쉐이브아이스), 지오바니 새우트럭, 레인보우 브릿지 구경",
-        "15:00 전후 출발해 16:00 전 숙소 복귀 (내일 07:25 거북이 스노클링 대비 일찍 취침!)"
+        "6층 레크리에이션 덱 무료 가스 그릴에서 스테이크·소시지·채소 가족 바베큐 저녁",
+        "식사 정리 후 일찍 휴식 (내일 12/20 07:25 거북이 스노클링 출발 대비!)"
       ],
-      "warn": [
-        "12월 노스쇼어 해변은 겨울 큰 파도 시즌 → 아이들 입수 금지, 먼 거리에서 구경만!"
+      "tips": [
+        "저녁 피크(18:00 전후)에는 그릴 대기가 생길 수 있어 17:00–17:30 시작 권장"
       ]
     },
     {
@@ -839,33 +803,6 @@ window.SCHEDULE_DATA = {
       ]
     },
     {
-      "id": "d22-0",
-      "date": "12/22",
-      "start": "07:00",
-      "end": "07:50",
-      "time": "07:00",
-      "exploreRefs": [
-        {
-          "sub": "familyCourses",
-          "title": "하나우마 베이 스노클링",
-          "label": "하나우마 베이 상세·사진"
-        }
-      ],
-      "title": "하나우마 베이 예약",
-      "type": "recommended",
-      "whoLabel": "아빠·엄마 (휴대폰 2대)",
-      "place": "숙소 2510호 (온라인 예약)",
-      "booking": "12/24분 2일 전 07:00 오픈",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Hanauma+Bay+Nature+Preserve+HI",
-      "points": [
-        "12/24(목) 오전 08:00–08:30 슬롯 목표! 07:00 HST 정각 공식 사이트(web5.hnl.info) 접속",
-        "성인 $25(+수수료 2.35%) · 만 12세 이하 무료지만 자녀 2명도 반드시 예약 인원에 포함!"
-      ],
-      "warn": [
-        "실패 시 12/24(목) 07:00에 12/26(토) 오전으로 2차 재도전 (일정 맞교환 가능)"
-      ]
-    },
-    {
       "id": "d22-1",
       "date": "12/22",
       "start": "08:15",
@@ -992,45 +929,6 @@ window.SCHEDULE_DATA = {
       "points": [
         "12/25(금) 코스트코·월마트·타깃·푸드랜드 전면 휴무, 12/24 조기 마감",
         "25일 Aston 6층 성탄 BBQ 스테이크·아침 식재료·생수·간식 오늘 반드시 확보 후 조기 휴식"
-      ]
-    },
-    {
-      "id": "d24-1",
-      "date": "12/24",
-      "start": "08:00",
-      "end": "11:45",
-      "time": "08:00–11:45",
-      "exploreRefs": [
-        {
-          "sub": "familyCourses",
-          "title": "하나우마 베이 스노클링",
-          "label": "하나우마 베이 상세·사진"
-        }
-      ],
-      "title": "하나우마 베이",
-      "type": "recommended",
-      "whoLabel": "온 가족 4인 (와이프 위시)",
-      "place": "100 Hanauma Bay Rd (차 25분)",
-      "booking": "추천 필수 · 12/22 07:00 예약",
-      "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Hanauma_Bay.jpg?width=800",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Hanauma+Bay+Nature+Preserve+HI",
-      "jumpTab": {
-        "tab": "explore",
-        "sub": "familyCourses",
-        "label": "하나우마 베이 상세 보기"
-      },
-      "points": [
-        "12/24(목) 정상 운영! 12/20 거북이 스노클링과 4일 간격이라 물놀이 피로 분산 최적",
-        "상부–해변 왕복 무료 트램 포함(유모차 접어 탑승), 얕은 해변 열대어 관찰 + 부부 교대 스노클링",
-        "만약 12/24 예약 실패 시: 07:00에 12/26(토) 오전으로 재도전(쿠알로아와 맞교환 가능)"
-      ],
-      "bring": [
-        "주차비 $3 현금(카드 불가!)",
-        "수영복·래쉬가드·Reef-Safe 선크림·비치타월·소형 쿨러 간식"
-      ],
-      "warn": [
-        "주차장 약 300대 한정(09:00 전후 만차) → 08:00–08:30 입장 슬롯 권장",
-        "9분 해양보호 교육 영상 시청 필수"
       ]
     },
     {
@@ -1333,9 +1231,9 @@ window.SCHEDULE_DATA = {
     '12/15-mom': ['mom_kids_waikiki', 'zoo_aquarium'],
     '12/16-mom': ['mom_kids_waikiki', 'homa_free'],
     '12/17-mom': ['mom_kids_waikiki', 'outlet_shopping'],
-    'd19-1': ['dole'],
-    'd19-2': ['waimea'],
-    'd19-3': ['haleiwa'],
+    'd19-1': ['hotel_stay_2510'],
+    'd19-2': ['mart_poke'],
+    'd19-3': ['bbq_deck6'],
     'd20-1': ['turtle_snorkel'],
     'd21-1': ['diamond_head'],
     'd21-2': ['mom_kids_waikiki'],
@@ -1344,7 +1242,6 @@ window.SCHEDULE_DATA = {
     'd22-3': ['pcc'],
     'd23-1': ['sea_life_park'],
     'd23-2': ['mart_poke'],
-    'd24-1': ['hanauma_bay'],
     'd25-2': ['bbq_deck6'],
     'd26-1': ['kualoa'],
     'd26-3': ['bishop_museum'],
