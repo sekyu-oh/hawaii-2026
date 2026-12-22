@@ -1,4 +1,4 @@
-// 하와이 가족 여행 2026 — 14일 일정 데이터 (v143)
+// 하와이 가족 여행 2026 — 14일 일정 데이터 (v144)
 window.SCHEDULE_DATA = {
   "days": [
     {
@@ -46,8 +46,8 @@ window.SCHEDULE_DATA = {
       "short": "19",
       "dow": "토",
       "label": "12/19(토)",
-      "sub": "수영장·BBQ",
-      "isOpenDay": true
+      "sub": "수영장·장보기",
+      "isOpenDay": false
     },
     {
       "date": "12/20",
@@ -613,58 +613,82 @@ window.SCHEDULE_DATA = {
       "type": "confirmed",
       "whoLabel": "온 가족 4인",
       "place": "Aston Waikiki Sunset 6층 레크리에이션 덱",
-      "booking": "숙소 무료 이용",
+      "booking": "방문 완료 · 실제 일정",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=229+Paoakalani+Ave+Honolulu+HI+96815",
       "points": [
         "여유롭게 아침 식사 후 6층 온수 수영장에서 아이들과 물놀이",
-        "객실 바로 아래층이라 물놀이 후 샤워·점심·만 2세 낮잠 동선이 가장 편안함"
+        "물놀이 후 객실 복귀·샤워 및 오후 장보기 전 휴식"
       ],
-      "tips": [
-        "11:00 전 프런트 연박(2구간) 서명·키 재활성화 여부 확인"
+      "phrasePacks": [
+        "hotel_stay_2510"
       ]
     },
     {
       "id": "d19-2",
       "date": "12/19",
-      "start": "14:00",
-      "end": "16:00",
-      "time": "14:00–16:00",
-      "title": "BBQ 장보기 (마트·정육)",
-      "type": "recommended",
-      "whoLabel": "온 가족 4인 (또는 아빠 단독)",
-      "place": "세이프웨이 카파훌루 · 돈키호테 · 푸드랜드 팜스",
-      "booking": "자차 장보기 (차 7–15분)",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Safeway+Kapahulu+Honolulu+HI",
+      "start": "15:30",
+      "end": "16:30",
+      "time": "15:30–16:30",
+      "title": "돈키호테 (장보기)",
+      "type": "confirmed",
+      "whoLabel": "온 가족 4인",
+      "place": "Don Quijote Kaheka (801 Kaheka St)",
+      "booking": "방문 완료 · 실제 일정",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Don+Quijote+Kaheka+801+Kaheka+St+Honolulu+HI+96814",
       "jumpTab": {
         "tab": "shopping",
         "label": "마트·쇼핑 가이드 보기"
       },
       "points": [
-        "낮잠·휴식 전후로 BBQ용 스테이크·소시지·옥수수·채소·과일·음료 장보기",
-        "추천 마트: 세이프웨이 카파훌루(차 7분 · 정육·채소 쾌적), 돈키호테(차 12분 · 가성비·한식 소스), 알라모아나 푸드랜드 팜스(차 12분 · 포케·스테이크)"
+        "6층 수영장 물놀이·휴식 후 돈키호테 카헤카점 방문",
+        "저녁 식재료·간식·음료 및 하와이 식료품 장보기"
       ],
-      "tips": [
-        "출발 전 객실에 BBQ용 알루미늄 호일·집게·키친타월·일회용 접시 유무 확인"
+      "phrasePacks": [
+        "mart_poke"
       ]
     },
     {
       "id": "d19-3",
       "date": "12/19",
-      "start": "17:00",
-      "end": "19:30",
-      "time": "17:00–19:30",
-      "title": "Aston 6층 가족 BBQ",
+      "start": "16:30",
+      "end": "17:30",
+      "time": "16:30–17:30",
+      "title": "팔라마 수퍼마켓 (장보기)",
       "type": "confirmed",
       "whoLabel": "온 가족 4인",
-      "place": "Aston Waikiki Sunset 6층 레크리에이션 덱",
-      "booking": "숙소 무료 가스 그릴",
+      "place": "Palama Supermarket Makaloa (1670 Makaloa St)",
+      "booking": "방문 완료 · 실제 일정",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Palama+Supermarket+1670+Makaloa+St+Honolulu+HI+96814",
+      "jumpTab": {
+        "tab": "shopping",
+        "label": "마트·쇼핑 가이드 보기"
+      },
+      "points": [
+        "돈키호테 인근 팔라마 수퍼마켓 연계 방문",
+        "한식 식재료·반찬 등 구매 후 숙소 복귀"
+      ],
+      "phrasePacks": [
+        "mart_poke"
+      ]
+    },
+    {
+      "id": "d19-4",
+      "date": "12/19",
+      "start": "18:00",
+      "end": "20:00",
+      "time": "18:00–20:00",
+      "title": "숙소 저녁 식사 · 휴식",
+      "type": "confirmed",
+      "whoLabel": "온 가족 4인",
+      "place": "Aston Waikiki Sunset 2510호",
+      "booking": "방문 완료 · 실제 일정",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=229+Paoakalani+Ave+Honolulu+HI+96815",
       "points": [
-        "6층 레크리에이션 덱 무료 가스 그릴에서 스테이크·소시지·채소 가족 바베큐 저녁",
-        "식사 정리 후 일찍 휴식 (내일 12/20 07:25 거북이 스노클링 출발 대비!)"
+        "장보기 복귀 후 숙소 2510호에서 가족 저녁 식사",
+        "식사 정리 후 휴식 (12/20 07:25 거북이 스노클링 출발 대비)"
       ],
-      "tips": [
-        "저녁 피크(18:00 전후)에는 그릴 대기가 생길 수 있어 17:00–17:30 시작 권장"
+      "phrasePacks": [
+        "hotel_stay_2510"
       ]
     },
     {
