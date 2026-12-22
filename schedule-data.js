@@ -1,4 +1,4 @@
-// 하와이 가족 여행 2026 — 14일 일정 데이터 (v142)
+// 하와이 가족 여행 2026 — 14일 일정 데이터 (v143)
 window.SCHEDULE_DATA = {
   "days": [
     {
@@ -54,7 +54,7 @@ window.SCHEDULE_DATA = {
       "short": "20",
       "dow": "일",
       "label": "12/20(일)",
-      "sub": "스노클링",
+      "sub": "스노클링·산책",
       "isOpenDay": false
     },
     {
@@ -62,7 +62,7 @@ window.SCHEDULE_DATA = {
       "short": "21",
       "dow": "월",
       "label": "12/21(월)",
-      "sub": "다이아몬드",
+      "sub": "다이아·비숍",
       "isOpenDay": false
     },
     {
@@ -676,17 +676,12 @@ window.SCHEDULE_DATA = {
       "title": "거북이 스노클링",
       "type": "confirmed",
       "whoLabel": "온 가족 4인",
-      "place": "숙소 앞 도로변 픽업 (07:30)",
-      "booking": "블루오션 1부 · 확정",
+      "place": "터틀 캐니언 (블루오션 1부)",
+      "booking": "방문 완료 · 실제 일정",
       "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Chelonia_mydas_swimming,_Hawaii.jpg?width=640",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=229+Paoakalani+Ave+Honolulu+HI+96815",
       "points": [
-        "07:30 숙소 앞 도로변 대기 (바우처 불필요, 예약자 성함 오세규 전달)",
-        "터틀 캐니언 거북이 스노클링 + 해양 5종 + 컵라면·머핀 간식 포함, 약 12:00 복귀"
-      ],
-      "bring": [
-        "수영복 미리 착용 + 여벌 옷",
-        "Reef-Safe 선크림, 비치타월, 방수팩, 판초 타월(보트 바람 대비)"
+        "07:30 픽업으로 블루오션 1부 거북이 스노클링 투어 진행 후 12:00 복귀"
       ],
       "exploreRefs": [
         {
@@ -700,23 +695,18 @@ window.SCHEDULE_DATA = {
       "id": "d20-2",
       "date": "12/20",
       "start": "12:30",
-      "end": "19:30",
-      "time": "12:30–19:30",
-      "title": "낮잠 휴식·카파훌루 맛집",
-      "type": "open",
+      "end": "18:00",
+      "time": "12:30–18:00",
+      "title": "낮잠 휴식 · 와이키키 해변 산책",
+      "type": "confirmed",
       "whoLabel": "온 가족 4인",
-      "place": "숙소 2510호 / 카파훌루 거리",
-      "booking": "자유 휴식",
-      "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Leonard%27s_malasadas.jpg?width=640",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=933+Kapahulu+Ave+Honolulu+HI+96816",
-      "jumpTab": {
-        "tab": "dining",
-        "area": "와이키키·카파훌루",
-        "label": "카파훌루 맛집 보기"
-      },
+      "place": "숙소 2510호 · 와이키키 해변",
+      "booking": "방문 완료 · 실제 일정",
+      "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Kuhio_Beach_Park.jpg?width=640",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Waikiki+Beach+Honolulu+HI",
       "points": [
-        "오전 물놀이·이른 기상 피로 완전 회복 (숙소 낮잠 + 6층 수영장)",
-        "오후 간식으로 카파훌루 거리 레오나즈 말라사다·레인보우 드라이브인 추천"
+        "거북이 투어 복귀 후 15:00까지 숙소에서 낮잠·휴식",
+        "오후 와이키키 해변 산책 후 숙소 복귀"
       ]
     },
     {
@@ -729,20 +719,11 @@ window.SCHEDULE_DATA = {
       "type": "confirmed",
       "whoLabel": "온 가족 4인",
       "place": "Diamond Head State Monument",
-      "booking": "08:00–10:00 예약 확정",
+      "booking": "방문 완료 · 실제 일정",
       "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Diamond_Head_Volcanic_Cone,_Honolulu_(503263)_(17246211086).jpg?width=640",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Diamond+Head+State+Monument+Honolulu",
       "points": [
-        "계단·터널 구간 유모차 불가 → 만 2세 아기띠/힙시트 필수 지참",
-        "07:35 숙소 출발 → 07:45 도착 (입장+주차 완료, 연아 무료)",
-        "왕복 약 1.6마일 오르막 트레일, 10:15 하산 예정"
-      ],
-      "bring": [
-        "운동화, 모자, 선크림, 시원한 물 넉넉히, 아기띠"
-      ],
-      "warn": [
-        "예약 시작 30분 경과 시 입장 거절 — 08:00 전 도착 필수",
-        "주차장 차 안에 가방·귀중품 절대 방치 금지"
+        "08:00–10:00 예약 슬롯으로 온 가족 다이아몬드 헤드 트레일 완주"
       ],
       "exploreRefs": [
         {
@@ -755,31 +736,68 @@ window.SCHEDULE_DATA = {
     {
       "id": "d21-2",
       "date": "12/21",
-      "start": "10:30",
-      "end": "11:45",
-      "time": "10:30–11:45",
-      "title": "몬사라트 브런치 (경유)",
-      "type": "recommended",
+      "start": "12:00",
+      "end": "15:00",
+      "time": "12:00–15:00",
+      "exploreRefs": [
+        {
+          "sub": "familyCourses",
+          "title": "비숍 박물관 (Bishop Museum)",
+          "label": "비숍 박물관 상세·사진"
+        }
+      ],
+      "title": "비숍 박물관 (T-Rex 관람)",
+      "type": "confirmed",
       "whoLabel": "온 가족 4인",
-      "place": "몬사라트 거리 (하산 길목 3분)",
-      "booking": "경유 추천",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Monsarrat+Ave+Honolulu+HI",
+      "place": "1525 Bernice St (Bishop Museum)",
+      "booking": "방문 완료 · 실제 일정",
+      "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Bishop_Museum_exterior.jpg?width=800",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bishop+Museum+Honolulu+HI",
       "jumpTab": {
-        "tab": "dining",
-        "area": "다이아몬드헤드·동부",
-        "label": "몬사라트 맛집 보기"
+        "tab": "explore",
+        "sub": "familyCourses",
+        "label": "비숍 박물관 상세 보기"
       },
       "points": [
-        "하산 직후 파이오니어 살룬 플레이트·다이아몬드 헤드 마켓 블루베리 스콘 브런치",
-        "식사 후 숙소 잠깐 들러 등산 땀 씻고 알라모아나 이동"
+        "다이아몬드 헤드 하산 후 12:00–15:00 비숍 박물관 방문",
+        "T-Rex 공룡 전시 등 주요 실내 전시 관람"
       ]
     },
     {
       "id": "d21-3",
       "date": "12/21",
-      "start": "13:30",
-      "end": "17:30",
-      "time": "13:30–17:30",
+      "start": "15:30",
+      "end": "16:00",
+      "time": "15:30–16:00",
+      "exploreRefs": [
+        {
+          "sub": "familyCourses",
+          "title": "호오말루히아 식물원",
+          "label": "호오말루히아 식물원 상세·사진"
+        }
+      ],
+      "title": "호오말루히아 식물원",
+      "type": "confirmed",
+      "whoLabel": "온 가족 4인",
+      "place": "45-680 Luluku Rd (Ho'omaluhia)",
+      "booking": "방문 완료 · 실제 일정",
+      "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Ho%27omaluhia_Botanical_Garden.jpg?width=640",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Hoomaluhia+Botanical+Garden+Kaneohe+HI",
+      "jumpTab": {
+        "tab": "explore",
+        "sub": "familyCourses",
+        "label": "호오말루히아 상세 보기"
+      },
+      "points": [
+        "15:30–16:00 호오말루히아 식물원 코올라우 산맥 드라이브·관람"
+      ]
+    },
+    {
+      "id": "d21-4",
+      "date": "12/21",
+      "start": "16:30",
+      "end": "19:00",
+      "time": "16:30–19:00",
       "exploreRefs": [
         {
           "sub": "events",
@@ -787,19 +805,18 @@ window.SCHEDULE_DATA = {
           "label": "알라모아나 산타·홀리데이 쇼"
         }
       ],
-      "title": "알라모아나 센터 쇼핑",
-      "type": "recommended",
+      "title": "알라모아나 센터",
+      "type": "confirmed",
       "whoLabel": "온 가족 4인",
-      "place": "1450 Ala Moana Blvd (차 10분)",
-      "booking": "추천 · 평일 쾌적 쇼핑",
+      "place": "1450 Ala Moana Blvd",
+      "booking": "방문 완료 · 실제 일정",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ala+Moana+Center+Honolulu",
       "jumpTab": {
         "tab": "shopping",
         "label": "쇼핑·선물 가이드 보기"
       },
       "points": [
-        "4인 기간 중 가장 한적한 월요일 평일 + 크리스마스 전이라 인기 사이즈·선물 재고 여유",
-        "세계 최대 오픈에어 몰: 레고·디즈니 스토어, 타깃, 빅아일랜드 캔디즈, 호놀룰루 쿠키, 의류 쇼핑 한 번에 해결"
+        "16:30–19:00 알라모아나 센터 쇼핑 및 저녁 일정"
       ]
     },
     {
@@ -1236,8 +1253,8 @@ window.SCHEDULE_DATA = {
     'd19-3': ['bbq_deck6'],
     'd20-1': ['turtle_snorkel'],
     'd21-1': ['diamond_head'],
-    'd21-2': ['mom_kids_waikiki'],
-    'd21-3': ['outlet_shopping', 'mom_kids_waikiki'],
+    'd21-2': ['bishop_museum'],
+    'd21-4': ['outlet_shopping', 'mom_kids_waikiki'],
     'd22-2': ['pcc'],
     'd22-3': ['pcc'],
     'd23-1': ['sea_life_park'],
