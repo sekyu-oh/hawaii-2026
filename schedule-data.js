@@ -1,4 +1,4 @@
-// 하와이 가족 여행 2026 — 14일 일정 데이터 (v144)
+// 하와이 가족 여행 2026 — 14일 일정 데이터 (v145)
 window.SCHEDULE_DATA = {
   "days": [
     {
@@ -78,7 +78,7 @@ window.SCHEDULE_DATA = {
       "short": "23",
       "dow": "수",
       "label": "12/23(수)",
-      "sub": "씨라이프",
+      "sub": "씨라이프·코스트코",
       "isOpenDay": false
     },
     {
@@ -86,7 +86,7 @@ window.SCHEDULE_DATA = {
       "short": "24",
       "dow": "목",
       "label": "12/24(목)",
-      "sub": "자유·이브",
+      "sub": "자유",
       "isOpenDay": true
     },
     {
@@ -94,7 +94,7 @@ window.SCHEDULE_DATA = {
       "short": "25",
       "dow": "금",
       "label": "12/25(금)",
-      "sub": "성탄·BBQ",
+      "sub": "성탄·불꽃",
       "isOpenDay": true
     },
     {
@@ -102,7 +102,7 @@ window.SCHEDULE_DATA = {
       "short": "26",
       "dow": "토",
       "label": "12/26(토)",
-      "sub": "쿠알로아·비숍",
+      "sub": "자유",
       "isOpenDay": true
     },
     {
@@ -844,28 +844,6 @@ window.SCHEDULE_DATA = {
       ]
     },
     {
-      "id": "d22-1",
-      "date": "12/22",
-      "start": "08:15",
-      "end": "10:35",
-      "time": "08:15–10:35",
-      "title": "아침·PCC 출발 준비",
-      "type": "open",
-      "whoLabel": "온 가족 4인",
-      "place": "숙소 2510호",
-      "booking": "10:45 자차 출발",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=229+Paoakalani+Ave+Honolulu+HI+96815",
-      "points": [
-        "아침 식사 후 10:45 자차 출발 (Laie까지 60–90분)",
-        "가는 길 카후쿠 지오바니 새우트럭 경유 가능"
-      ],
-      "bring": [
-        "연아 실물 여권(만 2세 무료 증빙 필수!)",
-        "사진 ID + 결제 카드 + 확인번호 1061995",
-        "저녁 쇼 대비 얇은 겉옷·모기기피제"
-      ]
-    },
-    {
       "id": "d22-2",
       "date": "12/22",
       "start": "10:45",
@@ -924,21 +902,17 @@ window.SCHEDULE_DATA = {
       "id": "d23-1",
       "date": "12/23",
       "start": "09:15",
-      "end": "14:15",
-      "time": "09:15–14:15",
-      "title": "씨라이프 파크",
+      "end": "15:00",
+      "time": "09:15–15:00",
+      "title": "씨라이프 파크 (돌핀 알로하)",
       "type": "confirmed",
       "whoLabel": "온 가족 4인",
       "place": "Sea Life Park (Waimanalo)",
-      "booking": "돌핀 알로하 10:30 · 확정",
+      "booking": "방문 완료 · 실제 일정",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=41-202+Kalanianaole+Hwy+Waimanalo+HI",
       "points": [
-        "09:15 출발 → 10:00 개장 → 10:30 돌핀 알로하(육상 20분) → 11:00 펭귄 → 11:30 몽크물범 → 12:15 라군쇼",
-        "점심은 파크 내 구매 (외부 음식은 영유아/식이 필요 시만 허용)"
-      ],
-      "warn": [
-        "주차비 $18+세금(카드 결제만 가능)",
-        "예약 확인 메일의 체크인 마감 시각 사전 재확인"
+        "돌핀 알로하 체험 및 씨라이프 파크 관람 완료",
+        "15:00 파크 출발 → 인근 마카푸우 등대 트레일 이동"
       ],
       "exploreRefs": [
         {
@@ -946,119 +920,57 @@ window.SCHEDULE_DATA = {
           "title": "씨라이프 파크 (12/23 확정)",
           "label": "씨라이프 파크 상세·사진"
         }
+      ],
+      "phrasePacks": [
+        "sea_life_park"
       ]
     },
     {
       "id": "d23-2",
       "date": "12/23",
-      "start": "14:30",
+      "start": "15:15",
       "end": "17:30",
-      "time": "14:30–17:30",
-      "exploreRefs": [
-        {
-          "sub": "events",
-          "title": "12/24–25 크리스마스 마트·명소 휴무 총정리",
-          "label": "12/24–25 마트·명소 휴무 총정리"
-        }
-      ],
-      "title": "성탄 장보기 (필수)",
-      "type": "recommended",
+      "time": "15:15–17:30",
+      "title": "마카푸우 등대 트레일",
+      "type": "confirmed",
       "whoLabel": "온 가족 4인",
-      "place": "코스트코 / 월마트 / 타깃",
-      "booking": "12/25 휴무 대비 필수",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Walmart+Honolulu+Keeauamoku",
+      "place": "Makapu'u Point Lighthouse Trail",
+      "booking": "방문 완료 · 실제 일정",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Makapuu+Point+Lighthouse+Trail+Honolulu+HI",
       "points": [
-        "12/25(금) 코스트코·월마트·타깃·푸드랜드 전면 휴무, 12/24 조기 마감",
-        "25일 Aston 6층 성탄 BBQ 스테이크·아침 식재료·생수·간식 오늘 반드시 확보 후 조기 휴식"
-      ]
-    },
-    {
-      "id": "d24-3",
-      "date": "12/24",
-      "start": "18:00",
-      "end": "20:30",
-      "time": "18:00–20:30",
-      "exploreRefs": [
-        {
-          "sub": "events",
-          "title": "Honolulu City Lights (호놀룰루 시청)",
-          "label": "Honolulu City Lights 상세·사진"
-        }
+        "씨라이프 파크에서 이동해 마카푸우 등대 트레일 정상까지 완주",
+        "17:30 하산 완료 후 코스트코 이윌레이점으로 이동"
       ],
-      "title": "이브 저녁·City Lights",
-      "type": "recommended",
-      "whoLabel": "온 가족 4인",
-      "place": "와이키키 / 호놀룰루 시청",
-      "booking": "추천 · 성탄 이브",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Honolulu+Hale+Honolulu+HI",
-      "jumpTab": {
-        "tab": "explore",
-        "sub": "events",
-        "label": "City Lights 안내 보기"
-      },
-      "points": [
-        "와이키키 성탄 이브 외식(또는 포장 식사) 후 차 12분 거리 Honolulu City Lights 야경 구경(22:00까지)",
-        "시청 앞 대형 크리스마스 트리와 샤카 산타 포토스팟"
-      ]
-    },
-    {
-      "id": "d25-1",
-      "date": "12/25",
-      "start": "09:00",
-      "end": "16:00",
-      "time": "09:00–16:00",
       "exploreRefs": [
         {
           "sub": "familyCourses",
           "title": "마카푸우 등대 트레일",
           "label": "마카푸우 등대 상세·사진"
-        },
-        {
-          "sub": "familyCourses",
-          "title": "카일루아 비치 파크",
-          "label": "카일루아 비치 상세·사진"
-        },
-        {
-          "sub": "events",
-          "title": "12/24–25 크리스마스 마트·명소 휴무 총정리",
-          "label": "12/25 휴무 총정리"
         }
-      ],
-      "title": "늦잠·수영장·해변 휴식",
-      "type": "open",
-      "whoLabel": "온 가족 4인",
-      "place": "숙소 / 마카푸우·카일루아(선택)",
-      "booking": "자유 휴식 (명소 휴무일)",
-      "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Makapu%27u_Lighthouse_from_hiking_trail.JPG?width=640",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kailua+Beach+Park+HI",
-      "jumpTab": {
-        "tab": "explore",
-        "sub": "familyCourses",
-        "label": "마카푸우·카일루아 보기"
-      },
-      "points": [
-        "크리스마스 유료 명소·마트 전면 휴무 → 오전 늦잠과 숙소 6층 수영장·와이키키 해변에서 여유롭게 휴식",
-        "드라이브 기분이 내키면 연중무휴인 마카푸우 등대(고래 관찰, 유모차 OK) 또는 카일루아 비치 중 1곳만 가볍게 경유"
-      ],
-      "tips": [
-        "카일루아 비치 방문 시 성탄 연휴 노상 주차 단속(10–15시) 주의 → 11시 전 공원 공식 주차장 진입"
       ]
     },
     {
-      "id": "d25-2",
-      "date": "12/25",
-      "start": "17:00",
-      "end": "18:45",
-      "time": "17:00–18:45",
-      "title": "Aston 6층 성탄 BBQ",
-      "type": "recommended",
+      "id": "d23-3",
+      "date": "12/23",
+      "start": "18:00",
+      "end": "20:30",
+      "time": "18:00–20:30",
+      "title": "코스트코 이윌레이 (쇼핑·선물 구매)",
+      "type": "confirmed",
       "whoLabel": "온 가족 4인",
-      "place": "Aston Sunset 6층 레크리에이션 덱",
-      "booking": "추천 · 무료 가스 그릴",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=229+Paoakalani+Ave+Honolulu+HI+96815",
+      "place": "Costco Iwilei (525 Alakawa St)",
+      "booking": "방문 완료 · 실제 일정",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Costco+Iwilei+525+Alakawa+St+Honolulu+HI+96817",
+      "jumpTab": {
+        "tab": "shopping",
+        "label": "마트·쇼핑 가이드 보기"
+      },
       "points": [
-        "식당 대부분이 쉬는 크리스마스 당일 저녁을 가장 완벽하게 해결하는 6층 무료 바베큐 파티",
-        "23일 코스트코에서 장본 스테이크·소시지·과일로 만찬 후 19:15 힐튼 불꽃놀이 이동"
+        "주유소가 있는 코스트코 이윌레이점(525 Alakawa St) 방문",
+        "18:00–20:30 장보기 및 하와이 선물 구매 완료"
+      ],
+      "phrasePacks": [
+        "mart_poke"
       ]
     },
     {
@@ -1087,131 +999,6 @@ window.SCHEDULE_DATA = {
       ],
       "tips": [
         "성탄절 밤이라 인파가 많으므로 19:15경 미리 해변 자리 잡기 추천"
-      ]
-    },
-    {
-      "id": "d26-1",
-      "date": "12/26",
-      "start": "09:00",
-      "end": "11:30",
-      "time": "09:00–11:30",
-      "exploreRefs": [
-        {
-          "sub": "familyCourses",
-          "title": "쿠알로아 랜치 (Movie Sites)",
-          "label": "쿠알로아 랜치 상세·사진"
-        }
-      ],
-      "title": "쿠알로아 랜치",
-      "type": "recommended",
-      "whoLabel": "온 가족 4인",
-      "place": "49-560 Kamehameha Hwy (차 45–50분)",
-      "booking": "추천 필수 · 사전 예약!",
-      "img": "https://commons.wikimedia.org/wiki/Special:FilePath/2021-10-06_10_27_00_The_Kualoa_Ranch_main_entrance_on_Oahu%2C_Hawaii.jpg?width=640",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kualoa+Ranch+Kaneohe+HI",
-      "jumpTab": {
-        "tab": "explore",
-        "sub": "familyCourses",
-        "label": "쿠알로아 랜치 상세 보기"
-      },
-      "points": [
-        "Movie Sites & Ranch Tour (90분 전 연령 버스 투어, 공식 영유아 동반 가능)",
-        "성인 $59.95 / 만 3–12세 $39.95 / 만 2세 무료 — 쥬라기 공원 촬영지로 5세 아들 반응 최상"
-      ],
-      "warn": [
-        "12월 성수기 매진이 빠르므로 출발 전 사전 예약 필수! (48시간 전 취소 전액 환불)"
-      ]
-    },
-    {
-      "id": "d26-2",
-      "date": "12/26",
-      "start": "11:45",
-      "end": "12:25",
-      "time": "11:45–12:25",
-      "exploreRefs": [
-        {
-          "sub": "familyCourses",
-          "title": "호오말루히아 식물원",
-          "label": "호오말루히아 식물원 상세·사진"
-        },
-        {
-          "sub": "familyCourses",
-          "title": "뵤도인 사원 (Byodo-In)",
-          "label": "뵤도인 사원(선택) 상세·사진"
-        }
-      ],
-      "title": "호오말루히아 (경유)",
-      "type": "recommended",
-      "whoLabel": "온 가족 4인",
-      "place": "45-680 Luluku Rd (H-3 진입 직전)",
-      "booking": "경유 추천 · 무료 드라이브스루",
-      "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Ho%27omaluhia_Botanical_Garden.jpg?width=640",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Hoomaluhia+Botanical+Garden+Kaneohe+HI",
-      "jumpTab": {
-        "tab": "explore",
-        "sub": "familyCourses",
-        "label": "호오말루히아 상세 보기"
-      },
-      "points": [
-        "호오말루히아 16:00 폐장 (2026년부터 목요일 휴무 · 토요일 정상 개방) · 이동 중 점심 식사 시간 확보",
-        "쿠알로아에서 H-3 고속도로로 비숍 박물관 가는 길목(우회 5분)에 바로 위치",
-        "무료 드라이브스루 20–30분으로 코올라우 산맥 절경 감상 (여유 시 인근 뵤도인 사원 선택 경유)"
-      ]
-    },
-    {
-      "id": "d26-3",
-      "date": "12/26",
-      "start": "12:45",
-      "end": "15:30",
-      "time": "12:45–15:30",
-      "exploreRefs": [
-        {
-          "sub": "familyCourses",
-          "title": "비숍 박물관 (Bishop Museum)",
-          "label": "비숍 박물관 상세·사진"
-        }
-      ],
-      "title": "비숍 박물관",
-      "type": "recommended",
-      "whoLabel": "온 가족 4인",
-      "place": "1525 Bernice St (H-3 경유 20분)",
-      "booking": "추천 필수 · 숙소 룸키 무료",
-      "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Bishop_Museum_exterior.jpg?width=800",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bishop+Museum+Honolulu+HI",
-      "jumpTab": {
-        "tab": "explore",
-        "sub": "familyCourses",
-        "label": "비숍 박물관 상세 보기"
-      },
-      "points": [
-        "비숍 박물관 16:00 최종입장 · 17:00 폐장 — 12:45–13:30 도착 권장",
-        "Aston 룸키 제시 시 성인 1명 + 만 17세 미만 자녀 전원 무료 → 아빠 입장권 1장($33.95–38.95)만 카드 결제",
-        "화산·공룡·천문관 등 실내 비중 높아 귀국 전날 체력 부담 최소"
-      ],
-      "bring": [
-        "Aston Waikiki Sunset 룸키 필수 지참",
-        "신용카드 (현금 불가)"
-      ]
-    },
-    {
-      "id": "d26-4",
-      "date": "12/26",
-      "start": "16:00",
-      "end": "19:30",
-      "time": "16:00–19:30",
-      "title": "숙소 복귀·귀국 짐 정리",
-      "type": "open",
-      "whoLabel": "온 가족 4인",
-      "place": "숙소 2510호 / 와이키키",
-      "booking": "자유 일정",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=229+Paoakalani+Ave+Honolulu+HI+96815",
-      "jumpTab": {
-        "tab": "shopping",
-        "label": "쇼핑·선물 체크리스트 보기"
-      },
-      "points": [
-        "빠뜨린 기념품만 와이키키 도보권에서 간단히 마무리",
-        "내일 09:30 체크아웃·반납 대비 캐리어 패킹 완료"
       ]
     },
     {
